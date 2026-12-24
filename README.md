@@ -20,12 +20,17 @@ Jeu d’action solo, en français : quinze missions, quatre armures, un camp à 
 | Touche | Effet |
 | --- | --- |
 | E, près d’un vendeur, d’une armure ou du vaisseau | Parler, enfiler, vendre |
-| E maintenu, près de la foreuse | Lancer la mission |
-| T | Construire. X démonte |
+| E maintenu | Démarrer la foreuse et lancer la mission, fouiller une épave |
+| F8 | Signaler un bug |
+| T | Construire, tout à la souris. En mission, le combat attend |
 | Tab | Rouvrir le dernier comptoir |
 | Échap | Pause |
 
 La liste complète est dans le jeu, sous Commandes.
+
+## Un bug ?
+
+F8, ou « Signaler un bug » dans le menu de pause. Le jeu fabrique un fichier avec une image et son état, à envoyer à qui tu veux, ou ouvre un [ticket](https://github.com/victor-hub-g/derniere-escorte/issues) déjà rempli. Rien ne part tout seul.
 
 ## Crédits
 
