@@ -1,4 +1,4 @@
-window.PARTIES=[["jeu/98db5f3361da.bin",20971520],["jeu/72b4b4af3812.bin",20971520],["jeu/52b0d990e1b6.bin",20971520],["jeu/15b873c4cad2.bin",20971520],["jeu/723db23db127.bin",20971520],["jeu/35df4dd73562.bin",20971520],["jeu/4dfa9476a7b1.bin",20971520],["jeu/a6ca23328956.bin",20971520],["jeu/654a5d58ef2e.bin",20971520],["jeu/80350267812d.bin",20971520],["jeu/d3ffaa2f5ee7.bin",15947044]];
+window.PARTIES=[["jeu/d6d24e4bb242.bin",20971520],["jeu/8461b9974610.bin",20971520],["jeu/5b1a37a0da98.bin",20971520],["jeu/74c0df11dfd7.bin",20971520],["jeu/5e5184ab2433.bin",20971520],["jeu/dc478724e1da.bin",20971520],["jeu/79d7f1377409.bin",20971520],["jeu/ac9cdf593d0d.bin",20971520],["jeu/d9291e78d3b6.bin",20971520],["jeu/d2daddb70336.bin",20971520],["jeu/c3ffd79c316f.bin",20971520],["jeu/11e2d0283595.bin",20971520],["jeu/29ef656aa3cb.bin",20542017],["jeu/fdcd5f7e2b79.bin",5782008]];
 // Telecharge les morceaux du paquet, quatre a la fois, et les garde dans le navigateur pour les parties suivantes
 async function telecharger(avance){
   const L=window.PARTIES,tot=L.reduce((a,p)=>a+p[1],0),r=new Uint8Array(tot),mo=v=>Math.round(v/1048576),T=document.getElementById('chargeT');
@@ -35,7 +35,7 @@ function gn(x,y){
   const n0=GRX[h]*u+GRY[h]*v,n1=GRX[k]*(u-1)+GRY[k]*v,n2=GRX[l]*u+GRY[l]*(v-1),n3=GRX[m]*(u-1)+GRY[m]*(v-1);
   return (n0+(n1-n0)*q+(n2+(n3-n2)*q-n0-(n1-n0)*q)*r)*1.5;
 }
-const EUL=new T.Euler(),T1=new V3(),T2=new V3(),T3=new V3(),T4=new V3(),T5=new V3(),T6=new V3(),T7=new V3(),HAUT=new V3(0,1,0),AXX=new V3(1,0,0),AXZ=new V3(0,0,1);
+const EUL=new T.Euler(),T1=new V3(),T2=new V3(),T3=new V3(),T4=new V3(),T5=new V3(),T6=new V3(),T7=new V3(),T8=new V3(),HAUT=new V3(0,1,0),AXX=new V3(1,0,0),AXZ=new V3(0,0,1);
 const QA=new T.Quaternion(),QB=new T.Quaternion(),QC=new T.Quaternion(),QD=new T.Quaternion();
 
 // ---------- Entrees
@@ -107,6 +107,8 @@ async function lirePaquet(r,avance){
    CARTE={Y0:E.Y0,cartes:E.cartes.map(c=>{const n=c.n,q=new Uint16Array(n*n),h=new Float32Array(n*n),D=R.subarray(p,p+n*n*2);p+=n*n*2;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=i+j*n,a=i?j?q[k-1]+q[k-n]-q[k-n-1]:q[k-1]:j?q[k-n]:0;q[k]=a+(D[k]|D[k+n*n]<<8);h[k]=c.lo+q[k]/65535*(c.hi-c.lo)}return {...c,h}})};
    const N=1024*1024,plan=k=>R.subarray(p+k*N,p+(k+1)*N),mele=k=>{const r=new Uint8Array(N*4);for(let c=0;c<4;c++){const s=plan(k+c);for(let i=0;i<N;i++)r[i*4+c]=s[i]}return r};CARTE.m1=mele(0);CARTE.m2=mele(4);const Z=E.zones,o=p+8*N,z=CARTE.zones=new Uint8Array(Z*Z*4);CARTE.nz=Z;for(let i=0;i<Z*Z;i++){z[i*4]=R[o+i];z[i*4+1]=R[o+Z*Z+i]}}
   for(const [k,s] of Object.entries(J.sons))SONS[k]={...s,octets:s.f.map(f=>fichier(f).slice().buffer)};
+  // Les sons arrives apres le paquet
+  {const O=o;for(const [k,{b,...q}] of Object.entries({"voix_m5_debut":{"n":1,"boucle":false,"duree":8.102,"gain":1,"portee":0,"b":[[272200257,66052]]},"voix_m5_fin":{"n":1,"boucle":false,"duree":4.204,"gain":1,"portee":0,"b":[[272266309,35306]]},"voix_colere_1":{"n":1,"boucle":false,"duree":3.024,"gain":1,"portee":0,"b":[[272301615,24891]]},"voix_colere_2":{"n":1,"boucle":false,"duree":3.159,"gain":1,"portee":0,"b":[[272326506,26064]]},"voix_colere_3":{"n":1,"boucle":false,"duree":5.515,"gain":1,"portee":0,"b":[[272352570,43836]]},"voix_colere_fin":{"n":1,"boucle":false,"duree":4.96,"gain":1,"portee":0,"b":[[272396406,40985]]},"voix_colere_ciel":{"n":1,"boucle":false,"duree":3.124,"gain":1,"portee":0,"b":[[272437391,25760]]},"voix_colere_sable":{"n":1,"boucle":false,"duree":3.198,"gain":1,"portee":0,"b":[[272463151,26356]]},"voix_cal_fuite":{"n":1,"boucle":false,"duree":3.899,"gain":1,"portee":0,"b":[[272489507,31952]]},"voix_equ_fuite":{"n":1,"boucle":false,"duree":2.372,"gain":1,"portee":0,"b":[[272521459,19519]]},"voix_com_fuite":{"n":1,"boucle":false,"duree":4.585,"gain":1,"portee":0,"b":[[272540978,38645]]},"voix_intro_1":{"n":1,"boucle":false,"duree":6.242,"gain":1,"portee":0,"b":[[272579623,50961]]},"voix_intro_2":{"n":1,"boucle":false,"duree":6.821,"gain":1,"portee":0,"b":[[272630584,55821]]},"voix_intro_3":{"n":1,"boucle":false,"duree":7.686,"gain":1,"portee":0,"b":[[272686405,62706]]},"voix_intro_4":{"n":1,"boucle":false,"duree":7.63,"gain":1,"portee":0,"b":[[272749111,62201]]},"voix_m1_brief":{"n":1,"boucle":false,"duree":7.211,"gain":1,"portee":0,"b":[[272811312,59007]]},"voix_tele_1":{"n":1,"boucle":false,"duree":4.595,"gain":1,"portee":0,"b":[[272870319,37481]]},"voix_tele_2":{"n":1,"boucle":false,"duree":3.488,"gain":1,"portee":0,"b":[[272907800,28744]]},"voix_tele_3":{"n":1,"boucle":false,"duree":3.68,"gain":1,"portee":0,"b":[[272936544,30169]]},"voix_signe_1":{"n":1,"boucle":false,"duree":2.935,"gain":1,"portee":0,"b":[[272966713,24204]]},"voix_signe_2":{"n":1,"boucle":false,"duree":4.547,"gain":1,"portee":0,"b":[[272990917,37848]]},"voix_signe_3":{"n":1,"boucle":false,"duree":3.544,"gain":1,"portee":0,"b":[[273028765,29227]]},"voix_paye_1":{"n":1,"boucle":false,"duree":4.095,"gain":1,"portee":0,"b":[[273057992,33651]]},"voix_paye_2":{"n":1,"boucle":false,"duree":5.361,"gain":1,"portee":0,"b":[[273091643,43898]]},"voix_paye_3":{"n":1,"boucle":false,"duree":3.124,"gain":1,"portee":0,"b":[[273135541,25797]]},"voix_paye_4":{"n":1,"boucle":false,"duree":4.758,"gain":1,"portee":0,"b":[[273161338,39790]]},"voix_soir_1":{"n":1,"boucle":false,"duree":4.727,"gain":1,"portee":0,"b":[[273201128,38716]]},"voix_nuit_1":{"n":1,"boucle":false,"duree":6.599,"gain":1,"portee":0,"b":[[273239844,54327]]},"voix_nuit_bruit_1":{"n":1,"boucle":false,"duree":3.749,"gain":1,"portee":0,"b":[[273294171,30718]]},"voix_nuit_bruit_2":{"n":1,"boucle":false,"duree":2.566,"gain":1,"portee":0,"b":[[273324889,21182]]},"voix_nuit_calme":{"n":1,"boucle":false,"duree":2.576,"gain":1,"portee":0,"b":[[273346071,20741]]},"voix_matin_1":{"n":1,"boucle":false,"duree":4.716,"gain":1,"portee":0,"b":[[273366812,38682]]},"voix_matin_2":{"n":1,"boucle":false,"duree":4.294,"gain":1,"portee":0,"b":[[273405494,36397]]},"voix_matin_3":{"n":1,"boucle":false,"duree":3.77,"gain":1,"portee":0,"b":[[273441891,30951]]},"voix_matin_chapitre":{"n":1,"boucle":false,"duree":6.238,"gain":1,"portee":0,"b":[[273472842,51552]]},"voix_appel_1":{"n":1,"boucle":false,"duree":8.002,"gain":1,"portee":0,"b":[[273524394,65360]]},"voix_appel_2":{"n":1,"boucle":false,"duree":5.15,"gain":1,"portee":0,"b":[[273589754,42226]]},"voix_appel_3":{"n":1,"boucle":false,"duree":2.76,"gain":1,"portee":0,"b":[[273631980,23502]]},"voix_appel_4":{"n":1,"boucle":false,"duree":5.307,"gain":1,"portee":0,"b":[[273655482,43310]]},"voix_appel_paye":{"n":1,"boucle":false,"duree":3.831,"gain":1,"portee":0,"b":[[273698792,31381]]},"voix_refait":{"n":1,"boucle":false,"duree":4.599,"gain":1,"portee":0,"b":[[273730173,37694]]},"voix_quand_soir":{"n":1,"boucle":false,"duree":4.071,"gain":1,"portee":0,"b":[[273767867,33404]]},"voix_quand_nuit":{"n":1,"boucle":false,"duree":7.245,"gain":1,"portee":0,"b":[[273801271,58801]]},"voix_foreuse_ok":{"n":1,"boucle":false,"duree":5.617,"gain":1,"portee":0,"b":[[273860072,45700]]},"voix_nouveau_plan":{"n":1,"boucle":false,"duree":3.881,"gain":1,"portee":0,"b":[[273905772,31840]]},"voix_geant_3":{"n":1,"boucle":false,"duree":6.506,"gain":1,"portee":0,"b":[[273937612,52840]]},"voix_mort_reveil":{"n":1,"boucle":false,"duree":3.631,"gain":1,"portee":0,"b":[[273990452,29699]]},"voix_cal_montre_1":{"n":1,"boucle":false,"duree":5.369,"gain":1,"portee":0,"b":[[274020151,43957]]},"voix_cal_montre_2":{"n":1,"boucle":false,"duree":5.22,"gain":1,"portee":0,"b":[[274064108,42935]]},"voix_cal_montre_3":{"n":1,"boucle":false,"duree":2.305,"gain":1,"portee":0,"b":[[274107043,19096]]},"voix_cal_corpo":{"n":1,"boucle":false,"duree":6.373,"gain":1,"portee":0,"b":[[274126139,52107]]},"voix_cal_achat":{"n":1,"boucle":false,"duree":4.027,"gain":1,"portee":0,"b":[[274178246,33144]]},"voix_cal_prise":{"n":1,"boucle":false,"duree":2.141,"gain":1,"portee":0,"b":[[274211390,17765]]},"voix_cal_atelier":{"n":1,"boucle":false,"duree":4.972,"gain":1,"portee":0,"b":[[274229155,40724]]},"voix_cal_parfaite":{"n":1,"boucle":false,"duree":3.893,"gain":1,"portee":0,"b":[[274269879,31887]]},"voix_cal_cher":{"n":1,"boucle":false,"duree":3.402,"gain":1,"portee":0,"b":[[274301766,28030]]},"voix_com_colis":{"n":1,"boucle":false,"duree":5.106,"gain":1,"portee":0,"b":[[274329796,42639]]},"voix_com_corpo":{"n":1,"boucle":false,"duree":4.061,"gain":1,"portee":0,"b":[[274372435,33282]]},"voix_equ_foreuse":{"n":1,"boucle":false,"duree":3.64,"gain":1,"portee":0,"b":[[274405717,29888]]},"voix_equ_foreuse_ok":{"n":1,"boucle":false,"duree":4.444,"gain":1,"portee":0,"b":[[274435605,36449]]},"pistolet_lourd":{"n":4,"boucle":false,"duree":0.7,"gain":1.426,"portee":480,"b":[[274472054,8222],[274480276,8547],[274488823,8652],[274497475,8670]]},"carabine":{"n":4,"boucle":false,"duree":0.8,"gain":1.45,"portee":460,"b":[[274506145,9831],[274515976,9830],[274525806,9771],[274535577,9845]]},"pm":{"n":6,"boucle":false,"duree":0.22,"gain":1.017,"portee":300,"b":[[274545422,3041],[274548463,3017],[274551480,3035],[274554515,3035],[274557550,3029],[274560579,3031]]},"fusil":{"n":6,"boucle":false,"duree":0.3,"gain":1.326,"portee":420,"b":[[274563610,3999],[274567609,4001],[274571610,4056],[274575666,4046],[274579712,3987],[274583699,3944]]},"precision":{"n":3,"boucle":false,"duree":1.2,"gain":1.355,"portee":900,"b":[[274587643,14447],[274602090,14439],[274616529,14406]]},"dispersion":{"n":3,"boucle":false,"duree":0.8,"gain":1.45,"portee":520,"b":[[274630935,9841],[274640776,9887],[274650663,9869]]},"chasse":{"n":3,"boucle":false,"duree":0.8,"gain":1.386,"portee":520,"b":[[274660532,9899],[274670431,9892],[274680323,9882]]},"pompe":{"n":3,"boucle":false,"duree":0.45,"gain":0.75,"portee":30,"b":[[274690205,5418],[274695623,5447],[274701070,5444]]},"barillet_ouvre":{"n":2,"boucle":false,"duree":0.4,"gain":0.506,"portee":30,"b":[[274706514,4829],[274711343,4775]]},"barillet_ferme":{"n":2,"boucle":false,"duree":0.7,"gain":0.576,"portee":30,"b":[[274716118,8108],[274724226,8088]]},"douille_lourde":{"n":5,"boucle":false,"duree":0.5,"gain":0.264,"portee":24,"b":[[274732314,5904],[274738218,5889],[274744107,5837],[274749944,5887],[274755831,6061]]},"impact_gros":{"n":5,"boucle":false,"duree":0.5,"gain":0.75,"portee":200,"b":[[274761892,5905],[274767797,6489],[274774286,5924],[274780210,6271],[274786481,6002]]},"sang_jet":{"n":4,"boucle":false,"duree":0.9,"gain":0.266,"portee":220,"b":[[274792483,11350],[274803833,11294],[274815127,11309],[274826436,11301]]},"sang_tombe":{"n":5,"boucle":false,"duree":0.5,"gain":0.311,"portee":110,"b":[[274837737,6401],[274844138,6235],[274850373,6335],[274856708,6377],[274863085,6397]]},"balle_siffle":{"n":4,"boucle":false,"duree":0.35,"gain":0.301,"portee":60,"b":[[274869482,4626],[274874108,4616],[274878724,4541],[274883265,4602]]},"soin_doc":{"n":1,"boucle":false,"duree":1.6,"gain":0.345,"portee":14,"b":[[274887867,18228]]},"trousse":{"n":2,"boucle":false,"duree":1,"gain":0.446,"portee":20,"b":[[274906095,11531],[274917626,11457]]},"capsule":{"n":1,"boucle":false,"duree":2.2,"gain":1.285,"portee":320,"pic":1.4,"b":[[274929083,26181]]},"bande_charge":{"n":2,"boucle":false,"duree":1.1,"gain":0.573,"portee":90,"b":[[274955264,12781],[274968045,12603]]},"clic_vide":{"n":2,"boucle":false,"duree":0.25,"gain":0.455,"portee":60,"b":[[274980648,3214],[274983862,3423]]},"voix_doc_1":{"n":1,"boucle":false,"duree":6.114,"gain":1,"portee":0,"b":[[274987285,49422]]},"voix_doc_2":{"n":1,"boucle":false,"duree":4.121,"gain":1,"portee":0,"b":[[275036707,32258]]},"voix_doc_3":{"n":1,"boucle":false,"duree":3.247,"gain":1,"portee":0,"b":[[275068965,26539]]},"voix_doc_soin":{"n":1,"boucle":false,"duree":3.47,"gain":1,"portee":0,"b":[[275095504,28536]]},"voix_doc_plein":{"n":1,"boucle":false,"duree":2.907,"gain":1,"portee":0,"b":[[275124040,23803]]},"voix_doc_kit":{"n":1,"boucle":false,"duree":5.176,"gain":1,"portee":0,"b":[[275147843,42181]]},"voix_doc_cher":{"n":1,"boucle":false,"duree":5.548,"gain":1,"portee":0,"b":[[275190024,44957]]},"voix_com_urgence":{"n":1,"boucle":false,"duree":2.505,"gain":1,"portee":0,"b":[[275234981,20717]]},"voix_mun_basse":{"n":1,"boucle":false,"duree":4.704,"gain":1,"portee":0,"b":[[275255698,38919]]},"voix_mun_vide":{"n":1,"boucle":false,"duree":3.491,"gain":1,"portee":0,"b":[[275294617,28680]]},"voix_tir_ami_1":{"n":1,"boucle":false,"duree":2.688,"gain":1,"portee":0,"b":[[275323297,22198]]},"voix_tir_ami_2":{"n":1,"boucle":false,"duree":4.068,"gain":1,"portee":0,"b":[[275345495,33997]]},"voix_vie_quart":{"n":1,"boucle":false,"duree":5.219,"gain":1,"portee":0,"b":[[275379492,42411]]},"voix_sang_geant":{"n":1,"boucle":false,"duree":3.787,"gain":1,"portee":0,"b":[[275421903,31643]]},"camion_moteur":{"n":1,"boucle":true,"duree":3.701,"gain":0.274,"portee":90,"b":[[275453546,38179]]},"grue_servo":{"n":1,"boucle":true,"duree":2.8,"gain":0.154,"portee":45,"b":[[275491725,25914]]},"marcheur_moteur":{"n":1,"boucle":true,"duree":2.651,"gain":0.746,"portee":45,"b":[[275517639,24301]]},"bip_recul":{"n":1,"boucle":false,"duree":0.35,"gain":0.195,"portee":130,"b":[[275541940,3747]]},"klaxon":{"n":2,"boucle":false,"duree":0.9,"gain":0.408,"portee":320,"b":[[275545687,10504],[275556191,10686]]},"pince_ferme":{"n":3,"boucle":false,"duree":0.6,"gain":0.404,"portee":70,"b":[[275566877,7569],[275574446,7695],[275582141,7786]]},"benne_chute":{"n":4,"boucle":false,"duree":0.8,"gain":0.257,"portee":110,"b":[[275589927,9650],[275599577,9952],[275609529,9092],[275618621,9872]]},"marcheur_pas":{"n":5,"boucle":false,"duree":0.6,"gain":0.603,"portee":170,"b":[[275628493,7615],[275636108,7773],[275643881,7659],[275651540,7641],[275659181,7644]]},"marcheur_tir":{"n":5,"boucle":false,"duree":0.35,"gain":1.165,"portee":480,"b":[[275666825,4697],[275671522,4819],[275676341,4809],[275681150,4966],[275686116,4842]]},"stand_monte":{"n":1,"boucle":false,"duree":3.5,"gain":0.675,"portee":100,"pic":2.86,"b":[[275690958,41798]]},"voix_evac_1":{"n":1,"boucle":false,"duree":4.794,"gain":1,"portee":0,"b":[[275732756,39216]]},"voix_evac_2":{"n":1,"boucle":false,"duree":3.191,"gain":1,"portee":0,"b":[[275771972,26180]]},"voix_evac_retour":{"n":1,"boucle":false,"duree":3.879,"gain":1,"portee":0,"b":[[275798152,32400]]},"voix_ram_1":{"n":1,"boucle":false,"duree":4.141,"gain":1,"portee":0,"b":[[275830552,34889]]},"voix_ram_2":{"n":1,"boucle":false,"duree":4.374,"gain":1,"portee":0,"b":[[275865441,35821]]},"voix_ram_3":{"n":1,"boucle":false,"duree":6.181,"gain":1,"portee":0,"b":[[275901262,50629]]},"voix_ram_tir":{"n":1,"boucle":false,"duree":2.8,"gain":1,"portee":0,"b":[[275951891,23036]]},"voix_stand_cal":{"n":1,"boucle":false,"duree":5.523,"gain":1,"portee":0,"b":[[275974927,44943]]},"voix_stand_equ":{"n":1,"boucle":false,"duree":3.725,"gain":1,"portee":0,"b":[[276019870,30544]]},"voix_stand_doc":{"n":1,"boucle":false,"duree":4.293,"gain":1,"portee":0,"b":[[276050414,34900]]},"voix_stand_mado":{"n":1,"boucle":false,"duree":5.575,"gain":1,"portee":0,"b":[[276085314,47494]]},"voix_ronde_1":{"n":1,"boucle":false,"duree":4.299,"gain":1,"portee":0,"b":[[276132808,35233]]},"voix_camp_1":{"n":1,"boucle":false,"duree":2.784,"gain":1,"portee":0,"b":[[276168041,24417]]},"voix_camp_2":{"n":1,"boucle":false,"duree":3.262,"gain":1,"portee":0,"b":[[276192458,26861]]},"voix_marcheur_1":{"n":1,"boucle":false,"duree":4.309,"gain":1,"portee":0,"b":[[276219319,35720]]},"voix_corpo_1":{"n":1,"boucle":false,"duree":4.466,"gain":1,"portee":0,"b":[[276255039,36562]]},"dragon_cri":{"n":3,"boucle":false,"duree":3,"gain":1.356,"portee":900,"b":[[276291601,38591],[276330192,39630],[276369822,40597]]},"dragon_mal":{"n":3,"boucle":false,"duree":1.5,"gain":1.122,"portee":700,"b":[[276410419,18873],[276429292,17961],[276447253,18474]]},"dragon_charge":{"n":1,"boucle":false,"duree":3.4,"gain":0.985,"portee":900,"pic":3.38,"b":[[276465727,44728]]},"dragon_rayon":{"n":1,"boucle":true,"duree":2.8,"gain":1.326,"portee":900,"b":[[276510455,39531]]},"dragon_boum":{"n":2,"boucle":false,"duree":7,"gain":1.405,"portee":1200,"b":[[276549986,91942],[276641928,91923]]},"dragon_etouffe":{"n":1,"boucle":false,"duree":3,"gain":1.215,"portee":700,"b":[[276733851,37069]]},"dragon_aile":{"n":4,"boucle":false,"duree":1.3,"gain":1.166,"portee":420,"pic":0.34,"b":[[276770920,14826],[276785746,15023],[276800769,15145],[276815914,15047]]},"dragon_chute":{"n":1,"boucle":false,"duree":4.5,"gain":1.173,"portee":900,"b":[[276830961,51768]]},"dragon_ecrase":{"n":1,"boucle":false,"duree":5,"gain":1.45,"portee":1000,"b":[[276882729,60897]]},"ver_cri":{"n":3,"boucle":false,"duree":2.4,"gain":1.221,"portee":500,"b":[[276943626,30372],[276973998,30275],[277004273,30132]]},"ver_mal":{"n":3,"boucle":false,"duree":1.1,"gain":0.966,"portee":400,"b":[[277034405,12703],[277047108,12638],[277059746,12716]]},"ver_gronde":{"n":1,"boucle":true,"duree":4,"gain":0.703,"portee":260,"b":[[277072462,42254]]},"ver_jaillit":{"n":2,"boucle":false,"duree":3.2,"gain":1.089,"portee":500,"b":[[277114716,39769],[277154485,35926]]},"ver_ouvre":{"n":2,"boucle":false,"duree":1.2,"gain":0.728,"portee":260,"b":[[277190411,14095],[277204506,14065]]},"ver_aspire":{"n":1,"boucle":true,"duree":2.501,"gain":0.686,"portee":300,"b":[[277218571,28676]]},"ver_mord":{"n":2,"boucle":false,"duree":1.1,"gain":1.45,"portee":300,"b":[[277247247,13193],[277260440,12862]]},"ver_plonge":{"n":2,"boucle":false,"duree":2.6,"gain":0.665,"portee":400,"b":[[277273302,29271],[277302573,29107]]},"ver_mort":{"n":1,"boucle":false,"duree":5,"gain":1,"portee":600,"pic":2.72,"b":[[277331680,64413]]},"sol_fond":{"n":1,"boucle":true,"duree":2,"gain":0.21,"portee":160,"b":[[277396093,18552]]},"voix_peche_offre":{"n":1,"boucle":false,"duree":6.662,"gain":1,"portee":0,"b":[[277414645,54386]]},"voix_peche_1":{"n":1,"boucle":false,"duree":5.768,"gain":1,"portee":0,"b":[[277469031,47101]]},"voix_peche_vient":{"n":1,"boucle":false,"duree":3.426,"gain":1,"portee":0,"b":[[277516132,27958]]},"voix_equ_ver":{"n":1,"boucle":false,"duree":3.482,"gain":1,"portee":0,"b":[[277544090,28508]]},"voix_cal_ver":{"n":1,"boucle":false,"duree":4.148,"gain":1,"portee":0,"b":[[277572598,34071]]},"voix_peche_tue":{"n":1,"boucle":false,"duree":4.696,"gain":1,"portee":0,"b":[[277606669,38262]]},"voix_peche_encore":{"n":1,"boucle":false,"duree":3.724,"gain":1,"portee":0,"b":[[277644931,30664]]},"voix_peche_fuit":{"n":1,"boucle":false,"duree":4.623,"gain":1,"portee":0,"b":[[277675595,37711]]},"voix_ver_orage":{"n":1,"boucle":false,"duree":4.409,"gain":1,"portee":0,"b":[[277713306,36054]]},"voix_ver_mange":{"n":1,"boucle":false,"duree":5.261,"gain":1,"portee":0,"b":[[277749360,42949]]},"voix_dragon_charge":{"n":1,"boucle":false,"duree":4.499,"gain":1,"portee":0,"b":[[277792309,36776]]},"voix_cal_gorge":{"n":1,"boucle":false,"duree":3.351,"gain":1,"portee":0,"b":[[277829085,27521]]},"voix_dragon_coupe":{"n":1,"boucle":false,"duree":3.444,"gain":1,"portee":0,"b":[[277856606,28268]]},"voix_equ_impact":{"n":1,"boucle":false,"duree":3.026,"gain":1,"portee":0,"b":[[277884874,24858]]},"voix_dragon_tombe":{"n":1,"boucle":false,"duree":4.859,"gain":1,"portee":0,"b":[[277909732,38589]]},"voix_com_dragon":{"n":1,"boucle":false,"duree":4.106,"gain":1,"portee":0,"b":[[277948321,33944]]}}))SONS[k]={...q,octets:b.map(([a,n])=>O.slice(a,a+n).buffer)}}
   avance(.88,'Relief');
 }
 
@@ -115,7 +117,7 @@ async function lirePaquet(r,avance){
 const U={
   temps:{value:0},soleilDir:{value:new V3(0,1,0)},soleilC:{value:new T.Color(1,1,1)},cielC:{value:new T.Color(.4,.5,.6)},
   brumeC:{value:new T.Color(.6,.6,.65)},brumeS:{value:new T.Color(1,.7,.4)},brume:{value:new T.Vector4(.0009,50,30,1e-6)}, // densite basse, altitude, hauteur, densite lointaine
-  pluie:{value:0},sab:{value:0},eau:{value:0},nuit:{value:0},vent:{value:new T.Vector2(1,.35)},oeil:{value:new V3()},heros:{value:new V3(0,-999,0)},cerne:{value:0},lampes:{value:Array.from({length:5},()=>new T.Vector4())},tBruit:{value:null},
+  pluie:{value:0},sab:{value:0},eau:{value:0},nuit:{value:0},vent:{value:new T.Vector2(1,.35)},oeil:{value:new V3()},heros:{value:new V3(0,-999,0)},cerne:{value:0},lampes:{value:Array.from({length:5},()=>new T.Vector4())},projP:{value:Array.from({length:4},()=>new T.Vector4())},projD:{value:Array.from({length:4},()=>new T.Vector4(0,-1,0,.8))},tBruit:{value:null},
   tH0:{value:null},tH1:{value:null},tH2:{value:null},tM1:{value:null},tM2:{value:null},tZone:{value:null},tMarq:{value:null},tChaud:{value:null},tSolD:{value:null},
   tO0:{value:null},tO1:{value:null},mO0:{value:new T.Matrix4()},mO1:{value:new T.Matrix4()},tR0:{value:null},tR1:{value:null},ombF:{value:1},
 };
@@ -123,7 +125,7 @@ const GLSL_BASE=`
 uniform vec4 teinte;
 precision highp sampler2D;precision highp sampler2DArray;precision highp sampler2DShadow;
 uniform float temps,pluie,sab,eau,nuit,ombF,cerne;uniform vec3 soleilDir,soleilC,cielC,brumeC,brumeS,oeil,heros;uniform vec4 brume;uniform vec2 vent;
-uniform sampler2D tH0,tH1,tH2,tM1,tM2,tZone,tBruit,tMarq,tChaud,tSolD,tR0,tR1;uniform sampler2DShadow tO0,tO1;uniform mat4 mO0,mO1;
+uniform float sangOn,sangH;uniform sampler2D tH0,tH1,tH2,tM1,tM2,tZone,tBruit,tMarq,tChaud,tSolD,tR0,tR1;uniform sampler2DShadow tO0,tO1;uniform mat4 mO0,mO1;
 float haut(vec2 p){vec2 q=abs(p);float m=max(q.x,q.y);if(m<255.)return texture(tH0,(p+256.)/512.).r;if(m<1020.)return texture(tH1,(p+1024.)/2048.).r;return texture(tH2,(p+8192.)/16384.).r;}
 // Lecture lissee par une spline : pas de facettes dans les courbes
 float hautB(vec2 p){vec2 q=abs(p);if(max(q.x,q.y)>253.)return haut(p);vec2 s=(p+256.)*2.-.5,i=floor(s),f=s-i,f2=f*f,f3=f2*f,w0=(1.-3.*f+3.*f2-f3)/6.,w1=(4.-6.*f2+3.*f3)/6.,w3=f3/6.,w2=1.-w0-w1-w3,a=w0+w1,b=w2+w3,u=(i-.5+w1/a)/1024.,v=(i+1.5+w3/b)/1024.;
@@ -156,8 +158,14 @@ const matieresFaites=[];U.teinte={value:new T.Vector4(1,1,1,0)};
 const GLSL_TEINTE='if(teinte.w>0.){float q=smoothstep(1.45,2.2,alb.r/max(alb.g,.003))*smoothstep(1.2,2.2,alb.g/max(alb.b,.003))*smoothstep(.035,.12,alb.r);alb=mix(alb,teinte.rgb*dot(alb,vec3(.62,.34,.04))*2.05,q);}\n';
 // Lumiere d'appoint de l'armure, seulement quand le joueur est cerne : on lit les carapaces, l'ambiance reste
 const GLSL_APPOINT=`// Les lampadaires du camp, la nuit : une flaque de lumiere chaude au pied de chacun, sans ombre portee
-uniform vec4 lampes[5];vec3 lampion(vec3 P,vec3 N,vec3 a,float o){vec3 s=vec3(0.);if(nuit<.12)return s;for(int i=0;i<5;i++){vec3 L=lampes[i].xyz-P;float d=dot(L,L);if(lampes[i].w<=0.||d>330.)continue;float f=1.-d/330.;s+=lampes[i].w*f*f*(max(dot(N,L)/sqrt(d),0.)*.9+.1)/(d*.35+1.5);}return a*s*vec3(1.,.64,.32)*nuit*(.5+.5*o);}
+uniform vec4 lampes[5],projP[4],projD[4];vec3 lampion(vec3 P,vec3 N,vec3 a,float o){vec3 s=vec3(0.),g=s;if(nuit<.12)return s;
+// Les quatre mats d'eclairage : un cone large, blanc chaud, qui porte a cent metres
+for(int i=0;i<4;i++){if(projP[i].w<=0.)continue;vec3 L=projP[i].xyz-P;float d=dot(L,L);if(d>24000.)continue;L*=inversesqrt(d);float k=dot(-L,projD[i].xyz);if(k<projD[i].w)continue;g+=projP[i].w*smoothstep(projD[i].w,mix(projD[i].w,1.,.62),k)*(max(dot(N,L),0.)*.94+.03)/(1.+d*.0015)*(1.-d/24000.);}
+for(int i=0;i<5;i++){vec3 L=lampes[i].xyz-P;float d=dot(L,L);if(lampes[i].w<=0.||d>330.)continue;float f=1.-d/330.;s+=lampes[i].w*f*f*(max(dot(N,L)/sqrt(d),0.)*.9+.1)/(d*.35+1.5);}return a*(s*vec3(1.,.64,.32)*nuit+g*vec3(1.,.92,.74))*(.5+.5*o);}
 vec3 appoint(vec3 P,vec3 N,vec3 V,vec3 a,float r,float m,float o){vec3 L=mix(cameraPosition,heros,.35)+vec3(0.,1.6,0.)-P;float d=length(L);L/=d;float k=cerne*(.50-.17*nuit)/(1.+d*d*.030),n=max(dot(N,L)*.7+.3,0.),s=pow(max(dot(N,normalize(L+V)),0.),mix(70.,9.,r))*(1.-.65*r)*mix(.05,.30,m);return (a*n*1.5+s)*k*(.35+.65*o)*vec3(1.,.95,.88);}`;
+// Le sang tombe du ciel : a plat il fait des flaques, sur un mur il coule. Epais, il est noir et brillant ; mince, il est rouge
+const GLSL_PEINT=`if(sangOn>.5){vec2 us=(vMonde.xz+256.)/512.;float sv=max(abs(us.x-.5),abs(us.y-.5))<.499?textureLod(tChaud,us,0.).g:0.;if(sv>.015){float nv=abs(Ng.y),b1=textureLod(tBruit,vMonde.xz*.13,0.).r,b2=textureLod(tBruit,vMonde.xz*.57+.3,0.).g,co=textureLod(tBruit,vec2((vMonde.x*.83+vMonde.z*.77)*.55,vMonde.y*.03+.1),0.).r;
+      float mo=mix(co*.72+b2*.28,b1*.5+b2*.5,smoothstep(.30,.65,nv)),th=1.0-sv*.93,c=smoothstep(th,th+.05,mo),ep=smoothstep(th+.02,th+.30,mo);alb=mix(alb,mix(vec3(.150,.011,.012),vec3(.017,.0025,.0030),ep),c*.97);rug=mix(rug,mix(.42,.20,ep),c);F0=mix(F0,.022,c);met*=1.-c;NN=normalize(mix(NN,Ng,c*.7));}}`;
 function matiere({nom,def={},u={},vs='',vp='',fs='',fm='',double=false,ombre=true,avant='',fin=''}){
   const D={MONDE:1,...def},m=new T.MeshStandardMaterial({side:double?T.DoubleSide:T.FrontSide});m.defines={...m.defines,...D};m.nom=nom;
   const TV=GLSL_BASE+'\nout vec3 vMonde,vNm;vec3 gP,gN;\n'+vs+'\n';
@@ -168,6 +176,7 @@ function matiere({nom,def={},u={},vs='',vp='',fs='',fm='',double=false,ombre=tru
       float fondu=1.;${avant}
       vec3 alb=vec3(.5),lum=vec3(0.),Ng=normalize(gl_FrontFacing?vNm:-vNm),NN=Ng,V=normalize(cameraPosition-vMonde);float rug=.8,met=0.,ao=1.,trans=0.,F0=.04;
       ${fm}
+      ${/^(piece|sol)/.test(nom)?GLSL_PEINT:''}
       {vec3 dn=fwidth(NN);rug=min(1.,sqrt(rug*rug+min(dot(dn,dn)*.55,.22)));}
       float ombreSol=ombrage(vMonde,Ng,gl_FragCoord.xy);`)
     .replace('#include <map_fragment>','diffuseColor.rgb=alb;').replace('#include <roughnessmap_fragment>','float roughnessFactor=rug;').replace('#include <metalnessmap_fragment>','float metalnessFactor=met;')
@@ -285,7 +294,7 @@ class Terrain{
 class Marques{
   constructor(r){
     const N=4096;this.r=r;this.c=new T.WebGLRenderTarget(N,N,{depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});this.c.texture.generateMipmaps=false;this.c.texture.minFilter=T.LinearFilter;U.tMarq.value=this.c.texture;
-    this.h=[0,1].map(()=>new T.WebGLRenderTarget(1024,1024,{depthBuffer:false,type:T.HalfFloatType,format:T.RedFormat}));U.tChaud.value=this.h[0].texture;
+    this.h=[0,1].map(()=>new T.WebGLRenderTarget(1024,1024,{depthBuffer:false,type:T.HalfFloatType,format:T.RGFormat}));U.tChaud.value=this.h[0].texture;
     const g=new T.InstancedBufferGeometry(),n=this.n=512;g.setAttribute('position',ecranG.attributes.position);g.setIndex(ecranG.index);this.a=new Float32Array(n*12);this.b=new T.InstancedInterleavedBuffer(this.a,12,1);this.b.setUsage(T.DynamicDrawUsage);
     ['q','v','w'].forEach((k,i)=>g.setAttribute(k,new T.InterleavedBufferAttribute(this.b,4,i*4)));this.g=g;this.k=0;
     const vs='attribute vec4 q,v,w;varying vec2 p,m;varying vec4 c,e;void main(){p=position.xy;c=v;e=w;m=q.xy*.0137;float a=q.w,s=sin(a),k=cos(a);vec2 d=mat2(k,s,-s,k)*(position.xy*vec2(1.,w.y)*q.z);gl_Position=vec4((q.xy+d)/256.,0.,1.);}';
@@ -296,7 +305,7 @@ class Marques{
         gl_FragColor=vec4(c.r*br,c.g*su,c.b*smoothstep(.95,.35,r+(n-.5)*.5),c.a*smoothstep(1.,.3,r));}`});
     this.m2=new T.ShaderMaterial({depthTest:false,depthWrite:false,transparent:true,blending:T.CustomBlending,blendEquation:T.MaxEquation,blendSrc:T.OneFactor,blendDst:T.OneFactor,uniforms:{b:U.tBruit},vertexShader:vs,fragmentShader:'varying vec2 p,m;varying vec4 c,e;uniform sampler2D b;void main(){float r=length(p),n=texture2D(b,p*.31+m).r;float f=smoothstep(1.,.1,r+(n-.5)*.8);gl_FragColor=vec4(e.x*f*f,0.,0.,1.);}'});
     this.q=new T.Mesh(g,this.m1);this.q.frustumCulled=false;this.s=new T.Scene();this.s.add(this.q);
-    this.froid=new Passe('uniform sampler2D t;uniform float k;void main(){float v=texture(t,vUv).r;S=vec4(max(0.,v*exp(-k*.55)-k*.016),0.,0.,1.);}',{t:{value:null},k:{value:0}});this.t=0;this.vider();
+    this.froid=new Passe('uniform sampler2D t;uniform float k;void main(){vec2 v=texture(t,vUv).rg;S=vec4(max(0.,v.r*exp(-k*.55)-k*.016),v.g,0.,1.);}',{t:{value:null},k:{value:0}});this.t=0;this.vider();
   }
   vider(){const r=this.r,a=r.getRenderTarget(),c=new T.Color();r.getClearColor(c);const al=r.getClearAlpha();r.setClearColor(0,0);for(const t of [this.c,...this.h]){r.setRenderTarget(t);r.clear(true,false,false)}r.setClearColor(c,al);r.setRenderTarget(a);this.k=0}
   // brule, suc, acide : 0..1. pas : pietinement ajoute. chaud : lueur de braise. etire : rapport de longueur
@@ -500,7 +509,9 @@ const C3=(r,g,b)=>new T.Color(r,g,b),HEURES=[
   {t:12.8,nom:'midi',so:[196,60],sc:C3(1,.93,.82),si:6.4,z:C3(.095,.21,.47),h:C3(.70,.67,.60),lu:C3(.70,.56,.40),sol:C3(.26,.21,.15),bc:C3(.56,.51,.44),bs:C3(.60,.46,.30),br:[.0020,46,26,.80e-6],vo:.7,nu:.20,nc:C3(1.0,.95,.86),et:0,lune:0,nuit:0,pluie:0,ex:.92,sab:.15},
   {t:14,nom:'tempête de sable',so:[214,38],sc:C3(1,.66,.36),si:1.5,z:C3(.24,.150,.075),h:C3(.46,.29,.15),lu:C3(.60,.32,.12),sol:C3(.12,.078,.045),bc:C3(.44,.285,.155),bs:C3(.55,.30,.12),br:[.0330,50,46,7e-6],vo:.55,nu:.98,nc:C3(.40,.26,.14),et:0,lune:0,nuit:.10,pluie:0,ex:1.12,sab:1},
   {t:15,nom:'tempête de sable',so:[222,34],sc:C3(1,.60,.30),si:1.3,z:C3(.20,.120,.060),h:C3(.40,.24,.12),lu:C3(.55,.28,.10),sol:C3(.10,.065,.040),bc:C3(.38,.235,.125),bs:C3(.50,.26,.10),br:[.0380,50,50,8e-6],vo:.55,nu:.98,nc:C3(.34,.21,.11),et:0,lune:0,nuit:.16,pluie:0,ex:1.2,sab:1},
-];for(const h of HEURES)h.sab??=0;
+];HEURES.push({...HEURES.find(h=>h.t===12),t:20},{...HEURES.find(h=>h.t===0),t:24.5});for(const h of HEURES)h.sab??=0;
+// L'heure d'une montre, vers l'instant du ciel. A 12 h 24 et a 16 h 54, on change de page sur deux ciels identiques
+const CADRAN=[[0,6.2],[2.5,6.3],[4.4,8.9],[4.41,8.92],[6,9.6],[7.2,10.3],[9,11],[12.4,12],[12.41,20],[16.9,24.5],[16.91,0],[18.6,2],[20,3.4],[20.8,4.1],[20.81,4.12],[22,5],[24,6.2]],cielA=h=>{h=((h%24)+24)%24;let i=0;while(i<CADRAN.length-2&&h>=CADRAN[i+1][0])i++;const [a,p]=CADRAN[i],[b,q]=CADRAN[i+1];return mix(p,q,lim((h-a)/(b-a),0,1))},heureDite=h=>{h=((h%24)+24)%24;const m=floor((h%1)*60/5)*5;return floor(h)+' h '+(m<10?'0':'')+m};
 class Ciel{
   constructor(scene,rendu){
     this.scene=scene;this.r=rendu;this.so=new T.DirectionalLight(0xffffff,3);scene.add(this.so,this.so.target);
@@ -592,7 +603,7 @@ class Rendu{
     const flou=v=>`uniform sampler2D t;uniform vec2 d;void main(){vec4 c=texture(t,vUv);float w=1.;vec4 s=c;float z=c.${v};for(int i=-3;i<=3;i++){if(i==0)continue;vec4 q=texture(t,vUv+d*float(i));float k=exp(-float(i*i)*.11)*exp(-abs(q.${v}-z)/(.03*z+.05)*1.2);s+=q*k;w+=k;}s/=w;s.${v}=z;S=s;}`;
     this.fo=new Passe(flou('g'),{t:{value:null},d:{value:new T.Vector2()}});
     // Rais de lumiere : on marche dans l'air de la camera jusqu'a la surface, en demandant a chaque pas si le soleil passe
-    this.vo=new Passe(GLSL_BASE+GLSL_OMBRE+Z+`uniform mat4 ivp;uniform float dens;uniform vec4 phP,phD,fvP,fvD;uniform vec3 phC,fvC;uniform vec4 lP[4];uniform vec3 lC[4];
+    this.vo=new Passe(GLSL_BASE+GLSL_OMBRE+Z+`uniform mat4 ivp;uniform float dens;uniform vec4 phP,phD,fvP,fvD,projP[4],projD[4];uniform vec3 phC,fvC;uniform vec4 lP[4];uniform vec3 lC[4];
       float air(vec3 p){float h=exp(-max(p.y-brume.y,-6.)/brume.z);float n=texture(tBruit,p.xz*.0085+vent*temps*.006+p.y*.009).r,m=texture(tBruit,p.xz*.031-vent*temps*.013+p.y*.02).g;return h*(.35+1.6*smoothstep(.30,.80,n*.7+m*.3));}
       void main(){float z=min(prof(vUv),2000.);vec4 w=ivp*vec4(vUv*2.-1.,1.,1.);vec3 d=normalize(w.xyz/w.w-cameraPosition);float c=max(dot(d,normalize((ivp*vec4(0.,0.,1.,1.)).xyz/(ivp*vec4(0.,0.,1.,1.)).w-cameraPosition)),.2),L=min(z/c,150.);
         float mu=dot(d,soleilDir),g=.58,ph=(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5)*.0796+.05;const int N=26;float a=grain(gl_FragCoord.xy),T0=1.;vec3 s=vec3(0.);
@@ -605,6 +616,8 @@ class Rendu{
         // Faisceau du phare : au plus pres entre le regard et l'axe du projecteur, sans echantillonner
         if(fvP.w>0.){float zl=prof(vUv)/c;vec3 w0=cameraPosition-fvP.xyz;float b=dot(d,fvD.xyz),dd=dot(d,w0),e=dot(fvD.xyz,w0),de=max(1.-b*b,.0012),sc=clamp((e-b*dd)/de,0.,520.);vec3 pb=fvP.xyz+fvD.xyz*sc;float tc=max(dot(pb-cameraPosition,d),0.);vec3 pr=cameraPosition+d*tc;float r=distance(pb,pr),R=.55+sc*fvD.w,vi=smoothstep(-R,R,zl-tc),n=texture(tBruit,pr.xz*.021+vent*temps*.010+pr.y*.03).r;
           s+=fvC*fvP.w*exp(-r*r/(R*R)*1.6)*R/sqrt(de)/(R*R+1.2)*vi*exp(-sc*.0045)*(.45+1.1*n)*(.35+dens*.4);}
+        // Les mats d'eclairage du camp : un coeur de faisceau dans la poussiere
+        for(int j=0;j<4;j++){if(projP[j].w<=0.)continue;float zl=prof(vUv)/c;vec3 w0=cameraPosition-projP[j].xyz;float b=dot(d,projD[j].xyz),dd=dot(d,w0),e=dot(projD[j].xyz,w0),de=max(1.-b*b,.004),sc=clamp((e-b*dd)/de,0.,90.);vec3 pb=projP[j].xyz+projD[j].xyz*sc;float tc=max(dot(pb-cameraPosition,d),0.);vec3 pr=cameraPosition+d*tc;float r=distance(pb,pr),R=.9+sc*.20,vi=smoothstep(-R,R,zl-tc),n=texture(tBruit,pr.xz*.030+vent*temps*.014+pr.y*.04).r;s+=vec3(1.,.92,.74)*projP[j].w*.055*(.12+.88*smoothstep(3.,20.,length(w0-projD[j].xyz*e)))*exp(-r*r/(R*R)*1.5)*R/sqrt(de)/(R*R+1.4)*vi*exp(-sc*.022)*(.35+1.3*n)*(.35+dens*.4);}
         S=vec4(s,z);}`,{...U,...this.zu,ivp:{value:this.ivp},dens:{value:1},phP:{value:new T.Vector4()},phD:{value:new T.Vector4(1,0,0,.985)},phC:{value:new T.Color(1,1,1)},fvP:{value:new T.Vector4(0,0,0,0)},fvD:{value:new T.Vector4(0,0,-1,.055)},fvC:{value:new T.Color(1,.95,.82)},lP:{value:[0,1,2,3].map(()=>new T.Vector4())},lC:{value:[0,1,2,3].map(()=>new T.Color())}});
     this.fv=new Passe(flou('a'),{t:{value:null},d:{value:new T.Vector2()}});
     this.co=new Passe(Z+`uniform sampler2D tC,tA,tV;uniform vec2 pd;uniform float fa;
@@ -616,7 +629,7 @@ class Rendu{
     this.hau=new Passe(`uniform sampler2D t,b;uniform vec2 p;uniform float k;void main(){vec3 s=texture(t,vUv).rgb*4.;s+=(texture(t,vUv+vec2(p.x,0.)).rgb+texture(t,vUv-vec2(p.x,0.)).rgb+texture(t,vUv+vec2(0.,p.y)).rgb+texture(t,vUv-vec2(0.,p.y)).rgb)*2.;s+=texture(t,vUv+p).rgb+texture(t,vUv-p).rgb+texture(t,vUv+vec2(p.x,-p.y)).rgb+texture(t,vUv+vec2(-p.x,p.y)).rgb;S=vec4(texture(b,vUv).rgb+s/16.*k,1.);}`,{t:{value:null},b:{value:null},p:{value:new T.Vector2()},k:{value:.92}});
     // L'oeil s'habitue : une valeur moyenne, lissee dans le temps
     this.oe=new Passe(`uniform sampler2D t,a;uniform float k;void main(){float s=0.,w=0.;for(int j=0;j<8;j++)for(int i=0;i<8;i++){vec2 q=(vec2(i,j)+.5)/8.;float p=1.-.6*length(q-.5);s+=log(max(1e-4,dot(texture(t,q).rgb,vec3(.3,.6,.1))))*p;w+=p;}float v=exp(s/w),u=texture(a,vec2(.5)).r;S=vec4(u<=0.||u!=u?v:mix(u,v,k),0.,0.,1.);}`,{t:{value:null},a:{value:null},k:{value:.05}});
-    this.fin=new Passe(Z+`uniform sampler2D t,b,tE,br,tP2;uniform vec3 ton,so,rec;uniform vec4 e;uniform vec2 px;uniform float temps,degat,flash,rai,gris,exv,adapt,pluieE,voile,suc,noir;uniform mat4 vpA,ivp;uniform float mv;
+    this.fin=new Passe(Z+`uniform sampler2D t,b,tE,br,tP2;uniform vec3 ton,so,rec;uniform vec4 e;uniform vec2 px;uniform float temps,degat,flash,rai,gris,exv,adapt,pluieE,voile,suc,noir,sangH;uniform mat4 vpA,ivp;uniform float mv;
       vec3 aces(vec3 x){x=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*x;vec3 a=x*(x+.0245786)-.000090537,c=x*(.983729*x+.4329510)+.238081;return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*(a/c),0.,1.);}
       float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+temps*13.7)*43758.5453);}
       void main(){vec2 v=vUv,q=v-.5;float r=dot(q,q);
@@ -632,13 +645,13 @@ class Rendu{
         vec3 bl=texture(b,v).rgb;c=c*ex+bl*e.z;
         if(rai>.01){vec2 s=(so.xy-vUv)/26.;vec2 p=vUv+s*h(vUv*91.);vec3 a=vec3(0.);float w=1.;for(int i=0;i<24;i++){a+=max(vec3(0.),texture(b,p).rgb)*w;p+=s;w*=.94;}c+=a*rai*.007;}
         c*=ton;c+=flash*vec3(1.,.93,.82);
-        {float bo=ta*(1.-smoothstep(.0,.5,ep)),l0=dot(c,vec3(.3,.6,.1));c=mix(c,c*mix(vec3(.80,.86,.30),vec3(.30,.34,.05),ep)+vec3(.020,.024,.002)*(.4+l0),ta*.9);c+=bo*bo*vec3(.10,.12,.05)*(.25+l0);}
+        {float bo=ta*(1.-smoothstep(.0,.5,ep)),l0=dot(c,vec3(.3,.6,.1));vec3 k1=mix(vec3(.80,.86,.30),vec3(.42,.09,.08),sangH),k2=mix(vec3(.30,.34,.05),vec3(.07,.009,.011),sangH),k3=mix(vec3(.020,.024,.002),vec3(.006,.0006,.0008),sangH),k4=mix(vec3(.10,.12,.05),vec3(.10,.045,.045),sangH);c=mix(c,c*mix(k1,k2,ep)+k3*(.4+l0),ta*.9);c+=bo*bo*k4*(.25+l0);}
         c=aces(c*1.12);float l=dot(c,vec3(.25,.65,.1));
         // Etalonnage : ombres froides, hautes lumieres chaudes, contraste de film
         c=mix(c,c*c*(3.-2.*c),.22);c+=(vec3(-.010,.0,.016)*(1.-l)*(1.-l)+vec3(.014,.004,-.012)*l)*e.w;c=mix(vec3(l),c,1.06-gris*.9);
         c*=1.-smoothstep(.12,.66,r)*(.46+voile*.5);c=mix(c,vec3(.36,.012,.008)*(l+.18),degat*smoothstep(.04,.40,r+.05*sin(temps*7.)));c*=1.-noir;
         c=mix(12.92*c,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));c+=(h(vUv*431.)-.5)*(.020+.012*(1.-l));S=vec4(c,1.);}`,
-      {...this.zu,t:{value:null},b:{value:null},tE:{value:null},tP2:{value:null},br:U.tBruit,ton:{value:new V3(1,1,1)},rec:{value:new V3()},so:{value:new V3()},e:{value:new T.Vector4(1,.0042,.055,1)},px:{value:new T.Vector2()},temps:U.temps,degat:{value:0},flash:{value:0},rai:{value:0},gris:{value:0},exv:{value:1},adapt:{value:.75},pluieE:{value:0},voile:{value:0},suc:{value:0},noir:{value:0},vpA:{value:this.vpA},ivp:{value:this.ivp},mv:{value:.45}});
+      {...this.zu,t:{value:null},b:{value:null},tE:{value:null},tP2:{value:null},br:U.tBruit,ton:{value:new V3(1,1,1)},rec:{value:new V3()},so:{value:new V3()},e:{value:new T.Vector4(1,.0042,.055,1)},px:{value:new T.Vector2()},temps:U.temps,degat:{value:0},flash:{value:0},rai:{value:0},gris:{value:0},exv:{value:1},adapt:{value:.75},pluieE:{value:0},voile:{value:0},sangH:U.sangH,suc:{value:0},noir:{value:0},vpA:{value:this.vpA},ivp:{value:this.ivp},mv:{value:.45}});
     this.E=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type:T.FloatType,format:T.RedFormat,depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter}));this.taille();
   }
   taille(){
@@ -684,10 +697,17 @@ alb=pow(max(vCol.rgb,vec3(0.)),vec3(2.2));met=clamp(vCol.a,0.,1.);rug=.62;float 
 vec4 c1=texture(tA,vUvT),c2=texture(tB,vUvT);alb=pow(c1.rgb,vec3(2.2));float lueur=max(0.,c1.a*2.-1.);met=c1.a>.5?0.:c1.a*2.;ao=c2.b;rug=c2.a;
 NN=relTan(Ng,vMonde,vUvT,c2.rg);
 #endif
-`,GLSL_SUC=`vec3 suc(float f){return mix(vec3(.045,.044,.013),vec3(.30,.31,.050),f);}`;
+`,GLSL_SUC=`vec3 suc(float f){return mix(vec3(.045,.044,.013),vec3(.30,.31,.050),f);}`,
+// Le sang des geants : noir, a peine rouge quand la lumiere le traverse
+GLSL_SANG=`vec3 sangN(float f){return mix(vec3(.010,.0025,.003),vec3(.095,.008,.010),f*f);}\n`;
 const attrs=(g,L)=>{g.setIndex(L.index);for(const [k,a] of Object.entries(L.a))g.setAttribute(k,a);return g};
+// Un objet change de niveau de detail en fondu : sur un dixieme de la distance, l'ancien et le nouveau se partagent les pixels. Rien ne saute
+// Le fondu voyage avec la graine de l'objet, dans sa partie entiere : 1 a 31, la part visible ; 33 a 63, la part que l'autre laisse
+const codeF=f=>f?f>0?1+round(min(1,f)*30):33+round(min(1,-f)*30):0,GLSL_FO='float foV(float c){return c<.5?0.:c<32.?max(.001,(c-1.)/30.):-max(.001,(c-33.)/30.);}\n',GLSL_TRAME='if(vFo!=0.){float g0=grain(gl_FragCoord.xy);if(vFo>0.?g0>vFo:g0<=-vFo)discard;}';
+// L : niveaux. d : distance. S : seuils croissants. f : pose l'objet dans un niveau. mx : dernier niveau permis
+function relais(L,d,S,f,mx=9){const m=min(L.length-1,mx);let l=0;while(l<m&&l<S.length&&d>=S[l])l++;const h=S[l];if(l<m&&h&&d>h*.9){const u=(d/h-.9)*10,A=L[l],B=L[l+1];A.fo=-max(.001,u);f(A);A.fo=0;B.fo=max(.001,u);f(B);B.fo=0}else f(L[l])}
 class LotBase{
-  constructor(L,places,n,noms){this.g=attrs(new T.InstancedBufferGeometry(),L);this.n=n;this.t=new Float32Array(places*n);this.b=new T.InstancedInterleavedBuffer(this.t,n,1);this.b.setUsage(T.DynamicDrawUsage);this.noms=noms;noms.forEach((k,i)=>this.g.setAttribute(k,new T.InterleavedBufferAttribute(this.b,4,i*4)));this.places=places;this.k=0;this.g.instanceCount=0;this.ms=[]}
+  constructor(L,places,n,noms){this.g=attrs(new T.InstancedBufferGeometry(),L);this.n=n;this.t=new Float32Array(places*n);this.b=new T.InstancedInterleavedBuffer(this.t,n,1);this.b.setUsage(T.DynamicDrawUsage);this.fo=0;this.noms=noms;noms.forEach((k,i)=>this.g.setAttribute(k,new T.InterleavedBufferAttribute(this.b,4,i*4)));this.places=places;this.k=0;this.g.instanceCount=0;this.ms=[]}
   monter(scene,mat,ombres,pro,casc=3,ordre=0){if(mat){const m=new T.Mesh(this.g,mat);m.frustumCulled=false;m.visible=false;m.renderOrder=ordre;scene.add(m);this.ms.push(m)}if(pro){const o=new T.Mesh(this.g,pro);o.frustumCulled=false;o.cascades=casc;o.actif=false;ombres.scene.add(o);this.o=o}return this}
   debut(){this.k=0}
   // Un lot plein double de taille : jamais une piece ne disparait faute de place
@@ -696,13 +716,14 @@ class LotBase{
 }
 // ---------- Pieces rigides. Un masque de vingt-quatre bits dit quels morceaux restent ; un morceau seul tourne autour de son centre
 const VS_PIECE=GLSL_Q+`
-in vec4 iA,iB,iC,iD;in vec4 aX;out vec4 vC;out vec3 vL;
+in vec4 iA,iB,iC,iD;in vec4 aX;out vec4 vC;out vec3 vL;out float vFo;
+`+GLSL_FO+`
 #ifdef LOIN
 in vec4 couleur,lueurS;out vec4 vCol;out float vLu;
 #else
 in vec2 uvT;out vec2 vUvT;
 #endif
-`,VP_PIECE=`{int k=int(aX.x+.5);bool vu=iC.w<-.5?k>23||((int(iC.x)>>k)&1)==1:k==int(iC.w+.5);vec3 p=position-(iC.w<-.5?vec3(0.):iD.xyz);vL=position;gN=normalize(tq(iB,normal));gP=vu?tq(iB,p*iA.w)+iA.xyz:iA.xyz;vC=vec4(iC.y,iC.z,iD.w,iC.w);
+`,VP_PIECE=`{int k=int(aX.x+.5);bool vu=iC.w<-.5?k>23||((int(iC.x)>>k)&1)==1:k==int(iC.w+.5);vec3 p=position-(iC.w<-.5?vec3(0.):iD.xyz);vL=position;gN=normalize(tq(iB,normal));gP=vu?tq(iB,p*iA.w)+iA.xyz:iA.xyz;{float cf=floor(iC.z+1e-4);vFo=foV(cf);vC=vec4(iC.y,iC.z-cf,iD.w,iC.w);}
 #ifdef LOIN
 vCol=couleur;vLu=lueurS.x;
 #else
@@ -713,7 +734,7 @@ const MATP=new Map();
 function matPiece(m,loin){
   const c=m.nom+loin;if(MATP.has(c))return MATP.get(c);
   const roc=!loin&&/^(rocher|paroi|tunnel|eboulis|souche)/.test(m.nom);
-  const r=matiere({nom:'piece'+loin,def:{...(loin?{LOIN:1}:{}),...(roc?{ROC:/^paroi/.test(m.nom)?'5.2':'3.1'}:{})},u:loin?{}:{tA:{value:m.tA},tB:{value:m.tB},...(roc?{tArg:{value:argile(G_R.r)}}:{})},vs:VS_PIECE,vp:VP_PIECE,fs:GLSL_REL+GLSL_TEX+GLSL_SUC+'in vec4 vC;in vec3 vL;\n#ifdef ROC\nuniform sampler2D tArg;\n#endif\n',
+  const r=matiere({nom:'piece'+loin,def:{...(loin?{LOIN:1}:{}),...(roc?{ROC:/^paroi/.test(m.nom)?'5.2':'3.1'}:{})},u:loin?{}:{tA:{value:m.tA},tB:{value:m.tB},...(roc?{tArg:{value:argile(G_R.r)}}:{})},vs:VS_PIECE,vp:VP_PIECE,avant:GLSL_TRAME,fs:GLSL_REL+GLSL_TEX+GLSL_SUC+'in vec4 vC;in vec3 vL;in float vFo;\n#ifdef ROC\nuniform sampler2D tArg;\n#endif\n',
     fm:GLSL_LIRE+`
 #ifdef ROC
       // De pres, le grain de la roche du sol, projete sur trois axes : fissures et cassures fines
@@ -732,13 +753,14 @@ function matPiece(m,loin){
 class LotPiece extends LotBase{
   constructor(scene,ombres,nom,l,places,o={}){const m=M[nom],L=m.lods[min(l,m.lods.length-1)];super(L,places,16,['iA','iB','iC','iD']);const r=matPiece(m,!!L.a.couleur);this.monter(scene,r.m,ombres,o.ombre===false?null:r.pro,o.casc??3);this.l=l}
   // position, echelle, rotation, masque, degats, graine, morceau seul (-1 : tous), centre du morceau, lueur
-  ajoute(x,y,z,e,qx,qy,qz,qw,masque=16777215,dg=0,gr=0,seul=-1,cx=0,cy=0,cz=0,lu=1){if(this.k>=this.places&&!this.agrandir())return;const t=this.t,o=this.k++*16;t[o]=x;t[o+1]=y;t[o+2]=z;t[o+3]=e;t[o+4]=qx;t[o+5]=qy;t[o+6]=qz;t[o+7]=qw;t[o+8]=masque;t[o+9]=dg;t[o+10]=gr;t[o+11]=seul;t[o+12]=cx;t[o+13]=cy;t[o+14]=cz;t[o+15]=lu}
+  ajoute(x,y,z,e,qx,qy,qz,qw,masque=16777215,dg=0,gr=0,seul=-1,cx=0,cy=0,cz=0,lu=1){if(this.k>=this.places&&!this.agrandir())return;const t=this.t,o=this.k++*16;t[o]=x;t[o+1]=y;t[o+2]=z;t[o+3]=e;t[o+4]=qx;t[o+5]=qy;t[o+6]=qz;t[o+7]=qw;t[o+8]=masque;t[o+9]=dg;t[o+10]=(gr-floor(gr))*.98+codeF(this.fo);t[o+11]=seul;t[o+12]=cx;t[o+13]=cy;t[o+14]=cz;t[o+15]=lu}
 }
 
 // ---------- Acteurs : os calcules par le jeu et ranges dans une texture, une ligne par acteur
 const ACT_L=32,ACT_N=280,osActeurs=new Float32Array(ACT_L*3*ACT_N*4),tActeurs=new T.DataTexture(osActeurs,ACT_L*3,ACT_N,T.RGBAFormat,T.FloatType);tActeurs.needsUpdate=true;let ligneLibre=0;
 const VS_ACT=GLSL_Q+`
-in vec4 iA,iB,iC,iD;in vec4 aX;uniform highp sampler2D tOs;out vec4 vC,vD;out vec3 vL;flat out int vK;
+in vec4 iA,iB,iC,iD;in vec4 aX;uniform highp sampler2D tOs;out vec4 vC,vD;out vec3 vL;flat out int vK;out float vFo;
+`+GLSL_FO+`
 #ifdef SOUPLE
 in vec4 joints,poidsO;
 #endif
@@ -747,14 +769,14 @@ in vec4 couleur,lueurS;out vec4 vCol;out float vLu;
 #else
 in vec2 uvT;out vec2 vUvT;
 #endif
-void os(int j,float w,inout vec4 a,inout vec4 b,inout vec4 c){int y=int(iC.x+.5),x=j*3;a+=w*texelFetch(tOs,ivec2(x,y),0);b+=w*texelFetch(tOs,ivec2(x+1,y),0);c+=w*texelFetch(tOs,ivec2(x+2,y),0);}
+void os(int j,float w,inout vec4 a,inout vec4 b,inout vec4 c){int y=int(iC.x+.004),x=j*3;a+=w*texelFetch(tOs,ivec2(x,y),0);b+=w*texelFetch(tOs,ivec2(x+1,y),0);c+=w*texelFetch(tOs,ivec2(x+2,y),0);}
 `,VP_ACT=`{vec4 a=vec4(0.),b=a,c=a;
 #ifdef SOUPLE
 for(int i=0;i<4;i++)if(poidsO[i]>.003)os(int(joints[i]+.5),poidsO[i],a,b,c);
 #else
 os(int(aX.z+.5),1.,a,b,c);
 #endif
-vec4 h=vec4(position,1.);vec3 p=vec3(dot(a,h),dot(b,h),dot(c,h)),n=vec3(dot(a.xyz,normal),dot(b.xyz,normal),dot(c.xyz,normal));vL=position;vK=int(aX.x+.5);vC=iC;vD=iD;gP=tq(iB,p*iA.w)+iA.xyz;gN=normalize(tq(iB,n));
+vec4 h=vec4(position,1.);vec3 p=vec3(dot(a,h),dot(b,h),dot(c,h)),n=vec3(dot(a.xyz,normal),dot(b.xyz,normal),dot(c.xyz,normal));vL=position;vK=int(aX.x+.5);vFo=foV(floor(fract(iC.x+.004)*64.+.1));vC=iC;vD=iD;gP=tq(iB,p*iA.w)+iA.xyz;gN=normalize(tq(iB,n));
 #ifdef LOIN
 vCol=couleur;vLu=lueurS.x;
 #else
@@ -764,14 +786,18 @@ vUvT=uvT;
 const MATA=new Map();
 function matActeur(m,L,genre){
   const loin=!!L.a.couleur,souple=!!L.a.joints,c=[m.nom,loin,souple,genre].join();if(MATA.has(c))return MATA.get(c);
-  const r=matiere({nom:'acteur'+genre,def:{...(loin?{LOIN:1}:{}),...(souple?{SOUPLE:1}:{}),...(m.nom==='planeur'?{AILE:1}:{})},u:{tOs:{value:tActeurs},...(loin?{}:{tA:{value:m.tA},tB:{value:m.tB}})},vs:VS_ACT,vp:VP_ACT,fs:GLSL_REL+GLSL_TEX+GLSL_SUC+'in vec4 vC,vD;in vec3 vL;flat in int vK;uniform mat4 mNul;',
+  const r=matiere({nom:'acteur'+genre,def:{...(loin?{LOIN:1}:{}),...(souple?{SOUPLE:1}:{}),...(m.nom==='dragon'?{AILE:1}:{}),...(/^arme_(pistolet|carabine|pm|fusil|riveteuse|precision|dispersion|chasse|flamme|roquette)$/.test(m.nom)?{ACIER:1}:{})},u:{tOs:{value:tActeurs},...(/^(bete|geant|tour|monstre)$/.test(genre)&&!loin?{tImp:{value:tImp}}:{}),...(loin?{}:{tA:{value:m.tA},tB:{value:m.tB}})},vs:VS_ACT,vp:VP_ACT,avant:GLSL_TRAME,fs:GLSL_REL+GLSL_TEX+GLSL_SUC+'in vec4 vC,vD;in vec3 vL;flat in int vK;in float vFo;uniform mat4 mNul;\n'+(/^(bete|geant|tour|monstre)$/.test(genre)&&!loin?GLSL_TROUS:'')+GLSL_SANG,
     fm:GLSL_LIRE+`
+#ifdef ACIER
+      // De l'acier bruni : un peu plus clair que nature, pour qu'on voie les pieces meme a contre-jour
+      alb=alb*1.55+.003;rug*=.92;
+#endif
       vec3 q=vL*2.6;float n=texture(tBruit,q.xy*.27+q.z*.21).r,n2=texture(tBruit,q.zy*.9+q.x*.4).g;
-      ao=max(ao,.14);`+(/^(bete|baudet|arme)$/.test(genre)?'':GLSL_TEINTE)+(genre==='heros'?`
+      ao=max(ao,.14);`+(/^(bete|baudet|arme|monstre)$/.test(genre)?'':GLSL_TEINTE)+(genre==='heros'?`
       // Vie dans le dos : cinq segments, celui qui se vide palpite. vC.y : vie en segments. vC.z : sucs. vC.w : suie. vD : tuyeres, alerte, lampe, humidite
       if(vK>=1&&vK<=5){float s=float(vK),f=clamp(vC.y-(s-1.),0.,1.);vec3 k=vC.y<1.05?vec3(1.,.10,.05):vC.y<2.05?vec3(1.,.42,.06):vec3(.16,.86,1.);float pu=vC.y<2.05?.65+.35*sin(temps*(vC.y<1.05?11.:6.)):1.;lum=k*(f>.02?(.5+2.6*f)*pu:.02)*lueur;alb*=.2;}
       else if(vK==6)lum=vec3(.35,.75,1.6)*vD.x*7.*lueur;else if(vK==7)lum=vec3(1.,.93,.80)*vD.z*3.*lueur;else lum=alb*lueur*1.5;
-      float gu=texture(tBruit,vL.xy*1.15+vL.z*.8).a*.72+texture(tBruit,vL.zy*2.2+vL.x*1.4).a*.28,k0=.80-vC.z*.34,su=smoothstep(k0,k0+.03,gu)*step(.01,vC.z);alb=mix(alb,suc(.25+.55*smoothstep(k0,k0+.2,gu)),su*.94);rug=mix(rug,.12,su);NN=normalize(NN+Ng*su*.5);
+      float gu=texture(tBruit,vL.xy*1.15+vL.z*.8).a*.72+texture(tBruit,vL.zy*2.2+vL.x*1.4).a*.28,k0=.80-vC.z*.34,su=smoothstep(k0,k0+.03,gu)*step(.01,vC.z);alb=mix(alb,mix(suc(.25+.55*smoothstep(k0,k0+.2,gu)),sangN(.7-.5*smoothstep(k0,k0+.2,gu)),sangH),su*.94);rug=mix(rug,.12,su);NN=normalize(NN+Ng*su*.5);
       float s2=smoothstep(.75-.5*vC.w,1.,n)*vC.w;alb=mix(alb,vec3(.018),s2*.75);rug=mix(rug,.9,s2*.6);
       lum+=vec3(.42,.66,.95)*pow(1.-max(0.,dot(NN,V)),2.6)*cerne*(.10+.16*(1.-nuit));
       `:genre==='arme'?`
@@ -781,12 +807,23 @@ function matActeur(m,L,genre){
       // Le Baudet : vC.y etat, vC.z peur, vC.w ouverture de l'iris, vD.x chalumeau
       if(vK==1)lum=mix(vec3(2.3,1.25,.38),vec3(2.6,.62,.16),vC.z)*vC.w*lueur*1.7*step(.01,vC.y);else if(vK==2)lum=vec3(1.4,2.4,4.2)*vD.x*lueur*4.;else if(vK==3)lum=mix(vec3(1.6,.14,.05)*(.5+.5*sin(temps*9.)),vec3(.35,1.3,.5),step(.4,vC.y))*lueur*1.2;else lum=alb*lueur*1.4;
       float s2=smoothstep(.35+.5*vC.y,1.,n)*(1.-vC.y);alb=mix(alb,vec3(.018),s2*.7);rug=mix(rug,.92,s2);
+      `:genre==='monstre'?`
+      // Dragon et vers : vC.y braise, vC.z blessures, vC.w eclat ; vD.x brulure, vD.y 0 feu ou 1 bleu vert, vD.z grain du bruit : une bete dix fois plus grande a des taches dix fois plus grandes
+      n=texture(tBruit,vL.xz*vD.z+vL.y*vD.z*.6).r;n2=texture(tBruit,vL.zy*vD.z*2.3+vL.x*vD.z).g;
+      if(vD.y<.5){alb=alb*1.95+vec3(.009,.0078,.007);met*=.35;rug=clamp(rug*.9,.2,.9);}
+      {float b=vC.y,pu=.75+.45*n;vec3 fe=mix(vec3(1.,.36,.07),vec3(.08,.80,.92),vD.y);float lu=mix(lueur*.38,lueur,smoothstep(.12,.5,lueur));lum=lu*fe*(.30+pu*(2.6*b+7.5*b*b))+lueur*lueur*mix(vec3(1.,.72,.40),vec3(.6,1.,1.),vD.y)*b*b*5.;alb=mix(alb,alb*.5,lueur*b);}
+      {float bl=vC.z,s1=smoothstep(.76-.34*bl,.88-.30*bl,n)*smoothstep(.50,.86,pow(1.-abs(n2*2.-1.),3.)+.25*bl*n)*step(.02,bl);alb=mix(alb,sangN(.2+.7*n2),s1*.95);rug=mix(rug,.13,s1);lum*=1.-.6*s1;}`+(loin?'':`{vec3 lx=dFdx(vL),ly=dFdy(vL),px=dFdx(vMonde),py=dFdy(vMonde);int R=int(vD.w+.5);float Ht=0.;if(R>0)Ht=bosseT(R,32,vL,lx,ly,sangN(.5),alb,rug,met,ao,lum);vec2 dH=vec2(dFdx(Ht),dFdy(Ht));if(R>0)NN=bosseN(dH*length(px)/max(length(lx),1e-6),NN,px,py);}`)+`
+#ifdef AILE
+      trans=1.9*smoothstep(.05,.20,alb.r)*(1.-smoothstep(.25,.5,lueur));
+#endif
+      {float s2=smoothstep(1.-.7*vD.x,1.,n)*vD.x;alb=mix(alb,vec3(.014),s2*.85);rug=mix(rug,.92,s2);}lum+=vec3(1.,.6,.3)*vC.w*.25;
       `:genre==='bete'?`
       // Grande bete : vC.y blessure, vC.z brulure
-      float bl=vC.y,s1=smoothstep(.72-.34*bl,.84-.30*bl,n)*smoothstep(.50,.86,pow(1.-abs(n2*2.-1.),3.)+.25*bl*n)*step(.01,bl);alb=mix(alb,suc(.45+.55*n2),s1*.95);rug=mix(rug,.13,s1);alb=mix(alb,vec3(.01),vC.z);lum=alb*lueur*2.+suc(1.)*s1*.04;F0=.045;
+      float bl=vC.y,s1=smoothstep(.72-.34*bl,.84-.30*bl,n)*smoothstep(.50,.86,pow(1.-abs(n2*2.-1.),3.)+.25*bl*n)*step(.01,bl);alb=mix(alb,sangN(.2+.7*n2),s1*.95);rug=mix(rug,.11,s1);alb=mix(alb,vec3(.01),vC.z);lum=alb*lueur*2.;F0=.045;`+(loin?'':`{vec3 lx=dFdx(vL),ly=dFdy(vL),px=dFdx(vMonde),py=dFdy(vMonde);int R=int(vD.w+.5);float Ht=0.;if(R>0)Ht=bosseT(R,32,vL,lx,ly,sangN(.5),alb,rug,met,ao,lum);vec2 dH=vec2(dFdx(Ht),dFdy(Ht));if(R>0)NN=bosseN(dH*length(px)/max(length(lx),1e-6),NN,px,py);}`)+`
       `:`
       // Tourelles : vC.y etat (1 bien, 0 detruite), vC.z chaleur, vC.w eclat
       if(vK==1)lum=mix(vec3(1.,.10,.04),vec3(.12,.9,1.),step(.35,vC.y))*lueur*2.4*step(.01,vC.y);else if(vK==2){float h=vC.z;lum=vec3(1.9,.32,.04)*h*h*2.;}else lum=alb*lueur*1.4*step(.01,vC.y);
+`+(loin?'':`{vec3 lx=dFdx(vL),ly=dFdy(vL),px=dFdx(vMonde),py=dFdy(vMonde);int R=int(vD.w+.5);float Ht=0.;if(R>0)Ht=bosseT(R,32,vL,lx,ly,sangN(.5),alb,rug,met,ao,lum);vec2 dH=vec2(dFdx(Ht),dFdy(Ht));if(R>0)NN=bosseN(dH*length(px)/max(length(lx),1e-6),NN,px,py);}`)+`
 #ifdef AILE
       // La membrane laisse passer le soleil
       trans=1.5*smoothstep(.03,.13,alb.r);
@@ -798,7 +835,7 @@ function matActeur(m,L,genre){
 }
 class LotActeur extends LotBase{
   constructor(scene,ombres,nom,l,places,genre='tour',o={}){const m=M[nom],L=m.lods[min(l,m.lods.length-1)];super(L,places,16,['iA','iB','iC','iD']);const r=matActeur(m,L,genre);this.monter(scene,r.m,ombres,o.ombre===false?null:r.pro,o.casc??3)}
-  ajoute(x,y,z,e,q,ligne,a=1,b=0,c=0,d=0,f=0,g=0,h=0){if(this.k>=this.places&&!this.agrandir())return;const t=this.t,o=this.k++*16;t[o]=x;t[o+1]=y;t[o+2]=z;t[o+3]=e;t[o+4]=q.x;t[o+5]=q.y;t[o+6]=q.z;t[o+7]=q.w;t[o+8]=ligne;t[o+9]=a;t[o+10]=b;t[o+11]=c;t[o+12]=d;t[o+13]=f;t[o+14]=g;t[o+15]=h}
+  ajoute(x,y,z,e,q,ligne,a=1,b=0,c=0,d=0,f=0,g=0,h=0){if(this.k>=this.places&&!this.agrandir())return;const t=this.t,o=this.k++*16;t[o]=x;t[o+1]=y;t[o+2]=z;t[o+3]=e;t[o+4]=q.x;t[o+5]=q.y;t[o+6]=q.z;t[o+7]=q.w;t[o+8]=ligne+codeF(this.fo)/64;t[o+9]=a;t[o+10]=b;t[o+11]=c;t[o+12]=d;t[o+13]=f;t[o+14]=g;t[o+15]=h}
 }
 class Pose{
   constructor(nom){const o=this.o=M[nom].os,n=o.noms.length;this.q=Array.from({length:n},()=>new T.Quaternion());this.p=Array.from({length:n},()=>new V3());this.l=Array.from({length:n},()=>new T.Quaternion());this.d=Array.from({length:n},()=>new V3());this.e=new Float32Array(n).fill(1);this.ligne=ligneLibre++%ACT_N}
@@ -826,13 +863,76 @@ class Pose{
 }
 const KC=Array.from({length:6},()=>new V3()).concat(new V3(1,0,0)),KM=[new T.Matrix4(),new T.Matrix4()],K1=new V3(),K2=new V3(),K3=new V3(),K4=new V3(),K5=new V3(),K6=new V3(),K7=new V3();
 
+// ===== 44-impacts.js
+// Les trous de balle. Chaque coup laisse sa marque la ou il a touche, a la taille de ce qui l'a fait : la carapace s'enfonce, se fend en etoile, et coule.
+// Une marque est un point de la peau au repos : elle suit la bete dans tous ses mouvements. Huit par fourmi, trente-deux par geant, rangees dans une texture.
+const IMP_N=2048,IMP_G=64,impT=new Float32Array(8*IMP_N*4),tImp=new T.DataTexture(impT,8,IMP_N,T.RGBAFormat,T.FloatType);tImp.needsUpdate=true;
+// nb : combien de marques au plus. L : le point, sur la peau au repos. co : couleur de ce qui coule. ech : taille de la bete
+const GLSL_TROUS=`uniform highp sampler2D tImp;
+float bosseT(int R,int nb,vec3 L,vec3 dx,vec3 dy,vec3 coul,inout vec3 alb,inout float rug,inout float met,inout float ao,inout vec3 lum){
+  vec3 Nl=normalize(cross(dx,dy)+vec3(1e-9));vec3 t1=normalize(cross(Nl,vec3(.31,.90,.28))),t2=cross(Nl,t1);float H=0.;
+  for(int k=0;k<nb;k++){vec4 h=texelFetch(tImp,ivec2(k&7,R+(k>>3)),0);if(h.w<=0.)break;
+    float ty=floor(h.w*.0625),r=h.w-ty*16.;vec3 e=L-h.xyz;float d2=dot(e,e);if(d2>r*r*60.)continue;float d=sqrt(d2)/r,a=atan(dot(e,t2),dot(e,t1)),s=fract(h.x*37.1+h.z*17.7);
+    float n=textureLod(tBruit,e.xy*(.12/r)+vec2(e.z*(.07/r),s),0.).r,n2=textureLod(tBruit,e.zy*(.31/r)+vec2(s,e.x*(.2/r)),0.).g,q=d+(n-.5)*.75;
+    // Le trou, la levre qui se releve, les fentes en etoile
+    float tr=smoothstep(1.,.80,q),bo=smoothstep(.72,1.,q)*smoothstep(1.85,1.12,q),an=fract(a*.7958+s+.10*sin(d*5.+s*20.)),fe=smoothstep(.10+.05*d,.02,abs(an-.5)*(.5+d*.5))*smoothstep(.7,1.05,d)*smoothstep(3.6+2.*n2,1.3,d);
+    if(ty<.5){
+      alb=mix(alb,vec3(.46,.37,.23)*(.45+.95*n2),bo*.92);rug=mix(rug,.66,bo*.9);met*=1.-bo;
+      alb=mix(alb,vec3(.010,.007,.005),fe*.92);
+      // Ce qui coule : une langue mouillee, vers le bas
+      float y=-e.y/r,w=length(vec2(dot(e,t1),e.x*.4+e.z*.4))/r,lo=2.4+5.*s,cl=smoothstep(.62+.35*n,.18,w+.05*max(y,0.)+.18*sin(y*1.7+s*9.))*smoothstep(-.4,.5,y)*smoothstep(lo,lo*.55,y);
+      float mo=max(cl*(1.-tr),smoothstep(2.5,.8,q+n2*.9)*.8*(1.-tr)*(1.-bo*.55));alb=mix(alb,coul*(.75+.75*n),mo*.96);rug=mix(rug,.08,mo);lum+=coul*mo*.035;
+      alb=mix(alb,mix(coul*.35,vec3(.004,.003,.002),smoothstep(.95,.35,q)),tr);rug=mix(rug,.16,tr);ao*=1.-.75*tr;H+=bo*.30*r-tr*.55*r-fe*.12*r;
+    }else if(ty<1.5){
+      // Un rivet : l'acier reste plante
+      float te=smoothstep(.62,.54,d);alb=mix(alb,vec3(.004),smoothstep(1.3,.9,q)*.9);alb=mix(alb,vec3(.70,.67,.62),te);met=mix(met,.65,te);rug=mix(rug,.42,te);{float cs=smoothstep(2.4,1.0,q)*(1.-te);alb=mix(alb,coul,cs*.75);rug=mix(rug,.1,cs);}H+=te*sqrt(max(0.,1.-d*d*2.2))*.6*r-smoothstep(1.2,.8,q)*(1.-te)*.3*r;
+    }else{
+      // Brule : le bord fond, le fond est noir, une braise s'eteint
+      float b=smoothstep(2.6,.7,q+n2*.8);alb=mix(alb,vec3(.007,.006,.006),b);rug=mix(rug,.85,b);met*=1.-b;float br=smoothstep(.62,.95,q)*smoothstep(1.28,1.02,q);lum+=vec3(2.6,.62,.09)*br*br*.75*(.7+.3*sin(temps*2.+s*30.));H+=br*.2*r-tr*.5*r;ao*=1.-.6*tr;
+    }
+  }
+  return H;
+}
+// La lumiere accroche les bords : le relief se deduit de la hauteur, sans une texture de plus
+vec3 bosseN(vec2 dH,vec3 N,vec3 px,vec3 py){vec3 r1=cross(py,N),r2=cross(N,px);float de=dot(px,r1);vec3 g=sign(de)*(dH.x*r1+dH.y*r2);return normalize(abs(de)*N-clamp(g,-2.5*abs(de),2.5*abs(de)));}
+`;
+class Impacts{
+  constructor(){this.k=IMP_G;this.g=0;this.oT=new Uint8Array(IMP_N);this.oI=new Int32Array(IMP_N);this.nb=new Uint16Array(IMP_N);this.fi=new Uint16Array(FM);this.sale=false;this.peau=new Map();this.os=new Map();this.fr=this.fg=0}
+  vider(){impT.fill(0);this.nb.fill(0);this.fi.fill(0);this.oT.fill(0);this.k=IMP_G;this.g=0;this.sale=true;for(const g of [...G_COLOSSES?.L||[],G_GEANTS?.AR,G_GEANTS?.PL,...G_VERS?.L||[]])if(g)g.imp=0}
+  // La peau d'une bete : ses sommets au repos, dans un niveau de detail leger. Les pattes bougent trop pour qu'on y tienne le compte
+  peauDe(nom,ant){let p=this.peau.get(nom);if(p)return p;const m=M[nom],L=m.lods[min(m.lods.length-1,ant?2:1)],P=L.a.position,N=L.a.normal,X=L.a.aX,Q=[];const pas=ant?1:max(1,floor(P.count/5200));for(let i=0;i<P.count;i+=pas){const b=X?X.getZ(i):0;if(ant&&b>=10)continue;Q.push(P.getX(i),P.getY(i),P.getZ(i),N.getX(i),N.getY(i),N.getZ(i),b)}p=new Float32Array(Q);this.peau.set(nom,p);return p}
+  // Le sommet que le rayon rencontre en premier. ox,oy,oz : un point du rayon ; d : sa direction, dans le repere du modele
+  toucher(S,ox,oy,oz,dx,dy,dz,os=-1){let b=1e9,m=-1;for(let i=0;i<S.length;i+=7){if(os>=0&&S[i+6]!==os)continue;if(S[i+3]*dx+S[i+4]*dy+S[i+5]*dz>-.12)continue;const x=S[i]-ox,y=S[i+1]-oy,z=S[i+2]-oz,t=x*dx+y*dy+z*dz,px=x-dx*t,py=y-dy*t,pz=z-dz*t,c=(px*px+py*py+pz*pz)*(1+.0)+max(0,t)*.004;if(c<b){b=c;m=i;this.px=px;this.py=py;this.pz=pz}}this.co=b;return m}
+  // Une ligne libre. Les plus vieilles marques s'effacent, tres loin derriere
+  ligne(t,i){let r=this.k;this.k=this.k+1>=IMP_N?IMP_G:this.k+1;const a=this.oI[r];if(this.oT[r]===1&&this.fi[a]===r)this.fi[a]=0;else if(this.oT[r]===2&&G_CADAVRES.im[a]===r)G_CADAVRES.im[a]=0;this.oT[r]=t;this.oI[r]=i;this.nb[r]=0;impT.fill(0,r*32,r*32+32);return r}
+  marquer(R,nb,x,y,z,r,ty){
+    const n=this.nb[R];for(let k=0;k<min(n,nb);k++){const o=(R*8+k)*4,w=impT[o+3],q=w%16;if(floor(w/16)===ty&&hypot(impT[o]-x,impT[o+1]-y,impT[o+2]-z)<max(q,r)*.55){impT[o+3]=ty*16+min(max(q,r)*1.45,max(q*1.10,r));this.sale=true;return}}
+    const o=(R*8+n%nb)*4;impT[o]=x;impT[o+1]=y;impT[o+2]=z;impT[o+3]=ty*16+min(r,15.9);this.nb[R]=n+1;this.sale=true}
+  // Une fourmi : i, le point touche et la direction de la balle, dans le monde. r : rayon du trou, en metres
+  fourmi(i,x,y,z,d,r,ty=0){
+    if(this.fr>26||!r)return;this.fr++;r*=1.65;const e=fEsp[i],s=fEch[i],S=this.peauDe(ESP[e].n,1),q=QIM;G_ESSAIM.orienter(i,IQ,0);q.set(-IQ[0],-IQ[1],-IQ[2],IQ[3]);const p=IV1.set(x-fX[i],y-fY[i]-(e===2?fCourb[i]*.9*s:0),z-fZ[i]).applyQuaternion(q).divideScalar(s),D=IV2.copy(d).applyQuaternion(q),m=this.toucher(S,p.x,p.y,p.z,D.x,D.y,D.z);if(m<0)return;
+    const R=this.fi[i]||(this.fi[i]=this.ligne(1,i)),k=min(1,.5*r/s/(hypot(this.px,this.py,this.pz)+1e-4));this.marquer(R,8,S[m]-this.px*k,S[m+1]-this.py*k,S[m+2]-this.pz*k,r/s,ty)}
+  // Un geant articule : P, sa pose ; q, p, e : sa place et sa taille. Chaque os ramene le rayon a la pose de repos, et le sommet le plus proche gagne
+  geant(g,nom,P,q,p,e,x,y,z,d,r,ty=0){
+    if(this.fg>9||!r)return;this.fg++;if(!g.imp){g.imp=1+this.g*4;this.g=(this.g+1)%((IMP_G>>2)-1);this.nb[g.imp]=0;impT.fill(0,g.imp*32,g.imp*32+128)}
+    const o=P.o,S=this.parOs(nom),Q=QIM.copy(q).invert(),v=IV1.set(x,y,z).sub(p).applyQuaternion(Q).divideScalar(e),D=IV2.copy(d).applyQuaternion(Q);let b=1e9,B=null,ax=0,ay=0,az=0;
+    for(const [k,L] of S){if(!(P.e[k]>0))continue;const w=IV3.copy(v).sub(P.p[k]).applyQuaternion(QIN.copy(P.q[k]).invert()).add(o.p[k]),E=IV4.copy(D).applyQuaternion(QIN),m=this.toucher(L,w.x,w.y,w.z,E.x,E.y,E.z);if(m>=0&&this.co<b){b=this.co;ax=L[m]-this.px*.6;ay=L[m+1]-this.py*.6;az=L[m+2]-this.pz*.6;B=L}}
+    if(B&&b<30)this.marquer(g.imp,32,ax,ay,az,r,ty)}
+  parOs(nom){let p=this.os.get(nom);if(p)return p;const S=this.peauDe(nom,0),m=new Map();for(let i=0;i<S.length;i+=7){const k=S[i+6];if(!m.has(k))m.set(k,[]);m.get(k).push(...S.subarray(i,i+7))}p=[...m].map(([k,L])=>[k,new Float32Array(L)]);this.os.set(nom,p);return p}
+  // Une seule fois par image
+  maj(){this.fr=this.fg=0;if(this.sale){this.sale=false;tImp.needsUpdate=true}}
+}
+const QIM=new T.Quaternion(),QIN=new T.Quaternion(),IV1=new V3(),IV2=new V3(),IV3=new V3(),IV4=new V3(),IQ=[0,0,0,1];let G_IMPACTS=null;
+// Le trou que laisse chaque arme : rayon en metres, et sorte (0 balle, 1 rivet, 2 brulure). Rien pour ce qui ne perce pas
+const TROUS={pistolet:[.085],carabine:[.105],chasse:[.055],riveteuse:[.060,1],pm:[.075],fusil:[.080],precision:[.17],dispersion:[.055],rail:[.30,2],lance:[.22,2],rayon:[.07,2],essaim:[.10,2],arc:[.05,2],rotatif:[.075],canon:[.20],pieu:[.28],tourelle:[.055],poste:[.055]},TROUS_0=[.05];
+
 // ===== 45-fourmis-rendu.js
 // La fourmi vue par la carte graphique. Aucune animation enregistree : pour chaque sommet, le shader sait a quelle patte et a quel
 // segment il appartient, calcule ou le pied est pose (au sol reel, sur un mur ou sur un dos), puis plie hanche, femur et tibia.
 // iPos position, echelle | iRot rotation | iMar phase, foulee, appui (0 sol, 1 plan du corps), fremissement
 // iPose mandibules, abdomen replie, recroquevillement, tangage de la tete | iEtat pieces perdues, blessure*15 + graine, brulure, lueur
 const VS_FOURMI=GLSL_Q+`
-in vec4 iPos,iRot,iMar,iPose,iEtat;in vec4 aX;uniform vec3 J[34];uniform vec3 Fo[6];uniform vec4 al;out vec4 vE;out vec3 vL;out float vF,vS;
+in vec4 iPos,iRot,iMar,iPose,iEtat;in vec4 aX;uniform vec3 J[34];uniform vec3 Fo[6];uniform vec4 al;out vec4 vE;out vec3 vL;out float vF,vS;flat out int vR;
 #ifdef LOIN
 in vec4 couleur,lueurS;out vec4 vCol;out float vLu;
 #else
@@ -844,7 +944,7 @@ mat3 rZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
 mat3 base(vec3 d,vec3 m){return mat3(d,m,cross(d,m));}
 const float DP[6]=float[6](0.,.5,.54,.04,.08,.58);
 void fourmi(vec3 p,vec3 n){
-  int o=int(aX.z+.5);float gr=fract(iEtat.y),t=temps*(1.+.25*gr)+gr*61.,e=iPos.w,A=iMar.y,am=clamp(A/al.x,0.,1.2),fr=iMar.w;int perdu=int(iEtat.x+.5);
+  int o=int(aX.z+.5);float gr=fract(iEtat.y),t=temps*(1.+.25*gr)+gr*61.,e=iPos.w,A=iMar.y,am=clamp(A/al.x,0.,1.2),fr=iMar.w;int er=int(iEtat.x+.5),perdu=er&8191;vR=er>>13;
   vL=p;vF=aX.y/255.;vS=p.y;bool cache=false;
   // Le corps respire, roule sur ses appuis et plonge a chaque pas
   float ph=iMar.x*6.28318,ble=floor(iEtat.y)/15.;
@@ -898,8 +998,8 @@ void fourmi(vec3 p,vec3 n){
 const MATF=new Map();
 function matFourmi(m,loin,tres){
   const c=m.nom+loin+tres;if(MATF.has(c))return MATF.get(c);const P=m.os.p,B=[];for(const k of [1,2,3])for(const s of 'gd')B.push(m.points[`bout${k}_${s}`]);
-  const larg=max(...B.map(b=>abs(b.x))),u={J:{value:P},Fo:{value:B},al:{value:new T.Vector4(m.foulee??1.7,.34*P[0].y,P[0].y,larg)}};if(!loin){u.tA={value:m.tA};u.tB={value:m.tB}}
-  const r=matiere({nom:'fourmi'+loin+tres,fin:'if(fondu<.06)discard;gl_FragColor.a=fondu<1.?clamp(fondu+(grain(gl_FragCoord.xy)-.5)*.2,0.,1.):1.;',double:false,def:{...(loin?{LOIN:1}:{}),...(tres?{TRES_LOIN:1}:{})},u,vs:VS_FOURMI,vp:'fourmi(position,normal)',fs:GLSL_REL+GLSL_TEX+GLSL_SUC+'in vec4 vE;in vec3 vL;in float vF,vS;',
+  const larg=max(...B.map(b=>abs(b.x))),u={J:{value:P},Fo:{value:B},al:{value:new T.Vector4(m.foulee??1.7,.34*P[0].y,P[0].y,larg)}};if(!loin){u.tA={value:m.tA};u.tB={value:m.tB};u.tImp={value:tImp}}
+  const r=matiere({nom:'fourmi'+loin+tres,fin:'if(fondu<.06)discard;gl_FragColor.a=fondu<1.?clamp(fondu+(grain(gl_FragCoord.xy)-.5)*.2,0.,1.):1.;',double:false,def:{...(loin?{LOIN:1}:{}),...(tres?{TRES_LOIN:1}:{})},u,vs:VS_FOURMI,vp:'fourmi(position,normal)',fs:GLSL_REL+GLSL_TEX+GLSL_SUC+'in vec4 vE;in vec3 vL;in float vF,vS;flat in int vR;\n#ifndef LOIN\n'+GLSL_TROUS+'#endif\n',
     fm:`float di=distance(vMonde,cameraPosition);{vec3 ax=heros-cameraPosition;float al=length(ax),tt=clamp(dot(vMonde-cameraPosition,ax)/(al*al),-.2,1.05),dc=min(di/1.9,distance(vMonde,cameraPosition+ax*tt)/1.45);fondu=smoothstep(.22,1.,dc);}`+GLSL_LIRE+`
       float gr=vE.y;vec3 q=vL*.9+gr*23.;float n=texture(tBruit,q.zy*.23+q.x*.19).r,n2=texture(tBruit,q.xz*.71+q.y*.53).g;
       alb*=.72+.62*fract(gr*7.31);alb*=mix(vec3(1.),vec3(1.22,.94,.74),fract(gr*3.17)*.6);
@@ -913,6 +1013,10 @@ function matFourmi(m,loin,tres){
       float po=smoothstep(.55,.05,vS)*.55;alb=mix(alb,vec3(.16,.125,.085),po*(.4+.6*n));rug=mix(rug,.9,po*.8);
       // Blessures : la carapace cede par plaques, les sucs coulent et brillent
       float bl=vE.x;if(bl>.02){float kk=texture(tBruit,q.zy*.50+q.x*.37).a*.70+texture(tBruit,q.xz*1.15+q.y*.8).a*.30,k0=.77-.33*bl,s=smoothstep(k0,k0+.028,kk),bo=smoothstep(k0-.07,k0-.01,kk);alb=mix(alb,vec3(.020,.017,.012),bo*.75);rug=mix(rug,.75,bo);alb=mix(alb,suc(.04+.56*smoothstep(k0,k0+.20,kk)),s*.95);rug=mix(rug,.09,s);NN=normalize(NN+(n2-.5)*s*.6);lum+=suc(1.)*s*(.012+.028*nuit);}
+      // Les trous de balle, un par un
+      #ifndef LOIN
+      {vec3 lx=dFdx(vL),ly=dFdy(vL),px=dFdx(vMonde),py=dFdy(vMonde);float Ht=0.;if(vR>0)Ht=bosseT(vR,8,vL,lx,ly,suc(1.)*1.25,alb,rug,met,ao,lum);vec2 dH=vec2(dFdx(Ht),dFdy(Ht));if(vR>0)NN=bosseN(dH*length(px)/max(length(lx),1e-6),NN,px,py);}
+      #endif
       // Brulure
       alb=mix(alb,vec3(.010,.009,.008),vE.z*.96);rug=mix(rug,.94,vE.z);met*=1.-vE.z;{float fi=smoothstep(.63,.78,texture(tBruit,q.zx*1.9+q.y*.7).g)*smoothstep(.44,.62,n);lum+=vec3(2.6,.40,.045)*vE.z*fi*max(0.,vE.w)*(.7+.3*sin(temps*3.+gr*30.));}
       lum+=alb*lueur*(2.2*vE.w+.2);rug*=1.-.42*pluie*(.3+.7*max(NN.y,0.));ao*=smoothstep(-.2,.9,vS)*.35+.65;`});
@@ -1009,6 +1113,43 @@ class Effets{
 // Part de soleil recue par la camera, relief compris : sert a eclairer les fumees
 let solVu=1,solT=0;function soleilVu(p){if((solT-=1)<0){solT=12;const d=U.soleilDir.value;let v=1;for(let t=4;t<420;t*=1.3){if(sol(p.x+d.x*t,p.z+d.z*t)>p.y+3+d.y*t){v=.15;break}}solVu+=(v-solVu)*.5}return solVu}
 
+// ===== 51-sang.js
+// Le sang des geants. Les petites bestioles ont leur suc jaune ; les grosses saignent noir, a peine rouge. Quand une arme lourde les ouvre, ca gicle loin,
+// et ce que ca touche reste peint : le sol, les toits, les murs, les tentes. Une seule image, vue de dessus, dit ou il en est tombe ; chaque matiere la lit.
+// Il loge dans le vert de l'image des braises (tChaud) : la carte graphique ne lit que seize images a la fois, et le sol les prenait deja toutes
+const SANG_M=512;U.sangOn={value:0};U.sangH={value:0};
+class Sang{
+  constructor(r){
+    this.r=r;
+    const g=new T.InstancedBufferGeometry(),n=this.n=512;g.setAttribute('position',ecranG.attributes.position);g.setIndex(ecranG.index);this.a=new Float32Array(n*8);this.b=new T.InstancedInterleavedBuffer(this.a,8,1);this.b.setUsage(T.DynamicDrawUsage);['q','v'].forEach((k,i)=>g.setAttribute(k,new T.InterleavedBufferAttribute(this.b,4,i*4)));this.g=g;
+    this.m=new T.ShaderMaterial({depthTest:false,depthWrite:false,transparent:true,blending:T.CustomBlending,blendEquation:T.MaxEquation,blendSrc:T.OneFactor,blendDst:T.OneFactor,uniforms:{b:U.tBruit},
+      vertexShader:`attribute vec4 q,v;varying vec2 p,m;varying vec4 e;void main(){p=position.xy;e=v;m=q.xy*.0171+v.zz;float s=sin(q.w),k=cos(q.w);vec2 d=mat2(k,s,-s,k)*(position.xy*vec2(1.,v.y)*q.z);gl_Position=vec4((q.xy+d)/${(SANG_M/2).toFixed(1)},0.,1.);}`,
+      // Une tache : un coeur epais, des doigts qui partent, des gouttes au bout
+      fragmentShader:`varying vec2 p,m;varying vec4 e;uniform sampler2D b;void main(){float r=length(p),a=atan(p.y,p.x),n=texture2D(b,p*.21+m).r,d=texture2D(b,vec2(a*.955+m.x*7.,.3+m.y)).r,g=texture2D(b,p*.95+m*3.).g;
+        float c=smoothstep(.78,.28,r+(n-.5)*.7-(d-.5)*.75*r),go=smoothstep(.60,.70,g+.32*(1.-r))*smoothstep(1.,.55,r+(d-.5)*.6);gl_FragColor=vec4(0.,e.x*max(c,go*.85)*smoothstep(1.,.9,r),0.,0.);}`});
+    this.s=new T.Scene();this.q=new T.Mesh(g,this.m);this.q.frustumCulled=false;this.s.add(this.q);this.L=[];this.bud=460;this.k=0;this.vider()}
+  vider(){this.L.length=0;this.k=0;U.sangOn.value=0;U.sangH.value=0}
+  // Une tache au sol, tout de suite. f : epaisseur
+  tacher(x,z,R,f=1,et=1,an=random()*TAU){if(this.k>=this.n)return;const o=this.k++*8,a=this.a;a[o]=x;a[o+1]=z;a[o+2]=R;a[o+3]=an;a[o+4]=min(1,f);a[o+5]=et;a[o+6]=random();U.sangOn.value=1}
+  // Un jet : d, la direction de la balle ; q, de 0 a 1, la force. Une part revient vers le tireur, l'autre sort derriere
+  gicler(x,y,z,dx,dy,dz,q=1){
+    const N=min(this.bud,round((14+112*q)*G_FX.qual));this.bud-=N;if(q>.22&&SONS.sang_jet&&U.temps.value-(this.tJ||0)>.16){this.tJ=U.temps.value;G_SON?.a('sang_jet',x,y,z,.5+1.1*q,mix(1.15,.8,q))}const c=G_R.cam.position,dc=hypot(x-c.x,z-c.z);if(q>.10)for(let i=0;i<3+7*q;i++){const s=random()<.45?-1:1,v=hasard(3,11)*(.5+q);G_FX.p(FUMEE,x,y,z,dx*v*s+autour0(4),hasard(0,5)*q+dy*v*s,dz*v*s+autour0(4),hasard(.5,1.3),.3+.5*q,1.4+3.4*q,.085,.010,.012,.55,2.2,3)}
+    const FR=.12,GR=20;for(let i=0;i<N;i++){const s=random()<.42?-1:1,v=hasard(3,12)*(.6+2.3*q*random()),e=.55+.25*random(),vx=dx*v*s+autour0(v*e+2),vy=hasard(1,8)*(.7+1.2*q)+dy*v*s*.5,vz=dz*v*s+autour0(v*e+2),ta=hasard(.08,.25)*(.65+1.9*q);
+      // Ou retombe cette goutte ? Sur le premier toit, le premier mur ou le sol
+      let t=0,X=x,Y=y,Z=z,ok=0;while(t<6){t+=.09;const f=(1-exp(-FR*t))/FR;X=x+vx*f;Z=z+vz*f;Y=y+vy*f-GR*.5*t*t;const g=dedans(X,Z)?lireG(HS,X,Z):sol(X,Z);if(Y<g){ok=1;break}}
+      if(i<N*.8||dc<70)G_FX.p(GOUTTE,x,y,z,vx,vy,vz,t+.03,ta,ta*.8,.070,.006,.008,1,FR,GR,.045);if(ok&&max(abs(X),abs(Z))<SANG_M/2-3&&random()<.75)this.L.push({x:X,z:Z,y:Y,t,r:ta*hasard(4.5,9)*(1+.8*q),f:hasard(.45,.85)+.25*q,a:atan2(vz,vx),et:1/(1+hypot(vx,vz)*.035)})}
+    // Le coeur du jet tombe en paquet sous la blessure
+    if(q>.25){const g=sol(x,z),t=sqrt(max(0,2*(y-g)/GR));this.L.push({x:x+dx*2*q,z:z+dz*2*q,y:g,t,r:2.2+4.5*q,f:1,a:0,et:1,gros:q})}}
+  // Une bete tombe : tout ce qu'elle avait se repand
+  vidanger(x,z,R,h=8){if(R>6&&hypot(x-G_J.p.x,z-G_J.p.z)<120)apres(2.4,()=>G_HUD?.alerte('sang_geant',60));for(let i=0;i<5;i++){const a=random()*TAU;this.gicler(x+cos(a)*R*.3,sol(x,z)+h*random(),z+sin(a)*R*.3,cos(a),.3,sin(a),.8);this.bud=max(this.bud,60)}for(let i=0;i<16;i++){const a=random()*TAU,r=sqrt(random())*R;this.L.push({x:x+cos(a)*r,z:z+sin(a)*r,y:0,t:.3+r*.09,r:hasard(2.5,5),f:1,a,et:.8})}}
+  maj(dt){
+    this.bud=min(460,this.bud+dt*480);const J=G_J;U.sangH.value=max(0,U.sangH.value-dt*.01);
+    for(let i=this.L.length-1;i>=0;i--){const g=this.L[i];if((g.t-=dt)>0)continue;this.L[i]=this.L[this.L.length-1];this.L.pop();this.tacher(g.x,g.z,g.r,g.f,g.et,g.a);const d=hypot(g.x-J.p.x,g.z-J.p.z);if(d<34&&random()<.5)for(let k=0;k<3;k++)G_FX.p(GOUTTE,g.x,g.y+.1,g.z,autour0(3),hasard(1,4.5),autour0(3),.5,.05,.02,.070,.006,.008,1,.3,20,.03);if(d<26&&random()<.22||g.gros)G_SON?.a(sonOu('sang_tombe','impact_chair'),g.x,g.y,g.z,g.gros?1.4:.55,g.gros?SONS.sang_tombe?.7:.5:hasard(.85,1.15));
+      if(d<g.r*.5+.6&&abs(g.y-J.p.y)<4&&!J.mort){J.sucs=min(1,J.sucs+.16);J.visiere=min(1,J.visiere+.10);U.sangH.value=min(1,U.sangH.value+.35)}}
+    if(!this.k)return;const r=this.r,a=r.getRenderTarget(),ac=r.autoClear;r.autoClear=false;this.g.instanceCount=this.k;this.b.clearUpdateRanges();this.b.addUpdateRange(0,this.k*8);this.b.needsUpdate=true;r.setRenderTarget(G_TERRAIN.marques.h[0]);r.render(this.s,camPlate);r.setRenderTarget(a);r.autoClear=ac;this.k=0}
+}
+let G_SANG=null;
+
 // ===== 55-debris.js
 // Debris : chaque morceau de mur qui casse devient un objet qui vole, rebondit, roule, puis reste la ou il s'arrete.
 const NDE=1100;
@@ -1079,20 +1220,20 @@ Champ.fait=new Uint8Array(CN4*CN4);Champ.tas=new Int32Array(CN4*CN4*8);Champ.cle
 const DIR=[0,0],COHORTES=[];let ici=0;
 class Essaim{
   constructor(scene,ombres){
-    this.n=0;this.libres=[];this.viv=0;this.tues=0;this.force=1;this.degats=1;this.tic=0;this.crachats=[];this.flaques=[];this.jetons=[];this.maxJetons=3;this.attT=0;this.cadAtt=.8;this.fr=new T.Frustum();this.mp=new T.Matrix4();this.bo=new T.Sphere();
+    this.n=0;this.libres=[];this.viv=0;this.hors=0;this.tues=0;this.force=1;this.degats=1;this.tic=0;this.crachats=[];this.flaques=[];this.jetons=[];this.maxJetons=3;this.attT=0;this.cadAtt=.8;this.fr=new T.Frustum();this.mp=new T.Matrix4();this.bo=new T.Sphere();
     this.champs=[new Champ(),new Champ(),new Champ(1,1),new Champ(1,2)];this.tour=0;this.enCours=null;this.qual=1.35;this.pActifs=[];this.air=[];this.pres=0;this.densite=0;
     this.qF=ESP.map(()=>1);const P=[[34,240,1500,3800,5200],[5,20,80,200,220],[4,20,90,240,300]];this.lots=ESP.map((E,e)=>M[E.n]?P[e].map((n,l)=>new LotFourmi(scene,ombres,E.n,l,n)):null);this.lo=ESP.map((E,e)=>M[E.n]?[new LotFourmi(scene,ombres,E.n,2,e?30:150,true),new LotFourmi(scene,ombres,E.n,3,e?120:1500,true)]:null);
   }
-  vider(){fEt.fill(0);fPor.fill(0);this.n=0;this.libres.length=0;this.viv=0;this.tues=0;this.crachats.length=0;this.flaques.length=0;this.jetons.length=0;pH.fill(0);pNb.fill(0);pCi.fill(0);pActif.fill(0);this.pActifs.length=0;this.enCours=null;this.tour=0;this.air.length=0;this.attT=0;PROIES.fill(0);peur.fill(0);brasier.fill(0);COHORTES.length=0}
+  vider(){fEt.fill(0);fPor.fill(0);this.n=0;this.libres.length=0;this.viv=0;this.hors=0;this.tues=0;this.crachats.length=0;this.flaques.length=0;this.jetons.length=0;pH.fill(0);pNb.fill(0);pCi.fill(0);pActif.fill(0);this.pActifs.length=0;this.enCours=null;this.tour=0;this.air.length=0;this.attT=0;PROIES.fill(0);peur.fill(0);brasier.fill(0);COHORTES.length=0}
   naitre(e,x,z,coh=0,o={}){
     let i=this.libres.pop();if(i===undefined){if(this.n>=FM)return -1;i=this.n++}const E=ESP[e];
     fEsp[i]=e;fEt[i]=1;fX[i]=x;fZ[i]=z;fY[i]=o.y??praticable(x,z);fVX[i]=fVY[i]=fVZ[i]=fSon[i]=fBru[i]=fFeu[i]=fFeuD[i]=fAtt[i]=fPre[i]=fLay[i]=fMand[i]=fCourb[i]=fTet[i]=fAm[i]=0;fNX[i]=fNZ[i]=0;fNY[i]=1;fSem[i]=random();
-    fEch[i]=E.ech*(e===1?hasard(.92,1.1):hasard(.84,1.16));fPM[i]=fPV[i]=E.pv*this.force*(.8+.4*random());fCap[i]=o.cap??atan2(-x,-z);fPh[i]=random();fT[i]=0;fRep[i]=hasard(.2,1.6);fCoh[i]=coh;fMas[i]=0;fMode[i]=0;fSeg[i]=0;fOx[i]=o.ox??0;fOz[i]=o.oz??0;fGen[i]++;fTer[i]=0;fGt[i]=0;fGx[i]=x;fGz[i]=z;fPar[i]=0;fPor[i]=0;
-    fQ[i*4]=fQ[i*4+1]=fQ[i*4+2]=0;fQ[i*4+3]=1;this.viv++;const c=COHORTES[coh];if(c)c.n++;return i;
+    fEch[i]=E.ech*(e===1?hasard(.92,1.1):hasard(.84,1.16));fPM[i]=fPV[i]=E.pv*this.force*(.8+.4*random());fCap[i]=o.cap??atan2(-x,-z);fPh[i]=random();fT[i]=0;fRep[i]=hasard(.2,1.6);fCoh[i]=coh;fMas[i]=0;G_IMPACTS.fi[i]=0;fMode[i]=0;fSeg[i]=0;fOx[i]=o.ox??0;fOz[i]=o.oz??0;fGen[i]++;fTer[i]=0;fGt[i]=0;fGx[i]=x;fGz[i]=z;fPar[i]=0;fPor[i]=0;
+    fQ[i*4]=fQ[i*4+1]=fQ[i*4+2]=0;fQ[i*4+3]=1;this.viv++;const c=COHORTES[coh];if(c){c.n++;if(c.hors)this.hors++}return i;
   }
   ranger(){
-    gDeb.fill(0);const n=this.n,A=this.air;let v=0;A.length=0;for(let i=0;i<n;i++){const e=fEt[i];if(e!==1){gCel[i]=-1;if(e===2||e===5){A.push(i);v++}continue}const c=gCel[i]=gcas(fX[i],fZ[i]);gDeb[c+1]++;v++}
-    for(let c=0;c<GN*GN;c++)gDeb[c+1]+=gDeb[c];gPos.set(gDeb.subarray(0,GN*GN));for(let i=0;i<n;i++)if(gCel[i]>=0)gOrd[gPos[gCel[i]]++]=i;this.viv=v;
+    gDeb.fill(0);const n=this.n,A=this.air;let v=0;A.length=0;let ho=0;for(const c of COHORTES)if(c)c.m=0;for(let i=0;i<n;i++){const e=fEt[i];if(e===1||e===2||e===5){const c=COHORTES[fCoh[i]];if(c){c.m++;if(c.hors)ho++}}if(e!==1){gCel[i]=-1;if(e===2||e===5){A.push(i);v++}continue}const c=gCel[i]=gcas(fX[i],fZ[i]);gDeb[c+1]++;v++}
+    for(let c=0;c<GN*GN;c++)gDeb[c+1]+=gDeb[c];gPos.set(gDeb.subarray(0,GN*GN));for(let i=0;i<n;i++)if(gCel[i]>=0)gOrd[gPos[gCel[i]]++]=i;this.viv=v;this.hors=ho;
   }
   autour(x,z,R,f){const a=lim(floor((x-R+256)/GC),0,GN-1),b=lim(floor((x+R+256)/GC),0,GN-1),c=lim(floor((z-R+256)/GC),0,GN-1),d=lim(floor((z+R+256)/GC),0,GN-1),R2=R*R;for(let j=c;j<=d;j++)for(let k=gDeb[a+j*GN],e=gDeb[b+j*GN+1];k<e;k++){const i=gOrd[k];if(fEt[i]!==1)continue;const u=fX[i]-x,v=fZ[i]-z,r=u*u+v*v;if(r<R2)f(i,r)}}
   plusProche(x,y,z,R,filtre){let m=-1,b=R*R;this.autour(x,z,R,(i,r)=>{const q=r+(fY[i]-y)**2*.6;if(q<b&&(!filtre||filtre(i))){b=q;m=i}});return m}
@@ -1122,7 +1263,7 @@ class Essaim{
       const c=COHORTES[fCoh[i]],qx=jx-x,qz=jz-z,dj=hypot(qx,qz)||1,dyj=jy-y;if(dj<pj)pj=dj;if(dj<60)pres+=1/(1+dj*dj/160);
       let ux=0,uz=0,v=E.v*(.86+fSem[i]*.28),mode=0,veut=1;const vie=fPV[i]/fPM[i];if(vie<.45)v*=.72;let pattes=fMas[i]&63;if(pattes){let k=0;for(;pattes;pattes&=pattes-1)k++;v*=1-.13*k}
       // ----- Ou aller
-      const chasse=vif&&!E.tir&&!fPor[i]&&(dj<(c?.vue??30))&&(!c||c.mode!=='attente'||dj<14&&G_P?.phase!=='camp');
+      const chasse=vif&&!E.tir&&!fPor[i]&&c?.mode!=='fuite'&&(dj<(c?.vue??30))&&(!c||c.mode!=='attente'||dj<14&&G_P?.phase!=='camp');
       if(E.tir&&this.tirer(i,E,c,J,dj,dt)){mode=3;veut=0;ux=qx/dj;uz=qz/dj}
       else if(chasse&&dj<13&&abs(dyj)<4.2){ux=qx/dj;uz=qz/dj;
         if(fMode[i]===1){veut=0;mode=1;fAtt[i]-=dt;fMand[i]+=(1-fMand[i])*vers(16,dt);if(fAtt[i]<=0){this.bondir(i,J);continue}}
@@ -1134,7 +1275,9 @@ class Essaim{
       // Tranquille : elle flaire autour d'elle, change de place, s'arrete. Quand la troupe guette, toutes regardent la foreuse
       else if(c&&c.mode==='attente'){const a=c.px+fOx[i]-x,b=c.pz+fOz[i]-z,l=hypot(a,b);if(l>1.3){ux=a/l;uz=b/l;v=min(v,((c.al||2)+.5+l*.16)*(.8+.4*fSem[i])*min(1,.4+l*.25))}else{veut=0;const w=angle((c.guet?atan2(-x,-z):fCap[i]+1.1*sin(TP*.31+fSem[i]*60))-fCap[i]);ux=sin(fCap[i]+w*.12);uz=cos(fCap[i]+w*.12);if(c.guet)fTet[i]+=(-.34+.10*sin(TP*2.3+fSem[i]*40)-fTet[i])*vers(6,dt)}
         if(fRep[i]<0&&!c.guet){fRep[i]=hasard(2.2,7);const r=sqrt(random())*(c.ray||5),q=random()*TAU;const X=cos(q)*r,Z=sin(q)*r,m=sol((x+c.px+X)*.5,(z+c.pz+Z)*.5),h=sol(c.px+X,c.pz+Z);/* Pas de promenade au bord d une falaise */if(praticable(c.px+X,c.pz+Z)<h+1.5&&abs(h-y)<3&&abs(m-y)<2.5&&normaleDe(H,c.px+X,c.pz+Z,T1,2).y>.8){fOx[i]=X;fOz[i]=Z}}}
-      else if(c&&c.mode==='piste'){const P=c.piste,g=fSeg[i],p=P[min(g,P.length-1)],a=p[0]+fOx[i]*(p[2]??1)-x,b=p[1]+fOz[i]*(p[2]??1)-z,l=hypot(a,b)||1;ux=a/l;uz=b/l;if(l<(p[3]??7)){if(g<P.length-1)fSeg[i]++;else fCoh[i]=c.suite??fCoh[i]}v*=c.vit??1.12}
+      else if(c&&c.mode==='piste'){const P=c.piste,g=fSeg[i],p=P[min(g,P.length-1)],a=p[0]+fOx[i]*(p[2]??1)-x,b=p[1]+fOz[i]*(p[2]??1)-z,l=hypot(a,b)||1;ux=a/l;uz=b/l;if(l<(p[3]??7)){if(g<P.length-1)fSeg[i]++;else if(c.boucle)fSeg[i]=0;else fCoh[i]=c.suite??fCoh[i]}v*=c.vit??1.12;/* Une bande reste groupee : devant on ralentit, derriere on presse le pas */if(c.troupe){v*=lim(1-((x-c.mx)*ux+(z-c.mz)*uz-(fSem[i]-.5)*9)*.07,.3,1.7);if(c.guet)fTet[i]+=(-.30+.12*sin(TP*1.9+fSem[i]*40)-fTet[i])*vers(4,dt)}}
+      // Elle s'en va : tout droit vers la montagne, et sous terre des que personne ne regarde
+      else if(c&&c.mode==='fuite'){const d=hypot(x,z)||1;ux=x/d+sin(TP*.7+fSem[i]*50)*.35;uz=z/d+cos(TP*.6+fSem[i]*30)*.35;v*=1.25;if(dj>85&&d>70&&random()<dt*.5||d>236){this.terrer(i);continue}}
       else{const h=this.champs[c?.champ??1];h.lire(x,z,DIR);ux=DIR[0];uz=DIR[1];const d=hypot(x,z);if(c&&d>42){const w=(fSem[i]-.5)*1.5*rampe(d,46,96)*(1-.65*rampe(d,150,195))+sin(TP*.8+fSem[i]*47)*.20,a=cos(w),b=sin(w),t=ux*a-uz*b;uz=ux*b+uz*a;ux=t}v*=c?.vit??1}
       if(mode===0&&!E.tir&&dj>5){let pr=PROIES[ici=cel4(x,z)]||PROIES[ici+1]||PROIES[ici-1]||PROIES[ici+CN4]||PROIES[ici-CN4];if(pr){const bd=pr>219,ro=pr>199,q=bd?G_BAUDETS.L[pr-220]:ro?G_ROBOTS.L[pr-200]:G_TOURS.L[pr-1];if(q&&q.pv>0&&abs(q.y-y)<2.6&&!fPor[i]){const a=q.x-x,b=q.z-z,l=hypot(a,b)||1;if(l<(bd?8:ro?9:7)){ux=a/l;uz=b/l;if(l<(bd?1.5:ro?3.4:2.4)+E.lg*.5*s){veut=0;mode=2;fTer[i]=1;fPx[i]=q.x;fPz[i]=q.z;fMand[i]+=((fRep[i]<.25?1:.15)-fMand[i])*vers(14,dt);if(fRep[i]<0){fRep[i]=hasard(.7,1.2);ro?q.blesser(E.deg*this.degats*.6):G_TOURS.blesser(pr-1,E.deg*this.degats*.55,x,z)}}}}}if(mode!==2)fTer[i]=0}
       const lu=hypot(ux,uz);if(lu>1e-4){ux/=lu;uz/=lu}else{veut=0;/* Arrivee sur ce qu'elle cherchait : elle le devore, meme perchee dessus */if(mode===0&&!E.tir&&LISSE[icm(x,z)]){mode=2;fTer[i]=1;fPx[i]=x+sin(fCap[i]);fPz[i]=z+cos(fCap[i]);this.ronger(i,E,x+sin(fCap[i])*.4,z+cos(fCap[i])*.4,dt)}}
@@ -1164,8 +1307,10 @@ class Essaim{
       if(mode!==1&&mode!==2)fMand[i]+=((dj<16?.35+.25*sin(TP*7+i):.08)-fMand[i])*vers(5,dt);if(mode!==3)fCourb[i]+=(0-fCourb[i])*vers(6,dt);fTet[i]+=((mode===1?-.28:mode===2?.12*sin(TP*16+i):0)-fTet[i])*vers(12,dt);
       if(fPre[i]<.2&&random()<dt*.6)G_TERRAIN.marques.poser(x,z,1.5*s,0,0,0,.022);
     }
-    this.pres=pres;this.proche=pj;this.mur=mur;for(const c of COHORTES)if(c&&c.k){c.cx/=c.k;c.cz/=c.k;c.n=c.k}else if(c)c.n=0;this.cracher(dt,J);
+    this.pres=pres;this.proche=pj;this.mur=mur;for(const c of COHORTES)if(c){if(c.k){c.cx/=c.k;c.cz/=c.k}c.n=max(c.k,c.m||0)}this.cracher(dt,J);
   }
+  // Elle creuse et disparait : un peu de terre, plus rien
+  terrer(i){G_FX.poussiere(fX[i],fY[i],fZ[i],2.2,8,1.2);fEt[i]=0;this.libres.push(i)}
   // Le bond : trajectoire tendue vers la ou le joueur sera
   bondir(i,J){const s=fEch[i],x=fX[i],z=fZ[i],d=hypot(J.p.x-x,J.p.z-z),t=lim(d/19,.22,.55),tx=J.p.x+J.v.x*t*.75-x,tz=J.p.z+J.v.z*t*.75-z,l=hypot(tx,tz)||1,w=min(22,l/t);fEt[i]=2;fMode[i]=1;fVX[i]=tx/l*w;fVZ[i]=tz/l*w;fVY[i]=(J.p.y+.7-fY[i])/t+.5*22*t;fY[i]+=.25;fCap[i]=atan2(tx,tz);fRep[i]=hasard(1.6,3.4);fAtt[i]=0;fT[i]=0;G_SON?.a('bond',x,fY[i],z,.9)}
   enAir(i,dt,J){
@@ -1184,7 +1329,7 @@ class Essaim{
     const D=hypot(fX[i],fZ[i]),por=(62+fSem[i]*16)*max(.2,1-.05*max(0,(G_CERVEAU?.tH||0)-5));const di=min(dj,D+12);
     // Prepare le tir pendant 1,15 s, crache, puis recupere sur place
     if(fMode[i]===3&&fAtt[i]>0&&fSon[i]<=0){fAtt[i]-=dt;fCourb[i]+=(1-fCourb[i])*vers(5,dt);fTet[i]+=(-.3-fTet[i])*vers(5,dt);if(fAtt[i]<=0){this.cracherDe(i,E,J,dj);fRep[i]=hasard(3.4,5.6);fAtt[i]=0}return true}
-    if(di>por||c?.mode==='attente'||fSon[i]>0)return false;if(fRep[i]<0){fAtt[i]=1.15;return true}fCourb[i]+=(0-fCourb[i])*vers(3,dt);return di<por-6;
+    if(di>por||c?.mode==='attente'||c?.mode==='fuite'||c?.troupe&&c.mode==='piste'||fSon[i]>0)return false;if(fRep[i]<0){fAtt[i]=1.15;return true}fCourb[i]+=(0-fCourb[i])*vers(3,dt);return di<por-6;
   }
   // Deux a quatre jets visent le joueur a la fois, selon la difficulte. Les autres tombent sur la base
   cracherDe(i,E,J,dj){
@@ -1213,10 +1358,9 @@ class Essaim{
   }
   // o : dx dy dz sens du coup, pousse, haut, genre (balle, plomb, souffle, feu, arc, rail), feu, sonne, par
   blesser(i,d,o={}){
-    if(G_P?.phase==='camp'&&G_P.etat==='jeu')G_P.lancerIci('Tu as ouvert le feu');
     if(i<0)return GEANTS[-10-i]?.blesser(d,o)||0;const et=fEt[i];if(et!==1&&et!==2&&et!==5||fPor[i]&&o.par)return 0;if(et===5&&d<1e5)return 0;const e=fEsp[i],E=ESP[e],s=fEch[i];
     if(E.blinde&&o.dx!==undefined&&o.genre!=='feu'&&o.genre!=='arc'&&o.genre!=='rail'){const f=-(sin(fCap[i])*o.dx+cos(fCap[i])*o.dz);if(f>.45&&fPV[i]>fPM[i]*.5){d*=o.genre==='souffle'?.8:min(1,.32*(o.brise?o.brise*1.9:1));if(o.genre!=='souffle'&&random()<.5){const x=fX[i]+sin(fCap[i])*3.2*s,z=fZ[i]+cos(fCap[i])*3.2*s;for(let k=0;k<4;k++)G_FX.p(ETINCELLE,x,fY[i]+1.7*s,z,autour0(9),hasard(2,10),autour0(9),.35,.05,.02,3.4,2.4,1.1,1,1,14,.035);G_SON?.a('ricochet',x,fY[i]+1,z,.8)}}}
-    const av=fPV[i];fPV[i]-=d;{const c=COHORTES[fCoh[i]];if(c?.mode==='attente')c.touche=1}
+    const av=fPV[i];fPV[i]-=d;{const c=COHORTES[fCoh[i]];if(c?.mode==='attente'||c?.troupe)c.touche=1}
     // La plaque de tete cede a mi-vie : eclats, claquement, et la bete est a nu
     if(E.blinde&&av>fPM[i]*.5&&fPV[i]<=fPM[i]*.5&&fPV[i]>0){const x=fX[i]+sin(fCap[i])*2.6*s,z=fZ[i]+cos(fCap[i])*2.6*s,y=fY[i]+2.1*s;for(let k=0;k<16;k++)G_FX.p(DEBRIS,x,y,z,-(o.dx||0)*hasard(2,8)+autour0(6),hasard(3,11),-(o.dz||0)*hasard(2,8)+autour0(6),hasard(1,2),hasard(.12,.42),.08,.055,.048,.042,1,.15,21,0,1);G_FX.sucs(x,y,z,-(o.dx||0),.6,-(o.dz||0),1.6,1.8);G_SON?.a('craque',x,y,z,1.8,.7);G_SON?.a('soldate_cri',x,y,z,1);fSon[i]=max(fSon[i],.55);if(!(fMas[i]>>10&1)){fMas[i]|=1<<10;G_MORCEAUX.ant(i,10,o)}}
     const p=(o.pousse||0)/E.masse;if(p){fVX[i]+=(o.dx||0)*p;fVZ[i]+=(o.dz||0)*p;if(p>5&&et===1&&fPV[i]>0){fEt[i]=2;fMode[i]=0;fVY[i]=min(14,(o.haut||p*.4));fY[i]+=.2;fT[i]=0;fSon[i]=max(fSon[i],.5+random()*.6)}else if(p>1.2)fSon[i]=max(fSon[i],min(.5,p*.09))}
@@ -1227,7 +1371,7 @@ class Essaim{
   // Une patte, une antenne ou une mandibule part ; la bete penche du cote perdu
   arracher(i,o,pr=1){if(random()>pr)return;const L=[];for(const b of [0,1,2,3,4,5,8,9,10,11])if(!(fMas[i]>>b&1))L.push(b);if(!L.length)return;const b=choix(L);fMas[i]|=1<<b;G_MORCEAUX.ant(i,b,o)}
   mourir(i,o){
-    const e=fEsp[i],E=ESP[e],s=fEch[i],x=fX[i],y=fY[i],z=fZ[i],c=cel4(x,z),g=o.genre;this.tues++;this.viv--;peur[c]=min(3,peur[c]+(E.masse>8?.5:.12));const co=COHORTES[fCoh[i]];if(co)co.perdues=(co.perdues||0)+1;
+    const e=fEsp[i],E=ESP[e],s=fEch[i],x=fX[i],y=fY[i],z=fZ[i],c=cel4(x,z),g=o.genre;this.tues++;this.viv--;peur[c]=min(3,peur[c]+(E.masse>8?.5:.12));const co=COHORTES[fCoh[i]];if(co){co.perdues=(co.perdues||0)+1;if(co.hors)this.hors=max(0,this.hors-1)}
     this.surMort?.(i,E,o);if(fPor[i]){fPor[i]=0;G_P?.porteuseAbattue?.(x,y,z,o)}const dx=o.dx||0,dy=o.dy||0,dz=o.dz||0,h=E.h*s,cx=x+fNX[i]*h,cy=y+fNY[i]*h,cz=z+fNZ[i]*h;
     G_FX.sucs(cx,cy,cz,dx,dy,dz,g==='souffle'?1.6:g==='feu'?.3:1,s*E.ra);G_TERRAIN.marques.poser(x+dx*hasard(0,2.4),z+dz*hasard(0,2.4),hasard(1.2,2.5)*s*E.ra,g==='feu'?.5:0,g==='feu'?.35:hasard(.65,1),0,0,0,dx||dz?hasard(1.1,1.9):1,dx||dz?atan2(dz,dx)+PI/2:random()*TAU);
     // Reduite en morceaux, ou corps entier qui part
@@ -1257,12 +1401,12 @@ class Essaim{
     const cx=cam.position.x,cy=cam.position.y,cz=cam.position.z,b=this.bo,zo=tan(cam.fov*PI/360)/.65,q=[0,0,0,1];
     for(let i=0;i<this.n;i++){const et=fEt[i];if(!et||et===6)continue;const e=fEsp[i],L=this.lots[e];if(!L)continue;const E=ESP[e],s=fEch[i],x=fX[i],y=fY[i],z=fZ[i],d=hypot(x-cx,y-cy,z-cz);b.center.set(x,y+E.h*s,z);b.radius=E.lg*1.7*s;const vu=this.fr.intersectsSphere(b),om=d<128;if(!vu&&!(om&&d<45))continue;
       if(et===3){q[0]=fQ[i*4];q[1]=fQ[i*4+1];q[2]=fQ[i*4+2];q[3]=fQ[i*4+3]}else this.orienter(i,q,0);
-      const re=et===3?min(1,fT[i]*2.6):0,fr=et===3?max(0,1-fT[i]*1.6):et===2?.8:fMode[i]===1?.35:0,ap=et!==1||fY[i]>lireG(H,x,z)+.28?1:0,bl=et===3?.55+.40*fSem[i]:lim(1-fPV[i]/fPM[i],0,.99),pose=t=>{const o=t.k*20,a=t.t;if(t.k>=t.places)return false;t.k++;a[o]=x;a[o+1]=y+(e===2?fCourb[i]*.9*s:0);a[o+2]=z;a[o+3]=s;a[o+4]=q[0];a[o+5]=q[1];a[o+6]=q[2];a[o+7]=q[3];a[o+8]=fPh[i];a[o+9]=fAm[i]*1.55;a[o+10]=ap;a[o+11]=fr;a[o+12]=fMand[i];a[o+13]=fCourb[i];a[o+14]=re;a[o+15]=fTet[i];a[o+16]=fMas[i];a[o+17]=floor(bl*15)+fSem[i]*.98;a[o+18]=fBru[i];a[o+19]=et===3?max(0,.6-fT[i]*.4):1;return true};
+      const re=et===3?min(1,fT[i]*2.6):0,fr=et===3?max(0,1-fT[i]*1.6):et===2?.8:fMode[i]===1?.35:0,ap=et!==1||fY[i]>lireG(H,x,z)+.28?1:0,bl=et===3?.55+.40*fSem[i]:lim(1-fPV[i]/fPM[i],0,.99),pose=t=>{const o=t.k*20,a=t.t;if(t.k>=t.places)return false;t.k++;a[o]=x;a[o+1]=y+(e===2?fCourb[i]*.9*s:0);a[o+2]=z;a[o+3]=s;a[o+4]=q[0];a[o+5]=q[1];a[o+6]=q[2];a[o+7]=q[3];a[o+8]=fPh[i];a[o+9]=fAm[i]*1.55;a[o+10]=ap;a[o+11]=fr;a[o+12]=fMand[i];a[o+13]=fCourb[i];a[o+14]=re;a[o+15]=fTet[i];a[o+16]=fMas[i]+8192*G_IMPACTS.fi[i];a[o+17]=floor(bl*15)+fSem[i]*.98;a[o+18]=fBru[i];a[o+19]=et===3?max(0,.6-fT[i]*.4):1;return true};
       if(vu){const g=d*zo/(E.lg*.53*s)*this.qF[e];let l=g<7?0:g<20?1:g<56?2:g<150?3:4;while(l<5&&!pose(L[l]))l++}
       if(om){if(d<48)pose(this.lo[e][0]);pose(this.lo[e][1])}}
     // Trop de monde tout pres : les seuils se resserrent pour que les plus proches gardent le plus beau modele
     for(let e=0;e<3;e++){const L=this.lots[e];if(!L)continue;const plein=L[0].k>=L[0].places||L[1].k>=L[1].places*.93||L[2].k>=L[2].places*.93;this.qF[e]=lim(this.qF[e]*(plein?1.05:.995),1/this.qual,4)}
-    G_CADAVRES?.dessiner(cam,this.fr);G_MORCEAUX?.dessiner(cam,this.fr);for(const L of [...this.lots,...this.lo])if(L)for(const l of L)l.fin();
+    G_MAREE?.dessiner(cam,this.fr);G_CADAVRES?.dessiner(cam,this.fr);G_MORCEAUX?.dessiner(cam,this.fr);for(const L of [...this.lots,...this.lo])if(L)for(const l of L)l.fin();
   }
 }
 const tan=Math.tan;let dtG=.016;
@@ -1274,18 +1418,20 @@ let G_ESSAIM=null,G_CADAVRES=null,G_MORCEAUX=null,G_FX=null,G_SON=null,G_FORT=nu
 const ROUTE=[[20,-236],[26,-210],[20,-190],[8,-150],[14,-110],[5,-70],[0,-40]];
 class Cerveau{
   // Une fente s'ouvre : la poussiere monte, puis elles sortent de la terre en grouillant. o : direction de la fente
-  fente(x,z,n,d=3,m=O1,op={}){const o=op.o??random()*PI,L=min(9,2.5+n*.22);this.fentes.push({x,z,o,L,n:this.reel(n),d,m,vue:op.vue??34,t:0,e:0,a:0,f:0,c:null,k2:0})}
-  fendre(dt){for(let i=this.fentes.length-1;i>=0;i--){const s=this.fentes[i];s.t+=dt;s.e-=dt;const y=sol(s.x,s.z),q=()=>{const u=(random()-.5)*s.L;return [s.x+cos(s.o)*u+autour0(.5),s.z+sin(s.o)*u+autour0(.5)]};
+  fente(x,z,n,d=3,m=O1,op={}){const o=op.o??random()*PI,L=min(9,2.5+n*.22);this.fentes.push({x,z,o,L,n:this.reel(n),d,m,vue:op.vue??34,t:-(op.dans||0),av:op.av??.7,e:0,a:0,f:0,c:op.c||null,pl:op.pl||null,k2:0})}
+  fendre(dt){for(let i=this.fentes.length-1;i>=0;i--){const s=this.fentes[i];s.t+=dt;if(s.t<0)continue;s.e-=dt;const y=sol(s.x,s.z),q=()=>{const u=(random()-.5)*s.L;return [s.x+cos(s.o)*u+autour0(.5),s.z+sin(s.o)*u+autour0(.5)]};
       if(!s.f){s.f=1;G_SON?.a('creuse',s.x,y,s.z,1.1,1.25);for(let k=0;k<s.L*1.6;k++){const [x,z]=q();G_TERRAIN.marques.poser(x,z,hasard(.7,1.3),.7,0,0,0,0)}}
       if(s.e<0){s.e=.09;const [x,z]=q();G_FX.poussiere(x,y,z,1.5+min(1,s.t)*1.4,4,1.2);for(let k=0;k<3;k++)G_FX.p(DEBRIS,x,y+.2,z,autour0(2),hasard(2,6),autour0(2),.8,hasard(.05,.16),.04,.20,.15,.11,1,.1,20,0,1)}
-      if(s.t<.7)continue;if(!s.c)s.c=this.coh({mode:'champ',champ:1,vit:1.06,vue:s.vue});s.a+=dt*s.n/max(.3,s.d);while(s.a>=1&&s.n>s.k2){s.a--;s.k2++;const u=random(),e=u<s.m[0]?0:u<s.m[0]+s.m[1]?1:2,[x,z]=q(),j=G_ESSAIM.naitre(e,x,z,s.c,{cap:atan2(-x,-z)+autour0(.6),y:y-1.1});this.nes++;if(j>=0){fEt[j]=2;fVY[j]=hasard(7,10);fVX[j]=autour0(2);fVZ[j]=autour0(2);fSon[j]=.1}if(random()<.5)G_SON?.a('jaillit',x,y,z,.35,1.3)}if(s.k2>=s.n)this.fentes.splice(i,1)}}
+      if(s.t<s.av)continue;if(!s.c)s.c=this.coh({mode:'champ',champ:1,vit:1.06,vue:s.vue});s.a+=dt*s.n/max(.3,s.d);while(s.a>=1&&s.n>s.k2){s.a--;s.k2++;const u=random(),e=u<s.m[0]?0:u<s.m[0]+s.m[1]?1:2,[x,z]=q(),j=G_ESSAIM.naitre(e,x,z,s.c,{cap:atan2(-x,-z)+autour0(.6),y:y-1.1});this.nes++;if(j>=0){if(s.pl){const a=random()*TAU,r=sqrt(random())*s.pl.r;fOx[j]=cos(a)*r;fOz[j]=sin(a)*r;fRep[j]=hasard(.5,3)}fEt[j]=2;fVY[j]=hasard(7,10);fVX[j]=autour0(2);fVZ[j]=autour0(2);fSon[j]=.1}if(random()<.5)G_SON?.a('jaillit',x,y,z,.35,1.3)}if(s.k2>=s.n)this.fentes.splice(i,1)}}
   constructor(){this.vider()}
   vider(){this.colN=0;this.fentes=[];this.nids=[];this.sites=[];this.pon=null;this.prets=null;this.tH=0;this.tF=0;this.porteuses=[];this.assautN=1;this.tb=0;this.mult=1;this.file=[];this.sc=[];this.t=0;this.sapes=[];this.signes=[];this.fini=true;this.total=0;this.nes=0;this.dernier=0;COHORTES.length=0;COHORTES[0]={mode:'champ',champ:1,vue:30}}
+  // Le contrat est fini : plus rien ne se prepare, et ce qui rode encore garde sa cohorte
+  calme(){for(const c of COHORTES)if(c&&!c.hors&&c!==COHORTES[0])c.libre=true;Object.assign(this,{colN:0,fentes:[],nids:[],sites:[],pon:null,prets:null,tH:0,tF:0,porteuses:[],assautN:1,file:[],sc:[],sapes:[],signes:[],fini:true,total:0,nes:0,dernier:0,aN:0,eclot:0,oeufs:0});COHORTES[0]={mode:'champ',champ:1,vue:30}}
   coh(o){for(let i=1;i<COHORTES.length;i++)if(COHORTES[i].libre&&COHORTES[i].n<=0){COHORTES[i]={vue:30,n:0,av:1e9,cx:0,cz:0,...o};return i}COHORTES.push({vue:30,n:0,av:1e9,cx:0,cz:0,...o});return COHORTES.length-1}
   // Ajoute n naissances reparties sur d secondes. m : melange [ouvrieres, soldates, acideuses]
   naitre(n,d,m,f){n=this.reel(n);this.total+=n;this.file.push({n,r:n,deb:n/max(d,.01),m,f,a:0})}
   // k : numero de bataille, ou une liste de scenes pour une prolongation
-  lancer(V,o={}){this.colN=0;this.t=0;this.tH=0;this.V=V;this.fini=false;this.finir=0;this.assautN=1;G_ESSAIM.force=o.force??1;const D=DIF[o.dif??1];this.mult=D.m*(o.mult||1);this.ac=o.dif===0?.62:1;G_ESSAIM.maxJetons=V.jetons+(o.plus||0);G_ESSAIM.cadAtt=V.cad*(1-.12*(o.plus||0));G_ESSAIM.degats=V.deg*D.d*(1+.1*(o.plus||0));const pret=this.prets===V;if(!pret)for(const c of COHORTES)if(c)c.libre=true;COHORTES[0]??={mode:'champ',champ:1,vue:30};COHORTES[0].libre=false;this.sc=V.sc.map(e=>[...e]).filter(e=>!pret||e[0]>0||e[1]!=='site'&&e[1]!=='dormeur').sort((a,b)=>a[0]-b[0]);this.sortie=V.ty==='sortie'&&!o.plus;if(!pret){this.nids=[];this.sites=[]}this.eclot=0;this.aN=0;this.total=0;this.nes=pret?G_ESSAIM.viv:0;this.repli=V.repli||40;this.effectif=this.planifier(V.sc);for(const s of V.sc)if(s[1]==='fente'||s[1]==='terrier')this.total+=this.reel(s[4]);else if(s[1]==='colonne')this.total+=this.reel(s[2]);else if(s[1]==='site'&&s[0]<=0)this.total+=this.reel(s[4].n);this.nA=1+V.sc.filter(e=>e[1]==='assaut').length;
+  lancer(V,o={}){this.colN=0;this.t=0;this.tH=0;this.V=V;this.fini=false;this.finir=0;this.assautN=1;G_ESSAIM.force=o.force??1;const D=DIF[o.dif??1];this.mult=D.m*(o.mult||1);this.ac=o.dif===0?.62:1;G_ESSAIM.maxJetons=V.jetons+(o.plus||0);G_ESSAIM.cadAtt=V.cad*(1-.12*(o.plus||0));G_ESSAIM.degats=V.deg*D.d*(1+.1*(o.plus||0));const pret=this.prets===V;if(!pret)for(const c of COHORTES)if(c&&!c.hors)c.libre=true;COHORTES[0]??={mode:'champ',champ:1,vue:30};COHORTES[0].libre=false;this.sc=V.sc.map(e=>[...e]).filter(e=>!pret||e[0]>0||!/^(dormeur|passant)$/.test(e[1])).sort((a,b)=>a[0]-b[0]);this.sortie=V.ty==='sortie'&&!o.plus;if(!pret){this.nids=[];this.sites=[]}this.eclot=0;this.aN=0;this.total=0;this.nes=pret?G_ESSAIM.viv:0;this.repli=V.repli||40;this.effectif=this.planifier(V.sc);for(const s of V.sc)if(s[1]==='fente'||s[1]==='terrier')this.total+=this.reel(s[4]);else if(s[1]==='colonne')this.total+=this.reel(s[2]);else if(s[1]==='site'&&s[0]<=0)this.total+=this.reel(s[4].n);this.nA=1+V.sc.filter(e=>e[1]==='assaut').length;
     // Les armees sont toutes en marche des le premier instant : on les voit descendre longtemps avant qu'elles arrivent
     const deja=['maree','phalange','tenaille','acides'];for(const [t,f,...a] of this.sc)if(deja.includes(f)){this.at=t;this[f](...a)}this.sc=this.sc.filter(e=>!deja.includes(e[1]));this.at=null;
     while(this.sc.length&&this.sc[0][0]<=0){const [,f,...a]=this.sc.shift();this[f](...a)}}
@@ -1294,32 +1440,39 @@ class Cerveau{
   // L'armee de reserve attend sur les pentes, immobile, visible toute la bataille. C'est elle qui charge quand on tient encore
   reserve(){}
   // ---------- Les nids. Poses des le camp : on les voit avant de partir. Les betes dorment autour jusqu'au premier coup, ou jusqu'a ce qu'on s'approche
-  preparer(V){this.V=V;this.prets=V;for(const [t,f,...a] of V.sc)if(t<=0&&(f==='site'||f==='dormeur'))this[f](...a)}
+  preparer(V){this.V=V;this.prets=V;this.pre=1;for(const [t,f,...a] of V.sc)if(t<=0&&/^(site|dormeur|passant)$/.test(f))this[f](...a);this.pre=0}
+  // D'ou arrive une petite bande : du plus loin qu'on puisse marcher, derriere un relief si possible
+  origine(cap,d){const J=G_J.camPos,o=T4.set(J.x,max(J.y,sol(J.x,J.z)+2.4),J.z).clone();let b=-1e9,m=null;for(let q=0;q<54;q++){const a=cap+autour0(26),r=hasard(max(172,d+60),236),[x,z]=capVers(a,r);if(abs(x)>240||abs(z)>240)continue;let n=1;for(const [u,v] of [[0,0],[5,0],[-5,0],[0,5],[0,-5]])n=min(n,normaleDe(H,x+u,z+v,T1,2).y);if(n<.82||praticable(x,z)>sol(x,z)+1)continue;const D=T5.set(x-o.x,sol(x,z)+1-o.y,z-o.z),L=D.length();D.divideScalar(L);const s=(rayonSol(o,D,L)<L-6?90:0)+r*.35-abs(angle((a-cap)*PI/180))*30-abs(sol(x,z)-Y0)*2;if(s>b){b=s;m=[x,z]}}return m||capVers(cap,max(172,d+60))}
   plat(x0,z0,R=26){let b=-9,m=[x0,z0];for(let q=0;q<60;q++){const a=q*2.4,r=R*sqrt(q/60),x=x0+cos(a)*r,z=z0+sin(a)*r;let n=1;for(const [u,v] of [[0,0],[5,0],[-5,0],[0,5],[0,-5]])n=min(n,normaleDe(H,x+u,z+v,T1,2).y);const s=n-r*.0016-(HS[icm(x,z)]-H[icm(x,z)]>.5?.4:0);if(s>b){b=s;m=[x,z]}}return m}
-  site(cap,d,o){const [x0,z0]=capVers(cap,d),m=o.m||O1,S={x:x0,z:z0,x0,z0,co:[],nids:[],eveil:0,t:0,et:'broute',te:hasard(1.5,5),tx:x0,tz:z0,cote:random()<.5?1:-1},k=o.pontes||0;this.sites.push(S);
-    for(let i=0;i<k;i++){const a=(i-(k-1)/2),[x,z]=this.plat(x0+cos(cap*PI/180)*a*25,z0+sin(cap*PI/180)*a*25+(i&1?5:-5),10);this.pondre(x,z,o.eclot||100,S)}
+  site(cap,d,o){const [x0,z0]=capVers(cap,d),m=o.m||O1,k=o.pontes||0,A=this.pre?null:this.sites.find(S=>S.vide&&S.cap===cap&&S.d===d);if(this.pre&&!k)return;const S=A||{cap,d,vide:1,x:x0,z:z0,x0,z0,co:[],nids:[],eveil:0,t:0,et:'broute',te:hasard(1.5,5),tx:x0,tz:z0,cote:random()<.5?1:-1};if(!A)this.sites.push(S);
+    if(!A)for(let i=0;i<k;i++){const a=(i-(k-1)/2),[x,z]=this.plat(x0+cos(cap*PI/180)*a*25,z0+sin(cap*PI/180)*a*25+(i&1?5:-5),10);this.pondre(x,z,o.eclot||100,S)}
     // Trois a six groupes, chacun son coin : ils ne se reveillent pas tous a la meme seconde
-    const n=this.reel(o.n),g=o.g||lim(round(n/26),1,7);let f=0;for(let q=0;q<g;q++){const a=q/g*TAU+.4,r=g<2?0:k?16+4*k:17,[px,pz]=[x0+cos(a)*r,z0+sin(a)*r],u=round(n*(q+1)/g)-f,c=this.coh({mode:'attente',px,pz,dx:px-x0,dz:pz-z0,ray:3+sqrt(u)*1.5,champ:0,vit:1.05,vue:26});S.co.push(c);f+=u;for(let j=0;j<u;j++){const w=random(),e=w<m[0]?0:w<m[0]+m[1]?1:2,b=random()*TAU,l=sqrt(random())*(5+sqrt(u)*1.35);let ox=cos(b)*l,oz=sin(b)*l;/* Jamais au sommet d un rocher, de l arche ou d une paroi : elle nait plus pres du centre de la troupe */for(let t=0;t<9&&(praticable(px+ox,pz+oz)>sol(px+ox,pz+oz)+1.5||abs(sol(px+ox,pz+oz)-sol(x0,z0))>7);t++){ox+=(x0-px-ox)*.22;oz+=(z0-pz-oz)*.22}const i=G_ESSAIM.naitre(e,px+ox,pz+oz,c,{cap:random()*TAU,ox,oz});if(i>=0)fRep[i]=hasard(.5,3)}}if(o.eveil){this.total+=n;this.nes+=n;this.reveiller(S,1)}if(o.fourmilion)S.four=1;S.n=n}
+    if(this.pre)return;S.vide=0;const n=this.reel(o.n),g=o.g||lim(round(n/26),1,7),loin=n<=14&&!k&&!o.eveil;if(loin){/* Une petite bande vient a pied, de tres loin, attiree par le bruit */[S.x,S.z]=this.origine(cap,d);S.et='arrive';S.te=60;S.tx=x0;S.tz=z0}const r0=loin?0:random()*TAU;let f=0;for(let q=0;q<g;q++){const a=q/g*TAU+.4,r=g<2?0:k?16+4*k:17,[px,pz]=[S.x+cos(a)*r,S.z+sin(a)*r],u=round(n*(q+1)/g)-f,c=this.coh({mode:'attente',px,pz,dx:px-S.x,dz:pz-S.z,ray:3+sqrt(u)*1.5,champ:0,vit:1.05,vue:26});S.co.push(c);f+=u;
+      // Une grosse troupe dormait la, sous nos pieds : le sol gronde, se fend, et elles sortent
+      if(!loin){const [X,Z]=this.plat(px,pz,9);this.fente(X,Z,u,2.4+u*.05,m,{c,o:r0+q*1.1,dans:.4+q*hasard(.7,1.1),av:1.5,pl:{r:5+sqrt(u)*1.35}});this.fentes[this.fentes.length-1].n=u;this.gronder(X,Z,u,.4+q*.9);continue}
+      for(let j=0;j<u;j++){const w=random(),e=w<m[0]?0:w<m[0]+m[1]?1:2,b=random()*TAU,l=sqrt(random())*(5+sqrt(u)*1.35);let ox=cos(b)*l,oz=sin(b)*l;/* Jamais au sommet d un rocher, de l arche ou d une paroi : elle nait plus pres du centre de la troupe */for(let t=0;t<9&&(praticable(px+ox,pz+oz)>sol(px+ox,pz+oz)+1.5||abs(sol(px+ox,pz+oz)-sol(S.x,S.z))>7);t++){ox+=(S.x-px-ox)*.22;oz+=(S.z-pz-oz)*.22}const i=G_ESSAIM.naitre(e,px+ox,pz+oz,c,{cap:random()*TAU,ox,oz});if(i>=0)fRep[i]=hasard(.5,3)}}S.n=n;if(!loin)G_HUD?.venue?.(S.x,S.z);if(o.eveil){this.total+=n;this.reveiller(S,1)}if(o.fourmilion)S.four=1}
   // Une ponte : des oeufs a casser avant l'eclosion. Chaque oeuf reste debout donne une portee
   pondre(x,z,tE,S){const N=PONTES.find(q=>!q.vif&&(!this.nids.includes(q)||q.mort&&!(q.enc>0)));if(N)this.nids=this.nids.filter(q=>q!==N);if(!N?.poser(x,z,random()*TAU,G_ESSAIM.force))return null;const m=this.V.sc.find(s=>s[1]==='site')?.[4]?.m||O1,k=this.reel(6),V0=this.V;Object.assign(N,{t:0,tE,S,ec0:0,av:0,enc:0});N.eclore=(X,Y,Z)=>{if(this.V!==V0||G_P.phase==='camp'||G_P.etat!=='jeu')return;const co=N.coE??=this.coh({mode:'champ',champ:0,vue:400,vit:1.12});if(!N.ec0){N.ec0=1;this.eclot++;G_HUD?.radio('eclosion');G_SON?.a(SONS.oeuf_eclot?'oeuf_eclot':'eclate',X,Y,Z,1.6)}this.total+=k;this.nes+=k;this.aN+=k;N.enc+=k;for(let q=0;q<k;q++)apres(q*.09+random()*.5+.01,()=>{if(this.V!==V0)return;this.aN--;N.enc--;if(G_P.phase!=='vague'){this.total--;return}const a=random()*TAU,j=G_ESSAIM.naitre(random()<m[1]?1:0,X+cos(a)*.6,Z+sin(a)*.6,co,{cap:a,y:Y});if(j>=0){fEt[j]=2;fVY[j]=hasard(3,7);fVX[j]=cos(a)*hasard(2,6);fVZ[j]=sin(a)*hasard(2,6);fSon[j]=.2}})};N.coE=undefined;S?.nids.push(N);this.nids.push(N);return N}
   // Elle traverse, s'arrete, pond, repart
   pondeuse(P,n,o){G_PONDEUSE?.naitre(P,n,o);this.pon=G_PONDEUSE}
   // Un colosse assis au bout de sa piste : il ne se leve que si on l'embete. dur : combien de fois plus resistant
-  dormeur(v,dur=1){const av=G_COLOSSES.L.filter(c=>c.vif);G_COLOSSES.naitre(v,.995,{lat:0});for(const c of G_COLOSSES.L)if(c.vif&&!av.includes(c)){c.fige=2;c.pv*=dur;if(c.pvm)c.pvm*=dur;if(c.pvM)c.pvM*=dur;c.pvD=c.pv}}
+  // Il descend de la montagne, longe la plaine au loin, remonte par l'autre col, et recommence
+  passant(v1,v2,R=214,s0=.5){const a=VOIES[v1].p,b=VOIES[v2].p,P=[];for(let i=54;i<=94;i+=5)P.push(a[i]);const c1=atan2(a[94][0],-a[94][1]),c2=atan2(b[94][0],-b[94][1]),e=angle(c2-c1);for(let q=1;q<10;q++){const c=c1+e*q/10,r=mix(hypot(...a[94]),R,min(1,min(q,10-q)/2.5));P.push([sin(c)*r,-cos(c)*r])}for(let i=94;i>=54;i-=5)P.push(b[i]);const k=G_COLOSSES.naitre(v1,.99,{lat:0});if(!k)return;k.fige=2;k.suivreRoute(P,0,6.4);k.rs=k.rou.l*s0*.5;k.sur(k.rs,k.p);k.p.y=sol(k.p.x,k.p.z);k.sur(k.rs+10,CV[0]);k.cap=atan2(CV[0].x-k.p.x,CV[0].z-k.p.z);return k}
+  dormeur(v,dur=1){const av=G_COLOSSES.L.filter(c=>c.vif);G_COLOSSES.naitre(v,.995,{lat:0});for(const c of G_COLOSSES.L)if(c.vif&&!av.includes(c)){c.fige=2;c.pv*=dur;if(c.pvm)c.pvm*=dur;if(c.pvM)c.pvM*=dur;c.pvD=c.pv;/* Il ne dort jamais vraiment : une ronde lente, toujours la meme */const x=c.p.x,z=c.p.z,P=[],s=random()*TAU;for(let q=0;q<=12;q++)P.push([x+cos(s+q/12*TAU)*26,z+sin(s+q/12*TAU)*17]);c.suivreRoute(P,0,3.6,1)}}
   // Une file qui traverse : elle passe a l'ouest, du sud au nord. Un troncon attaque se retourne d'un bloc
   colonne(n,d,m){n=this.reel(n);const P=[[-196,150,1,9],[-128,92,1,9],[-104,30,1,9],[-112,-36,1,9],[-150,-96,1,9],[-168,-170,1,9]],g=ceil(n/24),A=G_ESSAIM;for(let q=0;q<g;q++){const c=this.coh({mode:'piste',piste:P,vit:.62,vue:13,champ:0,suite:0,maj(o,dt){if((o.perdues||0)>1&&o.mode==='piste'){o.mode='champ';o.champ=0;o.vue=300;o.vit=1.1}}});COHORTES[c].perdues=0;const u=round(n*(q+1)/g)-round(n*q/g);apres(q*d/g+.01,()=>{if(this.V!==V0||G_P.phase!=='vague')return;for(let j=0;j<u;j++){const w=random(),e=w<m[0]?0:w<m[0]+m[1]?1:2;A.naitre(e,-226+autour0(3)-j*.5,196+autour0(3)+j*.35,c,{cap:2.4,ox:autour0(2.2),oz:autour0(2.2)});this.nes++}this.colN--})}const V0=this.V;this.colN=g;COHORTES[0].champ=0;COHORTES[0].vue=400}
   // Avant qu'on les derange, elles vivent. Une petite troupe d'eclaireuses s'approche du bruit, s'arrete, regarde, hesite, repart. Une grosse troupe broute sur place.
   // Au camp, elles gardent leurs distances avec le joueur ; la foreuse en marche les rend plus hardies
-  flaner(dt){const J=G_J.p,camp=G_P.phase==='camp';/* Une seule troupe a la fois vient voir de pres : les autres regardent de plus loin, et attendent leur tour */const calmes=this.sites.filter(S=>!S.eveil);let hardie=calmes.find(S=>S.hardie);if(!hardie&&calmes.length&&!this.sites.some(S=>S.eveil&&G_ESSAIM.viv-calmes.reduce((n,S)=>n+S.n,0)>0)){hardie=calmes.reduce((m,S)=>hypot(S.x,S.z)<hypot(m.x,m.z)?S:m);hardie.hardie=1}for(const S of this.sites){if(S.eveil||!S.co.length)continue;const pe=S.n<=14&&!S.nids.length,dj=hypot(J.x-S.x,J.z-S.z);S.te-=dt;let al=pe?2.6:1.1;
+  flaner(dt){const J=G_J.p,camp=G_P.phase==='camp';/* En marche vers nous, du bout de la plaine : elles ne s'arretent qu'arrivees */for(const S of this.sites)if(S.et==='arrive'&&!S.eveil){const dx=S.tx-S.x,dz=S.tz-S.z,d=hypot(dx,dz);if(d<5){S.et='broute';S.te=hasard(1,3)}else{let v=7.4*dt/d,X=S.x+dx*v,Z=S.z+dz*v;if(normaleDe(H,X,Z,T1,2).y<.7){/* Une paroi : elles la longent */const w=S.cote*7.4*dt/d;X=S.x-dz*w;Z=S.z+dx*w;if(normaleDe(H,X,Z,T1,2).y<.7)S.cote*=-1}S.x=X;S.z=Z}}/* Une seule troupe a la fois vient voir de pres : les autres regardent de plus loin, et attendent leur tour */const calmes=this.sites.filter(S=>!S.eveil);let hardie=calmes.find(S=>S.hardie);if(!hardie&&calmes.length&&!this.sites.some(S=>S.eveil&&G_ESSAIM.viv-G_ESSAIM.hors-calmes.reduce((n,S)=>n+S.n,0)>0)){hardie=calmes.reduce((m,S)=>hypot(S.x,S.z)<hypot(m.x,m.z)?S:m);hardie.hardie=1}for(const S of this.sites){if(S.eveil||!S.co.length)continue;const pe=S.n<=14&&!S.nids.length,dj=hypot(J.x-S.x,J.z-S.z);S.te-=dt;let al=pe?2.6:1.1;
       if(camp&&pe&&dj<34&&S.et!=='recule'){S.et='recule';S.te=hasard(5,8);const l=dj||1,k=26/l;S.tx=S.x-(J.x-S.x)*k;S.tz=S.z-(J.z-S.z)*k}
       const r=hypot(S.x,S.z)||1,a=atan2(S.x,S.z);
-      if(S.te<=0){if(S.et==='guette'){/* Vu. Elle s'ecarte, puis reviendra voir */S.et='broute';S.te=hasard(7,13);if(camp&&this.sites.length>1)S.hardie=0;const b=a+S.cote*hasard(.16,.34),R=min(hypot(S.x0,S.z0)+8,r+hasard(6,16));if(random()<.35)S.cote*=-1;S.tx=sin(b)*R;S.tz=cos(b)*R}
+      if(S.te<=0&&S.et!=='arrive'){if(S.et==='guette'){/* Vu. Elle s'ecarte, puis reviendra voir */S.et='broute';S.te=hasard(7,13);if(camp&&this.sites.length>1)S.hardie=0;const b=a+S.cote*hasard(.16,.34),R=min(hypot(S.x0,S.z0)+8,r+hasard(6,16));if(random()<.35)S.cote*=-1;S.tx=sin(b)*R;S.tz=cos(b)*R}
         else if(pe){S.et='approche';S.te=hasard(12,20);const b=a+S.cote*hasard(-.08,.14),R=!S.hardie?hasard(56,70):camp?hasard(38,44):this.t<12?hasard(36,40):hasard(23,29);S.tx=sin(b)*R;S.tz=cos(b)*R}else{S.et='broute';S.te=hasard(6,12);/* Une grosse troupe reste la : chacune bouge pour elle */}}
-      if(S.et==='recule')al=6.4;const dx=S.tx-S.x,dz=S.tz-S.z,d=hypot(dx,dz);if(S.et!=='guette'){if(d>.6){const v=min(al,.6+d*.5)*dt/d,X=S.x+dx*v,Z=S.z+dz*v;/* Jamais dans la paroi : elle se ravise */if(normaleDe(H,X,Z,T1,2).y>.72&&hypot(X,Z)<200){S.x=X;S.z=Z}else{S.tx=S.x;S.tz=S.z;S.te=min(S.te,1)}}else if(S.et==='approche'){S.et='guette';S.te=hasard(3.5,7)}else if(S.et==='recule')S.et='broute'}
-      for(const c of S.co){const o=COHORTES[c];if(!o||o.mode!=='attente')continue;o.px=S.x+o.dx;o.pz=S.z+o.dz;o.al=al;o.guet=S.et==='guette'}}}
+      if(S.et==='recule')al=6.4;const dx=S.tx-S.x,dz=S.tz-S.z,d=hypot(dx,dz);if(S.et!=='guette'&&S.et!=='arrive'){if(d>.6){const v=min(al,.6+d*.5)*dt/d,X=S.x+dx*v,Z=S.z+dz*v;/* Jamais dans la paroi : elle se ravise */if(normaleDe(H,X,Z,T1,2).y>.72&&hypot(X,Z)<200){S.x=X;S.z=Z}else{S.tx=S.x;S.tz=S.z;S.te=min(S.te,1)}}else if(S.et==='approche'){S.et='guette';S.te=hasard(3.5,7)}else if(S.et==='recule')S.et='broute'}
+      for(const c of S.co){const o=COHORTES[c];if(!o||o.mode!=='attente')continue;o.px=S.x+o.dx;o.pz=S.z+o.dz;o.al=S.et==='arrive'?7.4:al;o.guet=S.et==='guette'}}}
   reveiller(S,vite){if(S.eveil)return;S.eveil=1;G_SON?.a('stridulation',S.x,sol(S.x,S.z)+3,S.z,2.2,.9,2);S.co.forEach((c,i)=>apres(i?hasard(1.2,3.4)*i*(vite?.5:1):.01,()=>{const o=COHORTES[c];if(o&&o.mode==='attente'){o.mode='champ';o.champ=0;o.vue=400}}));if(S.four)apres(6,()=>{if(G_P.etat==='jeu'&&G_P.phase==='vague')this.fourmilion(S.x+autour0(6),S.z+autour0(6))})}
   suivreNids(dt){const J=G_J.p;for(const S of this.sites)if(!S.eveil){let k=0;for(const c of S.co){const o=COHORTES[c];if(o?.perdues>0||o?.touche)k=1}for(const N of S.nids)if(N.touche)k=1;if(k||hypot(J.x-S.x,J.z-S.z)<34+S.nids.length*9)this.reveiller(S,k)}
-    for(const c of G_COLOSSES.L)if(c.vif&&c.fige===2&&(c.moi+c.eux>0||hypot(c.p.x-J.x,c.p.z-J.z)<(this.V.laisser?26:110)||!this.V.laisser&&this.sites.length&&this.sites.every(S=>S.eveil&&S.nids.every(N=>N.mort)))){c.fige=0;G_SON?.j('colosse_cri',.7);if(this.V.laisser)G_HUD?.radio('dormeur_reveil')}
+    for(const c of G_COLOSSES.L)if(c.vif&&c.fige===2&&(c.moi+c.eux>0||hypot(c.p.x-J.x,c.p.z-J.z)<(this.V.laisser?30:110)||!this.V.laisser&&this.sites.length&&this.sites.every(S=>S.eveil&&S.nids.every(N=>N.mort)))){if(this.V.laisser){G_COLERE.declencher('colosse',c);continue}c.fige=0;c.rou=null;G_SON?.j('colosse_cri',.7)}
     let deb=0;for(const N of this.nids){if(N.mort)continue;if(!N.vif||N.reste<=0){N.mort=1;N.vif=false;G_P?.ponteTombe?.(N);continue}deb++;if(!N.av&&N.t>N.tE-20){N.av=1;G_HUD?.alerte('oeufs_restent')}}this.oeufs=deb}
   // La percee : sous terre, mais du meme cote que l'armee, entre elle et nous
   percee(n,d=4){const F=this.V.fr||['N'],v=VOIES[choix(F)].cap+autour0(12),J=G_J.p,av=J.x*sin(v*PI/180)-J.z*cos(v*PI/180),[x,z]=capVers(v,max(hasard(38,52),min(150,av+hasard(20,28))));this.sape(x,z,n,d,[1,0,0]);G_HUD?.venue?.(x,z)}
@@ -1332,12 +1485,12 @@ class Cerveau{
   reel(n){return max(1,round(n>=6?n*this.mult:n))}
   planifier(sc){const q=n=>this.reel(n);return sc.reduce((s,[,f,a,b,c])=>s+(f==='maree'?q(b):f==='phalange'?b+q(c):f==='tenaille'?2*q(a/2):f==='acides'?q(this.ac<1?ceil(b*this.ac):b):f==='rapt'?q(a):f==='sape'||f==='fente'||f==='terrier'?q(c):f==='percee'||f==='colonne'?q(a):f==='site'?q(c.n):0),0)}
   maj(dt){this.flaner(dt);
-    // Au camp, c'est la foreuse qui lance la mission. On peut aussi la provoquer : un coup de feu, ou marcher droit sur une grosse troupe, apres un avertissement
-    if(G_P.phase==='camp'){const J=G_J.p;let pr=1e9;for(const S of this.sites){const d=hypot(J.x-S.x,J.z-S.z)-(S.n>14?9:0)-S.nids.length*6;if(d<pr)pr=d}this.dMin=pr;if(pr<13)G_P.lancerIci('Elles t’ont repéré');for(const c of G_COLOSSES.L)if(c.vif&&c.fige===2&&c.moi>0)G_P.lancerIci('Il t’a senti');return}
+    // Au camp, c'est la foreuse qui lance la mission. Tirer ne lance rien : une patrouille provoquee se defend, et c'est tout
+    if(G_P.phase==='camp'){for(const c of G_COLOSSES.L)if(c.vif&&c.fige===2&&c.moi>0)G_P.lancerIci('Il t’a senti');return}
     if(!this.fini){this.t+=dt;while(this.sc.length&&this.sc[0][0]<=this.t){const [,f,...a]=this.sc.shift();this[f](...a)}}
     for(let q=this.file.length-1;q>=0;q--){const F=this.file[q];F.a+=dt*F.deb;while(F.a>=1&&F.r>0){if(G_ESSAIM.viv>CAPVIV){F.a=1;break}F.a--;F.r--;this.nes++;const u=random(),e=u<F.m[0]?0:u<F.m[0]+F.m[1]?1:2;F.f(e,F)}if(F.r<=0)this.file.splice(q,1)}
     for(const c of COHORTES)if(c&&!c.libre&&c.maj)c.maj(c,dt);this.suivrePorteuses(dt);this.signaler(dt);this.saper(dt);this.fendre(dt);this.suivreNids(dt);
-    if(!this.fini&&!this.sc.length&&!this.file.length&&!this.sapes.length&&!this.fentes.length&&!(this.colN>0)&&!(this.aN>0)&&!this.nids.some(N=>!N.mort)&&!this.pon?.la&&(this.V.laisser||!G_COLOSSES.L.some(c=>c.vif&&c.fige===2))){const F=GEANTS[0],g=GEANTS.some((x,i)=>i&&x.vif&&!x.fige),v=G_ESSAIM.viv+G_MAREE.viv-G_MAREE.res;if(!g&&!F.vif&&!G_J.saisi&&(v<=0||G_ESSAIM.proche>42||this.tH>25)&&v<=min(12,max(this.total<60?0:2,this.total*.01)))this.fini=true;else if(!g&&(v<this.total*.10||!this.sortie&&this.t>this.V.sc[this.V.sc.length-1][0]+75)){this.tH+=dt;this.hallali(dt);
+    if(!this.fini&&!G_COLERE.actif&&!this.sc.length&&!this.file.length&&!this.sapes.length&&!this.fentes.length&&!(this.colN>0)&&!(this.aN>0)&&!this.nids.some(N=>!N.mort)&&!this.pon?.la&&(this.V.laisser||!G_COLOSSES.L.some(c=>c.vif&&c.fige===2))){const F=GEANTS[0],g=GEANTS.some((x,i)=>i&&x.vif&&!x.fige),v=G_ESSAIM.viv-G_ESSAIM.hors+G_MAREE.viv-G_MAREE.res;if(!g&&!F.vif&&!G_J.saisi&&v<=0)this.fini=true;else if(!g&&(v<this.total*.10||!this.sortie&&this.t>this.V.sc[this.V.sc.length-1][0]+75)){this.tH+=dt;this.hallali(dt);
         // Le fourmilion ne retient pas la mission : seul en piste, il finit par s'enfoncer
         if(F.vif&&(this.tF+=dt)>32&&F.et==='nage'){F.vif=false;F.et='';this.tF=0;G_HUD?.dire('Le fourmilion s’enfonce',2)}}if(!g)this.debloquer(dt);
       // Les derniers colosses ne restent pas au loin : ils avancent
@@ -1345,16 +1498,17 @@ class Cerveau{
   }
   // Les dernieres foncent sur le joueur : pas de chasse au trainard
   hallali(dt){
-    // Passe 45 s, celles qui restent a l'ecart se replient sous terre : une vague finit toujours
-    if(this.tH>this.repli&&random()<dt*(this.repli<20?9:4)){const E=G_ESSAIM,i0=floor(random()*E.n);for(let k=0;k<E.n;k++){const i=(i0+k)%E.n;if(fEt[i]===1&&hypot(fX[i]-G_J.p.x,fZ[i]-G_J.p.z)>14){G_FX.poussiere(fX[i],fY[i],fZ[i],2.2,7);fEt[i]=0;E.libres.push(i);this.total--;break}}}
-    this.th=(this.th||0)-dt;if(this.th>0)return;this.th=G_ESSAIM.viv<26?.5:4;let m=null;for(const c of COHORTES)if(c&&c.mode!=='piste'&&c.k&&c.champ!==0&&(!m||c.av<m.av))m=c;if(m){m.mode='champ';m.champ=0;m.vue=400;m.vit=1.08;m.maj=null}}
-  // Une survivante coincee huit secondes loin du joueur est remise en chasse, puis abandonnee
-  debloquer(dt){this.tb-=dt;if(this.tb>0)return;this.tb=1;const E=G_ESSAIM,presse=this.tH>25;for(let i=0;i<E.n;i++){if(fEt[i]!==1||COHORTES[fCoh[i]]?.mode==='attente'||!presse&&(fMode[i]===2||fMode[i]===3||fEsp[i]===2&&fRep[i]>-4)){fGt[i]=0;continue}if(hypot(fX[i]-fGx[i],fZ[i]-fGz[i])>1.6||hypot(fX[i]-G_J.p.x,fZ[i]-G_J.p.z)<9&&abs(fY[i]-G_J.p.y)<4){fGx[i]=fX[i];fGz[i]=fZ[i];fGt[i]=0;continue}if(++fGt[i]===8){fCoh[i]=0;fSeg[i]=0;const c=COHORTES[0];c.champ=0;c.vue=400;fX[i]+=autour0(3);fZ[i]+=autour0(3);fY[i]=praticable(fX[i],fZ[i])+.2}else if(fGt[i]>18){fEt[i]=0;E.libres.push(i);fGt[i]=0;this.total--}}}
+    this.th=(this.th||0)-dt;if(this.th>0)return;this.th=G_ESSAIM.viv-G_ESSAIM.hors<26?.5:4;let m=null;for(const c of COHORTES)if(c&&!c.hors&&c.mode!=='piste'&&c.k&&c.champ!==0&&(!m||c.av<m.av))m=c;if(m){m.mode='champ';m.champ=0;m.vue=400;m.vit=1.08;m.maj=null}}
+  // Une survivante coincee loin du joueur saute pour se degager. Si rien n'y fait, elle s'epuise et meurt sur place : son corps reste
+  debloquer(dt){this.tb-=dt;if(this.tb>0)return;this.tb=1;const E=G_ESSAIM,presse=this.tH>25;for(let i=0;i<E.n;i++){if(fEt[i]!==1||COHORTES[fCoh[i]]?.mode==='attente'||!presse&&(fMode[i]===2||fMode[i]===3||fEsp[i]===2&&fRep[i]>-4)){fGt[i]=0;continue}if(hypot(fX[i]-fGx[i],fZ[i]-fGz[i])>1.6||hypot(fX[i]-G_J.p.x,fZ[i]-G_J.p.z)<9&&abs(fY[i]-G_J.p.y)<4){fGx[i]=fX[i];fGz[i]=fZ[i];fGt[i]=0;continue}const co=COHORTES[fCoh[i]];if(++fGt[i]===8||fGt[i]===12){if(!co?.hors){fCoh[i]=0;fSeg[i]=0;const c=COHORTES[0];c.champ=0;c.vue=400}const a=fCap[i]+PI+autour0(1.2);fEt[i]=2;fMode[i]=0;fT[i]=0;fVY[i]=hasard(8,11);fVX[i]=sin(a)*hasard(3,6);fVZ[i]=cos(a)*hasard(3,6);fSon[i]=.3}
+    else if(fGt[i]>16){const h=ESP[fEsp[i]].h*fEch[i];fPV[i]-=fPM[i]*.17;fBru[i]=min(.35,fBru[i]+.05);G_FX.sucs(fX[i],fY[i]+h,fZ[i],autour0(.4),.7,autour0(.4),.7,.8);if(fPV[i]<=0){fGt[i]=0;E.mourir(i,{genre:'epuise',par:'tour',haut:1,pousse:1})}}}}
+  // Le sol gronde avant qu'une troupe en sorte : d'autant plus fort qu'elle est grosse, et que l'on est pres
+  gronder(x,z,n,dans=0,poids=1){apres(dans+.01,()=>{if(G_P.etat==='jeu')this.signe('tremble',x,z,1.9+min(2.2,n*.012),lim(.16+sqrt(n*poids)*.05,.16,1))})}
   signe(ty,x,z,d,f=1){this.signes.push({ty,x,z,t:d,f})}
   signaler(dt){for(let i=this.signes.length-1;i>=0;i--){const s=this.signes[i];s.t-=dt;const d=hypot(s.x-G_J.p.x,s.z-G_J.p.z);
       if(s.ty==='cailloux'){if(random()<dt*30*s.f){const z=s.z+autour0(46),x=-64+autour0(5),y=sol(x-9,z);G_FX.p(DEBRIS,x,y-1,z,hasard(2,7),hasard(0,3),autour0(2),hasard(1.6,3),hasard(.1,.4),.1,.36,.33,.28,1,.05,20,0,1);if(random()<.4)G_FX.p(FUMEE,x,y-hasard(0,14),z,hasard(1,3),0,autour0(1),hasard(1.5,3),.6,3.4,.45,.41,.35,.35,1);if(random()<.12)G_SON?.a('gravats',x,y,z,.5)}}
       else if(s.ty==='pins'){if(random()<dt*3)G_FX.p(FUMEE,s.x+autour0(16),sol(s.x,s.z)+hasard(3,8),s.z+autour0(24),autour0(2),hasard(1,3),autour0(2),hasard(2,4),1,4,.20,.19,.12,.3,1);if(random()<dt*.9)G_SON?.a('arbre_tombe',s.x,sol(s.x,s.z),s.z,.6)}
-      else if(s.ty==='tremble')G_SISMIQUE=max(G_SISMIQUE,min(1,s.t*.6)*s.f);if(s.t<=0)this.signes.splice(i,1)}}
+      else if(s.ty==='tremble'){const f=min(1,s.t*.6)*s.f/(1+max(0,d-12)*.016);G_SISMIQUE=max(G_SISMIQUE,f);if(f>.05)G_SON?.boucle('tremblement',min(1,f*1.15),mix(1.25,.72,min(1,s.f)));if(f>.16)G_J.secouer(f*dt*2.6)}if(s.t<=0)this.signes.splice(i,1)}}
   // ---------- Manoeuvres
   calme(){G_HUD?.alerte('silence',200);G_SON?.a('stridulation',10,Y0+40,-210,2.2,.9,2.4);apres(1.7,()=>G_SON?.a('stridulation',-30,Y0+40,-205,1.8,1.05,2.4));this.signe('tremble',0,-100,7,.35)}
   radio(t,d){G_HUD?.radio(t,d)}
@@ -1392,100 +1546,7 @@ let CAPVIV=4600,G_CERVEAU=null;
 // Sortie : c'est nous qui allons au-devant. Assaut : l'armee vient d'un seul front, vue de tres loin.
 // site : cap en degres (0 nord, 90 est), distance au puits, {pontes, eclot : secondes avant l'eclosion, n : combien autour, g : groupes, m : melange [ouvrieres, soldates, acideuses]}
 // maree : piste, combien, etale sur tant de secondes, melange, options (avance : regle l'instant d'arrivee). pv : resistance propre a la mission. ouie : a combien de kilometres on entend la foreuse
-const VOIX={
-  "accueil": "Ah. Le chasseur. T'es en retard. Le vaisseau du Comptoir vient de repartir, et y'en aura pas d'autre avant qu'on ait du minerai.",
-  "m1_brief": "Y'a deux éclaireuses qui traînent, au nord. Deux. Démarre la foreuse, et va leur dire bonjour.",
-  "m1_debut": "Voilà, elle tourne. Vas-y mollo avec le pistolet, mon grand. Faut insister un peu.",
-  "m1_fin": "Pas mal. T'as du sang sur la visière. Enfin, du jus.",
-  "m2_debut": "Elles ont laissé des traces. Trois petits groupes, pas plus. Elles viennent voir qui fait ce raffut.",
-  "m3_brief": "Bon. Je t'explique. La foreuse, ça s'entend. Et la famille a entendu. Elles arrivent toutes par le nord. Prépare-toi.",
-  "m3_debut": "Les voilà. Ah oui, quand même.",
-  "m4_debut": "Une troupe, à l'ouest. Y'en a des grosses, avec un casque. Tire pas dans le casque.",
-  "m5_debut": "Y'a un grand machin qui roupille au nord-ouest. Tu nettoies autour. Lui, tu le touches pas. T'as compris ? Tu le touches pas.",
-  "m6_brief": "Le défilé, à l'est. Elles vont sortir de là-dedans serrées comme des clopes dans un paquet.",
-  "m6_debut": "Laisse-les venir. Et là, tu fais le ménage.",
-  "m7_debut": "Y'a une très, très grosse bête qui traverse la plaine. Et elle pond. Va me casser ces œufs avant que ça éclose.",
-  "m8_debut": "Une colonne, en balade, à l'ouest. Elles vont quelque part. Fais en sorte que non.",
-  "m9_brief": "Alors là, mon grand, j'ai arrêté de compter. Tout le nord descend. Le Comptoir demande si on livre toujours jeudi.",
-  "m9_debut": "Respire. Moi, j'en allume une.",
-  "m9_eau": "Oh. De l'eau. De l'eau !",
-  "m9_fin": "Trente ans que je creuse des trous. Bon. C'est la fumée, ça pique les yeux.",
-  "m10_debut": "Trois pontes devant le défilé, et des gardes autour. Elles protègent les petits. Ça se respecte. Casse tout.",
-  "m11_debut": "Il pleut. Il pleut jamais, ici. Je crois que la planète nous fait la gueule.",
-  "m12_brief": "La plaine, au sud. Toute la plaine. J'ai demandé au Comptoir de nous évacuer. Ils m'ont envoyé un formulaire.",
-  "m12_debut": "Allez. On fait comme d'habitude. Toi tu tires, moi je râle.",
-  "m13_debut": "Le grand cratère. Y'a un truc dedans qui avale les camions. On en avait deux, des camions.",
-  "m14_debut": "C'est elle qui pond, depuis le début. Cette fois, tu la laisses pas repartir.",
-  "m15_brief": "Bon. C'est la der. Elle monte, la vieille, avec toute sa famille. J'ai mis du café.",
-  "m15_debut": "Si on s'en sort, j'arrête de fumer. Non. Faut pas exagérer.",
-  "reine": "La voilà. Ah, elle est pas commode, celle-là non plus.",
-  "reine_morte": "Elle est tombée. Écoute. On entend le vent.",
-  "victoire": "Voilà. La planète est à nous. Enfin, le trou. Merci, mon grand.",
-  "vague_2": "T'endors pas. Y'a du rab.",
-  "vague_3": "Dernier service. Après, on ferme.",
-  "tenue_1": "C'est bon, c'est calme. On remballe, ou t'en veux encore ?",
-  "tenue_2": "Encore ? T'as rien d'autre à faire, toi.",
-  "nettoye": "C'est propre. Rentre au camp.",
-  "vaisseau": "Le Comptoir. Regarde-moi ça, pas une rayure. Ils nous prennent le fer au prix du sable.",
-  "mordu_puits": "Hé ! Elles bouffent la foreuse !",
-  "mordu_camp": "Elles sont dans le camp, là. Je dis ça, je dis rien.",
-  "camp_bas": "On va tout perdre. Ramène-toi, maintenant !",
-  "camp_perdu": "C'est fini. Laisse tomber. Cours.",
-  "mort": "Chasseur ? Oh. Réponds, quoi.",
-  "baudet_tombe": "Un robot par terre. Encore un.",
-  "contrat": "Tiens. L'armurier a un truc pour toi. Reviens vivant, et c'est à toi.",
-  "vie_basse": "T'es en miettes. Recule.",
-  "saisi": "Elle te tient ! Bouge !",
-  "carnage": "Dis donc. T'es pas là pour faire semblant.",
-  "colosse_mort": "Plus il est grand, plus il fait de bruit en tombant.",
-  "foudre": "Le Comptoir nous offre un tir du ciel. Dis-moi où.",
-  "geant_1": "Tu vois le grand, là-bas ? Il passe tous les jours. Laisse-le passer.",
-  "geant_2": "Y'a quelque chose qui nage dans le sable. J'ai pas demandé quoi.",
-  "colere": "Le sol a bougé, cette nuit. Elle nous aime pas, cette planète. C'est réciproque.",
-  "editeur": "Fais-toi plaisir. C'est ton bac à sable.",
-  "m5_fin": "Il a même pas ouvert un œil. C'est bien. On respire.",
-  "dormeur_reveil": "Je t'avais dit de pas le toucher ! Cours !",
-  "oeufs_restent": "Les œufs, mon grand. Les œufs d'abord.",
-  "eclosion": "Ça éclot ! Fallait faire plus vite.",
-  "oeufs_finis": "Plus un œuf. Je mangerai plus jamais d'omelette.",
-  "pondeuse_morte": "Elle est tombée. Y'a plus personne pour pondre. À part la vieille.",
-  "nid_1": "Les anciens disent qu'il y a un nid, là-haut. Un vrai. Personne en parle. Fais comme eux.",
-  "nid_2": "On nous entend à douze kilomètres, maintenant. Y'a quoi, à douze kilomètres ? Voilà. J'aime pas ça.",
-  "nid_3": "Cette nuit, la montagne a respiré. J'ai pas rêvé. J'étais réveillée.",
-  "geant_tir_1": "Baisse ton arme. Maintenant. Il t'a vu.",
-  "geant_tir_2": "Mais qu'est-ce que t'as fait. Il vient. Cours !",
-  "ecrase": "Je te l'avais dit. Je leur dis à tous.",
-  "vaisseau_pose": "Le Comptoir est posé. Va leur vendre ça avant qu'ils changent d'avis.",
-  "cal_1": "Un pistolet. Tu viens avec un pistolet. Attends, je ris. Voilà, c'est fait.",
-  "cal_2": "Touche pas à celle du fond. Elle n'aime pas les inconnus.",
-  "cal_3": "J'ai désamorcé des bombes pendant trente ans. Il me manque un doigt, et de l'humour.",
-  "cal_4": "Celles-là sont propres, huilées, et mieux élevées que toi.",
-  "cal_5": "Tu reviens entier. Statistiquement, c'est agaçant.",
-  "cal_6": "Bon. On passe aux choses qui laissent des trous.",
-  "cal_nid": "Le Nid ? Baisse la voix. J'ai des capteurs, et ils ont peur.",
-  "cal_neuf": "Nouvelle arrivée. Dis-lui bonjour. Doucement.",
-  "cal_armure": "Une pièce de plus sur ton armure. Cette fois, c'est vissé.",
-  "cal_grenade": "Des grenades. Tu dégoupilles, tu lances, et tu comptes jusqu'à loin.",
-  "cal_refus": "Avec quoi ? Tes poches font un bruit de vide.",
-  "equ_1": "On m'a promis une cathédrale. J'ai eu un trou. Bonjour.",
-  "equ_2": "Avant de bâtir, on regarde le terrain. Après, on pleure.",
-  "equ_3": "Une butte, c'est simple. Et pourtant, tu vas la poser de travers.",
-  "equ_4": "Elles grimpent aux murs. Pas aux tours. J'ai compris ça avant tout le monde.",
-  "equ_5": "Tout ce que je construis finit mangé. Je ne le prends pas personnellement. Si.",
-  "equ_6": "Onze mètres. On voit la plaine entière. C'est presque de l'architecture.",
-  "equ_nid": "Le Nid n'a pas été bâti. Il a poussé. Ça m'empêche de dormir, et je ne dors pas.",
-  "equ_pose": "Acceptable.",
-  "equ_neuf": "J'ai de nouveaux plans. Essaie de ne pas les plier.",
-  "equ_refus": "Il manque des matériaux. Et du goût.",
-  "equ_tombe": "Elles ont mangé mon travail. Elles l'ont mangé.",
-  "com_1": "Bienvenue au Comptoir. Votre minerai a été évalué. Sa valeur a baissé pendant l'évaluation.",
-  "com_2": "Merci de votre confiance. Elle vous sera facturée.",
-  "com_3": "Le Comptoir ne confirme pas l'existence du Nid. Le Comptoir ne s'en approche pas non plus.",
-  "com_4": "Des carcasses. Comme c'est pittoresque. Nous les prenons.",
-  "com_5": "Votre espérance de vie a été revue. Votre contrat aussi.",
-  "com_6": "Nous apprécions votre sacrifice. Merci de signer en bas.",
-  "com_vide": "Vous n'avez rien à vendre. Le Comptoir vous souhaite une excellente journée."
-},O1=[1,0,0],BATAILLES=[
+const VOIX={"accueil":"Ah. Le chasseur. T'es en retard. Le vaisseau du Comptoir vient de repartir, et y'en aura pas d'autre avant qu'on ait du minerai.","m1_brief":"Y'a deux éclaireuses qui traînent, au nord. Deux. Les gars lancent la foreuse, et toi, tu vas leur dire bonjour.","m1_debut":"Voilà, elle tourne. Vas-y mollo avec le pistolet, mon grand. Faut insister un peu.","m1_fin":"Pas mal. T'as du sang sur la visière. Enfin, du jus.","m2_debut":"Elles ont laissé des traces. Trois petits groupes, pas plus. Elles viennent voir qui fait ce raffut.","m3_brief":"Bon. Je t'explique. La foreuse, ça s'entend. Et la famille a entendu. Elles arrivent toutes par le nord. Prépare-toi.","m3_debut":"Les voilà. Ah oui, quand même.","m4_debut":"Une troupe, à l'ouest. Y'en a des grosses, avec un casque. Tire pas dans le casque.","m5_debut":"Y'a un très grand machin qui passe, au nord-ouest. Tu fais le ménage. Lui, tu le regardes passer. T'as compris ? Tu le touches pas.","m6_brief":"Le défilé, à l'est. Elles vont sortir de là-dedans serrées comme des clopes dans un paquet.","m6_debut":"Laisse-les venir. Et là, tu fais le ménage.","m7_debut":"Y'a une très, très grosse bête qui traverse la plaine. Et elle pond. Va me casser ces œufs avant que ça éclose.","m8_debut":"Une colonne, en balade, à l'ouest. Elles vont quelque part. Fais en sorte que non.","m9_brief":"Alors là, mon grand, j'ai arrêté de compter. Tout le nord descend. Le Comptoir demande si on livre toujours jeudi.","m9_debut":"Respire. Moi, j'en allume une.","m9_eau":"Oh. De l'eau. De l'eau !","m9_fin":"Trente ans que je creuse des trous. Bon. C'est la fumée, ça pique les yeux.","m10_debut":"Trois pontes devant le défilé, et des gardes autour. Elles protègent les petits. Ça se respecte. Casse tout.","m11_debut":"Il pleut. Il pleut jamais, ici. Je crois que la planète nous fait la gueule.","m12_brief":"La plaine, au sud. Toute la plaine. J'ai demandé au Comptoir de nous évacuer. Ils m'ont envoyé un formulaire.","m12_debut":"Allez. On fait comme d'habitude. Toi tu tires, moi je râle.","m13_debut":"Le grand cratère. Y'a un truc dedans qui avale les camions. On en avait deux, des camions.","m14_debut":"C'est elle qui pond, depuis le début. Cette fois, tu la laisses pas repartir.","m15_brief":"Bon. C'est la der. Elle monte, la vieille, avec toute sa famille. J'ai mis du café.","m15_debut":"Si on s'en sort, j'arrête de fumer. Non. Faut pas exagérer.","reine":"La voilà. Ah, elle est pas commode, celle-là non plus.","reine_morte":"Elle est tombée. Écoute. On entend le vent.","victoire":"Voilà. La planète est à nous. Enfin, le trou. Merci, mon grand.","vague_2":"T'endors pas. Y'a du rab.","vague_3":"Dernier service. Après, on ferme.","tenue_1":"C'est bon, c'est calme. On remballe, ou t'en veux encore ?","tenue_2":"Encore ? T'as rien d'autre à faire, toi.","nettoye":"C'est propre. Rentre au camp.","vaisseau":"Le Comptoir. Regarde-moi ça, pas une rayure. Ils nous prennent le fer au prix du sable.","mordu_puits":"Hé ! Elles bouffent la foreuse !","mordu_camp":"Elles sont dans le camp, là. Je dis ça, je dis rien.","camp_bas":"On va tout perdre. Ramène-toi, maintenant !","camp_perdu":"C'est fini. Laisse tomber. Cours.","mort":"Chasseur ? Oh. Réponds, quoi.","baudet_tombe":"Un robot par terre. Encore un.","contrat":"Tiens. L'armurier a un truc pour toi. Reviens vivant, et c'est à toi.","vie_basse":"T'es en miettes. Recule.","saisi":"Elle te tient ! Bouge !","carnage":"Dis donc. T'es pas là pour faire semblant.","colosse_mort":"Plus il est grand, plus il fait de bruit en tombant.","foudre":"Le Comptoir nous offre un tir du ciel. Dis-moi où.","geant_1":"Tu vois le grand, là-bas ? Il passe tous les jours. Laisse-le passer.","geant_2":"Y'a quelque chose qui nage dans le sable. J'ai pas demandé quoi.","colere":"Le sol a bougé, cette nuit. Elle nous aime pas, cette planète. C'est réciproque.","editeur":"Fais-toi plaisir. C'est ton bac à sable.","m5_fin":"Il nous a même pas regardés. C'est bien. On respire.","dormeur_reveil":"Je t'avais dit de pas le toucher ! Cours !","oeufs_restent":"Les œufs, mon grand. Les œufs d'abord.","eclosion":"Ça éclot ! Fallait faire plus vite.","oeufs_finis":"Plus un œuf. Je mangerai plus jamais d'omelette.","pondeuse_morte":"Elle est tombée. Y'a plus personne pour pondre. À part la vieille.","nid_1":"Les anciens disent qu'il y a un nid, là-haut. Un vrai. Personne en parle. Fais comme eux.","nid_2":"On nous entend à douze kilomètres, maintenant. Y'a quoi, à douze kilomètres ? Voilà. J'aime pas ça.","nid_3":"Cette nuit, la montagne a respiré. J'ai pas rêvé. J'étais réveillée.","geant_tir_1":"Baisse ton arme. Maintenant. Il t'a vu.","geant_tir_2":"Mais qu'est-ce que t'as fait. Il vient. Cours !","ecrase":"Je te l'avais dit. Je leur dis à tous.","vaisseau_pose":"Le Comptoir est posé. Va leur vendre ça avant qu'ils changent d'avis.","cal_1":"Un pistolet. Tu viens avec un pistolet. Attends, je ris. Voilà, c'est fait.","cal_2":"Touche pas à celle du fond. Elle n'aime pas les inconnus.","cal_3":"J'ai désamorcé des bombes pendant trente ans. Il me manque un doigt, et de l'humour.","cal_4":"Celles-là sont propres, huilées, et mieux élevées que toi.","cal_5":"Tu reviens entier. Statistiquement, c'est agaçant.","cal_6":"Bon. On passe aux choses qui laissent des trous.","cal_nid":"Le Nid ? Baisse la voix. J'ai des capteurs, et ils ont peur.","cal_neuf":"Nouvelle arrivée. Dis-lui bonjour. Doucement.","cal_armure":"Une pièce de plus sur ton armure. Cette fois, c'est vissé.","cal_grenade":"Des grenades. Tu dégoupilles, tu lances, et tu comptes jusqu'à loin.","cal_refus":"Avec quoi ? Tes poches font un bruit de vide.","equ_1":"On m'a promis une cathédrale. J'ai eu un trou. Bonjour.","equ_2":"Avant de bâtir, on regarde le terrain. Après, on pleure.","equ_3":"Une butte, c'est simple. Et pourtant, tu vas la poser de travers.","equ_4":"Elles grimpent aux murs. Pas aux tours. J'ai compris ça avant tout le monde.","equ_5":"Tout ce que je construis finit mangé. Je ne le prends pas personnellement. Si.","equ_6":"Onze mètres. On voit la plaine entière. C'est presque de l'architecture.","equ_nid":"Le Nid n'a pas été bâti. Il a poussé. Ça m'empêche de dormir, et je ne dors pas.","equ_pose":"Acceptable.","equ_neuf":"J'ai de nouveaux plans. Essaie de ne pas les plier.","equ_refus":"Il manque des matériaux. Et du goût.","equ_tombe":"Elles ont mangé mon travail. Elles l'ont mangé.","com_1":"Bienvenue au Comptoir. Votre minerai a été évalué. Sa valeur a baissé pendant l'évaluation.","com_2":"Merci de votre confiance. Elle vous sera facturée.","com_3":"Le Comptoir ne confirme pas l'existence du Nid. Le Comptoir ne s'en approche pas non plus.","com_4":"Des carcasses. Comme c'est pittoresque. Nous les prenons.","com_5":"Votre espérance de vie a été revue. Votre contrat aussi.","com_6":"Nous apprécions votre sacrifice. Merci de signer en bas.","com_vide":"Vous n'avez rien à vendre. Le Comptoir vous souhaite une excellente journée.","colere_1":"Je t'avais dit de pas faire ça ! Je te l'avais dit !","colere_2":"Tout le monde dehors ! Laissez le matériel, laissez tout !","colere_3":"C'est fini. L'opération, le trou, tout. C'est fini, mon grand.","colere_fin":"Il s'en va. Attends. Il s'en va ? Mon grand, je te paie un café.","colere_ciel":"T'as énervé celui du ciel ! Il revient ! Couche-toi !","colere_sable":"Ça vient de dessous ! Bouge ! Ça vient de dessous !","cal_fuite":"J'évacue. Les armes d'abord. Moi ensuite. Toi, tu te débrouilles.","equ_fuite":"Mon chantier ! Pas mon chantier !","com_fuite":"Le Comptoir met fin à votre contrat. Merci de mourir en dehors du périmètre.","intro_1":"Allô ? Ça filme, là ? Ah. C'est toi, le chasseur. Moi, c'est Mado. C'est moi qui paie.","intro_2":"Je suis à trois cents bornes, au frais, dans un bon fauteuil. Toi, t'es là-bas. C'est pour ça que t'es payé.","intro_3":"Le puits numéro neuf, il est à moi. Les gars qui creusent, je les connais tous. Tu les gardes en vie. C'est ça, le boulot.","intro_4":"Je t'ai embauché sur un coup de tête. J'espère que t'es pas une grosse merde. Allez, descends. Je t'attends sur la télé, dans le camp.","tele_1":"T'as trouvé la télé. Bien. Assieds-toi. Non, y'a pas de chaise.","tele_2":"Si t'as rien à faire, moi, j'ai toujours du travail.","tele_3":"Ça coupe ? Tape dessus. Plus fort. Voilà.","signe_1":"Signé. Les gars, lancez la bête !","signe_2":"Affaire conclue. Démarrez-moi ça. Et doucement avec l'embrayage.","signe_3":"On y va. La foreuse, les gars. Et mettez vos casques.","paye_1":"Contrat rempli. Je te vire ça. Dépense pas tout en cartouches.","paye_2":"Joli travail. L'argent est sur ton compte. Non, y'a pas de prime pour les taches.","paye_3":"C'est payé. Repasse me voir, j'en ai d'autres.","paye_4":"Ça, c'est du boulot. Mon père était mineur. Il t'aurait payé un verre.","soir_1":"Il fait nuit. On lance pas une foreuse la nuit. Va dormir dans la roulotte.","nuit_1":"La nuit, ici, on parle bas et on tire pas. Y'a des choses, dessous, qui dorment d'un œil.","nuit_bruit_1":"Arrête de tirer. Arrête ! T'entends ? Ça vient de dessous.","nuit_bruit_2":"Bouge plus. Elle cherche d'où ça vient.","nuit_calme":"Elle s'en va. Refais jamais ça.","matin_1":"Debout. Le café est à trois cents kilomètres, mais le contrat, il est là.","matin_2":"T'as dormi comme une pierre. J'en ai profité pour augmenter mes prix.","matin_3":"Bonjour. Personne est mort cette nuit. Je note.","matin_chapitre":"Regarde dehors. Y'a des camions qui sont arrivés cette nuit. Ça commence à ressembler à quelque chose.","appel_1":"Le marteau, c'est simple. Tu tapes, elles viennent, je paie. Tu tapes encore, elles viennent plus nombreuses, et je paie plus.","appel_2":"Tant que t'es pas revenu devant moi, l'argent est pas à toi. C'est ça qui est drôle.","appel_3":"Le pot monte. Une de plus ?","appel_4":"À ta place, j'encaisserais. Mais je suis pas à ta place. Dieu merci.","appel_paye":"Voilà ton argent. T'es complètement fou. J'aime bien.","refait":"Celui-là, on l'a déjà fait. Je paie le tiers. C'est déjà trop.","quand_soir":"Ce contrat-là, c'est à la tombée du jour. Attends le soir.","quand_nuit":"Celui-là, c'est de nuit, sous l'orage. La pluie couvre le bruit. Enfin. J'espère.","foreuse_ok":"La foreuse creuse plus vite. Je vois les chiffres, d'ici. J'ai presque souri.","nouveau_plan":"Calibre a fabriqué quelque chose. Va voir avant qu'il se fasse mal.","geant_3":"Non, sérieux. Faut vraiment pas le toucher. Moi, je suis loin. Mais vous, vous allez crever.","mort_reveil":"Allô ? Bon. On va dire que t'as fait un cauchemar.","cal_montre_1":"Approche. J'ai fini ça cette nuit. C'est laid, c'est lourd, et ça fait un trou.","cal_montre_2":"Celle-là, je l'ai faite avec ce qui restait du camion. Elle tire. Je n'en demande pas plus.","cal_montre_3":"Regarde-la. Pas avec les doigts.","cal_corpo":"Ça, je ne sais pas le fabriquer. Personne ici ne sait. Paie, et la corporation te l'envoie par la barge.","cal_achat":"Vendue. Elle est sur l'établi. Viens la prendre, je ne livre pas.","cal_prise":"Elle est à toi. Nourris-la bien.","cal_atelier":"Je resserre, je lime, je prie. Voilà. Elle est meilleure.","cal_parfaite":"Plus rien à améliorer. C'est mon chef-d'œuvre. Rends-la-moi.","cal_cher":"C'est cher. La mort est gratuite, si tu préfères.","com_colis":"Votre commande est arrivée. Le Comptoir décline toute responsabilité, y compris celle-ci.","com_corpo":"Vous avez dépensé suffisamment pour devenir intéressant. Félicitations.","equ_foreuse":"On l'agrandit ? Enfin quelqu'un qui a le sens des proportions.","equ_foreuse_ok":"Voilà. Plus haute, plus droite. Regarde-la. Ne touche pas.","doc_1":"Assieds-toi. Ça va piquer. Non, ça va brûler. J'ai dit piquer par politesse.","doc_2":"Fais voir. Ah. Ah oui. Bon.","doc_3":"J'étais vétérinaire. Les vaches se plaignaient moins.","doc_soin":"Voilà. Comme neuf. Enfin, comme hier.","doc_plein":"T'as rien. Sors, tu prends la place de quelqu'un.","doc_kit":"Trois trousses, pas une de plus. Ça s'injecte. Ça ne se boit pas.","doc_cher":"Je soigne pas à crédit. J'ai essayé. Ils meurent, et après ils payent plus.","com_urgence":"Livraison d'urgence. Le tarif aussi.","mun_basse":"Tes tourelles raclent le fond des caisses. Rachète des munitions, elles tirent pas des mots.","mun_vide":"Une tourelle à sec ! Elle clique dans le vide, et elles l'ont entendu !","tir_ami_1":"Hé ! C'est un des nôtres que tu viens de trouer !","tir_ami_2":"Vise ceux qui ont six pattes. Les autres, c'est les collègues.","vie_quart":"T'es troué de partout. Prends une trousse, ou recule. Je veux pas payer un cercueil.","sang_geant":"Oh… y'en a jusque sur les toits. Continue.","evac_1":"Les petits se tirent avec les camions ! Et toi tu restes. C'est pour ça qu'on te paye.","evac_2":"On embarque ! Laisse les outils ! Laisse tout, je te dis !","evac_retour":"Ils reviennent. Personne dit rien, d'accord ? Ils ont leur fierté.","ram_1":"Équipe de ramassage en route. Merci de ne pas tirer sur le véhicule.","ram_2":"La corporation récupère les corps. Vous n'avez pas besoin de savoir pourquoi.","ram_3":"Ils ramassent tout, même les pattes. Il paraît qu'ils en font des armures. Moi, je demande pas.","ram_tir":"Véhicule pris pour cible. Fin du service.","stand_cal":"Quatre murs. Un étau qui tient. Bon, je vais pas pleurer, mais presque.","stand_equ":"Une grue sur le toit. Tu te rends compte ? Une grue !","stand_doc":"Une deuxième salle. Je vais pouvoir me tromper deux fois plus vite.","stand_mado":"Une antenne neuve ! Je te vois mieux. C'est… enfin, je te vois mieux.","ronde_1":"Trace-lui son chemin, il le suivra. C'est plus qu'on peut dire de toi.","camp_1":"Ça commence à ressembler à quelque chose, ton trou.","camp_2":"On te verrait presque depuis chez moi. Presque.","marcheur_1":"Moteur de pompe, canon de bateau. Reste pas derrière quand il recule.","corpo_1":"Celui-là vient de la corporation. Il a même une notice. Personne l'a lue.","peche_offre":"La nuit, le marteau réveille autre chose. Un seul à la fois. Et je paie à la bête.","peche_1":"Tape une fois. Après, tu tires plus, tu cours plus. Tu attends qu'il sorte.","peche_vient":"Il arrive. Regarde le sable, pas l'horizon.","equ_ver":"C'était quoi, cette gueule ? C'était quoi ?! Je démissionne !","cal_ver":"Sa carapace, oublie. Tire dedans. Dans la gueule, quand il l'ouvre !","peche_tue":"Il est mort ? Pour de vrai ? Attends, je l'écris. Personne va me croire.","peche_encore":"Y'en a d'autres. Y'en a toujours d'autres. Tu retapes ?","peche_fuit":"Il s'en va. T'as vu comme il est parti ? Moi aussi, je serais partie.","ver_orage":"La pluie couvre pas assez ! Y'a quelque chose qui monte, et c'est pas une fourmi !","ver_mange":"Il les mange. Il est en train de les manger. Bon appétit, mon gros.","dragon_charge":"Sa gorge s'allume. Oh non. Cours ! Cours, je te dis !","cal_gorge":"La poche, sous sa mâchoire ! Tire dedans pendant qu'elle brille !","dragon_coupe":"Il s'est étouffé avec ! Ça t'apprendra, sale bête !","equ_impact":"Y'avait un mur, là ! Y'avait un mur, y'a deux secondes !","dragon_tombe":"Il est tombé. Mon grand. Il est tombé, et c'est toi qui l'as fait.","com_dragon":"La corporation réclame la dépouille. Merci de ne pas vous asseoir dessus."},O1=[1,0,0],BATAILLES=[
   // ---------- 1. La halte
   {ty:'sortie',brief:'m1_brief',nom:'Deux éclaireuses',txt:'Elles rôdent autour du camp, avancent, regardent, repartent. Deux, puis une autre. Prends ton temps, et vise.',ouie:1,pv:1.9,h:[1.2,1.5],jetons:1,cad:1.45,deg:.5,repli:8,sc:[[0,'site',6,58,{n:2,g:1}],[0,'site',28,92,{n:1,g:1}],[1,'radio','m1_debut']]},
   {ty:'sortie',nom:'Des traces',txt:'Trois petits groupes tournent à l’ouest. Une douzaine en tout. Ne te laisse pas entourer.',ouie:2,pv:1.5,h:[2.0,2.5],jetons:2,cad:1.3,deg:.5,repli:8,sc:[[0,'site',300,66,{n:3,g:1}],[0,'site',276,96,{n:4,g:1}],[0,'site',252,112,{n:5,g:1}],[1,'radio','m2_debut']]},
@@ -1493,7 +1554,7 @@ const VOIX={
     [0,'maree','N',14,5,O1,{avance:.72}],[3,'radio','m3_debut'],[20,'maree','N',24,8,O1,{avance:.70}],[44,'assaut',2],[45,'cor'],[46,'maree','N',36,9,O1,{avance:.68}]]},
   // ---------- 2. Le campement
   {ty:'sortie',nom:'Une troupe',txt:'À l’ouest. Les soldates sont blindées de face : passe derrière.',ouie:4,pv:1.1,h:[9.7,10.4],jetons:3,cad:1.1,deg:.62,repli:10,sc:[[0,'site',274,112,{n:70,g:4,m:[.94,.06,0]}],[1,'radio','m4_debut']]},
-  {ty:'sortie',nom:'Le dormeur',txt:'Un colosse dort au nord-ouest. Nettoie autour, et surtout, ne le touche pas.',ouie:5,h:[11.8,12.6],colosses:1,jetons:3,cad:1.05,deg:.64,repli:12,laisser:1,sc:[[0,'dormeur','NO',2.4],[0,'site',322,128,{n:90,g:5,m:[.97,.03,0]}],[1,'radio','m5_debut']]},
+  {ty:'sortie',nom:'Le passant',txt:'Un colosse longe la plaine, au loin. Nettoie ce qui le suit. Lui, laisse-le passer : tu n’es pas de taille.',ouie:5,h:[11.8,12.6],colosses:1,jetons:3,cad:1.05,deg:.64,repli:12,laisser:1,sc:[[0,'passant','NO','SO',214,.12],[0,'site',322,128,{n:90,g:5,m:[.97,.03,0]}],[1,'radio','m5_debut']]},
   {ty:'assaut',brief:'m6_brief',fr:['E'],nom:'Le défilé',txt:'La gorge fait douze mètres de large. Elles sont six cents à vouloir passer.',ouie:7,h:[12.3,13.1],jetons:3,cad:1,deg:.68,repli:12,sc:[
     [0,'maree','E',90,14,O1,{avance:.62}],[2,'radio','m6_debut'],[32,'maree','E',120,14,[.98,.02,0],{avance:.6}],[60,'assaut',2],[61,'cor'],[62,'maree','E',150,14,[.97,.03,0],{avance:.6}],[74,'percee',16,3.5],[94,'assaut',3],[95,'maree','E',220,16,[.97,.03,0],{avance:.6}]]},
   // ---------- 3. L'eau
@@ -1513,8 +1574,14 @@ const VOIX={
     [0,'alerte'],[0,'maree','N',1150,34,[.98,.02,0],{avance:.48,larg:1.4}],[3,'radio','m15_debut'],[8,'maree','NO',700,24,O1,{avance:.48}],[18,'colosses','N',2,.42],[46,'maree','NE',800,24,[.97,.025,.005],{avance:.5}],[62,'acides','N',22],[82,'assaut',2],[83,'cor'],[84,'maree','N',1300,28,[.97,.02,.01],{avance:.5,larg:1.4}],[92,'colosses','NO',2,.5],[104,'percee',80,5],[110,'maree','NO',850,20,[.96,.03,.01],{avance:.52}],[118,'maree','NE',850,20,[.96,.03,.01],{avance:.52}],[146,'assaut',3],[147,'cor'],[186,'reine'],[152,'maree','N',1500,34,[.96,.03,.01],{avance:.52,larg:1.4}],[160,'colosses','NE',1,.5],[176,'phalange','NO',10,800,18],[190,'maree','NE',900,22,[.95,.04,.01],{avance:.54}],[204,'colosses','N',2,.5],[214,'maree','N',1400,30,[.95,.04,.01],{avance:.55,larg:1.4}]]},
 ],NG=BATAILLES.length;
 // Le nombre d'abord : a partir du deuxieme assaut, un tiers de plus, chacune un peu plus fragile (k, dans 90-partie)
+// Les premieres mordent vraiment ; dans les grandes batailles, c’est le nombre qui tue
+BATAILLES.forEach((B,g)=>{B.deg=g<6?max(B.deg,1.35):g<8?.86:B.deg*.72});
 BATAILLES.forEach((B,g)=>{if(B.ty==='assaut'&&g>7)for(const s of B.sc){const q=s[1]==='maree'?3:s[1]==='phalange'?4:0;if(q)s[q]=round(s[q]*1.34/10)*10}});
+// Quelques contrats ne se font qu'a une heure precise : au soir, ou la nuit sous l'orage
+BATAILLES[6].quand='soir';for(const g of [9,10,13,14])BATAILLES[g].quand='nuit';
 const chapitre=g=>floor(g/3),capVers=(a,d)=>[sin(a*PI/180)*d,-cos(a*PI/180)*d],sortie=g=>BATAILLES[g]?.ty==='sortie';
+// Le marteau : une vague par coup. e : chapitre atteint. n : combientieme coup
+const vagueSc=(e,n)=>{const F=BATAILLES[e*3+2].fr||['N'],x=[.98-.012*e,.02+.008*e,e>1?.012:0],q=[14,56,150,270,430][e]*(1+.42*(n-1)),V=()=>choix(F),L=[[0,'cor'],[0,'maree',V(),max(4,round(q*.6)),8,x,{avance:.72}],[9,'maree',V(),max(2,round(q*.4)),8,x,{avance:.72}]];if(e>0&&n>1)L.push([14,'percee',4+8*e+3*n,3]);if(e>1&&n%3===0)L.push([6,'colosses',V(),1+(n>5?1:0),.5]);if(e>1&&n>3)L.push([12,'acides',V(),3+2*e]);return L.sort((a,b)=>a[0]-b[0])},paieVague=(e,n)=>round([60,150,340,600,980][e]*(1+.30*(n-1))/10)*10;
 // Encore une armee, par le meme front, plus lourde a chaque fois
 const encoreSc=(g,n)=>{const F=BATAILLES[g].fr||['N'],e=chapitre(g),x=[.98-.01*e,.02+.008*e,e>1?.01:0],q=[30,110,330,560,850][e]+[10,50,170,250,330][e]*n,V=()=>choix(F),L=[[0,'cor'],[0,'maree',F[0],round(q),16,x,{avance:.66}],[16,'maree',V(),round(q*.7),14,x,{avance:.66}]];if(e>0)L.push([26,'percee',6+16*e,4]);if(e>1)L.push([8,'colosses',V(),1+(n>1?1:0),.5],[20,'acides',V(),6+3*e]);return L.sort((a,b)=>a[0]-b[0])};
 
@@ -1524,15 +1591,22 @@ const encoreSc=(g,n)=>{const F=BATAILLES[g].fr||['N'],e=chapitre(g),x=[.98-.01*e
 // au bord de la plaine naissent a l'endroit exact ou on les voyait.
 const VOIES={"N":{"l":1529,"w":62,"p":[[60,-1720],[61.5,-1704],[63.2,-1688],[64.9,-1672],[66.7,-1656],[68.4,-1640],[70.2,-1624],[71.9,-1608],[73.7,-1592],[75.4,-1576],[77,-1560],[78.7,-1543.9],[80.3,-1527.9],[81.8,-1511.9],[83.3,-1495.9],[84.7,-1479.9],[86.1,-1463.8],[87.3,-1447.8],[88.5,-1431.7],[89.5,-1415.7],[90.4,-1399.6],[91.2,-1383.5],[91.7,-1367.4],[92,-1351.3],[91.8,-1335.2],[91.1,-1319.2],[90,-1303.1],[88.5,-1287.1],[86.6,-1271.1],[84.3,-1255.2],[81.8,-1239.3],[79.1,-1223.4],[76.2,-1207.6],[73.4,-1191.7],[70.6,-1175.9],[68,-1160],[65.7,-1144.1],[63.8,-1128.1],[62.4,-1112],[61.8,-1096],[62,-1079.9],[63.3,-1063.8],[65.7,-1047.9],[69,-1032.2],[73.1,-1016.6],[77.7,-1001.2],[82.8,-985.9],[88.1,-970.7],[93.4,-955.5],[98.5,-940.3],[103.2,-924.9],[107.2,-909.3],[110.2,-893.5],[112,-877.5],[112,-861.4],[110.4,-845.4],[107.4,-829.6],[103.3,-814],[98.2,-798.8],[92.4,-783.8],[86,-769],[79.3,-754.4],[72.3,-739.9],[65.2,-725.4],[58.1,-711],[51.2,-696.5],[44.6,-681.8],[38.5,-666.9],[33,-651.7],[27.3,-636.7],[21.3,-621.7],[15.3,-606.8],[9.2,-591.9],[3.2,-577],[-2.6,-562],[-8,-546.8],[-12.8,-531.5],[-17,-515.9],[-20.1,-500.1],[-21.8,-484.1],[-21.7,-468.1],[-19.4,-452.1],[-15.4,-436.5],[-10.2,-421.3],[-4.2,-406.4],[2.3,-391.7],[9,-377],[15.5,-362.3],[21.3,-347.3],[25.6,-331.8],[27.7,-315.9],[28.1,-299.8],[27.2,-283.7],[25.1,-267.8],[22.4,-251.9],[20,-236]]},"NO":{"l":1261,"w":44,"p":[[-850,-1280],[-843.6,-1268.4],[-837.3,-1256.7],[-831,-1245],[-824.6,-1233.3],[-818.3,-1221.7],[-812,-1210],[-805.7,-1198.3],[-799.4,-1186.6],[-793,-1175],[-786.7,-1163.3],[-780.4,-1151.6],[-774,-1140],[-767.7,-1128.3],[-761.3,-1116.7],[-754.9,-1105],[-748.5,-1093.4],[-742.1,-1081.8],[-735.6,-1070.2],[-729.2,-1058.6],[-722.7,-1047],[-716.2,-1035.4],[-709.6,-1023.9],[-703,-1012.4],[-696.4,-1000.9],[-689.7,-989.4],[-682.9,-978],[-676,-966.6],[-669.2,-955.3],[-662.2,-943.9],[-655.3,-932.6],[-648.2,-921.4],[-641.2,-910.1],[-634,-899],[-626.8,-887.8],[-619.5,-876.7],[-612.2,-865.6],[-604.8,-854.6],[-597.4,-843.6],[-589.9,-832.7],[-582.3,-821.7],[-574.7,-810.8],[-567.1,-800],[-559.4,-789.2],[-551.6,-778.4],[-543.7,-767.7],[-535.7,-757.2],[-527.6,-746.7],[-519.4,-736.2],[-511.1,-725.8],[-502.8,-715.5],[-494.4,-705.1],[-486.1,-694.8],[-477.7,-684.5],[-469.4,-674.2],[-461.1,-663.8],[-452.8,-653.4],[-444.6,-643],[-436.6,-632.5],[-428.6,-621.8],[-420.8,-611.1],[-413.2,-600.2],[-405.8,-589.2],[-398.6,-578.1],[-391.5,-566.8],[-384.6,-555.5],[-377.7,-544.1],[-370.9,-532.7],[-364.2,-521.3],[-357.4,-509.9],[-350.5,-498.5],[-343.5,-487.2],[-336.3,-476.1],[-328.9,-465.1],[-321.2,-454.3],[-313.1,-443.7],[-304.7,-433.4],[-296,-423.4],[-287.1,-413.6],[-278,-403.9],[-268.7,-394.4],[-259.4,-385],[-250,-375.6],[-240.7,-366.1],[-231.4,-356.6],[-222.4,-346.9],[-213.6,-336.9],[-205.3,-326.5],[-197.5,-315.8],[-190,-304.8],[-182.9,-293.6],[-176.1,-282.3],[-169.4,-270.8],[-163,-259.2],[-156.6,-247.5],[-150,-236]]},"NE":{"l":1311,"w":44,"p":[[1010,-1230],[1001.5,-1219.1],[993.1,-1208.2],[984.7,-1197.2],[976.3,-1186.3],[967.9,-1175.3],[959.5,-1164.3],[951.1,-1153.4],[942.7,-1142.4],[934.3,-1131.5],[925.9,-1120.5],[917.5,-1109.6],[909,-1098.7],[900.6,-1087.8],[892.1,-1076.9],[883.6,-1066],[875.1,-1055.2],[866.5,-1044.3],[857.9,-1033.5],[849.3,-1022.8],[840.6,-1012],[831.9,-1001.3],[823.1,-990.7],[814.3,-980.1],[805.3,-969.6],[796.3,-959.2],[787,-948.9],[777.6,-938.8],[768.1,-928.8],[758.5,-918.9],[748.7,-909.1],[738.9,-899.5],[729,-889.9],[719,-880.3],[709,-870.8],[699,-861.3],[689.1,-851.7],[679.2,-842.1],[669.4,-832.4],[659.7,-822.5],[650.2,-812.5],[640.8,-802.4],[631.7,-792],[622.9,-781.4],[614.3,-770.6],[605.9,-759.6],[597.8,-748.4],[589.9,-737.2],[582,-725.8],[574.3,-714.3],[566.7,-702.8],[559,-691.3],[551.4,-679.9],[543.6,-668.4],[535.8,-657.1],[527.8,-645.8],[519.6,-634.8],[511.1,-623.9],[502.3,-613.2],[493.1,-602.9],[483.7,-592.8],[474,-583],[464,-573.5],[453.9,-564.1],[443.5,-554.9],[433.1,-545.9],[422.6,-537],[412,-528.1],[401.4,-519.3],[390.7,-510.5],[380.1,-501.7],[369.6,-492.8],[359.2,-483.7],[348.9,-474.4],[338.9,-465],[329,-455.3],[319.2,-445.6],[309.5,-435.8],[299.8,-426],[290.2,-416.1],[280.7,-406.1],[271.3,-396],[262,-385.8],[252.8,-375.5],[243.8,-365],[234.9,-354.5],[226.2,-343.7],[217.8,-332.8],[209.7,-321.6],[201.9,-310.2],[194.4,-298.7],[187,-287],[179.7,-275.3],[172.5,-263.5],[165.3,-251.7],[158,-240]]},"E":{"l":1104,"w":11,"p":[[1290,-214],[1278.9,-210.5],[1267.9,-206.8],[1256.9,-203],[1245.9,-199.3],[1234.9,-195.5],[1223.9,-191.8],[1212.9,-188],[1201.9,-184.4],[1190.8,-180.7],[1179.8,-177.1],[1168.7,-173.6],[1157.6,-170.2],[1146.5,-166.8],[1135.3,-163.6],[1124.1,-160.4],[1112.9,-157.4],[1101.6,-154.6],[1090.3,-152.1],[1078.9,-149.8],[1067.4,-148],[1055.8,-146.7],[1044.2,-145.8],[1032.6,-145.2],[1021,-145],[1009.4,-145],[997.8,-145.2],[986.2,-145.5],[974.5,-145.8],[962.9,-146.1],[951.3,-146.2],[939.7,-146],[928.1,-145.5],[916.5,-144.5],[905,-142.9],[893.6,-140.6],[882.4,-137.4],[871.4,-133.7],[860.6,-129.3],[850,-124.6],[839.5,-119.6],[829.1,-114.3],[818.8,-109.1],[808.4,-103.8],[797.9,-98.8],[787.3,-94.2],[776.3,-90.2],[765.2,-87.1],[753.7,-85.1],[742.1,-84.5],[730.5,-85.1],[719,-86.6],[707.5,-88.7],[696.2,-91.1],[684.8,-93.5],[673.4,-95.6],[661.8,-97],[650.2,-97.2],[638.7,-95.7],[627.7,-92.1],[617.4,-86.7],[607.6,-80.4],[598.4,-73.4],[589.3,-66.2],[580.1,-59],[570.7,-52.2],[560.6,-46.5],[549.7,-42.4],[538.2,-40.9],[526.6,-41.6],[515.2,-43.8],[504,-46.7],[492.8,-50],[481.6,-53.1],[470.3,-55.6],[458.7,-56.5],[447.2,-55],[436.3,-51.1],[426,-45.7],[416.2,-39.5],[406.6,-32.9],[396.9,-26.5],[386.8,-20.8],[375.9,-16.8],[364.4,-15.8],[352.9,-17.8],[342,-21.6],[331.3,-26.2],[320.6,-30.9],[309.7,-34.6],[298.2,-35.9],[286.7,-34.2],[275.6,-30.6],[264.9,-26.1],[254.5,-20.9],[244,-16]]},"SE":{"l":1357,"w":54,"p":[[810,1420],[804.8,1406.7],[799.7,1393.3],[794.7,1380],[789.7,1366.6],[784.7,1353.2],[779.7,1339.8],[774.6,1326.5],[769.6,1313.1],[764.5,1299.7],[759.4,1286.4],[754.3,1273],[749.1,1259.7],[743.9,1246.4],[738.7,1233.1],[733.3,1219.9],[728,1206.6],[722.5,1193.4],[717,1180.3],[711.4,1167.1],[705.6,1154],[699.8,1141],[693.8,1128],[687.6,1115.1],[681.3,1102.3],[674.8,1089.6],[668.1,1077],[661.3,1064.4],[654.4,1051.9],[647.4,1039.5],[640.3,1027.1],[633.1,1014.7],[625.8,1002.4],[618.5,990.2],[611.1,977.9],[603.7,965.7],[596.2,953.5],[588.8,941.3],[581.3,929.1],[573.9,916.9],[566.5,904.7],[559.1,892.5],[551.8,880.2],[544.6,867.9],[537.4,855.5],[530.4,843.1],[523.3,830.7],[516.4,818.2],[509.4,805.7],[502.5,793.2],[495.6,780.7],[488.7,768.2],[481.8,755.7],[474.8,743.2],[467.9,730.7],[460.8,718.3],[453.7,705.9],[446.5,693.5],[439.3,681.3],[431.9,669],[424.3,656.9],[416.7,644.8],[408.8,632.9],[400.9,621],[392.7,609.3],[384.5,597.6],[376.2,586],[367.7,574.5],[359.3,562.9],[350.8,551.5],[342.3,540],[333.8,528.5],[325.3,517],[316.9,505.5],[308.5,493.9],[300.3,482.2],[292.3,470.4],[284.4,458.5],[276.6,446.5],[268.9,434.4],[261.3,422.3],[253.9,410.1],[246.4,397.9],[239.1,385.7],[231.8,373.4],[224.5,361.1],[217.2,348.8],[209.9,336.5],[202.6,324.3],[195.2,312],[188,299.7],[180.7,287.4],[173.5,275.1],[166.3,262.7],[159.2,250.4],[152,238]]},"S":{"l":1348,"w":66,"p":[[34,1560],[32.3,1545.9],[30.4,1531.8],[28.5,1517.8],[26.5,1503.7],[24.5,1489.7],[22.5,1475.7],[20.5,1461.6],[18.5,1447.6],[16.6,1433.5],[14.8,1419.4],[12.9,1405.4],[11.2,1391.3],[9.5,1377.2],[7.9,1363.1],[6.4,1349],[5,1334.9],[3.8,1320.7],[2.6,1306.6],[1.6,1292.4],[0.9,1278.3],[0.3,1264.1],[0,1249.9],[0.1,1235.7],[0.7,1221.5],[1.8,1207.4],[3.3,1193.3],[5.2,1179.2],[7.4,1165.2],[10,1151.3],[12.7,1137.3],[15.6,1123.4],[18.6,1109.6],[21.7,1095.7],[24.8,1081.9],[27.8,1068],[30.6,1054.1],[33.2,1040.2],[35.6,1026.2],[37.5,1012.1],[39,998],[40,983.8],[40.2,969.7],[39.7,955.5],[38.3,941.4],[36.1,927.4],[33.1,913.5],[29.5,899.8],[25.5,886.2],[21,872.7],[16.3,859.3],[11.3,846],[6.3,832.8],[1.2,819.5],[-3.7,806.2],[-8.5,792.8],[-12.9,779.4],[-16.8,765.7],[-20.1,751.9],[-22.5,737.9],[-23.8,723.8],[-23.8,709.6],[-22.5,695.5],[-20.2,681.5],[-16.8,667.7],[-12.8,654.1],[-8.1,640.7],[-3.1,627.5],[2.2,614.3],[7.5,601.2],[12.8,588],[17.8,574.7],[22.3,561.3],[26.1,547.6],[28.8,533.7],[30,519.5],[29.5,505.4],[27.6,491.3],[24.6,477.5],[20.6,463.8],[16,450.4],[10.9,437.2],[5.5,424.1],[0,411],[-5.2,397.8],[-10,384.4],[-13.9,370.8],[-16.4,356.8],[-17.5,342.7],[-17.7,328.5],[-17.1,314.3],[-15.8,300.2],[-14.1,286.1],[-12,272.1],[-9.8,258.1],[-8,244]]},"SO":{"l":1377,"w":54,"p":[[-1000,1330],[-992.2,1317.8],[-984.5,1305.5],[-976.8,1293.2],[-969.1,1280.9],[-961.5,1268.6],[-953.8,1256.3],[-946.1,1244],[-938.4,1231.7],[-930.7,1219.4],[-923,1207.2],[-915.3,1194.9],[-907.5,1182.7],[-899.7,1170.4],[-891.9,1158.2],[-884.1,1146],[-876.2,1133.8],[-868.3,1121.7],[-860.4,1109.5],[-852.4,1097.5],[-844.3,1085.4],[-836.2,1073.4],[-828,1061.4],[-819.7,1049.6],[-811.3,1037.7],[-802.8,1026],[-794.3,1014.3],[-785.7,1002.6],[-777,991],[-768.3,979.4],[-759.5,967.8],[-750.7,956.3],[-741.8,944.9],[-732.8,933.5],[-723.9,922.1],[-714.8,910.8],[-705.7,899.5],[-696.6,888.2],[-687.4,877],[-678.2,865.8],[-669,854.6],[-659.7,843.5],[-650.4,832.4],[-641.1,821.3],[-631.6,810.2],[-622.1,799.3],[-612.4,788.6],[-602.6,777.9],[-592.7,767.3],[-582.7,756.8],[-572.6,746.3],[-562.6,735.9],[-552.4,725.5],[-542.3,715.1],[-532.3,704.7],[-522.3,694.2],[-512.3,683.7],[-502.5,673],[-492.9,662.2],[-483.4,651.2],[-474.1,640.1],[-465,628.8],[-456.2,617.3],[-447.5,605.7],[-439,593.9],[-430.6,582.1],[-422.3,570.2],[-414.2,558.2],[-406,546.2],[-398,534.2],[-389.9,522.1],[-381.7,510.1],[-373.6,498.2],[-365.3,486.3],[-356.8,474.5],[-348.2,462.9],[-339.3,451.4],[-330.3,440.1],[-321,428.9],[-311.7,417.8],[-302.3,406.8],[-292.7,395.9],[-283.1,385],[-273.6,374.1],[-264,363.2],[-254.5,352.3],[-245.1,341.2],[-236,330],[-227,318.5],[-218.3,307],[-209.7,295.3],[-201.2,283.5],[-192.9,271.7],[-184.6,259.8],[-176.3,247.9],[-168,236]]},"O":{"l":1185,"w":50,"p":[[-1400,-130],[-1387.5,-129.3],[-1375.1,-128.7],[-1362.6,-128.2],[-1350.1,-127.7],[-1337.7,-127.2],[-1325.2,-126.8],[-1312.7,-126.3],[-1300.3,-125.8],[-1287.8,-125.2],[-1275.3,-124.7],[-1262.9,-124],[-1250.4,-123.4],[-1238,-122.7],[-1225.5,-121.9],[-1213.1,-121.1],[-1200.6,-120.2],[-1188.2,-119.2],[-1175.7,-118.2],[-1163.3,-117],[-1150.9,-115.6],[-1138.5,-114.2],[-1126.2,-112.5],[-1113.8,-110.6],[-1101.6,-108.4],[-1089.4,-105.8],[-1077.3,-102.7],[-1065.3,-99.3],[-1053.3,-95.6],[-1041.5,-91.7],[-1029.7,-87.5],[-1018,-83.2],[-1006.4,-78.7],[-994.8,-74.2],[-983.1,-69.7],[-971.5,-65.2],[-959.8,-60.8],[-948.1,-56.6],[-936.2,-52.7],[-924.3,-49],[-912.2,-45.8],[-900.1,-43.1],[-887.8,-41],[-875.4,-39.6],[-862.9,-39.1],[-850.4,-39.4],[-838,-40.4],[-825.6,-42.1],[-813.3,-44.2],[-801.1,-46.7],[-788.9,-49.5],[-776.8,-52.4],[-764.7,-55.4],[-752.6,-58.2],[-740.4,-60.9],[-728.1,-63.3],[-715.8,-65],[-703.4,-66.2],[-690.9,-66.5],[-678.4,-65.8],[-666.1,-64.1],[-653.9,-61.4],[-641.9,-58],[-630.1,-54.1],[-618.4,-49.6],[-606.9,-44.9],[-595.4,-39.9],[-584,-34.8],[-572.6,-29.7],[-561.2,-24.7],[-549.7,-19.9],[-538,-15.5],[-526.2,-11.6],[-514.1,-8.4],[-501.8,-6.3],[-489.4,-5.3],[-476.9,-5.4],[-464.5,-6.4],[-452.1,-8.2],[-439.9,-10.5],[-427.7,-13.4],[-415.7,-16.5],[-403.6,-19.7],[-391.5,-22.9],[-379.4,-25.8],[-367.2,-28.2],[-354.8,-29.7],[-342.3,-30.1],[-329.9,-29.5],[-317.4,-28.4],[-305.1,-26.7],[-292.8,-24.5],[-280.6,-22],[-268.4,-19.3],[-256.2,-16.5],[-244,-14]]}};for(const V of Object.values(VOIES)){const [x,z]=V.p[V.p.length-1];V.cap=(atan2(x,-z)*180/PI+360)%360}
 const NV=Object.keys(VOIES),NMAR=30000,NPV=96;
-const VS_MAREE=`in vec4 iA,iB;in vec4 aX,couleur;uniform sampler2D tVoie;uniform float voL[8];out vec3 vCo;out float vBr;
+const VS_MAREE=`in vec4 iA,iB;in vec4 aX,couleur;uniform sampler2D tVoie;uniform float voL[8],rPres;out vec3 vCo;out float vBr,vHa;
+// Chacune a son allure : elle presse le pas, ralentit, repart. Le meme calcul est refait par le jeu, dans position()
+float houle(float g){return 3.4*sin(temps*.41+g*61.)+1.1*sin(temps*1.27+g*113.);}
+float ecart(float s,float g,float l,float w){return l*w+sin(s*.021+g*41.)*w*.15+sin(s*.057+g*97.)*min(2.,w*.09)+sin(s*.19+g*23.)*min(.5,w*.03);}
+const float DP[6]=float[6](0.,.5,.54,.04,.08,.58);
 vec4 voie(float n,float u){return texture(tVoie,vec2((clamp(u,0.,1.)*${NPV-1}.+.5)/${NPV}.,(n+.5)/8.));}
 void placer(vec3 p,vec3 n){
-  float L=voL[int(iA.w+.5)],s=iA.y<.01?iA.x:min(iA.y*(temps-iA.x),L),u=s/L,g=iB.x,vit=s<L&&iA.y>.01?1.:.0;vec4 q=voie(iA.w,u),q2=voie(iA.w,min(1.,u+5./L)),q0=voie(iA.w,max(0.,u-5./L));
-  vec2 d=normalize(q2.xy-q0.xy+1e-4),l=vec2(-d.y,d.x);float o=iA.z*q.z+sin(s*.021+g*41.)*q.z*.15+sin(s*.057+g*97.)*min(2.,q.z*.09);vec2 xz=q.xy+l*o;xz=mix(xz,clamp(xz,-246.,246.),smoothstep(.93,1.,u));
-  float D=distance(xz,oeil.xz),e=iB.y*(1.+.95*smoothstep(250.,1100.,D));vec3 N=normaleSol(xz,3.5),f=normalize(vec3(d.x,0.,d.y)+l.x*0.);f=normalize(f-N*dot(N,f));vec3 r=cross(N,f);
-  // Les pattes battent, le corps tangue : de loin, cela suffit a grouiller
-  int k=int(aX.z+.5);float ph=(s*.32+g*17.+temps*(1.-vit)*.6)*6.2832;if(k>=10){float c=mod(float(k-10)*.25,2.);p.z+=sin(ph+c*3.14)*.42*(1.-clamp(p.y*.6,0.,.8));}p.y+=abs(sin(ph))*.07;
-  bool vu=iB.w>.5&&s>0.;gP=vu?vec3(xz.x,haut(xz),xz.y)+(r*p.x+N*p.y+f*p.z)*e:vec3(0.,-9999.,0.);gN=normalize(r*n.x+N*n.y+f*n.z);vCo=couleur.rgb;vBr=.72+.6*fract(g*7.31);}`;
+  float L=voL[int(iA.w+.5)],g=iB.x,s=iA.y<.01?iA.x:min(iA.y*(temps-iA.x),L),vit=s<L&&iA.y>.01?1.:.0;s+=vit*houle(g)*(1.-smoothstep(.90,.99,s/L))*smoothstep(0.,40.,s);float u=s/L;vec4 q=voie(iA.w,u),q2=voie(iA.w,min(1.,u+5./L)),q0=voie(iA.w,max(0.,u-5./L));
+  vec2 d=normalize(q2.xy-q0.xy+1e-4),l=vec2(-d.y,d.x);float o=ecart(s,g,iA.z,q.z);vec2 xz=q.xy+l*o;d=normalize(d+l*(ecart(s+1.5,g,iA.z,q.z)-o)*.55);xz=mix(xz,clamp(xz,-246.,246.),smoothstep(.93,1.,u));
+  float D=distance(xz,oeil.xz),e=iB.y*(1.+.95*smoothstep(250.,1100.,D));vec3 N=normaleSol(xz,3.5),f=vec3(d.x,0.,d.y);f=normalize(f-N*dot(N,f));vec3 r=cross(N,f);
+  // Un vrai pas, simplifie : trois pattes en appui, trois en l'air, levees haut pour que cela se lise de loin. Le corps roule et plonge avec elles
+  int k=int(aX.z+.5);float ph=s*.387/iB.y+g*17.+temps*(1.-vit)*.3,w=ph*6.2832;
+  if(k>=10){int j=k-10;float se=float(j%4),f=fract(ph+DP[min(j/4,5)]),av,lv=0.;if(f<.6)av=.5-f/.6;else{float q=(f-.6)/.4;av=-.5+q*q*(3.-2.*q);lv=sin(3.1416*q);}float r=se<.5?.12:se<1.5?.45:se<2.5?.85:1.;p.z+=av*1.25*r;p.y+=lv*.62*r;p.x*=1.-lv*.10*r;}
+  else{float c=sin(w)*.13,e2=cos(w*2.)*.06;p.xz=vec2(p.x*cos(c)+p.z*sin(c),p.z*cos(c)-p.x*sin(c));p.y+=p.z*e2;}p.y+=abs(sin(w))*.09;vHa=p.y;
+  // Les plus proches sont de vraies fourmis, dessinees a part
+  bool vu=iB.w>.5&&s>0.&&D>=rPres;gP=vu?vec3(xz.x,haut(xz),xz.y)+(r*p.x+N*p.y+f*p.z)*e:vec3(0.,-9999.,0.);gN=normalize(r*n.x+N*n.y+f*n.z);vCo=couleur.rgb;vBr=.72+.6*fract(g*7.31);}`;
 class Maree{
   constructor(scene){
     const t=this.tab=new Float32Array(NPV*8*4),L=this.L=new Float32Array(8);NV.forEach((k,j)=>{const V=VOIES[k];L[j]=V.l;V.p.forEach(([x,z],i)=>{const u=i/(NPV-1),o=(i+j*NPV)*4;t[o]=x;t[o+1]=z;t[o+2]=mix(min(26,V.w*.8+1),V.w,rampe(u,.05,.8));t[o+3]=0})});
@@ -1541,13 +1615,13 @@ class Maree{
     const tx=new T.DataTexture(t,NPV,8,T.RGBAFormat,T.FloatType);tx.minFilter=tx.magFilter=T.LinearFilter;tx.needsUpdate=true;
     const m=M.ouvriere.lods[M.ouvriere.lods.length-1],g=new T.InstancedBufferGeometry();g.setIndex(m.index);for(const k of ['position','normal','aX','couleur'])g.setAttribute(k,m.a[k]);
     this.A=new Float32Array(NMAR*4);this.B=new Float32Array(NMAR*4);this.bA=new T.InstancedBufferAttribute(this.A,4);this.bB=new T.InstancedBufferAttribute(this.B,4);for(const b of [this.bA,this.bB])b.setUsage(T.DynamicDrawUsage);g.setAttribute('iA',this.bA);g.setAttribute('iB',this.bB);g.instanceCount=0;this.g=g;
-    const r=matiere({nom:'maree',ombre:false,u:{tVoie:{value:tx},voL:{value:L}},vs:VS_MAREE,vp:'placer(position,normal)',fs:'in vec3 vCo;in float vBr;',fm:'alb=pow(max(vCo,vec3(0.)),vec3(2.2))*vBr*.30;rug=.92;F0=.02;',fin:'gl_FragColor.rgb=brumer(alb*(soleilC*.55*max(0.,dot(NN,soleilDir)*.6+.4)+cielC*.7)*(.55+.45*NN.y),vMonde);'});this.m=new T.Mesh(g,r.m);this.m.frustumCulled=false;scene.add(this.m);
-    this.X=new Float32Array(NMAR);this.Y=new Float32Array(NMAR);this.Z=new Float32Array(NMAR);this.PV=new Float32Array(NMAR);this.Co=new Int16Array(NMAR);this.Ty=new Uint8Array(NMAR);this.Re=new Uint8Array(NMAR);this.libre=[];this.vider();
+    const r=matiere({nom:'maree',ombre:false,u:{tVoie:{value:tx},voL:{value:L},rPres:this.uR={value:400}},vs:VS_MAREE,vp:'placer(position,normal)',fs:'in vec3 vCo;in float vBr,vHa;',fm:'alb=pow(max(vCo,vec3(0.)),vec3(2.2))*vBr*mix(vec3(1.),vec3(1.22,.94,.74),.35)*mix(.80,.42,smoothstep(380.,900.,distance(vMonde,cameraPosition)));rug=.6;F0=.045;ao=.30+.70*smoothstep(-.1,1.1,vHa);',fin:''});this.m=new T.Mesh(g,r.m);this.m.frustumCulled=false;scene.add(this.m);
+    this.X=new Float32Array(NMAR);this.Y=new Float32Array(NMAR);this.Z=new Float32Array(NMAR);this.PV=new Float32Array(NMAR);this.Co=new Int16Array(NMAR);this.Ty=new Uint8Array(NMAR);this.Re=new Uint8Array(NMAR);this.No=new Float32Array(NMAR*3);this.libre=[];this.lm=ESP.map((E,e)=>M[E.n]?new LotFourmi(scene,G_OMBRES,E.n,3,[2500,260,200][e]):null);this.vider();
   }
-  vider(){this.n=0;this.viv=0;this.res=0;this.libre.length=0;this.B.fill(0);this.bA.needsUpdate=this.bB.needsUpdate=true;this.g.instanceCount=0;this.tic=0;this.Mx=this.My=this.Mz=0;this.loin=9999}
+  vider(){this.n=0;this.viv=0;this.res=0;this.R=400;this.libre.length=0;this.B.fill(0);this.bA.needsUpdate=this.bB.needsUpdate=true;this.g.instanceCount=0;this.tic=0;this.Mx=this.My=this.Mz=0;this.loin=9999}
   // Meme calcul que la carte graphique
   lire(j,u,o){const a=lim(u,0,1)*(NPV-1),i=min(NPV-2,a|0),k=a-i,q=(i+j*NPV)*4,t=this.tab;o[0]=mix(t[q],t[q+4],k);o[1]=mix(t[q+1],t[q+5],k);o[2]=mix(t[q+2],t[q+6],k);return o}
-  position(i,t=U.temps.value){const o=i*4,A=this.A,j=A[o+3]|0,L=this.L[j],s=A[o+1]<.01?A[o]:min(A[o+1]*(t-A[o]),L),u=s/L,g=this.B[o],q=this.lire(j,u,MA1),a=this.lire(j,min(1,u+5/L),MA2),b=this.lire(j,max(0,u-5/L),MA3);let dx=a[0]-b[0]+1e-4,dz=a[1]-b[1]+1e-4;const l=1/hypot(dx,dz);dx*=l;dz*=l;const e=A[o+2]*q[2]+sin(s*.021+g*41)*q[2]*.15+sin(s*.057+g*97)*min(2,q[2]*.09);const X=q[0]-dz*e,Z=q[1]+dx*e,w=rampe(u,.93,1);MA4[0]=mix(X,lim(X,-246,246),w);MA4[1]=mix(Z,lim(Z,-246,246),w);MA4[2]=dx;MA4[3]=dz;MA4[4]=s/L;return MA4}
+  position(i,t=U.temps.value){const o=i*4,A=this.A,j=A[o+3]|0,L=this.L[j],g=this.B[o];let s=A[o+1]<.01?A[o]:min(A[o+1]*(t-A[o]),L);if(A[o+1]>=.01&&s<L)s+=(3.4*sin(t*.41+g*61)+1.1*sin(t*1.27+g*113))*(1-rampe(s/L,.90,.99))*rampe(s,0,40);const u=s/L,q=this.lire(j,u,MA1),a=this.lire(j,min(1,u+5/L),MA2),b=this.lire(j,max(0,u-5/L),MA3);let dx=a[0]-b[0]+1e-4,dz=a[1]-b[1]+1e-4;const l=1/hypot(dx,dz);dx*=l;dz*=l;const k_=q[2],ec=s=>A[o+2]*k_+sin(s*.021+g*41)*k_*.15+sin(s*.057+g*97)*min(2,k_*.09)+sin(s*.19+g*23)*min(.5,k_*.03),e=ec(s),de=(ec(s+1.5)-e)*.55;const X=q[0]-dz*e,Z=q[1]+dx*e,w=rampe(u,.93,1);MA4[0]=mix(X,lim(X,-246,246),w);MA4[1]=mix(Z,lim(Z,-246,246),w);const fx=dx-dz*de,fz=dz+dx*de,fl=1/hypot(fx,fz);MA4[2]=fx*fl;MA4[3]=fz*fl;MA4[4]=s/L;MA4[5]=s;return MA4}
   // n fourmis sur la voie k, qui arrivent au bord de la plaine entre o.arrive et o.arrive + d secondes. m : melange [ouvrieres, soldates, acideuses]
   // o.attend : elles ne marchent pas, elles attendent sur la pente entre ces deux parts du chemin
   lancer(k,n,d,m=[1,0,0],o={}){
@@ -1562,12 +1636,17 @@ class Maree{
   maj(dt){
     const n=this.n;if(!n)return;const p=this.tic++%4,t=U.temps.value;let sx=0,sy=0,sz=0,k=0,b=1e9;const J=G_J.p;
     for(let i=p;i<n;i+=4){if(this.B[i*4+3]<.5)continue;const o=i*4,v=this.A[o+1],s=v<.01?this.A[o]:v*(t-this.A[o]);if(s<=0)continue;const L=this.L[this.A[o+3]|0];
-      if(s>=L-.5){if(G_ESSAIM.viv<CAPVIV){const q=this.position(i,t),e=this.Ty[i],x=lim(q[0],-246,246),z=lim(q[1],-246,246),j=G_ESSAIM.naitre(e,x,z,this.Co[i],{cap:atan2(q[2],q[3])});if(j>=0){fPV[j]=min(fPV[j],fPM[j]*max(.2,this.PV[i]/(ESP[e].pv*G_ESSAIM.force)));fVX[j]=q[2]*9;fVZ[j]=q[3]*9;fAm[j]=1;this.oter(i)}}continue}
-      const q=this.position(i,t);this.X[i]=q[0];this.Z[i]=q[1];this.Y[i]=sol(q[0],q[1])+1.2;const d=hypot(q[0]-J.x,q[1]-J.z);if(d<b)b=d;if((i&28)===0){sx+=q[0];sy+=this.Y[i];sz+=q[1];k++}}
+      if(s>=L-.5){if(G_ESSAIM.viv<CAPVIV){const q=this.position(i,t),e=this.Ty[i],x=lim(q[0],-246,246),z=lim(q[1],-246,246),j=G_ESSAIM.naitre(e,x,z,this.Co[i],{cap:atan2(q[2],q[3])});if(j>=0){fEch[j]=this.taille(i);fSem[j]=this.B[o];fPh[j]=((q[5]*.387/fEch[j]+this.B[o]*17)%1+1)%1;fPV[j]=min(fPV[j],fPM[j]*max(.2,this.PV[i]/(ESP[e].pv*G_ESSAIM.force)));fVX[j]=q[2]*9;fVZ[j]=q[3]*9;fAm[j]=1;this.oter(i)}}continue}
+      const q=this.position(i,t);this.X[i]=q[0];this.Z[i]=q[1];const h=sol(q[0],q[1]);this.Y[i]=h+1.2;if(hypot(q[0]-U.oeil.value.x,q[1]-U.oeil.value.z)<this.R*1.1){const a=q[0],b=q[1],n=T1.set(sol(a-1.2,b)-sol(a+1.2,b),2.4,sol(a,b-1.2)-sol(a,b+1.2)).normalize(),z=i*3;this.No[z]=n.x;this.No[z+1]=n.y;this.No[z+2]=n.z}const d=hypot(q[0]-J.x,q[1]-J.z);if(d<b)b=d;if((i&28)===0){sx+=q[0];sy+=this.Y[i];sz+=q[1];k++}}
     if(k){this.Mx+=(sx/k-this.Mx)*.1;this.My+=(sy/k-this.My)*.1;this.Mz+=(sz/k-this.Mz)*.1}this.loin+=(b-this.loin)*.05;
     // La poussiere que souleve la masse, vue de loin
     this.po=(this.po||0)-dt;if(this.po<0&&this.viv>200){this.po=.05;for(let q=0;q<3;q++){const i=floor(random()*n);if(this.B[i*4+3]>.5&&this.Z[i]>-9000)G_FX.p(FUMEE,this.X[i],this.Y[i]+1,this.Z[i],autour0(2),hasard(1,3.4),autour0(2),hasard(5,9),3,hasard(14,26),.36,.31,.24,.10*(1-.8*U.pluie.value),.3,-.12)}}
   }
+  taille(i){const e=this.Ty[i];return this.B[i*4+1]/(e===1?1.75:e===2?1.12:1)}
+  // Jusqu'a quatre cents metres, davantage dans une lunette, ce sont de vraies fourmis : memes pattes, meme lumiere que sur la plaine. Trop nombreuses, la limite se rapproche
+  dessiner(cam,fr){const L=this.lm,but=min(950,400*.6/tan(cam.fov*PI/360));for(const l of L)l?.debut();if(this.viv){const R=this.R=min(but,this.R*1.03),c=cam.position,t=U.temps.value,b=G_ESSAIM.bo,q4=[0,0,0,1],I=FM-1;let n=0;
+    for(let i=0;i<this.n;i++){const dx=this.X[i]-c.x,dz=this.Z[i]-c.z;if(dx*dx+dz*dz>R*R*1.04||this.B[i*4+3]<.5)continue;const q=this.position(i,t),x=q[0],z=q[1],D=hypot(x-c.x,z-c.z);if(D>=R)continue;n++;const e=this.Ty[i],l=L[e];if(!l||l.k>=l.places)continue;const y=sol(x,z);b.center.set(x,y+1,z);b.radius=4;if(!fr.intersectsSphere(b))continue;const s=this.taille(i)*(1+.95*rampe(D,250,1100)),N=i*3,g=this.B[i*4];fCap[I]=atan2(q[2],q[3]);fNX[I]=this.No[N];fNY[I]=this.No[N+1]||1;fNZ[I]=this.No[N+2];G_ESSAIM.orienter(I,q4,0);const a=l.t,o=l.k++*20,m=this.A[i*4+1]>.01?1:.05;a[o]=x;a[o+1]=y;a[o+2]=z;a[o+3]=s;a[o+4]=q4[0];a[o+5]=q4[1];a[o+6]=q4[2];a[o+7]=q4[3];a[o+8]=((q[5]*.387/this.taille(i)+g*17+(m<.5?t*.05:0))%1+1)%1;a[o+9]=m*1.55;a[o+10]=0;a[o+11]=0;a[o+12]=.08+.1*g;a[o+13]=0;a[o+14]=0;a[o+15]=.06*sin(t*1.7+g*50);a[o+16]=0;a[o+17]=floor(lim(1-this.PV[i]/(ESP[e].pv*G_ESSAIM.force),0,.9)*15)+g*.98;a[o+18]=0;a[o+19]=1}
+    if(n>2300)this.R*=.90}this.uR.value=this.viv?this.R:0;for(const l of L)l?.fin()}
   envoyer(){if(this.sale){this.sale=0;this.bB.needsUpdate=true}}
   mort(i,par){if(this.B[i*4+3]<.5)return;const e=this.Ty[i];G_ESSAIM.tues++;G_ESSAIM.surMort?.(-1,ESP[e],{par,reserve:this.Re[i]});this.oter(i)}
   gicler(x,y,z,s=1){G_FX.p(FUMEE,x,y,z,autour0(2),hasard(1,4),autour0(2),hasard(.7,1.3),1.2*s,4.5*s,.20,.21,.05,.55,1);for(let k=0;k<3;k++)G_FX.p(GOUTTE,x,y,z,autour0(7),hasard(3,11),autour0(7),1.1,.28*s,.1,.26,.30,.04,1,.3,20,.03)}
@@ -1585,14 +1664,14 @@ class Maree{
   proche(x,y,z,R){for(let i=0;i<this.n;i++){const a=this.X[i]-x,b=this.Z[i]-z;if(a*a+b*b>400)continue;const q=this.position(i);if((q[0]-x)**2+(q[1]-z)**2<(R*1.4)**2&&abs(sol(q[0],q[1])+1.2-y)<R*1.6)return 1}return 0}
   blesser(i,D,par){if(this.B[i*4+3]<.5)return 0;this.PV[i]-=D;const q=this.position(i),y=sol(q[0],q[1])+1.4;this.gicler(q[0],y,q[1]);if(this.PV[i]<=0){this.mort(i,par);return 1}return 0}
 }
-const MA1=[0,0,0],MA2=[0,0,0],MA3=[0,0,0],MA4=[0,0,0,0,0],VIDE=[];let G_MAREE=null;
+const MA1=[0,0,0],MA2=[0,0,0],MA3=[0,0,0],MA4=[0,0,0,0,0,0],VIDE=[];let G_MAREE=null;
 
 // ===== 65-cadavres.js
 // Les mortes restent, et elles ont une epaisseur : HC, ajoutee a la surface ou tout le monde marche. Elles roulent en talus, les suivantes
 // passent dessus, et celles du fond deviennent de la terre sans que la surface bouge.
 const NCA=6000,DOS=[1.42,2.35,1.48];
 class Cadavres{
-  constructor(){const f=()=>new Float32Array(NCA);this.x=f();this.y=f();this.z=f();this.s=f();this.g=f();this.b=f();this.bl=f();this.t=f();this.q=new Float32Array(NCA*4);this.q0=new Float32Array(NCA*4);this.e=new Uint8Array(NCA);this.m=new Uint16Array(NCA);this.v=new Uint8Array(NCA);this.y0=f();this.k=0;this.n=0;this.vivants=0;this.cases=new Map();this.h=f();this.r=f();this.of=f();this.b0=f();this.pas=new Uint8Array(CN4*CN4);this.neuf=[]}
+  constructor(){const f=()=>new Float32Array(NCA);this.x=f();this.y=f();this.z=f();this.s=f();this.g=f();this.b=f();this.bl=f();this.t=f();this.q=new Float32Array(NCA*4);this.q0=new Float32Array(NCA*4);this.e=new Uint8Array(NCA);this.m=new Uint16Array(NCA);this.im=new Uint16Array(NCA);this.v=new Uint8Array(NCA);this.y0=f();this.k=0;this.n=0;this.vivants=0;this.cases=new Map();this.h=f();this.r=f();this.of=f();this.b0=f();this.pas=new Uint8Array(CN4*CN4);this.neuf=[]}
   vider(){HC.fill(0);this.pas.fill(0);this.neuf.length=0;this.v.fill(0);this.k=0;this.n=0;this.cases.clear();this.vivants=0}
   cle(x,z){return floor((x+256)*.5)+floor((z+256)*.5)*256}
   // Epaisseur d'une morte : une bosse douce ajoutee a la surface ou l'on marche
@@ -1609,7 +1688,7 @@ class Cadavres{
     const e=fEsp[i],s=fEch[i];let x=fX[i],z=fZ[i];const c=this.k;this.k=(this.k+1)%NCA;if(this.v[c])this.retirer(c,this.surTerre(this.x[c],this.z[c]));this.n=max(this.n,c+1);
     // Une morte au sommet d'un tas roule vers le bas : le tas s'etale en talus au lieu de monter en colonne
     if(dedans(x,z)&&abs(x)<250&&abs(z)<250)for(let q=0;q<5;q++){const h0=lireG(HS,x,z);let b=h0-.62*s,bx=0,bz=0;for(let k=0;k<8;k++){const a=k*PI/4+fSem[i]*6,X=x+cos(a)*1.25,Z=z+sin(a)*1.25,h=lireG(HS,X,Z);if(h<b){b=h;bx=X;bz=Z}}if(!bx)break;x=mix(x,bx,.85);z=mix(z,bz,.85)}
-    this.v[c]=1;this.vivants++;this.x[c]=x;this.z[c]=z;this.s[c]=s;this.e[c]=e;this.m[c]=fMas[i];this.g[c]=fSem[i];this.b[c]=fBru[i];this.bl[c]=.55+.44*random();this.t[c]=0;for(let k=0;k<4;k++)this.q0[c*4+k]=fQ[i*4+k];
+    this.v[c]=1;this.vivants++;this.x[c]=x;this.z[c]=z;this.s[c]=s;this.e[c]=e;this.m[c]=fMas[i];{const r=G_IMPACTS.fi[i];this.im[c]=r;if(r){G_IMPACTS.oT[r]=2;G_IMPACTS.oI[r]=c;G_IMPACTS.fi[i]=0}}this.g[c]=fSem[i];this.b[c]=fBru[i];this.bl[c]=.55+.44*random();this.t[c]=0;for(let k=0;k<4;k++)this.q0[c*4+k]=fQ[i*4+k];
     // Couchee sur le dos, sur le flanc ou affaissee ; posee contre la pente
     const r=random(),ro=r<.62?PI+autour0(.35):r<.90?(random()<.5?1:-1)*hasard(1.25,1.75):autour0(.25),n=normaleDe(HS,x,z,T1,1.1);QA.setFromUnitVectors(HAUT,n);QB.setFromAxisAngle(HAUT,random()*TAU);QC.setFromAxisAngle(AXZ,ro);QA.multiply(QB).multiply(QC);this.q[c*4]=QA.x;this.q[c*4+1]=QA.y;this.q[c*4+2]=QA.z;this.q[c*4+3]=QA.w;
     let base=praticable(x,z);if(dedans(x,z)){let m=base;const q=(e===1?1.5:.8)*s;for(const [u,w] of [[q,0],[-q,0],[0,q],[0,-q]])m+=lireG(HS,x+u,z+w);base=min(base,m/5+.25)}const co=cos(ro),of=(co<0?.42+(-co)*(DOS[e]-.42):.42*(1-co)-.60*co)*s*.93-.06;this.y0[c]=fY[i];this.of[c]=of;this.b0[c]=base;this.y[c]=base+of;
@@ -1634,7 +1713,7 @@ class Cadavres{
     const L=G_ESSAIM.lots,O=G_ESSAIM.lo,cx=cam.position.x,cy=cam.position.y,cz=cam.position.z,b=G_ESSAIM.bo,zo=tan(cam.fov*PI/360)/.65;
     for(let i=0;i<this.n;i++){if(!this.v[i])continue;const e=this.e[i],E=ESP[e],s=this.s[i],x=this.x[i],z=this.z[i];if(this.t[i]<9)this.t[i]+=dtG;const u=doux(this.t[i]*3.4),y=mix(this.y0[i],this.y[i],u),d=hypot(x-cx,y-cy,z-cz);b.center.set(x,y,z);b.radius=E.lg*1.5*s;const vu=fr.intersectsSphere(b);if(!vu&&d>34)continue;
       let qx=this.q[i*4],qy=this.q[i*4+1],qz=this.q[i*4+2],qw=this.q[i*4+3];if(u<1){QA.set(this.q0[i*4],this.q0[i*4+1],this.q0[i*4+2],this.q0[i*4+3]);QA.slerp(QB.set(qx,qy,qz,qw),u);qx=QA.x;qy=QA.y;qz=QA.z;qw=QA.w}
-      const pose=t=>{if(t.k>=t.places)return false;const o=t.k++*20,a=t.t;a[o]=x;a[o+1]=y;a[o+2]=z;a[o+3]=s;a[o+4]=qx;a[o+5]=qy;a[o+6]=qz;a[o+7]=qw;a[o+8]=this.g[i];a[o+9]=0;a[o+10]=1;a[o+11]=0;a[o+12]=.35;a[o+13]=.15*(this.g[i]-.5);a[o+14]=1;a[o+15]=.2;a[o+16]=this.m[i];a[o+17]=floor(this.bl[i]*14)+this.g[i]*.98;a[o+18]=this.b[i];a[o+19]=max(0,1-this.t[i]*.22);return true};
+      const pose=t=>{if(t.k>=t.places)return false;const o=t.k++*20,a=t.t;a[o]=x;a[o+1]=y;a[o+2]=z;a[o+3]=s;a[o+4]=qx;a[o+5]=qy;a[o+6]=qz;a[o+7]=qw;a[o+8]=this.g[i];a[o+9]=0;a[o+10]=1;a[o+11]=0;a[o+12]=.35;a[o+13]=.15*(this.g[i]-.5);a[o+14]=1;a[o+15]=.2;a[o+16]=this.m[i]+8192*this.im[i];a[o+17]=floor(this.bl[i]*14)+this.g[i]*.98;a[o+18]=this.b[i];a[o+19]=max(0,1-this.t[i]*.22);return true};
       if(vu){const g=d*zo/(E.lg*.53*s)*.72*max(1,G_ESSAIM.qF[e]);let l=g<8?1:g<30?2:g<95?3:4;while(l<5&&!pose(L[e][l]))l++}if(d<48)pose(O[e][0]);if(d<110)pose(O[e][1])}
   }
 }
@@ -1715,6 +1794,37 @@ class Ponte{
 }
 const PONTES=Array.from({length:8},(_,k)=>new Ponte(k));
 
+// ===== 67-patrouilles.js
+// Les patrouilles : quelques bandes qui font leur tour tres loin du camp, contrat ou pas. Elles ne nous voient pas, elles ne nous cherchent pas.
+// On peut aller les provoquer : elles paient un peu, elles mordent, et elles laissent tomber si on les seme. Elles ne comptent jamais dans une mission.
+const PAT_VUE=25,PAT_LACHE=115;
+class Patrouilles{
+  constructor(){this.L=[];this.arcs=null}
+  vider(){this.L.length=0}
+  // Le tour de la plaine, la ou l'on peut marcher : pour chaque cap, le point praticable le plus lointain. Un trou dans la ronde coupe le tour en morceaux
+  tour(){
+    if(this.arcs)return this.arcs;const N=72,P=[];for(let k=0;k<N;k++){const a=k/N*TAU;let m=null;for(let r=222;r>=138&&!m;r-=6){const x=sin(a)*r,z=-cos(a)*r;let n=1;for(const [u,v] of [[0,0],[6,0],[-6,0],[0,6],[0,-6]])n=min(n,normaleDe(H,x+u,z+v,T1,2).y);if(n>.88&&abs(sol(x,z)-Y0)<13&&praticable(x,z)<sol(x,z)+.8)m=[x,z]}P.push(m)}
+    // Deux points voisins trop ecartes, ou une marche entre eux : on ne passe pas
+    const ok=(a,b)=>{if(!a||!b||hypot(a[0]-b[0],a[1]-b[1])>34)return false;let h=sol(a[0],a[1]);for(let q=1;q<=8;q++){const x=mix(a[0],b[0],q/8),z=mix(a[1],b[1],q/8),y=sol(x,z);if(abs(y-h)>3.2||praticable(x,z)>y+1.2)return false;h=y}return true},A=[];let d=0;while(d<N&&ok(P[(d+N-1)%N],P[d]))d++;
+    let c=[];for(let q=0;q<N;q++){const k=(d+q)%N;if(c.length&&!ok(P[(k+N-1)%N],P[k])){A.push(c);c=[]}if(P[k])c.push(P[k])}A.push(c);this.arcs=A.filter(a=>a.length>=6).sort((a,b)=>b.length-a.length);return this.arcs}
+  // Plus la campagne avance, plus il y a du monde dehors
+  installer(){
+    this.vider();const A=this.tour();if(!A.length||G_P.atelier)return;const n=G_P.avancee(),nb=n<1?1:n<4?2:n<8?3:4,L=A.reduce((s,a)=>s+a.length,0);let k0=random()*L;
+    for(let q=0;q<nb;q++){let k=(k0+q*L/nb+autour0(4)+L)%L,a=A[0];for(const b of A){if(k<b.length){a=b;break}k-=b.length}k=min(a.length-2,k|0);const j=a[k];if(hypot(j[0]-G_J.p.x,j[1]-G_J.p.z)<120)continue;
+      // Aller par le bord, revenir par le meme chemin, un peu en dedans
+      const R=a.map(([x,z])=>{const r=hypot(x,z),e=(r-11)/r;return [x*e,z*e]}).reverse(),P=[...a,...R].map(([x,z])=>[x,z,1,8]),m=n<3?[1,0,0]:n<7?[.88,.12,0]:[.78,.16,.06],u=n<1?3:round(hasard(3,5)+min(7,n*.55)),c=G_CERVEAU.coh({mode:'piste',hors:1,boucle:1,troupe:1,piste:P,vit:.42,vue:PAT_VUE,champ:0,mx:j[0],mz:j[1]});
+      const g={c,P,et:'marche',t:hasard(12,30),lo:0,k};this.L.push(g);for(let i=0;i<u;i++){const w=random(),e=w<m[0]?0:w<m[0]+m[1]?1:2,s=-i*2.6,p=P[(k-(i/9|0)+P.length)%P.length],t=P[(k+1)%P.length],l=hypot(t[0]-p[0],t[1]-p[1])||1,x=p[0]+(t[0]-p[0])/l*s,z=p[1]+(t[1]-p[1])/l*s,o=G_ESSAIM.naitre(e,x,z,c,{cap:atan2(t[0]-p[0],t[1]-p[1]),ox:autour0(1.6),oz:autour0(1.6)});if(o>=0)fSeg[o]=(k+1)%P.length}}}
+  provoquer(g){if(g.et==='chasse')return;const o=COHORTES[g.c];g.et='chasse';g.lo=0;o.mode='champ';o.champ=0;o.vue=400;o.vit=1.06;G_SON?.a('stridulation',o.mx,sol(o.mx,o.mz)+2,o.mz,2.2,.95,2)}
+  maj(dt){
+    const J=G_J.p,ici=G_P.etat==='jeu'&&!G_J.mort;for(let q=this.L.length-1;q>=0;q--){const g=this.L[q],o=COHORTES[g.c];if(!o||!o.hors||!(o.n>0)&&(g.vide=(g.vide||0)+dt)>1.5){if(o){o.libre=true;o.hors=0}this.L.splice(q,1);continue}if(o.n>0)g.vide=0;if(!(o.k>0))continue;o.mx=o.cx;o.mz=o.cz;const d=hypot(o.mx-J.x,o.mz-J.z);
+      if(g.et==='chasse'){// Seme, il n'interesse plus personne : elles reprennent leur ronde la ou elles sont
+        g.lo=!ici||d>PAT_LACHE||G_P.phase==='choix'&&d>45?g.lo+dt:0;if(g.lo>4){g.et='marche';g.t=hasard(10,20);o.mode='piste';o.vue=PAT_VUE;o.vit=.55;o.touche=0;o.perdues=0;for(let i=0;i<G_ESSAIM.n;i++)if(fEt[i]&&fCoh[i]===g.c){let b=1e9,m=0;for(let k=0;k<g.P.length;k++){const e=hypot(g.P[k][0]-fX[i],g.P[k][1]-fZ[i]);if(e<b){b=e;m=k}}fSeg[i]=m;fMode[i]=0}}continue}
+      // Elles marchent, s'arretent, flairent, repartent
+      g.t-=dt;if(g.t<0){if(g.et==='marche'){g.et='flaire';g.t=hasard(3.5,8)}else{g.et='marche';g.t=hasard(14,34)}}o.vit+=((g.et==='flaire'?0:.42)-o.vit)*vers(1.6,dt);o.guet=g.et==='flaire';
+      if(ici&&(d<PAT_VUE||o.perdues>0||o.touche))this.provoquer(g)}}
+}
+let G_PATROUILLES=null;
+
 // ===== 68-geants.js
 // Les deux geants : le Fourmilion, qui chasse sous terre, et la Reine, forteresse qui marche.
 const RV1=new V3(),RV2=new V3(),raySph=(a,d,x,y,z,r)=>{const ox=x-a.x,oy=y-a.y,oz=z-a.z,p=ox*d.x+oy*d.y+oz*d.z,q=ox*ox+oy*oy+oz*oz-p*p;return p<0||q>r*r?-1:p-sqrt(r*r-q)};
@@ -1757,10 +1867,10 @@ class Reine{
   monde(v,o){return o.copy(v).multiplyScalar(this.re).applyQuaternion(this.q).add(this.p)}
   ligne(a,d,L,ep){let m=-1;for(const z of this.Z){const c=this.monde(z[0],RV1),t=raySph(a,d,c.x,c.y,c.z,z[1]*this.re+ep);if(t>=0&&t<L&&(m<0||t<m)){m=t;this.zt=z}}return m}
   zone(x,y,z,R,D,o){let f=0,m=null;for(const q of this.Z){const c=this.monde(q[0],RV2),d=hypot(c.x-x,c.y-y,c.z-z)-q[1]*this.re;if(d<R&&q[2]>=f){f=q[2];m=q}}if(!m)return 0;this.zt=m;return this.blesser(D*(D<100?.75:1),{...o,z:1})}
-  blesser(d,o={}){if(!this.vif)return 0;const c=this.zt?.[2]??.3;this.pv-=d*c;this.bl=1-this.pv/this.pvm;if(random()<(o.z?.6:.25)){const q=this.monde((this.zt||this.Z[1])[0],T3);G_FX.sucs(q.x+autour0(1.6),q.y+autour0(1.2),q.z+autour0(1.6),-(o.dx||0),.4,-(o.dz||0),c>1?1.4:.6,2)}G_HUD?.geant(this);if(this.pv<=0){this.mourir();return 1}return 0}
+  blesser(d,o={}){if(!this.vif)return 0;const c=this.zt?.[2]??.3;this.pv-=d*c;this.bl=1-this.pv/this.pvm;{const f=lim(d*c/this.pvm*26,.05,1);if(f>.12||random()<.25){const q=this.monde((this.zt||this.Z[1])[0],T3);G_SANG.gicler(q.x+autour0(1.6),q.y+autour0(1.2),q.z+autour0(1.6),o.dx||0,o.dy||0,o.dz||0,f)}}G_HUD?.geant(this);if(this.pv<=0){this.mourir();return 1}return 0}
   mourir(){this.vif=false;this.mo=.001;G_SON?.a('reine_cri',this.p.x,this.p.y,this.p.z,3);G_TEMPS.ralentir(.25,1.1);G_P?.reineMorte()}
   maj(dt,J){
-    const p=this.p,TP=U.temps.value;if(this.mo){this.mo+=dt;this.am*=exp(-dt*3);if(this.mo<3.6&&random()<dt*7){const q=this.monde(choix(this.Z)[0],T3);G_FX.sucs(q.x,q.y,q.z,autour0(1),1.3,autour0(1),4,3);G_SON?.a('eclate',q.x,q.y,q.z,1.5);G_FX.sec=max(G_FX.sec,.5)}if(this.mo>1.5&&!this.tomb){this.tomb=1;G_FX.sec=1.2;G_SON?.a('chute_corps',p.x,p.y,p.z,3);G_SON?.a('ecroule',p.x,p.y,p.z,1.5);G_FX.poussiere(p.x,sol(p.x,p.z),p.z,20,70,3);G_ESSAIM.zone(p.x,p.y,p.z,15,400,{brule:false});G_FORT.zone(p.x,p.y+2,p.z,12,600)}return}
+    const p=this.p,TP=U.temps.value;if(this.mo){this.mo+=dt;this.am*=exp(-dt*3);if(this.mo<3.6&&random()<dt*7){const q=this.monde(choix(this.Z)[0],T3);G_FX.sucs(q.x,q.y,q.z,autour0(1),1.3,autour0(1),4,3);G_SON?.a('eclate',q.x,q.y,q.z,1.5);G_FX.sec=max(G_FX.sec,.5)}if(this.mo>1.5&&!this.tomb){this.tomb=1;G_SANG?.vidanger(p.x,p.z,15,5);G_FX.sec=1.2;G_SON?.a('chute_corps',p.x,p.y,p.z,3);G_SON?.a('ecroule',p.x,p.y,p.z,1.5);G_FX.poussiere(p.x,sol(p.x,p.z),p.z,20,70,3);G_ESSAIM.zone(p.x,p.y,p.z,15,400,{brule:false});G_FORT.zone(p.x,p.y+2,p.z,12,600)}return}
     if(!this.vif)return;this.t+=dt;const d=hypot(p.x,p.z-4),dj=hypot(J.p.x-p.x,J.p.z-p.z);let v=d>25?(d>120?7.5:4.0):0,ux,uz;if(d>150){let k=0,b=1e9;ROUTE.forEach((r,i)=>{const e=hypot(r[0]-p.x,r[1]-p.z);if(e<b){b=e;k=i}});const r=ROUTE[min(ROUTE.length-1,k+1)];ux=r[0]-p.x;uz=r[1]-p.z}else{ux=-p.x;uz=4-p.z}const cv=atan2(ux,uz);
     if(this.frappe>0)v=0;this.cap=angle(this.cap+lim(angle(cv-this.cap),-.5*dt,.5*dt));this.v+=(v-this.v)*vers(1.6,dt);p.x+=sin(this.cap)*this.v*dt;p.z+=cos(this.cap)*this.v*dt;const s=6.2*this.re,cx=sin(this.cap),cz=cos(this.cap),y1=sol(p.x+cx*s,p.z+cz*s),y2=sol(p.x-cx*s,p.z-cz*s),y3=sol(p.x+cz*s,p.z-cx*s),y4=sol(p.x-cz*s,p.z+cx*s);p.y+=((y1+y2+y3+y4)/4+.3*this.re-p.y)*vers(3,dt);
     const nx=-(y1-y2)/(2*s)*cx-(y3-y4)/(2*s)*cz,nz=-(y1-y2)/(2*s)*cz+(y3-y4)/(2*s)*cx;T1.set(nx,1,nz).normalize();this.n.lerp(T1,vers(2.5,dt)).normalize();this.am+=(min(1,this.v/4.2)-this.am)*vers(4,dt);this.ph=(this.ph+this.v*dt*.60/((this.m.foulee1??7.6)*this.re))%1;
@@ -1825,7 +1935,7 @@ class Colosse{
   }
   // voie : par ou il descend. avance : part du chemin deja faite
   naitre(voie,avance=0,o={}){
-    const f=G_ESSAIM.force*([G_P?.g<12?.38:.48,.95,.74][G_P?.d]??1);Object.assign(this,{fige:0,vif:true,et:'marche',t:0,voie:NV.indexOf(voie),s:0,lat:o.lat??autour0(26),v:0,ph:random(),cap:0,pan:0,til:0,br:0,ge:0,chu:0,mo:0,bl:0,feu:hasard(3,7),ch:0,sal:0,arr:0,rage:0,force:f,etour:0,penche:0,dv:0,pas:[0,0],arret:o.arret??hasard(112,150),k:0,vu:0,tombe:0,cib:null,rec:0,ec:0,zt:null,zd:null,dirV:0,dernier:null,moi:0,eux:0,qui:undefined});this.L=G_MAREE.L[this.voie];this.s=this.L*avance;this.pv=this.pvm=7400*f;this.me={bras_g:1100*f,bras_d:1100*f,jambe_g:1700*f,jambe_d:1700*f};PLAQUES.forEach((p,i)=>this.pl[i]=p[2]*f);this.P.e.fill(1);this.placer(0);this.poser(0);
+    const f=G_ESSAIM.force*([G_P?.g<12?.38:.48,.95,.74][G_P?.d]??1);Object.assign(this,{colere:0,rou:null,rs:0,nom:'Colosse',ruee:0,fige:0,vif:true,et:'marche',t:0,voie:NV.indexOf(voie),s:0,lat:o.lat??autour0(26),v:0,ph:random(),cap:0,pan:0,til:0,br:0,ge:0,chu:0,mo:0,bl:0,feu:hasard(3,7),ch:0,sal:0,arr:0,rage:0,force:f,etour:0,penche:0,dv:0,pas:[0,0],arret:o.arret??hasard(112,150),k:0,vu:0,tombe:0,cib:null,rec:0,ec:0,zt:null,zd:null,dirV:0,dernier:null,moi:0,eux:0,qui:undefined});this.L=G_MAREE.L[this.voie];this.s=min(this.L-.5,this.L*avance);this.pv=this.pvm=7400*f;this.me={bras_g:1100*f,bras_d:1100*f,jambe_g:1700*f,jambe_d:1700*f};PLAQUES.forEach((p,i)=>this.pl[i]=p[2]*f);this.P.e.fill(1);this.placer(0);this.poser(0);
   }
   centre(o){return o.copy(this.Z[1].A).add(this.Z[1].B).multiplyScalar(.5)}
   monde(v,o){return o.copy(v).applyQuaternion(this.q).add(this.p)}
@@ -1836,54 +1946,63 @@ class Colosse{
     for(const z of this.Z){if(z.me&&this.me[z.me]<=0&&(z.me.startsWith('bras')||z.n.startsWith('tibia')))continue;const t=rayCaps(a,d,z.A,z.B,z.r+ep);if(t>=0&&t<L&&(m<0||t<m)){m=t;this.zt=z;this.zd=d}}if(this.zt){this.zx=a.x+d.x*m;this.zy=a.y+d.y*m;this.zz=a.z+d.z*m}return m;
   }
   zone(x,y,z,R,D,o={}){if(!this.vif)return 0;let k=0,n=0;for(const q of this.Z){if(q.me&&this.me[q.me]<=0)continue;const c=RV1.set(x,y,z),u=lim(RV2.copy(c).sub(q.A).dot(CV[0].copy(q.B).sub(q.A))/CV[0].lengthSq(),0,1);CV[1].copy(q.A).addScaledVector(CV[0],u);const d=CV[1].distanceTo(c)-q.r;if(d>R)continue;this.zt=q;this.zd=CV[2].copy(CV[1]).sub(c).normalize();this.zx=CV[1].x;this.zy=CV[1].y;this.zz=CV[1].z;k|=this.blesser(D*(1-.5*max(0,d)/R)*(n++?.45:1),{...o,genre:'souffle'});if(!this.vif)break}return k}
+  // La marque reste dans la dalle ou dans la chair, a la bonne place
+  percer(x,y,z,d,r,ty){G_IMPACTS.geant(this,'colosse',this.P,this.q,this.p,1,x,y,z,d,r*2.6,ty)}
   // Une balle legere s'ecrase sur la dalle. Une balle lourde la fait sauter
   blesser(d,o={}){
-    if(!this.vif)return 0;/* Qui a fait le travail : le joueur, ou les machines du camp */if(!o.par||o.par==='poste')this.moi+=d;else this.eux+=d;const z=this.zt||this.Z[1],f=this.force;let i=z.pl;if(z.tr){const c=cos(this.cap+this.pan),s=sin(this.cap+this.pan),dx=o.dx??this.zd?.x??0,dz=o.dz??this.zd?.z??0,av=dx*s+dz*c,la=(this.zx-this.p.x)*c-(this.zz-this.p.z)*s;i=av>.15?3:la>0?1:2}
+    if(!this.vif)return 0;/* Le passant : il sent le coup, et le cerveau le met en colere. Un seul tir ne le couche pas */if(!this.colere&&this.fige===2&&G_CERVEAU?.V?.laisser){if(!o.par||o.par==='poste')this.moi+=d;else this.eux+=d;return 0}if(this.colere)d=percee(d);/* Qui a fait le travail : le joueur, ou les machines du camp */if(!o.par||o.par==='poste')this.moi+=d;else this.eux+=d;const z=this.zt||this.Z[1],f=this.force;let i=z.pl;if(z.tr){const c=cos(this.cap+this.pan),s=sin(this.cap+this.pan),dx=o.dx??this.zd?.x??0,dz=o.dz??this.zd?.z??0,av=dx*s+dz*c,la=(this.zx-this.p.x)*c-(this.zz-this.p.z)*s;i=av>.15?3:la>0?1:2}
     const g=o.genre,x=this.zx??this.p.x,y=this.zy??this.p.y+14,w=this.zz??this.p.z;this.vu=4;G_HUD?.geant(this);
     if(this.pl[i]>0){const k=(o.brise||1)*(g==='rail'?1.35:g==='precision'?1.5:g==='souffle'?.95:g==='arc'?.35:g==='feu'?.10:.42);this.pl[i]-=d*k;this.dernier=[i,this.pl[i]/(PLAQUES[i][2]*f)];for(let q=0;q<(d>60?9:2);q++)G_FX.p(ETINCELLE,x,y,w,autour0(12)-(o.dx||0)*6,hasard(-2,11),autour0(12)-(o.dz||0)*6,hasard(.3,.8),d>60?.12:.05,.02,3,1.9,.7,1,1,16,.03);if(d>60)G_FX.p(FUMEE,x,y,w,autour0(3),hasard(0,3),autour0(3),1.4,.7,4,.24,.22,.20,.6,1.4);if(random()<(d>60?1:.25))G_SON?.a('ricochet',x,y,w,d>60?1.6:.8,.7);
       if(this.pl[i]<=0)this.arracher(i,o);else d*=.05;if(this.pl[i]>0)return this.saigner(d,o)}
     // La chair : elle eclate, et les membres cedent
-    if(z.me){this.me[z.me]-=d;if(this.me[z.me]<=0)this.rompre(z.me,o)}const n=d>60?5:1;for(let q=0;q<n;q++)G_FX.sucs(x+autour0(.6),y+autour0(.6),w+autour0(.6),-(o.dx||0),.35,-(o.dz||0),d>60?2.2:.7,d>60?2.6:1);if(d>60)G_SON?.a('impact_chair',x,y,w,1.8,.6);return this.saigner(d*z.c*(o.tete&&z.n==='tete'?1.3:1),o);
+    if(z.me){this.me[z.me]-=d;if(this.me[z.me]<=0)this.rompre(z.me,o)}{const q=lim(d/this.pvm*20,.04,1);if(q>.09||random()<.3)G_SANG.gicler(x,y,w,o.dx||this.zd?.x||0,o.dy||0,o.dz||this.zd?.z||0,q)}if(d>60)G_SON?.a('impact_chair',x,y,w,1.8,.6);return this.saigner(d*z.c*(o.tete&&z.n==='tete'?1.3:1),o);
   }
   saigner(d,o){this.pv-=d;this.bl=1-this.pv/this.pvm;if(d>this.pvm*.045){this.etour=max(this.etour,.5);this.penche=lim(this.penche+(o.dx?.22:.1),0,.5);if(random()<.4)G_SON?.a('colosse_cri',this.p.x,this.p.y+20,this.p.z,1.2)}if(this.pv<=0){this.mourir(o);return 1}return 0}
   arracher(i,o={}){
-    this.pl[i]=0;const [n,os]=PLAQUES[i],P=this.P,k=P.i(n);if(P.e[k]>0){P.e[k]=0;const w=this.monde(P.p[k],new V3());CLOTS.L?.plaque(n,w,QA.copy(this.q).multiply(P.q[k]).clone(),(o.dx||0)*hasard(4,9)+autour0(5),hasard(3,9),(o.dz||0)*hasard(4,9)+autour0(5),o.par);for(let q=0;q<26;q++)G_FX.p(q%3?DEBRIS:ETINCELLE,w.x+autour0(1.6),w.y+autour0(1.6),w.z+autour0(1.6),autour0(13),hasard(0,14),autour0(13),hasard(.8,2.2),q%3?hasard(.12,.5):.10,.05,...(q%3?[.07,.065,.06]:[3.2,1.8,.6]),1,.15,20,0,1);for(let q=0;q<7;q++)G_FX.p(FUMEE,w.x+autour0(2),w.y+autour0(2),w.z+autour0(2),autour0(4),hasard(0,4),autour0(4),hasard(1.6,3),1.4,hasard(5,8),.27,.25,.22,.6,1.2);G_FX.sucs(w.x,w.y,w.z,-(o.dx||0),.4,-(o.dz||0),3,3);G_FX.lumiere(w.x,w.y,w.z,500,1,.6,.25,40,9)}
+    this.pl[i]=0;const [n,os]=PLAQUES[i],P=this.P,k=P.i(n);if(P.e[k]>0){P.e[k]=0;const w=this.monde(P.p[k],new V3());CLOTS.L?.plaque(n,w,QA.copy(this.q).multiply(P.q[k]).clone(),(o.dx||0)*hasard(4,9)+autour0(5),hasard(3,9),(o.dz||0)*hasard(4,9)+autour0(5),o.par);for(let q=0;q<26;q++)G_FX.p(q%3?DEBRIS:ETINCELLE,w.x+autour0(1.6),w.y+autour0(1.6),w.z+autour0(1.6),autour0(13),hasard(0,14),autour0(13),hasard(.8,2.2),q%3?hasard(.12,.5):.10,.05,...(q%3?[.07,.065,.06]:[3.2,1.8,.6]),1,.15,20,0,1);for(let q=0;q<7;q++)G_FX.p(FUMEE,w.x+autour0(2),w.y+autour0(2),w.z+autour0(2),autour0(4),hasard(0,4),autour0(4),hasard(1.6,3),1.4,hasard(5,8),.27,.25,.22,.6,1.2);G_SANG.gicler(w.x,w.y,w.z,o.dx||0,.3,o.dz||0,.45);G_FX.lumiere(w.x,w.y,w.z,500,1,.6,.25,40,9)}
     G_SON?.a('plaque_casse',this.p.x,this.p.y+15,this.p.z,2);if(o.par!=='tour'){G_P?.plaque?.();G_TEMPS.ralentir(.55,.12)}this.etour=max(this.etour,.6);this.penche=min(.6,this.penche+.25);
   }
   rompre(me,o={}){
-    this.me[me]=0;const P=this.P,h=me.slice(-1),b=me.startsWith('bras'),L=b?['bras2_'+h,h==='g'?'main_g':'canon']:['tibia_'+h,'pied_'+h];for(const p of b?['p_avant_'+h]:['p_tibia_'+h])if(this.pl[IPL[p]]>0)this.arracher(IPL[p],o);for(const n of L)P.e[P.i(n)]=0;const w=this.monde(P.p[P.i(L[0])],new V3());for(let q=0;q<8;q++)G_FX.sucs(w.x,w.y,w.z,autour0(1),.5,autour0(1),4,3.4);for(let q=0;q<18;q++)G_FX.p(DEBRIS,w.x,w.y,w.z,autour0(9),hasard(2,12),autour0(9),2,hasard(.3,.9),.2,.20,.19,.09,1,.15,20,0,1);G_SON?.a('colosse_cri',this.p.x,this.p.y+20,this.p.z,2);G_SON?.a('eclate',w.x,w.y,w.z,2,.5);G_G('colosse',b?h==='d'?'Canon arraché':'Bras arraché':'Jambe brisée');if(!b&&!this.genou){this.genou=h;this.et='genou';this.t=0}
+    this.me[me]=0;const P=this.P,h=me.slice(-1),b=me.startsWith('bras'),L=b?['bras2_'+h,h==='g'?'main_g':'canon']:['tibia_'+h,'pied_'+h];for(const p of b?['p_avant_'+h]:['p_tibia_'+h])if(this.pl[IPL[p]]>0)this.arracher(IPL[p],o);for(const n of L)P.e[P.i(n)]=0;const w=this.monde(P.p[P.i(L[0])],new V3());for(let q=0;q<3;q++){const a=random()*TAU;G_SANG.gicler(w.x,w.y,w.z,cos(a),.4,sin(a),1);G_SANG.bud=max(G_SANG.bud,90)}for(let q=0;q<18;q++)G_FX.p(DEBRIS,w.x,w.y,w.z,autour0(9),hasard(2,12),autour0(9),2,hasard(.3,.9),.2,.20,.19,.09,1,.15,20,0,1);G_SON?.a('colosse_cri',this.p.x,this.p.y+20,this.p.z,2);G_SON?.a('eclate',w.x,w.y,w.z,2,.5);G_G('colosse',b?h==='d'?'Canon arraché':'Bras arraché':'Jambe brisée');if(!b&&!this.genou){this.genou=h;this.et='genou';this.t=0}
   }
-  mourir(o={}){if(!this.vif)return;this.vif=false;this.qui=o.par;this.mo=.001;this.et='mort';this.av=(o.dx||0)*sin(this.cap)+(o.dz||0)*cos(this.cap)>0?1:-1;if(!o.dx&&!o.dz)this.av=1;G_SON?.a('colosse_mort',this.p.x,this.p.y+18,this.p.z,3);G_TEMPS.ralentir(.3,.7);G_P?.colosseMort?.(this,o)}
+  mourir(o={}){if(!this.vif)return;this.vif=false;this.qui=o.par;this.mo=.001;this.et='mort';this.av=(o.dx||0)*sin(this.cap)+(o.dz||0)*cos(this.cap)>0?1:-1;if(!o.dx&&!o.dz)this.av=1;G_SON?.a('colosse_mort',this.p.x,this.p.y+18,this.p.z,3);G_TEMPS.ralentir(.3,.7);if(this.colere)G_COLERE.vaincu();G_P?.colosseMort?.(this,o)}
   // ---------- Vivre
+  // Une route a lui : il la suit d'un pas lent, et revient quand elle finit. Personne ne l'a jamais vu s'arreter
+  suivreRoute(P,s0,vit,boucle){const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));this.rou={P,L,vit,boucle,l:L[L.length-1]};this.rs=s0;this.sens=1;this.sur(s0,this.p);this.p.y=sol(this.p.x,this.p.z);this.sur(s0+8,CV[0]);this.cap=atan2(CV[0].x-this.p.x,CV[0].z-this.p.z);this.s=this.L;this.v=vit}
+  sur(s,o){const R=this.rou;s=R.boucle?((s%R.l)+R.l)%R.l:lim(s,0,R.l);let i=1;while(i<R.L.length-1&&R.L[i]<s)i++;const u=(s-R.L[i-1])/(R.L[i]-R.L[i-1]||1);o.x=mix(R.P[i-1][0],R.P[i][0],u);o.z=mix(R.P[i-1][1],R.P[i][1],u);return o}
+  promener(dt,J){const R=this.rou,p=this.p;if(!R.boucle){if(this.rs>R.l-12)this.sens=-1;if(this.rs<12)this.sens=1}const c=this.sur(this.rs+this.sens*22,CV[0]),cv=atan2(c.x-p.x,c.z-p.z),e=abs(angle(cv-this.cap)),ve=R.vit*(e>.9?.35:1)*(1+.10*sin(this.t*.31));this.v+=(ve-this.v)*vers(.9,dt);this.cap=angle(this.cap+lim(angle(cv-this.cap),-.34*dt,.34*dt));p.x+=sin(this.cap)*this.v*dt;p.z+=cos(this.cap)*this.v*dt;const q=this.sur(this.rs,CV[1]);if(hypot(q.x-p.x,q.z-p.z)<30)this.rs+=this.sens*this.v*dt;p.y+=(sol(p.x,p.z)-p.y)*vers(3,dt);this.ph+=this.v*dt/this.pasL();for(let k=0;k<2;k++){const u=((this.ph+k*.5)%1+1)%1,b=u<.6?1:0;if(b&&!this.pas[k])this.fouler(k,J);this.pas[k]=b}if((this.cri=(this.cri??hasard(20,50))-dt)<0){this.cri=hasard(50,95);G_SON?.a('colosse_cri',p.x,p.y+20,p.z,1.1,.85,2)}}
+  libre_(){this.s=this.L;this.ruee=1.7}
   placer(dt){ // Sur la voie, comme l'armee ; puis sur la plaine, droit vers la butte
     const p=this.p;if(this.s<this.L){this.s=min(this.L,this.s+this.v*dt);const u=this.s/this.L,a=G_MAREE.lire(this.voie,u,MA1),b=G_MAREE.lire(this.voie,min(1,u+12/this.L),MA2);let dx=b[0]-a[0],dz=b[1]-a[1];const l=hypot(dx,dz)||1;if(l>.01){this.dx=dx/l;this.dz=dz/l}p.x=a[0]-this.dz*this.lat;p.z=a[1]+this.dx*this.lat;this.dirV=atan2(this.dx,this.dz)}
     p.y+=((sol(p.x,p.z))-p.y)*(dt?vers(4,dt):1);
   }
   maj(dt,J){
-    const p=this.p;if(this.mo){this.agoniser(dt);return}if(!this.vif)return;if(this.fige){this.t+=dt;this.poser(dt);return}this.t+=dt;this.vu=max(0,this.vu-dt);this.etour=max(0,this.etour-dt);this.penche*=exp(-dt*2.2);const dj=hypot(J.p.x-p.x,J.p.z-p.z),db=hypot(p.x,p.z-4);
+    const p=this.p;if(this.mo){this.agoniser(dt);return}if(!this.vif)return;if(this.fige){this.t+=dt;if(this.rou)this.promener(dt,J);this.poser(dt);return}this.t+=dt;this.vu=max(0,this.vu-dt);this.etour=max(0,this.etour-dt);this.penche*=exp(-dt*2.2);const dj=hypot(J.p.x-p.x,J.p.z-p.z),db=hypot(p.x,p.z-4);
     // Ou il va : il s'arrete a portee pour tirer, puis avance encore ; sans canon, il vient ecraser
     let ve=0,cv=this.cap;if(this.et!=='genou'&&this.etour<=0){if(this.s<this.L){ve=9.4;cv=this.dirV??0;if(this.L-this.s>40&&random()<dt*.02)G_SON?.a('colosse_cri',p.x,p.y+20,p.z,1.4)}else{const but=this.me.bras_d<=0||this.rage?0:this.arret,X=but?0:(dj<90?J.p.x:0),Z=but?0:(dj<90?J.p.z:4),d=hypot(X-p.x,Z-p.z);cv=atan2(X-p.x,Z-p.z);if(db>but+(but?0:9)&&d>7)ve=but?6.4:7.4;else if(but){this.arr+=dt;if(this.arr>26){this.arr=0;this.arret=max(this.rage?38:46,this.arret-34)}cv=atan2(J.p.x-p.x,J.p.z-p.z)}}}
+    // En colere, il ne tire plus a distance : il court, droit sur ce qui l'a pique, puis sur le camp, et pietine
+    if(this.colere&&this.et!=='genou'){this.ruee-=dt;const camp=J.mort||(this.tc_=(this.tc_??0)-dt)<0&&(this.tc_=hasard(6,10),this.vc_=!this.vc_,this.cc_=G_COLERE.cibleCamp(),this.vc_),K=this.vc_&&!(dj<16)?this.cc_:null,X=K?K.x:J.p.x+J.v.x*.45,Z=K?K.z:J.p.z+J.v.z*.45,d=hypot(X-p.x,Z-p.z);cv=atan2(X-p.x,Z-p.z);ve=this.ruee>0?0:this.etour>.3?6:min(21,15+G_COLERE.t*.25)*(abs(angle(cv-this.cap))>1.1?.45:1);if(d<8&&this.ruee<=0){this.ruee=.55/G_COLERE.fureur;this.vc_=!this.vc_;this.cc_=G_COLERE.cibleCamp();G_COLERE.frappe(p.x+sin(this.cap)*5,p.z+cos(this.cap)*5,10,3.4,1500*G_COLERE.fureur);G_SON?.a('colosse_impact',p.x,p.y,p.z,2.4,.7)}}
     // A genou, il se traine encore vers la plaine : on ne va jamais le chercher au loin
     if(this.et==='genou'&&this.ge>=1&&this.etour<=0&&(this.s<this.L||db>(this.rage?70:118))){ve=2.4*(.6+.6*sin(this.t*2.1));if(this.s>=this.L)cv=atan2(-p.x,4-p.z);else cv=this.dirV??0}
-    this.v+=(ve-this.v)*vers(1.4,dt);this.cap=angle(this.cap+lim(angle(cv-this.cap),-.7*dt,.7*dt));if(this.s<this.L)this.placer(dt);else{p.x=lim(p.x+sin(this.cap)*this.v*dt,-247,247);p.z=lim(p.z+cos(this.cap)*this.v*dt,-247,247);p.y+=(sol(p.x,p.z)-p.y)*vers(4,dt)}
+    this.v+=(ve-this.v)*vers(this.colere?2.6:1.4,dt);this.cap=angle(this.cap+lim(angle(cv-this.cap),-(this.colere?1.5:.7)*dt,(this.colere?1.5:.7)*dt));if(this.s<this.L)this.placer(dt);else{{const b=this.colere||max(abs(p.x),abs(p.z))>247?1500:247;p.x=lim(p.x+sin(this.cap)*this.v*dt,-b,b);p.z=lim(p.z+cos(this.cap)*this.v*dt,-b,b)}p.y+=(sol(p.x,p.z)-p.y)*vers(4,dt)}
     this.ph+=this.v*dt/this.pasL();for(let k=0;k<2;k++){const u=((this.ph+k*.5)%1+1)%1,b=u<.6?1:0;if(b&&!this.pas[k]&&this.v>1)this.fouler(k,J);this.pas[k]=b}
     if(this.et==='genou'){this.ge=min(1,this.ge+dt*.9);if(this.ge>=1&&!this.gc){this.gc=1;G_SON?.a('chute_corps',p.x,p.y,p.z,3);G_FX.poussiere(p.x,p.y,p.z,9,26,1.6);G_FX.sec=max(G_FX.sec,12/(12+dj))}}
     this.tirer(dt,J,dj);
-    this.ec=(this.ec||0)-dt;if(this.ec<0&&this.s>=this.L){this.ec=.35;G_FORT.zone(p.x,p.y+6,p.z,3.4,90);G_DECOR?.zone(p.x,p.y+2,p.z,5,200);for(const t of G_TOURS.L)if(t.pv>0&&hypot(t.x-p.x,t.z-p.z)<4)G_TOURS.blesser(G_TOURS.L.indexOf(t),300,p.x,p.z)}
+    this.ec=(this.ec||0)-dt;if(this.ec<0&&this.s>=this.L&&dedans(p.x,p.z)){this.ec=.35;G_FORT.zone(p.x,p.y+6,p.z,3.4,this.colere?90*SOLIDE[G_BASE.etat_]:90);G_DECOR?.zone(p.x,p.y+2,p.z,5,200);for(const t of G_TOURS.L)if(t.pv>0&&hypot(t.x-p.x,t.z-p.z)<4)G_TOURS.blesser(G_TOURS.L.indexOf(t),300,p.x,p.z)}
     this.poser(dt);
   }
   pasL(){return 17}
   // Chaque pas enfonce la terre et tue ce qui est dessous
-  fouler(k,J){const c=cos(this.cap),s=sin(this.cap),l=(k?-1:1)*2,x=this.p.x+c*l+s*4,z=this.p.z-s*l+c*4,d=hypot(J.p.x-x,J.p.z-z),y=sol(x,z);G_SON?.a('colosse_pas',x,y,z,2.2);G_SISMIQUE=max(G_SISMIQUE,.9/(1+d*.012));G_FX.poussiere(x,y,z,6.5,d<320?14:6,1.4);if(this.s<this.L-6)return;G_TERRAIN.creuser(x,z,2.4,.5);G_ESSAIM.zone(x,y,z,3,900*this.force,{brule:false,sansSouffle:1,par:'colosse',geants:false});G_FORT.zone(x,praticable(x,z)+1,z,3.6,340);G_FX.sec=max(G_FX.sec,min(.7,9/(9+d)));if(d<4.2&&!J.mort&&J.p.y-y<6)J.blesser(80*G_ESSAIM.degats,x,z,20)}
+  fouler(k,J){const c=cos(this.cap),s=sin(this.cap),l=(k?-1:1)*2,x=this.p.x+c*l+s*4,z=this.p.z-s*l+c*4,d=hypot(J.p.x-x,J.p.z-z),y=sol(x,z);G_SON?.a('colosse_pas',x,y,z,2.2);G_SISMIQUE=max(G_SISMIQUE,.9/(1+d*.012));G_FX.poussiere(x,y,z,6.5,d<320?14:6,1.4);if(this.s<this.L-6||!dedans(x,z))return;G_TERRAIN.creuser(x,z,2.4,.5);G_ESSAIM.zone(x,y,z,3,900*this.force,{brule:false,sansSouffle:1,par:'colosse',geants:false});G_FORT.zone(x,praticable(x,z)+1,z,3.6,this.colere?340*SOLIDE[G_BASE.etat_]:340);G_FX.sec=max(G_FX.sec,min(.7,9/(9+d)));if(d<4.6&&!J.mort&&J.p.y-y<6)J.frapper(this.colere?4:2.2,x,z,18)}
   // Le canon : il vise, se charge avec une lueur qui grandit, puis tire trois fois
   tirer(dt,J,dj){
     if(this.me.bras_d<=0||!enBataille()){this.br+=(0-this.br)*vers(2,dt);if(!enBataille()){this.ch=0;this.cib=null;this.sal=0;this.feu=max(this.feu,3)}return}const p=this.p,loin=hypot(p.x,p.z)>340;this.feu-=dt;
     if(!this.ch&&(loin||this.etour>0)){this.br+=((loin?0:.6)-this.br)*vers(2,dt);return}
-    if(this.feu<2.4&&!this.cib){const L=[[J.p.x,J.p.y+1.4,J.p.z,J.mort?0:1]];for(const r of G_ROBOTS?.L||[])if(r.pv>0)L.push([r.p.x,r.p.y+3.4,r.p.z,.8]);for(const o of G_FORT.tours())L.push([o.x,o.y+6,o.z,.6]);let t=0;for(const l of L)t+=l[3];let u=random()*t,c=L[0];for(const l of L){u-=l[3];if(u<=0){c=l;break}}this.cib=c===L[0]?'J':c}
+    if(this.feu<2.4&&!this.cib){const L=[[J.p.x,J.p.y+1.4,J.p.z,J.mort?0:1]];for(const r of G_ROBOTS?.L||[])if(r.pv>0)L.push([r.p.x,r.p.y+3.4,r.p.z,.8]);for(const o of G_FORT.tours())L.push([o.x,o.y+6,o.z,.6]);let t=0;for(const l of L)t+=l[3];let u=random()*t,c=L[0];for(const l of L){u-=l[3];if(u<=0){c=l;break}}this.cib=c===L[0]?'J':c;if(this.colere&&!J.mort&&random()<.45){const e=G_COLERE.cibleCamp();this.cib=[e.x,(e.y??Y0)+2,e.z]}}
     if(!this.cib)return;const X=this.cib==='J'?J.p.x:this.cib[0],Y=this.cib==='J'?J.p.y+1.2:this.cib[1],Z=this.cib==='J'?J.p.z:this.cib[2],a=atan2(X-p.x,Z-p.z);this.pan+=lim(angle(a-this.cap-this.pan),-1.1*dt,1.1*dt);this.pan=lim(this.pan,-1.2,1.2);this.br+=(1-this.br)*vers(2.6,dt);const d=hypot(X-p.x,Z-p.z);this.til+=(atan2(Y-(p.y+18-this.ge*5),d)-this.til)*vers(3,dt);
     if(this.feu<1.25&&!this.ch){this.ch=.001;G_SON?.a('colosse_charge',p.x,p.y+16,p.z,2)}if(this.ch){this.ch+=dt;const b=this.point('canon','bouche',CV[3]),u=min(1,this.ch/1.2);G_FX.p(HALO,b.x,b.y,b.z,0,0,0,.05,1.5+5*u*u,1+4*u,2.6*u,1.1*u,.18*u,1);if(random()<dt*50){const q=random()*TAU,r=6*(1-u*.6);G_FX.p(ETINCELLE,b.x+cos(q)*r,b.y+autour0(r),b.z+sin(q)*r,-cos(q)*r*2.6,0,-sin(q)*r*2.6,.38,.14,.03,3,1.3,.25,1,0,0,.04)}G_FX.lumiere(b.x,b.y,b.z,900*u*u,1,.5,.12,60,12)}
-    if(this.feu<=0){const b=this.point('canon','bouche',CV[3]).clone(),v=125,t=b.distanceTo(CV[4].set(X,Y,Z))/v,av=this.cib==='J'?.55*t:0,D=new V3(X+J.v.x*av*(this.cib==='J'?1:0)+autour0(1.6+d*.012),Y-.6,Z+J.v.z*av*(this.cib==='J'?1:0)+autour0(1.6+d*.012)).sub(b).normalize();G_ARMES.pr.push({ty:'bolide',p:b,v:D.multiplyScalar(v),t:0,R:5.4,D:26*G_ESSAIM.degats*(G_P?.d?1:.75)});G_SON?.a('colosse_tir',b.x,b.y,b.z,2.4);G_FX.p(ECLAT,b.x,b.y,b.z,0,0,0,.10,2,6,3,1.4,.3,1);G_FX.lumiere(b.x,b.y,b.z,2600,1,.5,.14,90,10);for(let i=0;i<12;i++)G_FX.p(FUMEE,b.x,b.y,b.z,D.x*hasard(.02,.2)+autour0(4),autour0(4),D.z*hasard(.02,.2)+autour0(4),hasard(1,2.4),1.4,6,.2,.17,.13,.6,1.4);this.rec=1;
-      if(++this.sal<3){this.feu=.42;this.ch=.8}else{this.sal=0;this.ch=0;this.cib=null;this.feu=hasard(6.5,10)*([1.9,1.1,1][G_P?.d]??1)/(this.rage?1.5:1)}}
+    if(this.feu<=0){const b=this.point('canon','bouche',CV[3]).clone(),v=125,t=b.distanceTo(CV[4].set(X,Y,Z))/v,av=this.cib==='J'?.55*t:0,D=new V3(X+J.v.x*av*(this.cib==='J'?1:0)+autour0(1.6+d*.012),Y-.6,Z+J.v.z*av*(this.cib==='J'?1:0)+autour0(1.6+d*.012)).sub(b).normalize();G_ARMES.pr.push({ty:'bolide',p:b,v:D.multiplyScalar(v),t:0,R:this.colere?7.5:5.4,D:62*G_ESSAIM.degats*(G_P?.d?1:.75),col:this.colere});G_SON?.a('colosse_tir',b.x,b.y,b.z,2.4);G_FX.p(ECLAT,b.x,b.y,b.z,0,0,0,.10,2,6,3,1.4,.3,1);G_FX.lumiere(b.x,b.y,b.z,2600,1,.5,.14,90,10);for(let i=0;i<12;i++)G_FX.p(FUMEE,b.x,b.y,b.z,D.x*hasard(.02,.2)+autour0(4),autour0(4),D.z*hasard(.02,.2)+autour0(4),hasard(1,2.4),1.4,6,.2,.17,.13,.6,1.4);this.rec=1;
+      if(++this.sal<3){this.feu=.42;this.ch=.8}else{this.sal=0;this.ch=0;this.cib=null;this.feu=this.colere?hasard(2.6,3.6)/G_COLERE.fureur:hasard(6.5,10)*([1.9,1.1,1][G_P?.d]??1)/(this.rage?1.5:1)}}
     this.rec=max(0,(this.rec||0)-dt*3);
   }
   // ---------- Le corps : pieds poses au sol, bassin qui porte, buste qui vise
@@ -1899,7 +2018,7 @@ class Colosse{
   }
   // Il vacille, puis tombe de toute sa hauteur
   agoniser(dt){
-    const p=this.p;this.mo+=dt;if(this.mo<.9){this.poser(dt);if(random()<dt*9){const z=choix(this.Z);G_FX.sucs(z.A.x,z.A.y,z.A.z,autour0(1),.6,autour0(1),3,3)}return}if(!this.tombe){this.dv+=dt*(.25+2.6*sin(min(PI/2,this.chu*1.52+.12)));this.chu=min(1,this.chu+this.dv*dt*.62);if(this.chu>=1){this.tombe=1;const J=G_J.p;for(let k=0;k<6;k++){const u=k*4.4,x=p.x+sin(this.cap)*this.av*u,z=p.z+cos(this.cap)*this.av*u,y=sol(x,z),d=hypot(x-J.x,z-J.z);G_FX.poussiere(x,y,z,10,20,2);if(this.s>=this.L||max(abs(x),abs(z))<250){G_TERRAIN.creuser(x,z,3.4,.55);G_ESSAIM.zone(x,y+1,z,6.5,1200*this.force,{brule:false,pousse:22,haut:9,geants:false,par:this.qui});G_FORT.zone(x,y+1.5,z,5,700);if(d<6&&J.y-y<8)G_J.blesser(90,x,z,18);else if(d<16&&J.y-y<10)G_J.souffle(x,y+1,z,13)}else G_MAREE.zone(x,y,z,9,1200*this.force,{par:this.qui})}
+    const p=this.p;this.mo+=dt;if(this.mo<.9){this.poser(dt);if(random()<dt*9){const z=choix(this.Z);G_FX.sucs(z.A.x,z.A.y,z.A.z,autour0(1),.6,autour0(1),3,3)}return}if(!this.tombe){this.dv+=dt*(.25+2.6*sin(min(PI/2,this.chu*1.52+.12)));this.chu=min(1,this.chu+this.dv*dt*.62);if(this.chu>=1){this.tombe=1;const J=G_J.p;G_SANG?.vidanger(p.x+sin(this.cap)*this.av*11,p.z+cos(this.cap)*this.av*11,12,5);for(let k=0;k<6;k++){const u=k*4.4,x=p.x+sin(this.cap)*this.av*u,z=p.z+cos(this.cap)*this.av*u,y=sol(x,z),d=hypot(x-J.x,z-J.z);G_FX.poussiere(x,y,z,10,20,2);if(this.s>=this.L||max(abs(x),abs(z))<250){G_TERRAIN.creuser(x,z,3.4,.55);G_ESSAIM.zone(x,y+1,z,6.5,1200*this.force,{brule:false,pousse:22,haut:9,geants:false,par:this.qui});G_FORT.zone(x,y+1.5,z,5,700);if(d<6&&J.y-y<8)G_J.blesser(90,x,z,18);else if(d<16&&J.y-y<10)G_J.souffle(x,y+1,z,13)}else G_MAREE.zone(x,y,z,9,1200*this.force,{par:this.qui})}
           G_SON?.a('ecroule',p.x,p.y,p.z,3,.6);G_SON?.a('chute_corps',p.x,p.y,p.z,3,.6);const d=hypot(p.x-J.x,p.z-J.z);G_FX.sec=max(G_FX.sec,min(1.2,60/(40+d)));G_SISMIQUE=max(G_SISMIQUE,1)}this.poser(dt)}
     else if(this.mo>70){this.p.y-=dt*.5;if(this.mo>82){this.mo=0;this.et=''}}
   }
@@ -1909,14 +2028,14 @@ const RC1=new V3(),RC2=new V3(),rayCaps=(a,d,A,B,r)=>{const u=RC1.copy(B).sub(A)
 // ---------- L'affichage des colosses et des plaques tombees
 class Colosses{
   constructor(scene,ombres){doublureColosse();const m=M.colosse;this.l=[0,1,2,3].filter(l=>l<m.lods.length).map(l=>new LotActeur(scene,ombres,'colosse',l,NCOL+NPLA,'bete'));this.L=Array.from({length:NCOL},()=>new Colosse());this.pl=Array.from({length:NPLA},()=>({a:0,P:new Pose('colosse'),p:new V3(),v:new V3(),w:new V3(),q:new T.Quaternion()}));this.k=0;CLOTS.L=this}
-  vider(){for(const c of this.L){c.vif=false;c.mo=0;c.et='';c.genou=null;c.gc=0}for(const q of this.pl)q.a=0}
-  naitre(v,a,o){const c=this.L.find(c=>!c.vif&&!c.mo)||this.L.filter(c=>c.mo).sort((a,b)=>b.mo-a.mo)[0];if(!c)return null;c.genou=null;c.gc=0;c.naitre(v,a,o);return c}
+  vider(){for(const c of this.L){c.imp=0;c.vif=false;c.mo=0;c.et='';c.genou=null;c.gc=0}for(const q of this.pl)q.a=0}
+  naitre(v,a,o){const c=this.L.find(c=>!c.vif&&!c.mo)||this.L.filter(c=>c.mo).sort((a,b)=>b.mo-a.mo)[0];if(!c)return null;c.genou=null;c.gc=0;c.imp=0;c.naitre(v,a,o);return c}
   get vivants(){let n=0;for(const c of this.L)if(c.vif)n++;return n}
   plaque(n,p,q,vx,vy,vz,par){const o=this.pl[this.k++%NPLA];o.a=2;o.par=par;o.n=n;o.p.copy(p);o.v.set(vx,vy,vz);o.w.set(autour0(2.4),autour0(2.4),autour0(2.4));o.q.copy(q);o.t=0;o.P.repos();o.P.e.fill(0);o.P.e[o.P.i(n)]=1;o.P.calcul().ecrire()}
   maj(dt){for(const o of this.pl){if(o.a!==2)continue;o.t+=dt;o.v.y-=21*dt;o.p.addScaledVector(o.v,dt);QA.set(o.w.x*dt*.5,o.w.y*dt*.5,o.w.z*dt*.5,1).normalize();o.q.premultiply(QA);const g=praticable(o.p.x,o.p.z)+.7;if(o.p.y<g){o.p.y=g;const v=-o.v.y;if(v>4){G_SON?.a('plaque_chute',o.p.x,g,o.p.z,1.6);G_FX.poussiere(o.p.x,g,o.p.z,4.5,12,1.2);if(max(abs(o.p.x),abs(o.p.z))<250){G_ESSAIM.zone(o.p.x,g,o.p.z,3.2,v*60*G_ESSAIM.force,{brule:false,pousse:14,haut:6,geants:false,par:o.par});G_TERRAIN.creuser(o.p.x,o.p.z,1.8,.4);if(hypot(G_J.p.x-o.p.x,G_J.p.z-o.p.z)<2.6)G_J.blesser(40,o.p.x,o.p.z,12)}else G_MAREE.zone(o.p.x,g,o.p.z,4,2000,{par:o.par})}o.v.y=v>3?v*.22:0;o.v.x*=.5;o.v.z*=.5;o.w.multiplyScalar(.4);if(v<3||o.t>8){o.a=1}}}}
-  dessiner(cam){const c=cam.position,L=this.l,zo=tan(cam.fov*PI/360)/.6,niv=d=>L[min(L.length-1,d*zo<46?0:d*zo<150?1:d*zo<420?2:3)];for(const l of L)l.debut();
-    for(const k of this.L){if(!k.vif&&!k.mo)continue;k.P.ecrire();const d=hypot(k.p.x-c.x,k.p.y+13-c.y,k.p.z-c.z);niv(d).ajoute(k.p.x,k.p.y,k.p.z,1,k.q,k.P.ligne,k.bl*.9,0,0)}
-    for(const o of this.pl){if(!o.a)continue;const i=o.P.i(o.n),r=o.P.o.p[i],d=o.p.distanceTo(c);T1.copy(r).applyQuaternion(o.q);niv(d).ajoute(o.p.x-T1.x,o.p.y-T1.y,o.p.z-T1.z,1,o.q,o.P.ligne,.2,0,0)}for(const l of L)l.fin()}
+  dessiner(cam){const c=cam.position,L=this.l,zo=tan(cam.fov*PI/360)/.6,niv=(d,f)=>relais(L,d*zo,[46,150,420],f);for(const l of L)l.debut();
+    for(const k of this.L){if(!k.vif&&!k.mo)continue;k.P.ecrire();const d=hypot(k.p.x-c.x,k.p.y+13-c.y,k.p.z-c.z);niv(d,l=>l.ajoute(k.p.x,k.p.y,k.p.z,1,k.q,k.P.ligne,k.bl*.9,0,0,0,0,0,k.imp||0))}
+    for(const o of this.pl){if(!o.a)continue;const i=o.P.i(o.n),r=o.P.o.p[i],d=o.p.distanceTo(c);T1.copy(r).applyQuaternion(o.q);niv(d,l=>l.ajoute(o.p.x-T1.x,o.p.y-T1.y,o.p.z-T1.z,1,o.q,o.P.ligne,.2,0,0))}for(const l of L)l.fin()}
 }
 const G_G=(ty,t)=>G_HUD?.dire(t,1.6);let G_COLOSSES=null;
 
@@ -1928,7 +2047,7 @@ const KIT={
   mur:{res:300},mur_meurtriere:{res:300},mur_angle:{res:420},sacs:{res:110,terre:1},barricade:{pvc:72,acier:1},plancher:{pvc:190,acier:1},conteneur:{res:90,acier:1},
   roulotte:{pvc:330,acier:1,seul:1},camion_9:{pvc:430,acier:1,seul:1},citerne_eau:{pvc:400,acier:1,seul:1},tente_camp:{pvc:110,seul:1},caisses_camp:{pvc:150,seul:1},
   ponte:{pvc:46,ennemi:1,terre:1,seul:1},tour_guet:{pvc:900,acier:1,mince:1,tour:1,seul:1},tour_haute:{pvc:1200,acier:1,mince:1,tour:1,seul:1},
-  comptoir_armes:{pvc:300,seul:1},comptoir_chantier:{pvc:300,seul:1},comptoir_radio:{pvc:300,seul:1},
+  comptoir_armes:{pvc:300,seul:1},comptoir_chantier:{pvc:300,seul:1},comptoir_radio:{pvc:300,seul:1},comptoir_soin:{pvc:620,acier:1,seul:1},comptoir_armes_2:{pvc:900,acier:1,seul:1},comptoir_chantier_2:{pvc:900,acier:1,seul:1},infirmerie:{pvc:260,seul:1},antenne_2:{pvc:340,acier:1,seul:1},depot_mun:{pvc:420,acier:1,seul:1},
   puits_trepied:{pvc:380,acier:1,mince:1,seul:1},puits_derrick:{pvc:520,acier:1,mince:1,seul:1},puits_pompes:{pvc:820,seul:1},puits_passerelle:{pvc:380,acier:1,seul:1},puits_etage:{pvc:940,marge:5.3,seul:1},puits_phare:{pvc:760,marge:3.3,seul:1},
 };
 class Element{
@@ -1953,7 +2072,7 @@ class Fort{
   // Elements dont la case est a moins de Rm du rayon, sans doublon
   long(a,d,L){const R=[],m=this.Rm+.5,n=++this.tic,h=hypot(d.x,d.z),pas=h>1e-4?6/h:1e9;for(let t=0;;t=min(L,t+pas)){const x=a.x+d.x*t,z=a.z+d.z*t;for(let b=floor((z-m-4+256)/8);b<=floor((z+m+4+256)/8);b++)for(let c=floor((x-m-4+256)/8);c<=floor((x+m+4+256)/8);c++){const k=c+b*64;if(this.vues[k]===n)continue;if(k>=0&&k<4096)this.vues[k]=n;const l=this.cas.get(k);if(l)for(const e of l)if(e.vif)R.push(e)}if(t>=L||t>420)break}return R}
   construire(){
-    this.E=[];this.O=[];this.objets=[];this.cas=new Map();this.Rm=4;this.tic=0;this.vues=new Int32Array(4096);G_BASE.construire(this);this.rasteriser(-40,40,-40,40);
+    this.ancre=null;this.E=[];this.O=[];this.objets=[];this.cas=new Map();this.Rm=4;this.tic=0;this.vues=new Int32Array(4096);G_BASE.construire(this);this.rasteriser(-40,40,-40,40);
   }
   retirer(e){e.vif=0;e.masque=0;const j=this.E.indexOf(e);if(j>=0)this.E.splice(j,1);const c=this.cas.get(this.cle(e.x,e.z)),q=c?c.indexOf(e):-1;if(q>=0)c.splice(q,1)}
   // Qui porte quoi : un element tombe quand ce qui le porte a disparu
@@ -2022,7 +2141,22 @@ class Fort{
   // La piece la plus haute du puits
   get haut(){let m=null;for(const e of this.E)if(e.coeur&&(!m||e.y>m.y))m=e;return m}
   // Ce qu'on defend : le puits et la caravane, chacun selon son poids. Part de matiere encore debout
-  get coeur(){let a=0,b=0;for(const e of this.E)if(e.coeur){a+=e.vif/e.n*e.poids;b+=e.poids}return b?a/b:1}
+  get coeur(){let a=0,b=0;for(const e of this.E)if(e.coeur){a+=e.vif/e.n*e.poids;b+=e.poids}return this.ancre?min(1,this.ancre.c*(a/this.ancre.a)):b?a/b:1}
+  // Garder exactement la jauge courante au depart. Seule la matiere encore defendue peut ensuite la faire varier. Le dernier objectif ne peut partir
+  evacuer(e){
+    if(!this.E.includes(e)||!e.coeur||e.vif!==e.n)return false;
+    let a=0;for(const q of this.E)if(q!==e&&q.coeur)a+=q.vif/q.n*q.poids;
+    if(!a)return false;
+    this.ancre={c:this.coeur,a};
+    this.aVerifier.delete(e);this.retirer(e);this.sale(e.x,e.z,e.R+1);
+    G_NAV.sale=true;
+    for(const q of G_ESSAIM.champs){q.buts=this.butsFort();q.tout()}
+    return true}
+  // Un vehicule revenu reprend sa place
+  remettre(e){
+    if(this.E.includes(e))return;e.vif=e.n;e.masque=e.plein;e.pv.set(e.pv0);e.dg=0;this.E.push(e);
+    const k=this.cle(e.x,e.z);let l=this.cas.get(k);if(!l)this.cas.set(k,l=[]);l.push(e);this.sale(e.x,e.z,e.R+1);
+    G_NAV.sale=true;for(const q of G_ESSAIM.champs){q.buts=this.butsFort();q.tout()}}
   butsFort(){return G_BASE.buts()}
   // ---------- Rayons et contacts du joueur, morceau par morceau
   rayon(a,d,L){
@@ -2034,23 +2168,23 @@ class Fort{
   }
   // Repousse un cylindre (rayon r, hauteur h) hors des morceaux ; renvoie la hauteur du sol sous lui
   contact(p,r,h,marche=.52){
-    let sup=sol(p.x,p.z)+(dedans(p.x,p.z)?lireG(HC,p.x,p.z)*.85:0),plaf=1e9;const L=[];for(const e of this.autour(p.x,p.z,r+.3))if(e.vif&&hypot(e.x-p.x,e.z-p.z)<e.R+r+.3&&p.y<e.y+e.h+.6&&p.y+h>e.y-.2)L.push(e);
+    let sup=sol(p.x,p.z)+(dedans(p.x,p.z)?lireG(HC,p.x,p.z)*.85:0),plaf=1e9;const L=[];for(const e of this.autour(p.x,p.z,r+.3))if(e.vif&&!(p===G_J?.p&&G_SOLIDES?.fin(e))&&hypot(e.x-p.x,e.z-p.z)<e.R+r+.3&&p.y<e.y+e.h+.6&&p.y+h>e.y-.2)L.push(e);
     for(let it=0;it<2;it++)for(const e of L){const X=p.x-e.x,Z=p.z-e.z;let lx=X*e.c-Z*e.s,lz=X*e.s+Z*e.c;
       if(e.K.rampe&&e.vif>=e.n*.55){if(abs(lx)<e.l/2+r*.4&&abs(lz)<e.p/2+.2){const y=e.y+e.h*lim(.5-lz/e.p,0,1);if(y<=p.y+marche+.25){sup=max(sup,y)}else if(p.y+h>e.y&&lz<0){const q=e.p/2+r;lx+=lx>0?0:0;const ex=e.l/2+r-abs(lx);if(ex>0){lx+=sign(lx||1)*ex;p.x=e.x+lx*e.c+lz*e.s;p.z=e.z-lx*e.s+lz*e.c}}}continue}
       for(let k=0;k<e.n;k++){if(!e.dans(k))continue;const c=e.C[k],bas=e.y+c.c[1]-c.b[1],top=e.y+c.c[1]+c.b[1],dx=lx-c.c[0],dz=lz-c.c[2],qx=lim(dx,-c.b[0],c.b[0]),qz=lim(dz,-c.b[2],c.b[2]),vx=dx-qx,vz=dz-qz,d2=vx*vx+vz*vz;if(d2>r*r)continue;
         if(top<=p.y+marche){if(d2<(r*.8)**2)sup=max(sup,top);continue}if(bas>=p.y+h*.98){if(d2<(r*.7)**2)plaf=min(plaf,bas);continue}
         let nx,nz,m;if(d2>1e-8){const d=sqrt(d2);nx=vx/d;nz=vz/d;m=r-d}else{const a=c.b[0]-abs(dx),b=c.b[2]-abs(dz);if(a<b){nx=sign(dx||1);nz=0;m=a+r}else{nx=0;nz=sign(dz||1);m=b+r}}lx+=nx*m;lz+=nz*m;p.x=e.x+lx*e.c+lz*e.s;p.z=e.z-lx*e.s+lz*e.c}}
     for(const o of this.objets){if(o.pv<=0||o.y>p.y+h||o.y+o.h<p.y+.1)continue;const dx=p.x-o.x,dz=p.z-o.z,q=o.r+r,d=hypot(dx,dz);if(o.y+o.h<=p.y+marche){if(d<q*.9)sup=max(sup,o.y+o.h);continue}if(d<q){const l=d||.1;p.x=o.x+dx/l*q;p.z=o.z+dz/l*q}}
-    this.plafond=plaf;if(G_DECOR)sup=G_DECOR.contact(p,r,h,marche,sup,p===G_J?.p);return p===G_J?.p&&G_SOLIDES?G_SOLIDES.contact(p,r,h,marche,sup):sup;
+    if(p===G_J?.p)contactConvoi(p,r,h);this.plafond=plaf;if(G_DECOR)sup=G_DECOR.contact(p,r,h,marche,sup,p===G_J?.p);return p===G_J?.p&&G_SOLIDES?G_SOLIDES.contact(p,r,h,marche,sup):sup;
   }
   // Entre deux vagues : les morceaux tombes reprennent leur place, un par un
   reparer(e){if(e.K.ennemi)return false;if(e.nPort&&!e.porteurs.some(p=>p.vif>p.n*.34))return false;let k=-1;const J=G_J.p;for(let i=0;i<e.n;i++)if(!e.dans(i)&&(e.m.ancres[i]||e.m.liens[i].some(j=>e.dans(j)))){const c=e.C[i],w=e.monde(c.c,T1);if(hypot(w.x-J.x,w.z-J.z)<max(c.b[0],c.b[2])+.75&&w.y+c.b[1]>J.y&&w.y-c.b[1]<J.y+2.3)continue;k=i;break}if(k<0)return false;e.masque|=1<<k;e.vif++;e.pv[k]=e.pv0[k];e.dg*=.93;this.sale(e.x,e.z,e.R+.6);return true}
   maj(dt){for(const o of this.O)if(!o.fait){o.fait=o.E.length>=o.n;for(const e of o.E)if(e.pop<1){e.pop=min(1,e.pop+dt*5);o.fait=false}}if(this.aVerifier.size){this.verifier();const l=this.objets.find(o=>o.lampe),e=this.haut;if(l&&l.pv>0&&e&&e.vif<e.n*.45){l.pv=0;G_DEBRIS.ajoute('phare_lampe',-1,[0,1.1,0],[1.1,1.1,1.1],l.x,l.y+1,l.z,l.q,autour0(4),3,autour0(4))}}if(this.aRefaire&&(this.tRas=(this.tRas||0)-dt)<=0){const s=this.aRefaire;this.aRefaire=null;this.tRas=.18;this.rasteriser(...s)}this.attaque=max(0,(this.attaque||0)-dt)}
   dessiner(cam,fr){
     const c=cam.position,b=G_ESSAIM.bo,L=this.lots;for(const k in L)for(const l of L[k])l.debut();
-    for(const e of this.E){if(!e.vif)continue;const d=hypot(e.x-c.x,e.y+e.h/2-c.y,e.z-c.z);b.center.set(e.x,e.y+e.h/2,e.z);b.radius=hypot(e.R,e.h/2);if(d>48&&!fr.intersectsSphere(b))continue;const l=L[e.nom],g=l[min(l.length-1,d<32?0:d<95?1:d<230?2:3)];const py=e.pop===undefined?0:(1-e.pop)**2*5;g.ajoute(e.x,e.y+py,e.z,1,e.q.x,e.q.y,e.q.z,e.q.w,e.masque,e.dg,e.sem,-1,0,0,0,1)}
-    for(const o of this.objets){if(o.pv<=0||!L[o.nom])continue;const d=hypot(o.x-c.x,o.y-c.y,o.z-c.z);L[o.nom][d<48?0:1].ajoute(o.x,o.y,o.z,1,o.q.x,o.q.y,o.q.z,o.q.w,16777215,0,o.sem,-1,0,0,0,o.lu??1.6)}
-    if(L.caisse_mun)for(const o of G_CERVEAU?.porteuses||[]){const i=o.i;if(fEt[i]!==1&&fEt[i]!==2)continue;const q=[0,0,0,1];G_ESSAIM.orienter(i,q,0);const h=2.3*fEch[i],x=fX[i]+fNX[i]*h-sin(fCap[i])*.6,y=fY[i]+fNY[i]*h,z=fZ[i]+fNZ[i]*h-cos(fCap[i])*.6;L.caisse_mun[hypot(x-c.x,z-c.z)<40?0:1].ajoute(x,y,z,1.5,q[0],q[1],q[2],q[3],16777215,0,.4,-1,0,0,0,3);G_FX.p(HALO,x,y+1.2,z,0,0,0,.05,1.6,1.4,2.4,1.3,.3,1)}G_DEBRIS.dessiner(cam,fr,L);for(const k in L)for(const l of L[k])l.fin();
+    for(const e of this.E){if(!e.vif)continue;const d=hypot(e.x-c.x,e.y+e.h/2-c.y,e.z-c.z);b.center.set(e.x,e.y+e.h/2,e.z);b.radius=hypot(e.R,e.h/2);if(d>48&&!fr.intersectsSphere(b))continue;const py=e.pop===undefined?0:(1-e.pop)**2*5;relais(L[e.nom],d,[32,95,230],g=>g.ajoute(e.x,e.y+py,e.z,1,e.q.x,e.q.y,e.q.z,e.q.w,e.masque,e.dg,e.sem,-1,0,0,0,1))}
+    for(const o of this.objets){if(o.pv<=0||!L[o.nom])continue;const d=hypot(o.x-c.x,o.y-c.y,o.z-c.z);relais(L[o.nom],d,[48],l=>l.ajoute(o.x,o.y,o.z,1,o.q.x,o.q.y,o.q.z,o.q.w,16777215,0,o.sem,-1,0,0,0,o.lu??1.6),1)}
+    if(L.caisse_mun)for(const o of G_CERVEAU?.porteuses||[]){const i=o.i;if(fEt[i]!==1&&fEt[i]!==2)continue;const q=[0,0,0,1];G_ESSAIM.orienter(i,q,0);const h=2.3*fEch[i],x=fX[i]+fNX[i]*h-sin(fCap[i])*.6,y=fY[i]+fNY[i]*h,z=fZ[i]+fNZ[i]*h-cos(fCap[i])*.6;L.caisse_mun[hypot(x-c.x,z-c.z)<40?0:1].ajoute(x,y,z,1.5,q[0],q[1],q[2],q[3],16777215,0,.4,-1,0,0,0,3);G_FX.p(HALO,x,y+1.2,z,0,0,0,.05,1.6,1.4,2.4,1.3,.3,1)}G_EVACUATION?.dessiner(L);G_DEBRIS.dessiner(cam,fr,L);for(const k in L)for(const l of L[k])l.fin();
   }
 }
 Fort.prototype.aVerifier=new Set();
@@ -2078,11 +2212,11 @@ ETATS=[
 ],
 // Les comptoirs du camp : ou l'on vient parler, et ce que ca ouvre
 COMPTOIRS=[
-  {k:'mission',m:'comptoir_radio',nom:'Mado, les contrats',x:-13.6,z:9.6,a:2.2,ax:2.6},{k:'armes',m:'comptoir_armes',nom:'Armurier',x:15.6,z:-5.2,a:-1.25,ax:2.6},{k:'batir',m:'comptoir_chantier',nom:'Chantier',x:-1.5,z:-15.2,a:0,ax:2.6},
+  {k:'mission',m:'comptoir_radio',nom:'Mado, les contrats',x:-13.6,z:9.6,a:2.2,ax:2.6},{k:'armes',m:'comptoir_armes',nom:'Armurier',x:15.6,z:-5.2,a:-1.25,ax:2.6},{k:'batir',m:'comptoir_chantier',nom:'Chantier',x:-1.5,z:-15.2,a:0,ax:2.6},{k:'soin',m:'comptoir_soin',nom:'Suture, médecin',x:-13.2,z:-14.6,a:.72,ax:3.0},
 ],
 // La caravane : modele, x, z, angle, poids dans ce qu'il faut defendre, chapitre d'arrivee
 CONVOI=[
-  ['roulotte',-12.8,1.4,PI-.35,2,0],['camion_9',13.0,3.4,.74,1.6,0],['citerne_eau',-6.6,15.8,1.2,1,0],['tente_camp',7.8,14.6,.3,0,0],['caisses_camp',-8.4,-8.0,.7,0,0],
+  ['roulotte',-12.8,1.4,PI-.35,2,0],['camion_9',13.0,3.4,.74,1.6,0],['citerne_eau',-6.6,15.8,1.2,1,0],['tente_camp',7.8,14.6,.3,0,0],['depot_mun',-9.0,-8.8,.78,0,0],
   ['caisses_camp',17.4,12.6,-.5,0,1],['roulotte',19.4,-11.8,2.05,1,3],['citerne_eau',-19.8,-10.2,.5,.6,2],['tente_camp',-17.4,13.4,-.8,0,2],['camion_9',1.5,24.5,1.35,1,3],
 ],
 LAMPES=[[-8.0,6.2],[7.6,-6.6],[1.8,18.4],[-15.6,-5.8],[17.2,7.6]],
@@ -2104,7 +2238,7 @@ class Base{
   construire(F){
     const e=(n,x,y,z,a,w)=>{const q=F.el(n,x,y,z,a,sol(x,z)*(n.startsWith('puits')?0:1)+(n.startsWith('puits')?Y0:0)-.04);if(q){q.coeur=w>0;q.poids=w;q.camp=1}return q},P=this.N.pieces.filter(([n])=>M[n]),k=3/max(1,P.length);
     const L=P.map(([n,y])=>e(n,0,y,0,0,k)).filter(Boolean);F.porter(L);
-    for(const c of COMPTOIRS)e(c.m,c.x,0,c.z,c.a,0);
+    for(const c of COMPTOIRS)this.poserStand(c,F);
     for(const [n,x,z,a,w,c] of CONVOI)if(c<=this.ch)e(n,x,0,z,a,w);
     const o=(nom,x,y,z,a,k={})=>{if(M[nom])F.objets.push({nom,x,y,z,a,q:new T.Quaternion().setFromAxisAngle(HAUT,a),pv:k.pv??1e9,sem:random(),r:k.r??1,h:k.h??2,...k})};
     for(const v of U.lampes.value)v.w=0;LAMPES.forEach(([x,z],i)=>{if(i<3+this.ch){const a=i*1.7,y=sol(x,z)-.05;o('lampe_camp',x,y,z,a,{r:.22,h:3.4,camp:1});if(M.lampe_camp)U.lampes.value[i].set(x+sin(a)*.5,y+3.22,z+cos(a)*.5,2.2)}});
@@ -2133,7 +2267,8 @@ class Base{
   oterTerre(o){const i=this.terres.indexOf(o);if(i<0)return;this.terres.splice(i,1);G_TERRAIN.modeler(o.x,o.s,13.4,(k,X,Z,y)=>{if(hypot(X-o.x,Z-o.s)>13.4)return y;MEUBLE[k]=0;SOLD[k*4]*=.4;return H0[k]});for(const t of this.terres)if(hypot(t.x-o.x,t.s-o.s)<28)this.terrasserUn(t,0);G_FORT.sale(o.x,o.s,14)}
   poser(L){this.terres.length=0;for(const o of L)if(DEFENSES[o.k]?.terre&&!o.m)this.terrasserUn(o);if(this.terres.length){const a=G_FORT.aRefaire;if(a){G_FORT.aRefaire=null;G_FORT.rasteriser(...a)}}L=L.filter(o=>!DEFENSES[o.k]?.terre);const B=L.filter(o=>DEFENSES[o.k]?.bat).sort((a,b)=>(a.h||0)-(b.h||0));for(const o of B)this.placer(o);const s=G_FORT.aRefaire;if(s&&L.some(o=>o.h&&!o.m)){G_FORT.aRefaire=null;G_FORT.rasteriser(...s)}for(const o of L)if(!DEFENSES[o.k]?.bat)this.placer(o)}
   present(o){return dedans(o.x,o.s)}
-  placer(o){const D=DEFENSES[o.k];if(!D||o.m||!this.present(o))return false;if(D.terre){this.terrasserUn(o);return true}const x=o.x,z=o.s;if(D.allie){const r=G_ROBOTS.poster(o.k,x,z,o.a);if(r)r.ref=o;return !!r}if(D.bat){const l=G_FORT.batir(o.k,x,z,o.a,true,o.h||0);l.ref=o;return true}if(o.k==='mine'){for(const [a,b] of QUATRE)G_TOURS.poser('mine',{x:x+a,z:z+b,y:praticable(x+a,z+b)},0,o);return true}const y=o.h?max(sol(x,z),min(praticable(x,z),sol(x,z)+o.h+.3)):sol(x,z);return !!G_TOURS.poser(o.k,{x,y,z},o.a,o)}
+  placer(o){const D=DEFENSES[o.k];if(!D||o.m||!this.present(o))return false;if(D.terre){this.terrasserUn(o);return true}const x=o.x,z=o.s;if(D.allie){this.degagerPoste(o);const r=G_ROBOTS.poster(o.k,o.x,o.s,o.a,0,o.v?1:0);if(r)r.ref=o;return !!r}if(D.bat){const l=G_FORT.batir(o.k,x,z,o.a,true,o.h||0);l.ref=o;return true}if(o.k==='mine'){for(const [a,b] of QUATRE)G_TOURS.poser('mine',{x:x+a,z:z+b,y:praticable(x+a,z+b)},0,o);return true}const y=o.h?max(sol(x,z),min(praticable(x,z),sol(x,z)+o.h+.3)):sol(x,z);return !!G_TOURS.poser(o.k,{x,y,z},o.a,o)}
+  degagerPoste(o){const R=G_ROBOTS.rondes;if(!R||!G_NAV.fixes)return;R.changer();const c=R.carte(o.k);if(c.libre(o.x,o.s))return;const p=c.nav.place(o.x/2,o.s/2);if(p&&hypot(p[0]*2-o.x,p[1]*2-o.s)<16){o.x=+(p[0]*2).toFixed(2);o.s=+(p[1]*2).toFixed(2)}}
   // Retire un ouvrage du monde, sans bruit ni debris
   oter(o){const D=DEFENSES[o.k];if(D.terre)this.oterTerre(o);else if(D.allie){for(const r of G_ROBOTS.L)if(r.ref===o){r.a=0;r.pv=0;r.ref=null}}else if(D.bat){const i=G_FORT.O.findIndex(l=>l.ref===o);if(i<0)return;const l=G_FORT.O[i];G_FORT.O.splice(i,1);for(const e of l.E)G_FORT.retirer(e);G_FORT.sale(l.x,l.z,7)}else if(o.k==='mine')G_TOURS.mines=G_TOURS.mines.filter(m=>m.ref!==o);else G_TOURS.L=G_TOURS.L.filter(t=>t.ref!==o)}
   // Etat reel d'un ouvrage, de 0 (a terre) a 1
@@ -2146,10 +2281,40 @@ class Base{
 const QUATRE=[[-1.7,-1.7],[1.7,-1.7],[-1.7,1.7],[1.7,1.7]],LONG={mur:6,barricade:3,sacs:2.4};
 let G_BASE=null;
 
+// ===== 71-marteau.js
+// Le marteau : un engin de mineur qui cogne le sol assez fort pour qu'elles viennent voir. Un levier, un treuil, trois cents kilos qui retombent
+class Marteau{
+  constructor(scene,ombres){const m=M.marteau;this.lot=m?[0,1].map(l=>new LotActeur(scene,ombres,'marteau',l,2,'tour')):null;this.P=m?new Pose('marteau'):null;this.q=new T.Quaternion().setFromAxisAngle(HAUT,-1.9);this.t=-1;this.h=0;this.y=0;this.f=null}
+  poser(){this.y=sol(...MARTEAU)-.04}
+  vider(){this.t=-1;this.h=0;this.f=null}
+  // Le treuil monte la masse, elle tombe, la terre repond
+  coup(f){if(this.t>=0)return;this.t=0;this.f=f;this.c=0;G_SON?.a('chargeur_sort',MARTEAU[0],this.y+1.4,MARTEAU[1],1,.6)}
+  maj(dt){
+    if(this.t<0)return;const t0=this.t,t=this.t+=dt,[x,z]=MARTEAU,y=this.y,LEV=1.7;if(t<LEV){this.h=doux(t/LEV)*1.05;if(floor(t0*7)!==floor(t*7))G_SON?.a('culasse',x,y+1.6,z,.8,.7+t*.2)}else if(t<LEV+.25)this.h=1.05;else{const u=(t-LEV-.25)/.17;this.h=max(0,1.05*(1-u*u));
+      if(u>=1&&!this.c){this.c=1;const d=hypot(G_J.p.x-x,G_J.p.z-z);G_SISMIQUE=1;G_FX.sec=max(G_FX.sec,1.1/(1+d*.02));G_J.secouer(.9/(1+d*.05));G_SON?.a('colosse_impact',x,y,z,2.2,.72,2);G_SON?.a('largage',x,y,z,1.6,.55);G_FX.p(ONDE,x,y+.25,z,0,0,0,.6,.6,26,.9,.7,.45,.9);G_FX.p(ONDE,x,y+.3,z,0,0,0,1.1,.5,58,.6,.45,.28,.55);G_FX.poussiere(x,y,z,10,40,2);for(let i=0;i<30;i++){const a=i/30*TAU;G_FX.p(FUMEE,x+cos(a)*2.2,y+.2,z+sin(a)*2.2,cos(a)*hasard(14,24),hasard(.4,1.6),sin(a)*hasard(14,24),hasard(1,2.2),.5,3.4,.50,.40,.27,.42,2,0,0,1)}G_TERRAIN.marques.poser(x,z,6,0,0,0,.4)}
+      // La plaine repond : un grondement, au loin
+      if(u>4&&this.c===1){this.c=2;G_SON?.j('stridulation',.7,.7)}if(t>LEV+1.7){this.t=-1;this.h=0;const f=this.f;this.f=null;f?.()}}}
+  dessiner(cam){if(!this.lot)return;const c=cam.position,[x,z]=MARTEAU,vu=G_P&&!G_P.atelier;for(const l of this.lot)l.debut();if(vu){const P=this.P.repos(),o=P.o.i,u=this.t<0?0:this.t<1.7?doux(this.t/1.7):max(0,1-(this.t-1.95)/.2);if(o.masse!==undefined)P.d[o.masse].y=this.h*.50;if(o.levier!==undefined)P.tourne('levier',.62*u);if(o.treuil!==undefined)P.tourne('treuil',0,0,-this.h*9);P.calcul().ecrire();{/* Le cable, du crochet a la poutre */const p=M.marteau.points,a=T4.copy(p.crochet).applyQuaternion(this.q),b=T5.copy(p.poutre).applyQuaternion(this.q);if(hypot(x-c.x,z-c.z)<60)G_FX.trait(a.set(a.x+x,a.y+this.y+this.h*.50,a.z+z),b.set(b.x+x,b.y+this.y,b.z+z),.02,.06,.02,.02,.022)}relais(this.lot,hypot(x-c.x,z-c.z),[34],l=>l.ajoute(x,this.y,z,1,this.q,P.ligne,1,0,0))}for(const l of this.lot)l.fin()}
+}
+let G_MARTEAU=null;
+
+// ===== 71-stands.js
+// Les stands grandissent avec les payes. Un seul agrandissement par stand : il se voit de loin, et il change quelque chose.
+// m2 : le modele qui remplace le premier. plus : ce qui se pose a cote, dans le repere du stand [modele, a droite, devant, angle]
+const STANDS={
+  armes:{nom:'L’armurerie',prix:2400,des:5,m2:'comptoir_armes_2',voix:'stand_cal',txt:'Un vrai toit, un établi au fond, un étau qui tient. Les étoiles coûtent un cinquième de moins, et chaque arme sort avec une étoile de plus.'},
+  batir:{nom:'Le hangar d’Équerre',prix:2100,des:4,m2:'comptoir_chantier_2',voix:'stand_equ',txt:'Une grue sur le toit, un conteneur de pièces. Relever un ouvrage coûte moitié moins, et elle sait monter les marcheurs de la corporation.'},
+  soin:{nom:'L’infirmerie',prix:1500,des:4,plus:['infirmerie',4.7,-.5,.10],voix:'stand_doc',txt:'Une tente à côté du conteneur, une vraie table, une vraie lampe. Soins et trousses coûtent un tiers de moins.'},
+  mission:{nom:'L’antenne de Mado',prix:1800,des:6,plus:['antenne_2',3.9,-1.7,.5],voix:'stand_mado',txt:'L’image ne saute plus, et la concession t’entend enfin. Les primes montent d’un dixième.'}},
+  standN=k=>G_P?.camp?.stands?.[k]?1:0,
+  // Ou se pose ce qui s'ajoute a un stand
+  aCote=(c,p)=>{const s=sin(c.a),q=cos(c.a);return [p[0],c.x+q*p[1]+s*p[2],0,c.z-s*p[1]+q*p[2],c.a+p[3]]};
+
 // ===== 72-decor.js
 // Le desert autour du camp : eboulis, buissons, arbres morts de l'oued, epaves, pylones et leurs cables, eoliennes, l'arche du defile, les ossements, les terriers.
 const VS_ARBRE=GLSL_Q+`
-in vec4 iA,iB,iC;in vec4 aX;out vec4 vC;out float vF;
+in vec4 iA,iB,iC;in vec4 aX;out vec4 vC;out float vF,vFo;
+`+GLSL_FO+`
 #ifdef LOIN
 in vec4 couleur,lueurS;out vec4 vCol;out float vLu;
 #else
@@ -2159,14 +2324,14 @@ in vec2 uvT;out vec2 vUvT;
 #ifdef COUPE
 if(aX.z>.5&&iC.x>.001){vec3 a=vec3(cos(iC.y),0.,-sin(iC.y));float c=cos(iC.x),s=sin(iC.x);vec3 o=vec3(0.,1.1,0.),q=p-o;p=o+q*c+cross(a,q)*s+a*dot(a,q)*(1.-c);n=n*c+cross(a,n)*s+a*dot(a,n)*(1.-c);}
 #endif
-vec3 w=tq(iB,p*iA.w)+iA.xyz;float t=temps*1.3+iA.x*.11+iA.z*.13,k=max(0.,p.y)*.055;w.xz+=vent*(sin(t)*.5+sin(t*2.7+p.y*.7)*.22)*k*k*(1.+2.*fi)*(iC.x>.02?0.:1.);w+=vec3(sin(temps*7.+p.x*9.),sin(temps*6.1+p.y*11.),sin(temps*6.7+p.z*8.))*.012*fi;gP=w;gN=normalize(tq(iB,n));vC=iC;vF=fi;
+vec3 w=tq(iB,p*iA.w)+iA.xyz;float t=temps*1.3+iA.x*.11+iA.z*.13,k=max(0.,p.y)*.055;w.xz+=vent*(sin(t)*.5+sin(t*2.7+p.y*.7)*.22)*k*k*(1.+2.*fi)*(iC.x>.02?0.:1.);w+=vec3(sin(temps*7.+p.x*9.),sin(temps*6.1+p.y*11.),sin(temps*6.7+p.z*8.))*.012*fi;gP=w;gN=normalize(tq(iB,n));vC=iC;{float cf=floor(iC.w+1e-4);vFo=foV(cf);vC.w=iC.w-cf;}vF=fi;
 #ifdef LOIN
 vCol=couleur;vLu=lueurS.x;
 #else
 vUvT=uvT;
 #endif
 }`,MATV=new Map();
-function matArbre(m,loin){const c=m.nom+loin;if(MATV.has(c))return MATV.get(c);const al=!!m.alpha&&!loin,r=matiere({nom:'arbre'+m.nom.slice(0,3)+loin+al,double:al,ombre:al?'decoupe':true,def:{COUPE:1,TEINTE:/^touffe/.test(m.nom)?'vec3(.62,.60,.50)':'1.',...(loin?{LOIN:1}:{}),...(al?{DECOUPE:'if(texture(tA,vUvT).a<.45)discard;',TROUE:1,SEUIL:/^touffe/.test(m.nom)?'.62':'.5'}:{})},u:loin?{}:{tA:{value:m.tA},tB:{value:m.tB}},vs:VS_ARBRE,vp:VP_ARBRE,fs:GLSL_REL+GLSL_TEX+'in vec4 vC;in float vF;',
+function matArbre(m,loin){const c=m.nom+loin;if(MATV.has(c))return MATV.get(c);const al=!!m.alpha&&!loin,r=matiere({nom:'arbre'+m.nom.slice(0,3)+loin+al,double:al,ombre:al?'decoupe':true,def:{COUPE:1,TEINTE:/^touffe/.test(m.nom)?'vec3(.62,.60,.50)':'1.',...(loin?{LOIN:1}:{}),...(al?{DECOUPE:'if(texture(tA,vUvT).a<.45)discard;',TROUE:1,SEUIL:/^touffe/.test(m.nom)?'.62':'.5'}:{})},u:loin?{}:{tA:{value:m.tA},tB:{value:m.tB}},vs:VS_ARBRE,vp:VP_ARBRE,avant:GLSL_TRAME,fs:GLSL_REL+GLSL_TEX+'in vec4 vC;in float vF,vFo;',
     fm:`
       #ifdef LOIN
       alb=pow(max(vCol.rgb,vec3(0.)),vec3(2.2));rug=.9;
@@ -2180,9 +2345,22 @@ function matArbre(m,loin){const c=m.nom+loin;if(MATV.has(c))return MATV.get(c);c
       alb*=(.78+.44*vC.w)*TEINTE;trans=vF*.9;alb=mix(alb,vec3(.012,.011,.010),vC.z*.95);trans*=1.-vC.z;F0=.03;rug*=1.-.35*pluie;`});MATV.set(c,r);return r}
 class LotArbre extends LotBase{
   constructor(scene,ombres,nom,l,places,o={}){const m=M[nom],L=m.lods[min(l,m.lods.length-1)];super(L,places,12,['iA','iB','iC']);const r=matArbre(m,!!L.a.couleur);this.monter(scene,r.m,ombres,o.ombre===false?null:r.pro,o.casc??3)}
-  ajoute(x,y,z,e,q,ch=0,an=0,br=0,gr=.5){if(this.k>=this.places&&!this.agrandir())return;const t=this.t,o=this.k++*12;t[o]=x;t[o+1]=y;t[o+2]=z;t[o+3]=e;t[o+4]=q.x;t[o+5]=q.y;t[o+6]=q.z;t[o+7]=q.w;t[o+8]=ch;t[o+9]=an;t[o+10]=br;t[o+11]=gr}
+  ajoute(x,y,z,e,q,ch=0,an=0,br=0,gr=.5){if(this.k>=this.places&&!this.agrandir())return;const t=this.t,o=this.k++*12;t[o]=x;t[o+1]=y;t[o+2]=z;t[o+3]=e;t[o+4]=q.x;t[o+5]=q.y;t[o+6]=q.z;t[o+7]=q.w;t[o+8]=ch;t[o+9]=an;t[o+10]=br;t[o+11]=(gr-floor(gr))*.98+codeF(this.fo)}
 }
 const PV_CIT=240;
+// Deux modeles tires des autres : le camion dont la cabine et la bache ont pris un toit sur la tete, et le blinde avec le ventre qui lui manquait
+function abimer(){
+  const suite=(A,n,f)=>{const T_=A.array.constructor,q=A.itemSize,t=new T_(A.array.length+n*q);t.set(A.array);f(t,A.array.length,q);return new T.BufferAttribute(t,q,A.normalized)};
+  if(M.camion&&!M.camion_ecrase)M.camion_ecrase={...M.camion,nom:'camion_ecrase',lods:M.camion.lods.map(l=>{const p=l.a.position.array.slice();for(let i=0;i<p.length;i+=3){const x=p[i],y=p[i+1],z=p[i+2],b=z<.5?1.72:1.9;if(y>b){const n=gn(x*1.7+3,z*1.3),u=y-b;p[i+1]=b+u*(z<.5?.17:.38)+n*.10*min(1,u*2);p[i]=x+n*.16*min(1,u)+(z<.5?sign(x)*u*.10:0);p[i+2]=z+gn(x*2,z*2+9)*.10*min(1,u)}}return {...l,a:{...l.a,position:new T.BufferAttribute(p,3)}}})};
+  const m=M.blinde;if(m&&!m.ventre){m.ventre=1;const B=[[0,.80,-.1,.98,.10,3.15],[-.98,1.02,-.1,.06,.26,3.15],[.98,1.02,-.1,.06,.26,3.15],[0,1.0,-3.2,.98,.24,.06],[0,1.0,3.0,.98,.24,.06],[0,.66,-.1,.16,.08,3.0],...[-2.5,-.9,.8,2.4].map(z=>[0,.60,z,1.22,.09,.10]),[-.55,.70,-1.7,.28,.10,.42],[.55,.70,1.6,.28,.10,.42]],g=B.map(([x,y,z,a,b,c])=>{const q=new T.BoxGeometry(a*2,b*2,c*2);q.translate(x,y,z);return q});
+    for(const l of m.lods){const P=l.a.position,N0=P.count;let k0=0,best=1e9;for(let i=0;i<N0;i++){const d=abs(abs(P.getX(i))-1.2)+abs(P.getY(i)-1.15)+abs(P.getZ(i)+.2)*.3;if(d<best){best=d;k0=i}}const n=g.reduce((s,q)=>s+q.attributes.position.count,0),A={};
+      for(const [k,a] of Object.entries(l.a))A[k]=suite(a,n,(t,o,q)=>{let i=0;for(const b of g){const p=b.attributes.position,h=b.attributes.normal;for(let j=0;j<p.count;j++,i++){const w=o+i*q;if(k==='position'){t[w]=p.getX(j);t[w+1]=p.getY(j);t[w+2]=p.getZ(j)}else if(k==='normal'){const e=a.normalized?127:1;t[w]=h.getX(j)*e;t[w+1]=h.getY(j)*e;t[w+2]=h.getZ(j)*e}else if(k==='uvT'){/* Un petit bout de tole du flanc, etire a peine : sans pente, le relief n aurait pas de sens */t[w]=lim(a.array[k0*q]+round((p.getX(j)+p.getY(j)*.6)*420),0,65535);t[w+1]=lim(a.array[k0*q+1]+round((p.getZ(j)+p.getY(j)*.4)*420),0,65535)}else for(let c=0;c<q;c++)t[w+c]=a.array[k0*q+c]}}});
+      const I=[];let v=N0;for(const b of g){for(const i of b.index.array)I.push(v+i);v+=b.attributes.position.count}const t=new Uint32Array(l.index.count+I.length);t.set(l.index.array);t.set(I,l.index.count);l.index=new T.BufferAttribute(t,1);l.a=A;l.n=N0+n;l.nt=t.length;
+      // Le plancher d origine n avait de face que vers l interieur : retournee, la coque etait percee. On la double vers l exterieur
+      const D=[],nb0=t.length-I.length;for(let i=0;i<nb0;i+=3){const a=t[i],b=t[i+1],c=t[i+2],yy=(P.getY(a)+P.getY(b)+P.getY(c))/3,ux=P.getX(b)-P.getX(a),uy=P.getY(b)-P.getY(a),uz=P.getZ(b)-P.getZ(a),vx=P.getX(c)-P.getX(a),vy=P.getY(c)-P.getY(a),vz=P.getZ(c)-P.getZ(a),nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;if(yy<1.15&&ny>.35*hypot(nx,ny,nz)&&abs(P.getX(a))<1.45)D.push(a,c,b)}
+      const vu=new Map(),S=[],J=D.map(i=>{if(!vu.has(i)){vu.set(i,l.n+S.length);S.push(i)}return vu.get(i)}),A2={};for(const [k,a] of Object.entries(l.a))A2[k]=suite(a,S.length,(t,o,q)=>{for(let i=0;i<S.length;i++)for(let c=0;c<q;c++){const v=a.array[S[i]*q+c];t[o+i*q+c]=k==='normal'?(a.normalized?max(-127,-v):-v):v}});
+      const t2=new Uint32Array(t.length+J.length);t2.set(t);t2.set(J,t.length);l.index=new T.BufferAttribute(t2,1);l.a=A2;l.n+=S.length;l.nt=t2.length}}
+}
 class Decor{
   constructor(scene,ombres){
     this.scene=scene;this.lots={};this.roc=[];this.arb=[];this.fixes=[];this.mats=[];this.obj=[];this.bui=[];this.ter=[];const r=new Alea(4711),q=(ax,a)=>new T.Quaternion().setFromAxisAngle(ax,a),lot=(n,p,o)=>{if(!M[n]||this.lots[n])return;const f=o?.arbre?LotArbre:LotPiece;this.lots[n]=[0,1,2,3].filter(l=>l<M[n].lods.length).map(l=>new f(scene,ombres,n,l,p,{casc:l<2?3:2}))};this.lot=lot;
@@ -2193,8 +2371,9 @@ class Decor{
     lot('pin_mort',60,{arbre:1});if(M.pin_mort)for(let k=0;k<900&&this.arb.length<30;k++){const x=r.e(-235,170),z=r.e(-20,200),d=dO(x,z);if(d<6||d>19||hypot(x,z)<80||normaleDe(H,x,z,T1,2).y<.8||this.arb.some(a=>hypot(a.x-x,a.z-z)<8))continue;this.arb.push({n:'pin_mort',x,y:sol(x,z)-.12,z,e:r.e(.55,1.0),q:q(HAUT,r.e(0,TAU)),h:M.pin_mort.lods[0].haut||14,ch:0,v:0,an:0,br:0,g:r.n(),et:0})}
     // Buissons secs, par taches. Ils grandissent doucement avec l'approche au lieu d'apparaitre
     for(const n of ['buisson_1','buisson_2'])lot(n,260);if(M.buisson_1)for(let k=0;k<5200&&this.bui.length<620;k++){const x=r.e(-248,248),z=r.e(-248,248),d=hypot(x,z),o=dO(x,z);if(d<26||o<4.5)continue;const c=gn(x*.021+7,z*.021)+.35*gn(x*.09,z*.09)+(o<17?.5:0)-(d<70?.25:0);if(c<.20||normaleDe(H,x,z,T1,1.5).y<.86)continue;const n=normaleDe(H,x,z,T1,1);this.bui.push({n:r.n()<.62||!M.buisson_2?'buisson_1':'buisson_2',x,y:sol(x,z)-.04,z,e:r.e(.7,1.45),q:new T.Quaternion().setFromUnitVectors(HAUT,n).multiply(q(HAUT,r.e(0,TAU))),R:1,g:r.n(),pv:1})}
+    abimer();
     // Ceux qui sont passes avant : epaves, et le vaisseau d'une autre caravane, a demi enfoui dans la plaine
-    for(const [n,p] of [['blinde',12],['camion',12],['conteneur_',2],['pylone',14],['souche_1',30],['transport',2],['arche',1],['aiguille_1',6],['aiguille_2',4],['ossements',1],['terrier',12],['borne',26]])lot(n,p);const ep=(n,x,z,a,ro=0)=>{if(M[n])this.obj.push({n,x,y:sol(x,z)-.05,z,q:q(HAUT,a).multiply(q(AXZ,ro)),R:5,g:r.n(),pv:1e9})};for(const [n,x,z,a,ro] of [['blinde',-104,-52,2.3,.1],['camion',-86,64,.7,.06],['blinde',112,-86,.2,.14],['camion',94,118,1.9],['blinde',-34,-138,4.1,-.1],['camion',52,-118,2.8,-.12],['blinde',-168,-108,5.2],['camion',-142,120,3.6,.05],['blinde',122,34,.4,.1],['camion',20,164,4.4,-.08],['camion',47,-43,2.2,.05],['blinde',-57,40,.9,-.08],['camion',62,57,4.0,.07],['blinde',-66,-37,3.3,.1],['camion',27,79,1.2,-.06],['camion',-24,-83,5.4,.09]])ep(n,x,z,a,ro);
+    for(const [n,p] of [['blinde',12],['camion',12],['camion_ecrase',6],['caisse_mun',10],['conteneur_',2],['pylone',14],['souche_1',30],['transport',2],['arche',1],['aiguille_1',6],['aiguille_2',4],['ossements',1],['terrier',12],['borne',26]])lot(n,p);const ep=(n,x,z,a,ro=0)=>{if(M[n])this.obj.push({n,x,y:sol(x,z)-.05,z,q:q(HAUT,a).multiply(q(AXZ,ro)),R:5,g:r.n(),pv:1e9})};for(const [n,x,z,a,ro] of [['blinde',-104,-52,2.3,.1],['camion',-86,64,.7,.06],['blinde',112,-86,.2,.14],['camion',94,118,1.9],['blinde',-34,-138,4.1,-.1],['camion',52,-118,2.8,-.12],['blinde',-168,-108,5.2],['camion',-142,120,3.6,.05],['blinde',122,34,.4,.1],['camion',20,164,4.4,-.08],['camion',47,-43,2.2,.05],['blinde',-57,40,.9,-.08],['camion',62,57,4.0,.07],['blinde',-66,-37,3.3,.1],['camion',27,79,1.2,-.06],['camion',-24,-83,5.4,.09]])ep(n,x,z,a,ro);
     const fixe=(n,x,z,a,o={})=>{if(!M[n])return;const f={n,x,y:sol(x,z)+(o.dy||0),z,e:o.e||1,q:q(HAUT,a).multiply(q(AXX,o.tx||0)).multiply(q(AXZ,o.tz||0)),R:o.R||10,g:r.n(),cyl:o.cyl};this.fixes.push(f);return f};
     fixe('transport',-338,452,2.35,{dy:-7,tx:.10,tz:.42,R:48});fixe('arche',178,-13,PI/2,{dy:-1.5,R:32,cyl:[[-21,0,7,22],[21,0,7,22]]});fixe('ossements',-142,-62,.75,{dy:-.4,R:26,cyl:[[0,3,5.5,5.5],[0,10,6.5,6.5],[0,15.5,6,4.8]]});for(const [n,x,z,a,e] of [['aiguille_2',131,-66,.4,1],['aiguille_1',140,60,2.1,1.1],['aiguille_1',119,-88,4,.8],['aiguille_2',-206,-168,1.2,1.1],['aiguille_1',-190,-150,3,.9],['aiguille_1',134,196,5,1]])fixe(n,x,z,a,{e,dy:-.6,R:n==='aiguille_2'?14:9,cyl:[[0,0,n==='aiguille_2'?3.4:2.2,n==='aiguille_2'?20:11]]});
     // Les bornes de la piste : elles menent au camp
@@ -2208,7 +2387,7 @@ class Decor{
       // La pale couchee epouse le terrain : on cale ses deux bouts
       const k=e.P.o.i.pale;if(k!==undefined){const p=e.P.o.p[k],h=t=>{T1.set(p.x,0,p.z+t).applyQuaternion(e.q);return sol(x+T1.x,z+T1.z)-e.y},y0=h(1),y1=h(43);e.pal=[y0-.12,-atan2(y1-y0,42)]}return e})
     // Mats-reperes : deux rangs sur chaque piste, une lampe chacun. Ils tombent quand la masse passe
-    for(const v of NV)for(const d of [96,168]){const P=VOIES[v].p[95],l=hypot(P[0],P[1]),ux=P[0]/l,uz=P[1]/l;for(const s of [-1,1]){const x=ux*d-uz*s*(9+d*.05)+r.e(-2,2),z=uz*d+ux*s*(9+d*.05)+r.e(-2,2);if(normaleDe(H,x,z,T1,2).y>.8)this.mats.push({x,z,ch:0,v:0,an:0,d})}}
+    for(const v of NV)for(const d of [96,168]){const P=VOIES[v].p[95],l=hypot(P[0],P[1]),ux=P[0]/l,uz=P[1]/l;for(const s of [-1,1]){const x=ux*d-uz*s*(9+d*.05)+r.e(-2,2),z=uz*d+ux*s*(9+d*.05)+r.e(-2,2);/* Plus de batons sur la plaine : la lumiere est au camp */void x,z}}
     const g=new T.CylinderGeometry(.045,.07,1,8,1);g.translate(0,.5,0);const mm=matiere({nom:'mat',vs:GLSL_Q+'in vec4 iA,iB;out float vH;',vp:'vH=position.y*iA.w;vec3 p=position;p.y*=iA.w;gP=tq(iB,p)+iA.xyz;gN=normalize(tq(iB,normal));',fs:'in float vH;',fm:'float b=step(.5,fract(vH*.5));alb=mix(vec3(.62,.58,.50),vec3(.12,.24,.27),b);rug=.6;met=.1;'});this.lm=new LotBase({index:g.index,a:{position:g.attributes.position,normal:g.attributes.normal}},40,8,['iA','iB']);this.lm.monter(scene,mm.m,ombres,mm.pro,3);
     // Tourbillons de poussiere qui traversent la plaine
     this.trb=[[-160,120],[90,210],[-60,-190],[-420,200],[210,480]].map(([x,z],i)=>({x,z,a:i*1.3,t:i*7}));
@@ -2258,9 +2437,9 @@ class Decor{
   }
   dessiner(cam,fr){
     // Les niveaux 2 et 3 du train et des epaves sont trop abimes : ils s'arretent au niveau 1
-    const PROCHE={citerne:1,wagon:1,blinde:1,camion:1},c=cam.position,b=G_ESSAIM.bo,L=this.lots;for(const k in L)for(const l of L[k])l.debut();const niv=(n,d,s)=>{const l=L[n];return l[min(l.length-1,PROCHE[n]??3,d<s?0:d<s*3.2?1:d<s*9?2:3)]},pose=(o,s=30)=>{if(!L[o.n])return;const d=hypot(o.x-c.x,o.y-c.y,o.z-c.z);b.center.set(o.x,o.y+o.R*.4,o.z);b.radius=o.R*1.2;if(d>70&&!fr.intersectsSphere(b))return;niv(o.n,d,s+o.R*1.4).ajoute(o.x,o.y,o.z,o.e||1,o.q.x,o.q.y,o.q.z,o.q.w,16777215,0,o.g,-1,0,0,0,1)};
-    for(const o of this.roc)if(!o.parti)pose(o,24);for(const o of this.fixes)if(!o.parti)pose(o);for(const o of this.ter)pose(o,26);for(const o of this.bui){if(!o.pv)continue;const d=hypot(o.x-c.x,o.z-c.z);if(d>205)continue;const e=o.e;o.e*=1-rampe(d,140,205);if(o.e>.03)pose(o,9);o.e=e}for(const o of this.obj)if(!o.parti)pose(o,28);
-    for(const a of this.arb){const d=hypot(a.x-c.x,a.y-c.y,a.z-c.z);b.center.set(a.x,a.y+a.h*.5,a.z);b.radius=a.h*1.1;if(d>60&&!fr.intersectsSphere(b))continue;niv(a.n,d,40).ajoute(a.x,a.y,a.z,a.e,a.q,a.ch,a.an-2*atan2(a.q.y,a.q.w),a.br,a.g)}
+    const PROCHE={citerne:1,wagon:1,blinde:1,camion:1,camion_ecrase:1},c=cam.position,b=G_ESSAIM.bo,L=this.lots;for(const k in L)for(const l of L[k])l.debut();const niv=(n,d,s,f)=>relais(L[n],d,[s,s*3.2,s*9],f,PROCHE[n]??3),pose=(o,s=30,fo=0)=>{const n=o.mod||o.n;if(!L[n])return;const d=hypot(o.x-c.x,o.y-c.y,o.z-c.z);b.center.set(o.x,o.y+o.R*.4,o.z);b.radius=o.R*1.2;if(d>70&&!fr.intersectsSphere(b))return;const f=l=>{if(fo)l.fo=fo;l.ajoute(o.x,o.y,o.z,o.e||1,o.q.x,o.q.y,o.q.z,o.q.w,16777215,o.suie||0,o.g,-1,0,0,0,o.lu??1);if(fo)l.fo=0};if(fo)f(L[n][min(L[n].length-1,PROCHE[n]??3)]);else niv(n,d,s+o.R*1.4,f)};
+    for(const o of this.roc)if(!o.parti)pose(o,24);for(const o of this.fixes)if(!o.parti)pose(o);for(const o of this.ter)pose(o,26);for(const o of this.bui){if(!o.pv)continue;const d=hypot(o.x-c.x,o.z-c.z);if(d>235)continue;pose(o,9,d>195?max(.001,1-(d-195)/40):0)}for(const o of this.obj)if(!o.parti)pose(o,28);for(const o of G_EPAVES?.C||[])pose(o,20);
+    for(const a of this.arb){const d=hypot(a.x-c.x,a.y-c.y,a.z-c.z);b.center.set(a.x,a.y+a.h*.5,a.z);b.radius=a.h*1.1;if(d>60&&!fr.intersectsSphere(b))continue;niv(a.n,d,40,l=>l.ajoute(a.x,a.y,a.z,a.e,a.q,a.ch,a.an-2*atan2(a.q.y,a.q.w),a.br,a.g))}
     this.lm.debut();const nu=U.nuit.value;for(const m of this.mats){const y=sol(m.x,m.z)-.3,o=this.lm.k++*8,t=this.lm.t;QA.setFromAxisAngle(T1.set(cos(m.an),0,-sin(m.an)),m.ch);t[o]=m.x;t[o+1]=y;t[o+2]=m.z;t[o+3]=4.4;t[o+4]=QA.x;t[o+5]=QA.y;t[o+6]=QA.z;t[o+7]=QA.w;if(!m.et){const f=.55+.45*sin(U.temps.value*2.2+m.d);G_FX.p(HALO,m.x,y+4.55,m.z,0,0,0,.05,.4+1.2*nu,.4,(.75-.25*nu)*f,(.42-.14*nu)*f,.14*f,.35+.65*nu)}}this.lm.fin();
     // Les nacelles cherchent le vent lentement, les rotors prennent leur elan, et chacune a son allure
     {const t=U.temps.value,dt=lim(t-(this.tEo??t),0,.1),v=normaliserVent(),face=atan2(-v[0],-v[1]),sa=1+.35*U.sab.value;this.tEo=t;for(const n in this.le)for(const l of this.le[n])l.debut();
@@ -2268,30 +2447,58 @@ class Decor{
         const d=hypot(e.x-c.x,e.z-c.z);b.center.set(e.x,e.y+e.H*.62,e.z);b.radius=e.H*.95;if(!fr.intersectsSphere(b))continue;const P=e.P.repos();
         if(mo){P.tourne('nacelle',0,1.2,0);P.tourne('rotor',-.087,0,.018*sin(t*.31)+.009*sin(t*.83));const k=P.o.i.pale;P.d[k].y=e.pal[0];P.tourne('pale',e.pal[1]);if(e.et){QA.copy(e.q).invert().multiply(e.q0);P.l[k].premultiply(QA);T1.copy(P.o.p[k]).add(P.d[k]).applyQuaternion(QA);P.d[k].copy(T1).sub(P.o.p[k])}}
         else if(ra){P.tourne('nacelle',0,e.cap-e.a+.045*sin(t*1.9),0);P.tourne('rotor',.032*sin(e.an),.032*cos(e.an),e.an)}else{P.tourne('nacelle',0,e.cap-e.a,0);P.tourne('rotor',-.087,0,-e.an)}
-        P.calcul().ecrire();const L=this.le[e.n],k=ra?1:1.6;L[min(L.length-1,d<150*k?0:d<420*k?1:d<900*k?2:3)].ajoute(e.x,e.y,e.z,1,e.q,P.ligne,1,0,0)}for(const n in this.le)for(const l of this.le[n])l.fin()}
+        P.calcul().ecrire();const L=this.le[e.n],k=ra?1:1.6;relais(L,d,[150*k,420*k,900*k],l=>l.ajoute(e.x,e.y,e.z,1,e.q,P.ligne,1,0,0))}for(const n in this.le)for(const l of this.le[n])l.fin()}
     for(const k in L)for(const l of L[k])l.fin();
   }
 }
 const VT_=[1,0],normaliserVent=()=>{const v=U.vent.value,l=hypot(v.x,v.y)||1;VT_[0]=v.x/l;VT_[1]=v.y/l;return VT_};
 const dSeg=(x,z,a,b)=>{const u=b[0]-a[0],v=b[1]-a[1],t=lim(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v),0,1);return hypot(x-a[0]-u*t,z-a[1]-v*t)},HS2=[0,0,0,0],hs2=(a,b)=>{let h=Math.imul(a,374761393)^Math.imul(b,668265263);for(let i=0;i<4;i++){h=Math.imul(h^h>>>13,1274126177);HS2[i]=((h^h>>>16)>>>0)/4294967296}return HS2};
 
+// ===== 72-projecteurs.js
+// Les mats d'eclairage : quatre remorques dans le camp, une par cote. La nuit, chacune eclaire son secteur ; sa tete se tourne vers ce qui approche et pousse la lumiere.
+// x, z, cote surveille (0 = nord du jeu, vers -z ; l'angle est celui du regard)
+const PROJ=[[12.6,-16.2,2.35],[-14.6,-16.4,-2.35],[-22.2,3.2,-1.05],[16.6,20.8,.70]];
+class Projecteurs{
+  constructor(scene,ombres){this.lot=M.mat_lumiere?[0,1].map(l=>new LotActeur(scene,ombres,'mat_lumiere',l,6,'tour')):null;this.L=PROJ.map(([x,z,a],i)=>({i,x,z,a,y:0,P:this.lot?new Pose('mat_lumiere'):null,q:new T.Quaternion().setFromAxisAngle(HAUT,a+.35),d:a,t:.22,al:0,f:0,cible:null,tc:i*.09,la:[0,0,0,0,0,0],on:1}));this.v=0}
+  // Une remorque ne se pose pas sur ce que le joueur a deja bati
+  poser(){for(const m of this.L){m.y=sol(m.x,m.z)-.03;m.on=!(G_P?.camp?.base||[]).some(o=>!o.m&&hypot(o.x-m.x,o.s-m.z)<5.2)}}
+  // Une lampe s'allume apres l'autre, avec son claquement
+  maj(dt){
+    if(!this.lot)return;const besoin=U.nuit.value>.18&&G_P.etat!=='titre'||U.nuit.value>.18;
+    for(const m of this.L){
+      const P=U.projP.value[m.i],D=U.projD.value[m.i];if(!m.on){P.w=0;continue}
+      // Le plus proche danger de son cote : relu trois fois par seconde
+      if((m.tc-=dt)<0){m.tc=.33;let b=135*135,c=null;if(besoin)for(let i=0;i<G_ESSAIM.n;i++){if(fEt[i]!==1&&fEt[i]!==2)continue;const x=fX[i]-m.x,z=fZ[i]-m.z,r=x*x+z*z;if(r<b&&abs(angle(atan2(x,z)-m.a))<1.45){b=r;c=c||{};c.x=fX[i];c.z=fZ[i];c.d=sqrt(r)}}m.cible=c}
+      const c=m.cible,TP=U.temps.value;let va=m.a+(besoin?.42*sin(TP*.21+m.i*1.9):0),vt=.20;if(c){va=atan2(c.x-m.x,c.z-m.z);vt=atan2(m.y+6.5-sol(c.x,c.z),max(9,c.d))}
+      m.d=angle(m.d+lim(angle(va-m.d),-1.25*dt,1.25*dt));m.t+=lim(vt-m.t,-.7*dt,.7*dt);
+      // Allumage : chaque projecteur a son instant, et tremble un peu avant de tenir
+      const cible=besoin?1:0;m.al=lim(m.al+(cible?dt*.55:-dt*1.6),0,1);let n=0;for(let k=0;k<6;k++){const s=(k*.13+(m.i*.17)%.3)*.8,v=m.al>s+.04?1:0;if(v!==m.la[k]){m.la[k]=v;if(v)G_SON?.a('ui_clic',m.x,m.y+6,m.z,.5,.5)}n+=v&&(m.al>s+.16||random()>.4)?1:0}
+      m.f+=((c?1.55:.72)*n/6-m.f)*vers(n?6:14,dt);if(m.f<.004)m.f=0;
+      const ct=cos(m.t);D.set(sin(m.d)*ct,-sin(m.t),cos(m.d)*ct,.80);P.set(m.x+sin(m.d)*.9,m.y+6.5,m.z+cos(m.d)*.9,m.f*3.3*U.nuit.value)}
+  }
+  dessiner(cam){
+    if(!this.lot)return;const c=cam.position;for(const l of this.lot)l.debut();for(const m of this.L){if(!m.on)continue;const P=m.P.repos();P.tourne('tete',m.t-.36,angle(m.d-(m.a+.35)),0);P.calcul().ecrire();relais(this.lot,hypot(m.x-c.x,m.z-c.z),[46],l=>l.ajoute(m.x,m.y,m.z,1,m.q,P.ligne,1,0,0));
+      if(m.f>0)for(let k=0;k<6;k++)if(m.la[k]){const o=P.point('tete',M.mat_lumiere.points['lampe_'+(k+1)],T4).applyQuaternion(m.q);o.x+=m.x;o.y+=m.y;o.z+=m.z;const f=min(1.3,m.f);G_FX.p(HALO,o.x,o.y,o.z,0,0,0,.05,.62,.4,2.6*f,2.35*f,1.8*f,.9)}}for(const l of this.lot)l.fin()}
+}
+let G_PROJ=null;
+
 // ===== 73-casse.js
 // Le decor casse : rochers qui eclatent, epaves projetees, pylones et eoliennes qui tombent avec leurs cables.
 // Tout reste ou c'est tombe jusqu'a la fin de la garde, et le relief praticable suit.
-const PV_ROC=[0,130,420,1200,2800],PV_EPAVE={blinde:2100,camion:1300,conteneur_:1500,souche_1:200},DIM={blinde:[2.7,2.3],camion:[2.4,2.6],conteneur_:[2.4,2.6]};
+const PV_ROC=[0,130,420,1200,2800],PV_EPAVE={blinde:2100,camion:1300,conteneur_:1500,souche_1:200},DIM={blinde:[2.7,2.45],camion:[2.4,1.95],conteneur_:[2.4,2.6]};
 Object.assign(Decor.prototype,{
   // ---------- Remise en etat, au debut de chaque garde
   casseNeuf(){
     this.roc.length=this.nRoc??=this.roc.length;this.vols=[];this.chutes=[];for(const o of this.roc){o.parti=0;o.pv=PV_ROC[+o.n.slice(-1)]*o.e*o.e}
-    for(const o of this.obj){if(!o.p0)o.p0=[o.x,o.y,o.z,o.q.clone()];else{o.x=o.p0[0];o.y=o.p0[1];o.z=o.p0[2];o.q.copy(o.p0[3])}o.parti=0;o.ro=0;o.vol=0;o.pv=PV_EPAVE[o.n]||1e9;this.caler(o)}
+    for(const o of this.obj){if(!o.p0)o.p0=[o.x,o.y,o.z,o.q.clone()];else{o.x=o.p0[0];o.y=o.p0[1];o.z=o.p0[2];o.q.copy(o.p0[3])}o.parti=0;o.ro=0;o.vol=0;o.mod=null;o.suie=0;o.meche=0;o.brule=0;o.pv=PV_EPAVE[o.n]||1e9;this.caler(o)}G_EPAVES?.ranger?.();
     for(const f of this.fixes)if(f.n==='pylone'){if(!f.p0)f.p0=f.q.clone();f.q.copy(f.p0);f.et=0;f.ch=0;f.v=0;f.pv=1500}for(const e of this.eol||[]){e.q0??=e.q.clone();e.q.copy(e.q0);e.et=0;e.ch=0;e.v=0;e.pv=2600;if(e.sol)e.sol.parti=0}this.tendre()},
   // Les disques qui bloquent le joueur et portent l'Essaim suivent l'epave
   caler(o){const d=T1.set(0,0,1).applyQuaternion(o.q),D=DIM[o.n],co=abs(sin(o.ro||0))>.5;for(const s of this.S||[])if(s.o===o&&s.k!==undefined){s.x=o.x+d.x*s.k;s.z=o.z+d.z*s.k;s.y=sol(o.x,o.z)+d.y*s.k;if(D)s.h=co?D[0]:D[1]}},
   // ---------- Un coup : balles, souffles, colosses
   heurter(o,D,x,z,R){
-    if(o.parti)return;o.pv-=D;const dx=o.x-x,dz=o.z-z,l=hypot(dx,dz)||1;
+    if(o.parti||o.brule)return;o.pv-=D;const dx=o.x-x,dz=o.z-z,l=hypot(dx,dz)||1;
     if(/^rocher/.test(o.n)){if(o.pv<=0)this.eclater(o,dx/l,dz/l,min(1.6,D/500));return}
-    if(o.pv<=0&&PV_EPAVE[o.n]){this.demolir(o);return}const f=min(1.5,D/520)*(1-.6*min(1,l/(R+3)));if(R&&f>.22&&!o.vol&&DIM[o.n])this.projeter(o,dx/l,dz/l,f)},
+    const pl=PV_EPAVE[o.n]&&DIM[o.n];if(pl)o.suie=max(o.suie||0,.75*(1-max(0,o.pv)/PV_EPAVE[o.n]));if(o.pv<=0&&PV_EPAVE[o.n]&&!pl){this.demolir(o);return}if(o.pv<=0&&!R){this.demolir(o);return}const f=min(1.5,D/520)*(1-.6*min(1,l/(R+3)));if(R&&f>.22&&!o.vol&&DIM[o.n]){this.projeter(o,dx/l,dz/l,f);/* Trop touchee, elle prend feu en l'air et saute une fois retombee */if(o.pv<PV_EPAVE[o.n]*.62)o.meche=o.meche||hasard(1.3,2.8)}},
   eclater(o,ux,uz,f){
     o.parti=1;const n=+o.n.slice(-1),R=o.R;G_SON?.a('rocher_casse',o.x,o.y+R*.5,o.z,.7+n*.35);G_FX.poussiere(o.x,o.y+R*.3,o.z,R*1.6,8+n*5,1.4);G_FORT.sale(o.x,o.z,R+2);
     const k=n<2?3:n===2?5:n===3?8:11;for(let i=0;i<k;i++){const a=random()*TAU,v=hasard(3,9)*(.7+f*.5),g=M['rocher_eclat_1']?'rocher_eclat_'+(1+floor(random()*4)):'rocher_1',t=(M['rocher_eclat_1']?1:.55)*R*hasard(.20,.46)*(i<2?1.35:1),c={n:g,x:o.x+cos(a)*R*.45,y:o.y+R*hasard(.2,.8),z:o.z+sin(a)*R*.45,e:t,q:new T.Quaternion().setFromAxisAngle(T1.set(autour0(1),autour0(1),autour0(1)).normalize(),random()*6),R:t*.8,g:random(),pv:90,dur:null};if(this.roc.length>this.nRoc+150){const j=this.roc.findIndex((q,m)=>m>=this.nRoc&&!q.vol);if(j>=0)this.roc.splice(j,1);else break}this.roc.push(c);c.vol=1;this.vols.push({o:c,vx:cos(a)*v+ux*6*f,vy:hasard(4,12)*(.6+f*.4),vz:sin(a)*v+uz*6*f,ax:new V3(autour0(1),autour0(1),autour0(1)).normalize(),w:hasard(3,9),r:t*.22,n:0})}
@@ -2300,7 +2507,7 @@ Object.assign(Decor.prototype,{
   projeter(o,ux,uz,f){
     const vy=5+8*f,k=f>.95?hasard(0,1)<.5?2:3:f>.5?2:1,d=T1.set(0,0,1).applyQuaternion(o.q),cote=ux*d.z-uz*d.x>0?-1:1,r0=o.ro||0,g=20,X=o.x+ux*vy*.55*f,Z=o.z+uz*vy*.55*f;o.vol=1;G_SON?.a('metal_plie',o.x,o.y+1,o.z,1.1);G_FORT.sale(o.x,o.z,7);
     this.vols.push({ep:1,o,t:0,T:2*vy/g,vy,x0:o.x,z0:o.z,y0:o.y,x1:X,z1:Z,r0,r1:r0+cote*k*PI/2,b:(o.p0?.[3]||o.q).clone(),g})},
-  demolir(o){o.parti=1;const y=o.y+1.2;G_FORT.sale(o.x,o.z,7);apres(.06,()=>{for(let i=0;i<9;i++){const t=i<6,a=random()*TAU,v=hasard(4,12);G_DEBRIS.ajoute(t?i&1?'tole_1':'tole_2':'poutrelle',-1,[0,0,0],t?[.8,.05,.5]:[1.2,.2,.2],o.x+autour0(1.5),y+hasard(0,1.6),o.z+autour0(1.5),QA.setFromAxisAngle(T1.set(autour0(1),autour0(1),autour0(1)).normalize(),random()*6).clone(),cos(a)*v,hasard(6,15),sin(a)*v,.9)}G_ARMES.explosion(o.x,y,o.z,6.5,260,{sansFort:0});G_ARMES.enflammer(o.x,o.z,2.6,7);G_SON?.a('metal_plie',o.x,y,o.z,1.3,.8)})},
+  demolir(o){if(!DIM[o.n]||o.n==='conteneur_')o.parti=1;else{/* Il reste la carcasse, noire, ecrasee, vide */o.brule=1;o.pv=1e9;o.meche=0;o.suie=1;if(o.n==='camion'){o.mod='camion_ecrase'}this.caler(o)}G_EPAVES?.eparpiller(o);const y=sol(o.x,o.z)+1.2;G_FORT.sale(o.x,o.z,7);apres(.06,()=>{for(let i=0;i<9;i++){const t=i<6,a=random()*TAU,v=hasard(4,12);G_DEBRIS.ajoute(t?i&1?'tole_1':'tole_2':'poutrelle',-1,[0,0,0],t?[.8,.05,.5]:[1.2,.2,.2],o.x+autour0(1.5),y+hasard(0,1.6),o.z+autour0(1.5),QA.setFromAxisAngle(T1.set(autour0(1),autour0(1),autour0(1)).normalize(),random()*6).clone(),cos(a)*v,hasard(6,15),sin(a)*v,.9)}G_ARMES.explosion(o.x,y,o.z,6.5,260,{sansFort:0});G_ARMES.enflammer(o.x,o.z,2.6,7);G_SON?.a('metal_plie',o.x,y,o.z,1.3,.8)})},
   // Un grand mat commence a tomber, dans la direction du choc
   abattre(f,an){if(f.et)return;f.et=1;if(f.sol)f.sol.parti=1;f.an=an;f.ch=.02;f.v=.02;this.chutes.push(f);const py=f.n==='pylone';G_SON?.a(py?'metal_plie':'eolienne_tombe',mix(f.x,G_J.p.x,.35),f.y+14,mix(f.z,G_J.p.z,.35),2.4,py?.72:1,4);if(py&&this.cab)G_SON?.a('cable_rompt',mix(f.x,G_J.p.x,.35),f.y+30,mix(f.z,G_J.p.z,.35),2.2,1,4)},
   zoneCasse(x,y,z,R,D){
@@ -2311,8 +2518,9 @@ Object.assign(Decor.prototype,{
   majCasse(dt){
     for(let i=this.vols.length-1;i>=0;i--){const v=this.vols[i],o=v.o;
       if(v.ep){v.t+=dt;const u=min(1,v.t/v.T),y1=sol(v.x1,v.z1)-.05,D=DIM[o.n],ro=mix(v.r0,v.r1,u<1?u*(1.06-.06*u):1),s=abs(sin(ro)),c=cos(ro);o.x=mix(v.x0,v.x1,u);o.z=mix(v.z0,v.z1,u);o.y=mix(v.y0,y1,u)+(v.vy*v.t-.5*v.g*v.t*v.t)*(u<1?1:0)+s*D[0]*.5+(c<0?-c*D[1]:0);o.q.copy(v.b).multiply(QA.setFromAxisAngle(AXZ,ro));if(random()<dt*30)G_FX.p(FUMEE,o.x,o.y+1,o.z,autour0(1),autour0(1),autour0(1),hasard(.6,1.6),.5,2.2,.16,.14,.12,.4,1);
-        if(u>=1){o.ro=angle(v.r1);o.vol=0;this.vols.splice(i,1);this.caler(o);G_FORT.sale(o.x,o.z,7);G_FX.poussiere(o.x,y1,o.z,4,14,1.4);G_SON?.a('conteneur_choc'in SONS?'conteneur_choc':'metal_plie',o.x,y1,o.z,1.2,.8);G_ESSAIM.zone(o.x,y1,o.z,3.4,900,{brule:false,geants:false,sansSouffle:1,genre:'chute'});G_SISMIQUE=max(G_SISMIQUE,.3/(1+hypot(o.x-G_J.p.x,o.z-G_J.p.z)*.04))}continue}
+        if(u>=1){o.ro=angle(v.r1);o.vol=0;if(o.n==='camion'&&abs(o.ro)>.5&&!o.mod){o.mod='camion_ecrase';if(cos(o.ro)<-.3)o.y=y1+1.95;if(!o.brule)G_EPAVES?.eparpiller(o)}this.vols.splice(i,1);this.caler(o);G_FORT.sale(o.x,o.z,7);G_FX.poussiere(o.x,y1,o.z,4,14,1.4);G_SON?.a('conteneur_choc'in SONS?'conteneur_choc':'metal_plie',o.x,y1,o.z,1.2,.8);G_ESSAIM.zone(o.x,y1,o.z,3.4,900,{brule:false,geants:false,sansSouffle:1,genre:'chute'});G_SISMIQUE=max(G_SISMIQUE,.3/(1+hypot(o.x-G_J.p.x,o.z-G_J.p.z)*.04))}continue}
       v.vy-=20*dt;o.x+=v.vx*dt;o.y+=v.vy*dt;o.z+=v.vz*dt;o.q.premultiply(QA.setFromAxisAngle(v.ax,v.w*dt));/* Les eclats ont leur origine au milieu du volume, les rochers a leur pied */const g=sol(o.x,o.z)+(o.n[7]==='e'?.15*o.e:-v.r*.5);if(o.y<g&&v.vy<0){o.y=g;v.n++;if(v.n===1&&o.e>.7){G_FX.poussiere(o.x,g,o.z,o.e,4);G_SON?.a('gravats',o.x,g,o.z,.4);G_ESSAIM.zone(o.x,g,o.z,o.e*.9,160,{brule:false,geants:false,sansSouffle:1,pousse:3,genre:'chute'})}if(v.n>3||v.vy>-3.5){o.vol=0;this.vols.splice(i,1);continue}v.vy*=-.32;v.vx*=.55;v.vz*=.55;v.w*=.5}}
+    for(const o of this.obj)if(o.meche>0){const y=sol(o.x,o.z)+1.3;if(random()<dt*46)G_FX.p(FEU,o.x+autour0(1.2),y+autour0(.5),o.z+autour0(1.8),autour0(.6),hasard(2,5),autour0(.6),hasard(.5,1),.4,hasard(1,2),2.6,.95,.18,.9,.5,-2);if(random()<dt*14)G_FX.p(FUMEE,o.x+autour0(1),y+1,o.z+autour0(1),autour0(.6),hasard(3,6),autour0(.6),hasard(2,4),.8,3.6,.05,.045,.04,.6,.5,-.6);if(!o.vol&&(o.meche-=dt)<=0)this.demolir(o)}
     for(let i=this.chutes.length-1;i>=0;i--){const f=this.chutes[i],py=f.n==='pylone',h=py?this.hPyl:f.H||92;f.v+=dt*sin(min(PI/2,f.ch+.03))*(py?.62:.30);f.ch+=f.v*dt;const bx=sin(f.an),bz=cos(f.an),pente=atan2(sol(f.x+bx*h*.8,f.z+bz*h*.8)-f.y,h*.8),fin=PI/2-pente-.03,b=py?f.p0:f.q0;if(f.ch>=fin){f.ch=fin;f.et=2;this.chutes.splice(i,1);const G=G_J.p;for(let k=1;k<=6;k++){const x=f.x+bx*h*k/6,z=f.z+bz*h*k/6,y=sol(x,z);G_FX.poussiere(x,y,z,8,12,1.6);if(dedans(x,z)){G_ESSAIM.zone(x,y,z,6,1500,{brule:false,geants:false,sansSouffle:1,genre:'chute'});G_FORT.zone(x,y+1,z,3.5,400)}G_MAREE.zone(x,y,z,9,1500)}G_SISMIQUE=max(G_SISMIQUE,.8/(1+hypot(f.x-G.x,f.z-G.z)*.006));if(py)G_SON?.a('ecroule',mix(f.x+bx*h*.6,G.x,.3),f.y,mix(f.z+bz*h*.6,G.z,.3),2.4,.8,4)}f.q.setFromAxisAngle(T1.set(bz,0,-bx),f.ch).multiply(b);if(py)this.tendre()}
     // Les colosses renversent ce qu'ils traversent
     this.tc=(this.tc||0)-dt;if(this.tc<0){this.tc=.35;for(const c of G_COLOSSES.L){if(!c.vif)continue;const p=c.p;for(const f of this.fixes)if(f.n==='pylone'&&!f.et&&hypot(f.x-p.x,f.z-p.z)<14)this.abattre(f,c.cap+autour0(.5));for(const e of this.eol||[])if(!e.et&&hypot(e.x-p.x,e.z-p.z)<13)this.abattre(e,c.cap+autour0(.5));for(const o of this.roc)if(!o.parti&&!o.vol&&hypot(o.x-p.x,o.z-p.z)<o.R+3.4)this.heurter(o,9e3,p.x,p.z,5);for(const o of this.obj)if(!o.parti&&!o.vol&&DIM[o.n]&&hypot(o.x-p.x,o.z-p.z)<5.4)this.projeter(o,sin(c.cap),cos(c.cap),hasard(.4,1))}}},
@@ -2324,21 +2532,26 @@ Object.assign(Decor.prototype,{
 // Les epaves des caravanes d'avant se fouillent : quelques materiaux, et un mot de ceux qui sont passes. Chacune une fois par chapitre, le vent en decouvre d'autres ensuite.
 // Quoi : le numero de l'epave dans le decor. mots : ce qu'on y trouve d'ecrit, dans l'ordre des decouvertes
 const MOTS=['Un carnet : « Jour 9. On a creusé. On n’aurait pas dû. »','Une photo de famille. Quelqu’un a rayé le désert derrière.','Un ticket du Comptoir : « Retour impossible ».','Un thermos. Le café est encore meilleur que celui de Mado.','Une carte. Le nord est barré trois fois.','Un manuel : « En cas de vibrations, arrêtez la foreuse. » Souligné.','Une radio morte. Elle grésille quand tu t’éloignes.','Un gant. Il n’y a pas l’autre.','Une facture d’eau. Plus chère que le camion.','Un dessin d’enfant : une fourmi, et un très petit bonhomme.','Un journal de bord : « Elles ne chassent pas. Elles écoutent. »','Un porte-clés du Comptoir. La clé n’ouvre rien.','Une liste de noms. Le dernier est écrit à moitié.','Un mot scotché au volant : « Si tu lis ça, prends le reste. »','Une boîte à musique. Elle joue deux notes.','Une boussole. Elle montre la montagne, toujours.'],
-BUTIN=[5,9,15,24,36];
+BUTIN=[50,90,150,240,360];
 class Epaves{
-  constructor(){this.L=(G_DECOR?.obj||[]).filter(o=>o.n==='blinde'||o.n==='camion');this.L.forEach((o,i)=>o.fo=i);this.pres=null;this.t=0}
+  constructor(){this.L=(G_DECOR?.obj||[]).filter(o=>o.n==='blinde'||o.n==='camion');this.L.forEach((o,i)=>o.fo=i);this.pres=null;this.t=0;this.C=[];this.trappe={x:0,z:0,y:2.2};const P=M.blinde?.lods[0].a.position;if(P){let n=0,x=0,z=0;for(let i=0;i<P.count;i++)if(P.getY(i)>2.35){x+=P.getX(i);z+=P.getZ(i);n++}if(n)this.trappe={x:x/n,z:z/n}}}
+  ranger(){for(const o of this.L)o.vide=0;this.C.length=0;this.pres=null}
+  // La cargaison jetee dehors, par la chute ou par l'explosion : une caisse a ramasser, avec ce qu'il y avait dedans
+  eparpiller(o){if(!(o.fo>=0)||!this.pleine(o))return;/* Rien n'est perdu tant qu'on ne l'a pas ramassee */o.vide=1;const a=random()*TAU,v=this.valeur(o),x=o.x+cos(a)*3.8,z=o.z+sin(a)*3.8;this.C.push({n:'caisse_mun',x:o.x,y:o.y+2,z:o.z,e:1.15,R:1,g:random(),lu:0,q:new T.Quaternion().setFromAxisAngle(HAUT,random()*TAU),v,fo:100+o.fo,vx:(x-o.x)*1.1,vz:(z-o.z)*1.1,vy:9,w:hasard(4,9),sol:0,cap:random()*TAU})}
   get etat(){const c=G_P.camp;if(!c.fouille||c.fouille.c<G_P.ch)c.fouille={c:G_P.ch,m:0};return c.fouille}
-  pleine(o){return !G_P.atelier&&!o.parti&&!(this.etat.m>>o.fo&1)}
+  pleine(o){return !G_P.atelier&&!o.parti&&!o.vide&&!(this.etat.m>>o.fo&1)}
   // Plus c'est loin, plus ca paie. Un blinde cache davantage qu'un camion
-  valeur(o){return round(BUTIN[G_P.ch]*(o.n==='blinde'?1.4:1)*lim(.55+hypot(o.p0?.[0]??o.x,o.p0?.[2]??o.z)/130,.8,2))}
+  valeur(o){return round(BUTIN[G_P.ch]*(o.n==='blinde'?1.4:1)*lim(.35+hypot(o.p0?.[0]??o.x,o.p0?.[2]??o.z)/95,.8,2.6))}
   get reste(){return G_P.atelier?0:this.L.filter(o=>this.pleine(o)).length}
-  fouiller(o){if(!o||!this.pleine(o))return 0;const v=this.valeur(o),E=this.etat,c=G_P.camp,camp=G_P.phase==='camp',x=o.x,y=sol(o.x,o.z)+1.4,z=o.z;E.m|=1<<o.fo;
+  fouiller(o){if(!o)return 0;if(o.n==='caisse_mun'){const i=this.C.indexOf(o);if(i<0)return 0;this.C.splice(i,1)}else if(!this.pleine(o))return 0;const v=o.v||this.valeur(o),E=this.etat,c=G_P.camp,camp=G_P.phase==='camp',x=o.x,y=sol(o.x,o.z)+1.4,z=o.z;E.m|=1<<o.fo%100;
     // Paye tout de suite, et garde meme si la mission tourne mal
-    c.mat+=v;G_P.mat=camp?c.mat:G_P.mat+v;if(G_PLAN)G_PLAN.pile.length=0;G_P.sauver();G_HUD.materiaux(v,1);const n=(c.lus=((c.lus||0)+1)),m=MOTS[(n-1+3*G_P.d)%MOTS.length];G_HUD.trouve('+'+nb(v)+' matériaux',m);
+    G_P.mat+=v;if(G_PLAN)G_PLAN.pile.length=0;G_P.sauver();G_HUD.materiaux(v,1);const n=(c.lus=((c.lus||0)+1)),m=MOTS[(n-1+3*G_P.d)%MOTS.length];G_HUD.trouve('+'+nb(v)+' crédits',m);
     G_SON?.j(SONS.caisse_vendue?'caisse_vendue':'ui_vend',.8);G_SON?.a('impact_metal',x,y,z,.7,.8);for(let i=0;i<14;i++)G_FX.p(ETINCELLE,x+autour0(1),y,z+autour0(1),autour0(3),hasard(1,5),autour0(3),.6,.035,.01,3,2,.8,1,1,14,.03);G_FX.poussiere(x,y-1,z,2,8);this.pres=null;return v}
-  maj(dt){this.t+=dt;this.pres=null;if(G_P.etat!=='jeu'||G_P.atelier)return;const J=G_J,p=J.p;let b=5.4;for(const o of this.L){if(!this.pleine(o)||o.vol)continue;const d=hypot(o.x-p.x,o.z-p.z);if(d<b&&abs(p.y-sol(o.x,o.z))<4&&!J.pilote){b=d;this.pres=o}
-      // Un eclat de verre qui accroche le soleil : on le voit de loin, sans fleche a suivre
-      if(d<190){const k=max(0,sin(this.t*1.1+o.fo*2.4))**14*rampe(d,7,22),y=sol(o.x,o.z)+2.3,e=.35+d*.012;if(k>.02)G_FX.p(HALO,o.x+.6,y,o.z+.4,0,0,0,.05,e*1.6,e*1.2,2.6*k,2.1*k,1.2*k,.9)}}}
+  // L'endroit ou l'on met la main : derriere le hayon du camion, ou sur le toit du blinde, contre la tourelle
+  main(o,p){if(o.vol||o.meche>0||o.brule||abs(o.ro||0)>.5)return false;const a=atan2(T1.set(0,0,1).applyQuaternion(o.q).x,T1.z),c=cos(a),s=sin(a),X=p.x-o.x,Z=p.z-o.z,x=X*c-Z*s,z=X*s+Z*c;if(o.n==='camion')return z<-3.3&&z>-6.2&&abs(x)<1.7&&p.y<o.y+2.6;return p.y>o.y+1.35&&hypot(x-this.trappe.x,z-this.trappe.z)<2.1}
+  maj(dt){this.t+=dt;this.pres=null;
+    for(const c of this.C)if(!c.sol){c.vy-=20*dt;c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=c.vy*dt;c.cap+=c.w*dt;c.q.setFromEuler(EUL.set(c.cap*.7,c.cap,0,'YXZ'));const y=sol(c.x,c.z);if(c.y<y&&c.vy<0){c.y=y;if(c.vy<-5){c.vy*=-.3;c.vx*=.4;c.vz*=.4;G_FX.poussiere(c.x,y,c.z,1.2,5);G_SON?.a('impact_metal',c.x,y,c.z,.8,.7)}else{c.sol=1;const n=normaleDe(H,c.x,c.z,T1,.6);c.q.setFromUnitVectors(HAUT,n).multiply(QA.setFromAxisAngle(HAUT,c.cap))}}}
+    if(G_P.etat!=='jeu'||G_P.atelier)return;const J=G_J,p=J.p;if(J.pilote||J.mort)return;let b=2.3;for(const c of this.C)if(c.sol){const d=hypot(c.x-p.x,c.z-p.z);if(d<b&&abs(p.y-c.y)<2.5){b=d;this.pres=c}}if(!this.pres)for(const o of this.L)if(abs(o.x-p.x)<8&&abs(o.z-p.z)<8&&this.pleine(o)&&this.main(o,p)){this.pres=o;break}}
 }
 let G_EPAVES=null;
 
@@ -2346,44 +2559,54 @@ let G_EPAVES=null;
 // Ce qui arrete le chasseur, en plus du fort : epaves, os, arbres, mats, bornes, tourelles, robots, vaisseau, machines. Chaque forme vient du modele lui-meme :
 // on regarde ou il y a de la matiere entre le genou et la tete, et l'on en fait quelques boites. Rien n'est pose a la main, sauf ce qui tient dans un cylindre.
 const BOITES=new Map(),PAS_B=.4;
-// n : modele. e : echelle. dy : hauteur du sol sous l'origine du modele. Renvoie [x, z, demi-largeur, demi-longueur, dessus]
-function boites(n,e=1,dy=0,bas=.42,haut=2.2){
-  const cle=n+'|'+e.toFixed(2)+'|'+dy.toFixed(1);let R=BOITES.get(cle);if(R)return R;R=[];BOITES.set(cle,R);const m=M[n];if(!m)return R;const L=m.lods[min(1,m.lods.length-1)],P=L.a.position,I=L.index,C=new Map(),A=new V3(),B=new V3(),D=new V3(),nT=(I?I.count:P.count)/3;
-  for(let t=0;t<nT;t++){const g=k=>I?I.getX(t*3+k):t*3+k,q=(o,i)=>o.set(P.getX(i)*e,P.getY(i)*e-dy,P.getZ(i)*e);q(A,g(0));q(B,g(1));q(D,g(2));if(min(A.y,B.y,D.y)>haut||max(A.y,B.y,D.y)<bas)continue;
-    const k=lim(ceil(max(A.distanceTo(B),B.distanceTo(D),D.distanceTo(A))/(PAS_B*.45)),1,60);for(let i=0;i<=k;i++)for(let j=0;j<=k-i;j++){const u=i/k,v=j/k,w=1-u-v,y=A.y*w+B.y*u+D.y*v;if(y<bas||y>haut)continue;const c=floor((A.x*w+B.x*u+D.x*v)/PAS_B)+','+floor((A.z*w+B.z*u+D.z*v)/PAS_B),o=C.get(c);if(o===undefined||y>o)C.set(c,y)}}
-  // Des cases aux boites : des bandes, puis des bandes identiques reunies. Le dessus est au plus a hauteur de tete : au-dela, on ne monte pas
-  const T_=new Map();for(const [c,y] of C){const [i,j]=c.split(',').map(Number);T_.set(i+j*4096,[i,j,y])}const K=[...T_.values()].sort((a,b)=>a[1]-b[1]||a[0]-b[0]),Q=[];for(const [i,j,y] of K){const d=Q[Q.length-1];if(d&&d.j===j&&d.i1===i-1&&abs(d.y-y)<.55){d.i1=i;d.y=max(d.y,y)}else Q.push({i0:i,i1:i,j,j1:j,y})}
-  const F=[];for(const d of Q){const o=F.find(o=>o.j1===d.j-1&&o.i0===d.i0&&o.i1===d.i1&&abs(o.y-d.y)<.55);if(o){o.j1=d.j;o.y=max(o.y,d.y)}else F.push(d)}
-  for(const o of F)R.push([(o.i0+o.i1+1)/2*PAS_B,(o.j+o.j1+1)/2*PAS_B,(o.i1-o.i0+1)/2*PAS_B,(o.j1-o.j+1)/2*PAS_B,o.y>haut-.25?9:o.y]);return R}
+// n : modele. e : echelle. dy : hauteur du sol sous l'origine. ro : roulis, pour une epave couchee ou sur le toit
+// Chaque case garde ses tranches de matiere, de bas en haut : on passe sous une bache, on bute sur une caisse, on marche sur un toit
+const AUVENTS={comptoir_armes_2:.36,comptoir_chantier_2:1.10,infirmerie:1.12};
+function boites(n,e=1,dy=0,ro=0,bas=.42){
+  ro=round(ro*10)/10;const cle=n+'|'+e.toFixed(2)+'|'+dy.toFixed(1)+'|'+ro;let R=BOITES.get(cle);if(R)return R;R=[];if(BOITES.size>160)BOITES.clear();BOITES.set(cle,R);const m=M[n];if(!m)return R;const L=m.lods[min(1,m.lods.length-1)],P=L.a.position,I=L.index,C=new Map(),A=new V3(),B=new V3(),D=new V3(),nT=(I?I.count:P.count)/3,cr=cos(ro),sr=sin(ro),auv=AUVENTS[n]||0;
+  for(let t=0;t<nT;t++){const g=k=>I?I.getX(t*3+k):t*3+k,q=(o,i)=>{const x=P.getX(i)*e,y=P.getY(i)*e;return o.set(x*cr-y*sr,x*sr+y*cr-dy,P.getZ(i)*e)};q(A,g(0));q(B,g(1));q(D,g(2));if(max(A.y,B.y,D.y)<bas)continue;
+    const k=lim(ceil(max(A.distanceTo(B),B.distanceTo(D),D.distanceTo(A))/(PAS_B*.45)),1,60);for(let i=0;i<=k;i++)for(let j=0;j<=k-i;j++){const u=i/k,v=j/k,w=1-u-v,y=A.y*w+B.y*u+D.y*v;if(y<bas||auv&&y>1.5&&A.z*w+B.z*u+D.z*v>auv)continue;const c=floor((A.x*w+B.x*u+D.x*v)/PAS_B)+2048+(floor((A.z*w+B.z*u+D.z*v)/PAS_B)+2048)*4096,l=C.get(c);l?l.push(y):C.set(c,[y])}}
+  // Deux surfaces separees par moins qu'un homme debout ne font qu'une tranche
+  const K=[];for(const [c,l] of C){l.sort((a,b)=>a-b);const i=c%4096-2048,j=floor(c/4096)-2048;let y0=l[0],y1=l[0];for(const y of l){if(y-y1>1.95){K.push([i,j,y0,y1]);y0=y}y1=y}K.push([i,j,y0,y1])}K.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+  const memes=(d,y0,y1)=>abs(d.y1-y1)<.45&&abs(d.b-y1)<.21&&abs(d.y0-y0)<.6,Q=[];for(const [i,j,y0,y1] of K){let d=null;for(let q=Q.length-1;q>=0&&Q[q].j===j&&Q[q].i1>=i-1;q--)if(Q[q].i1===i-1&&memes(Q[q],y0,y1)){d=Q[q];break}if(d){d.i1=i;d.y1=max(d.y1,y1);d.y0=min(d.y0,y0)}else Q.push({i0:i,i1:i,j,j1:j,y0,y1,b:y1})}
+  const F=[],der=new Map();for(const d of Q){const k=d.i0+','+d.i1,o=(der.get(k)||[]).find(o=>o.j1===d.j-1&&memes(o,d.y0,d.y1));if(o){o.j1=d.j;o.y1=max(o.y1,d.y1);o.y0=min(o.y0,d.y0)}else{F.push(d);(der.get(k)||der.set(k,[]).get(k)).push(d)}}
+  for(const o of F)R.push([(o.i0+o.i1+1)/2*PAS_B,(o.j+o.j1+1)/2*PAS_B,(o.i1-o.i0+1)/2*PAS_B,(o.j1-o.j+1)/2*PAS_B,o.y1,o.y0<bas+.35?0:o.y0]);return R}
 class Solides{
   constructor(){this.cas=new Map();this.fixes=[];this.eps=0;this.poser()}
   cle(x,z){return floor((x+256)/16)+floor((z+256)/16)*32}
   ranger(o,R){for(let b=floor((o.z-R+256)/16);b<=floor((o.z+R+256)/16);b++)for(let a=floor((o.x-R+256)/16);a<=floor((o.x+R+256)/16);a++){const k=a+b*32,l=this.cas.get(k);l?l.push(o):this.cas.set(k,[o])}}
   // Un modele pose : il tourne autour de la verticale, l'inclinaison compte peu a cette echelle
-  modele(n,x,y,z,a,e=1,vu=null,dy=0){const L=boites(n,e,dy);if(!L.length)return null;const R=L.reduce((m,[u,v,p,q])=>max(m,hypot(u,v)+hypot(p,q)),0);return {n,x,y,z,c:cos(a),s:sin(a),L,R,vu}}
+  modele(n,x,y,z,a,e=1,vu=null,dy=0,ro=0){const L=boites(n,e,dy,ro);if(!L.length)return null;const R=L.reduce((m,[u,v,p,q])=>max(m,hypot(u,v)+hypot(p,q)),0);return {n,x,y,z,c:cos(a),s:sin(a),L,R,vu}}
   rond(n,x,y,z,r,h,vu=null){return {n,x,y,z,r,h,R:r,vu}}
   cap(q){const d=T7.set(0,0,1).applyQuaternion(q);return atan2(d.x,d.z)}
   // Tout ce qui ne bouge pas, range par cases de seize metres
   poser(){this.cas.clear();const D=G_DECOR,A=o=>{if(o&&abs(o.x)<250&&abs(o.z)<250)this.ranger(o,o.R+1)};if(!D)return;
     for(const o of D.arb)A(this.rond('pin_mort',o.x,o.y,o.z,.30*o.e+.05,o.h*o.e,()=>o.et===0));for(const m of D.mats)A(this.rond('mat',m.x,sol(m.x,m.z),m.z,.13,4.4,()=>!m.et));
-    for(const f of D.fixes){if(f.n==='_eolienne'||f.n==='pylone'||abs(f.x)>250||abs(f.z)>250)continue;A(this.modele(f.n,f.x,f.y,f.z,this.cap(f.q),f.e||1,()=>!f.parti,sol(f.x,f.z)-f.y))}
+    for(const f of D.fixes){if(f.n==='_eolienne'||f.n==='pylone'||abs(f.x)>250||abs(f.z)>250)continue;A(this.modele(f.n,f.x,f.y,f.z,this.cap(f.q),f.e||1,()=>!f.parti,0))}
     for(const o of D.roc)if(!o.dur&&o.R>.55)A(this.rond(o.n,o.x,o.y,o.z,o.R*.8,o.R*1.1,()=>!o.parti&&!o.vol));
     {const [x,z]=G_BASE.mat;A(this.rond('hampe',x,sol(x,z),z,.12,5,()=>(G_P?.coeur??1)>SEUIL*.9))}for(const k of CLE){const [x,z]=PORTANTS[k];A(this.rond('portant',x-.05,sol(x,z),z-.35,.5,2.4,()=>G_P&&(G_P.phase==='camp'||G_P.etat==='titre')))}
+    for(const m of G_PROJ?.L||[])A(this.modele('mat_lumiere',m.x,m.y,m.z,m.a+.35,1,()=>m.on));
     A(this.modele('balancier',-9.8,sol(-9.8,-9.6)-.05,-9.6,2.5,1,()=>G_BASE.etat_>=2))}
   // Ce qui bouge, ou change : releve au plus une fois par image, autour du joueur
   mobiles(p){const L=[],pres=(x,z,r)=>abs(x-p.x)<r&&abs(z-p.z)<r;
-    for(const o of G_DECOR?.obj||[])if(!o.parti&&!o.vol&&pres(o.x,o.z,9)){const co=abs(sin(o.ro||0))>.5;/* Couchee sur le flanc ou sur le toit : la caisse entiere */if(o.ro)L.push(this.pave(o,co));else L.push(this.modele(o.n,o.x,o.y,o.z,this.cap(o.q),1,null,.05))}
+    for(const o of G_DECOR?.obj||[])if(!o.parti&&!o.vol&&pres(o.x,o.z,9)){const y=sol(o.x,o.z);L.push(this.modele(o.mod||o.n,o.x,y,o.z,this.cap(o.q),1,null,y-o.y,o.ro||0))}
+    // Les stands et la caravane : la forme du modele, tant qu'il est entier. Sous un auvent, on ne se cogne pas la tete
+    for(const e of G_FORT?.E||[])if(this.fin(e)&&pres(e.x,e.z,11)){const q=this.modele(e.nom,e.x,e.y,e.z,e.a);if(q){q.h0=1.9;L.push(q)}}
     for(const t of G_TOURS?.L||[])if(pres(t.x,t.z,5)&&!(t.tmp>0&&t.t<.6)){const q=this.modele(t.d.n,t.x,t.y,t.z,t.cap,t.ech||1);if(q)L.push(q)}
     for(const r of G_ROBOTS?.L||[])if(r.a&&r.pv>0&&!(r.ciel>0)&&r!==G_J?.pilote&&pres(r.p.x,r.p.z,6))L.push(this.rond('robot',r.p.x,r.p.y,r.p.z,1.5*mix(.5,1,r.S.h),7*r.S.h));
     for(const b of G_BAUDETS?.L||[])if(b.a&&pres(b.p.x,b.p.z,4))L.push(this.rond('baudet',b.p.x,b.p.y,b.p.z,.42,b.pv>0?1.9:.4));
-    const N=G_NAVETTE;if(N?.posee&&pres(N.p.x,N.p.z,48)){const g=sol(N.p.x,N.p.z),o=this.modele(VAIS,N.p.x,g,N.p.z,this.cap(N.q),ECH_N,null,round((g-N.p.y)*2)/2);if(o)L.push(o)}
-    for(const c of N?.caisses||[])if(c.h<=0&&pres(c.x,c.z,8))L.push(this.modele('conteneur',c.x,sol(c.x,c.z),c.z,c.a||0,.62));return L.filter(Boolean)}
+    if(G_P&&!G_P.atelier&&pres(...MARTEAU,6)&&M.marteau)L.push(this.modele('marteau',MARTEAU[0],G_MARTEAU?.y||0,MARTEAU[1],-1.9));const N=G_NAVETTE;if(N?.solide&&pres(N.p.x,N.p.z,48)){const o=this.modele(VAIS,N.p.x,N.ys,N.p.z,this.cap(N.q),ECH_N,null,0);if(o)L.push(o)}
+    for(const g of G_VERS?.L||[]){if(g.bloc){for(const c of g.bloc)if(pres(c.x,c.z,12))L.push(c)}else if(g.la&&g.dehors>.3&&pres(g.hx_,g.hz_,12))L.push(this.rond('gosier',g.hx_,g.gy,g.hz_,3.1*g.e,16*g.e))}for(const c of G_GEANTS?.PL?.bloc||[])if(pres(c.x,c.z,14))L.push(c);for(const c of N?.caisses||[])if(c.h<=0&&pres(c.x,c.z,8))L.push(this.modele('conteneur',c.x,sol(c.x,c.z),c.z,c.a||0,.62));return L.filter(Boolean)}
+  // Un ouvrage du camp dont on connait la vraie forme
+  fin(e){return e.camp&&e.vif===e.n&&!e.nom.startsWith('puits')}
+  // Le dessus d'une epave a cet endroit : pour s'y hisser
+  dessus(x,z){let y=-1e9;for(const o of this.mob||[]){if(!o.L||!/^(blinde|camion)/.test(o.n))continue;const X=x-o.x,Z=z-o.z;if(abs(X)>6||abs(Z)>6)continue;const lx=X*o.c-Z*o.s,lz=X*o.s+Z*o.c;for(const [u,v,a,b,t] of o.L)if(abs(lx-u)<=a&&abs(lz-v)<=b)y=max(y,o.y+t)}return y}
   pave(o,co){const D=DIM[o.n]||[2.4,2.4];return {n:o.n,x:o.x,y:sol(o.x,o.z),z:o.z,c:cos(this.cap(o.q)),s:sin(this.cap(o.q)),L:[[0,0,(co?D[1]:D[0])/2,3.4,co?D[0]:D[1]]],R:4}}
   // Repousse le cylindre du joueur hors de tout, et rend la hauteur ou poser le pied
   contact(p,r,h,marche,sup){
     if(this.tM!==U.temps.value||!this.mob){this.tM=U.temps.value;this.mob=this.mobiles(p)}const F=this.cas.get(this.cle(p.x,p.z));
-    for(let it=0;it<2;it++)for(const G of [F,this.mob])if(G)for(const o of G){const X=p.x-o.x,Z=p.z-o.z,Rm=o.R+r;if(X*X+Z*Z>Rm*Rm||p.y+h<o.y||o.vu&&!o.vu())continue;
-      if(o.L){let lx=X*o.c-Z*o.s,lz=X*o.s+Z*o.c;for(const [u,v,a,b,t] of o.L){const top=o.y+t,dx=lx-u,dz=lz-v,qx=lim(dx,-a,a),qz=lim(dz,-b,b),ex=dx-qx,ez=dz-qz,d2=ex*ex+ez*ez;if(d2>=r*r)continue;if(top<=p.y+marche){if(d2<(r*.8)**2)sup=max(sup,top);continue}if(p.y>=top)continue;
+    for(let it=0;it<2;it++)for(const G of [F,this.mob])if(G)for(const o of G){const X=p.x-o.x,Z=p.z-o.z,Rm=o.R+r;const H_=o.h0||h;if(X*X+Z*Z>Rm*Rm||p.y+H_<o.y||o.vu&&!o.vu())continue;
+      if(o.L){let lx=X*o.c-Z*o.s,lz=X*o.s+Z*o.c;for(const [u,v,a,b,t,t0] of o.L){const top=o.y+t;if(t0&&o.y+t0>=p.y+H_*.98)continue;const dx=lx-u,dz=lz-v,qx=lim(dx,-a,a),qz=lim(dz,-b,b),ex=dx-qx,ez=dz-qz,d2=ex*ex+ez*ez;if(d2>=r*r)continue;if(top<=p.y+marche){if(d2<(r*.8)**2)sup=max(sup,top);continue}if(p.y>=top)continue;
           let nx,nz,m;if(d2>1e-8){const d=sqrt(d2);nx=ex/d;nz=ez/d;m=r-d}else{const i=a-abs(dx),j=b-abs(dz);if(i<j){nx=sign(dx||1);nz=0;m=i+r}else{nx=0;nz=sign(dz||1);m=j+r}}lx+=nx*m;lz+=nz*m;p.x=o.x+lx*o.c+lz*o.s;p.z=o.z-lx*o.s+lz*o.c}}
       else{const d=sqrt(X*X+Z*Z),top=o.y+o.h;if(top<=p.y+marche){if(d<o.r+r*.5)sup=max(sup,top);continue}if(p.y>=top)continue;const l=d||.1;p.x=o.x+X/l*Rm;p.z=o.z+Z/l*Rm}}
     return sup}
@@ -2393,50 +2616,75 @@ class Solides{
 let G_SOLIDES=null;
 
 // ===== 74-navette.js
-// La navette de ravitaillement : elle arrive par la plaine, freine, reste suspendue au-dessus du camp le temps de descendre un conteneur, puis repart vers la montagne.
-// Tout ce qui l'eclaire est continu : deux lumieres a elle, jamais relancees par a-coups, et des flammes attachees aux tuyeres.
-// Le vaisseau du Comptoir : tout ce que le camp n'est pas. Sans son modele, l'ancien cargo le remplace
-let TUY=[[-20.4,4,-22.9],[20.4,4,-22.9],[-20.4,4,18.1],[20.4,4,18.1]],ECH_N=.36,VAIS='transport';
+// La barge du Comptoir : une plateforme a quatre rotors. Elle arrive par la plaine, sort ses pieds, se pose pour de bon et baisse sa rampe. On monte dessus.
+// Tout ce qui l'eclaire est continu : une lumiere a elle, jamais relancee par a-coups.
+let ECH_N=1,VAIS='barge';
+// T_SOL : elle touche. T_OUV : la rampe est a terre. T_DEC : le temps de tout refermer avant de decoller
+const T_APP=11,T_SOL=T_APP+5.4,T_OUV=T_SOL+2.4,T_DEC=2.6,CAP_N=atan2(430,-620);
 class Navette{
   constructor(scene,ombres){
-    if(M.vaisseau){VAIS='vaisseau';ECH_N=.86;const P=M.vaisseau.points||{},t=[1,2,3,4].map(i=>P['tuyere_'+i]).filter(Boolean);if(t.length===4)TUY=t.map(p=>Array.isArray(p)?p:[p.x,p.y,p.z])}
-    this.lot=M[VAIS]?[0,1].map(l=>new LotPiece(scene,ombres,VAIS,l,2)):null;this.lc=M.conteneur?new LotPiece(scene,ombres,'conteneur',0,8):null;this.p=new V3();this.v=new V3();this.q=new T.Quaternion();this.t=-1;this.caisses=[];
-    // Le dessous du ventre, large et doux, et la lueur des tuyeres. Elles s'allument et s'eteignent lentement
-    this.lum=new T.PointLight(M.vaisseau?0xbfe4ff:0xffb878,0,70,1.6);scene.add(this.lum);
-    // Une flamme : un cone ouvert, dessine en additif, qui penche avec la navette
-    const g=new T.CylinderGeometry(.5,1,1,20,6,true);g.translate(0,-.5,0);this.fm=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,side:T.DoubleSide,blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,glslVersion:T.GLSL3,uniforms:{...U,...G_R.zu,f:{value:0}},
-      vertexShader:'out float h,z;out vec3 n,w;void main(){h=-position.y;vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*normal);vec4 v=viewMatrix*p;z=-v.z;gl_Position=projectionMatrix*v;}',
-      fragmentShader:`in float h,z;in vec3 n,w;uniform sampler2D tP,tBruit;uniform vec4 pj;uniform float temps,f;layout(location=0) out vec4 S;void main(){float d=texelFetch(tP,ivec2(gl_FragCoord.xy),0).r*2.-1.,zs=pj.w/(d+pj.z);if(zs<z)discard;float a=abs(dot(normalize(n),normalize(cameraPosition-w)));float b=texture(tBruit,vec2(w.x*.11+w.z*.07,h*.5-temps*3.1)).r;float k=pow(a,1.7)*pow(1.-h,1.5)*(.55+.9*b)*smoothstep(0.,.04,h)*clamp((zs-z)*.5,0.,1.);float co=pow(a,4.)*pow(1.-h,4.);vec3 c=${M.vaisseau?'vec3(.38,1.05,2.4)*k*1.15+vec3(1.9,2.4,2.8)*co':'vec3(2.7,1.05,.26)*k*1.25+vec3(2.6,2.3,1.9)*co'};S=vec4(c*f,clamp(k*.55+co*.5,0.,.8)*f);}`});
-    this.fl=TUY.map(()=>{const m=new T.Mesh(g,this.fm);m.frustumCulled=false;m.renderOrder=7;m.visible=false;G_R.fx.add(m);return m});
-  }
-  vider(){this.t=-1;this.caisses.length=0;this.eteindre()}
-  eteindre(){this.lum.intensity=0;for(const m of this.fl)m.visible=false;this.f=0}
-  // mode : 'livre' elle depose un conteneur ; 'part' elle est deja la, et s'en va (premiere mission)
-  venir(mode='livre',x=-26,z=30){if(this.t>=0)return;this.mode=mode;this.part=0;this.t=mode==='part'?9.2:0;this.x=x;this.z=z;this.f=mode==='part'?1:0;this.son=0;this.c=mode==='livre'?{x,z,y:0,h:0,etat:0}:null;this.placer()}
+    const m=M.barge,i=m.os.i;this.P=new Pose('barge');this.lot=[0,1,2].map(l=>new LotActeur(scene,ombres,'barge',l,2,'tour'));
+    this.axes=['rotor_avg','rotor_avd','rotor_arg','rotor_ard'].map((n,k)=>[i[n],new V3(...m.meta.axes[n]),k%2?1:-1]);this.pieds=['pied_avg','pied_avd','pied_arg','pied_ard'].map(n=>i[n]);this.souf=[1,2,3,4].map(k=>m.points['tuyere_'+k]);
+    this.lk=M.caisse_corpo?[new LotPiece(scene,ombres,'caisse_corpo',0,4)]:null;this.lc=M.conteneur?new LotPiece(scene,ombres,'conteneur',0,8):null;this.p=new V3();this.v=new V3();this.q=new T.Quaternion();this.t=-1;this.caisses=[];this.rot=0;this.pu=0;this.bas=new V3();
+    this.lum=new T.PointLight(0xffe9c8,0,60,1.6);scene.add(this.lum)}
+  vider(){this.t=-1;this.passager=0;this.fuite=null;this.caisses.length=0;this.eteindre()}
+  eteindre(){this.lum.intensity=0;this.pu=0}
+  // mode : 'livre' elle depose un conteneur au bout d'un cable ; 'part' elle est posee, et s'en va (premiere arrivee) ; 'pose' elle vient acheter
+  venir(mode='livre',x=-26,z=30){if(this.t>=0)return;this.mode=mode;this.part=mode==='part'?1:0;this.fuite=null;this.t=mode==='part'?T_OUV-1.2:0;this.x=x;this.z=z;this.pu=mode==='part'?.2:1;this.son=0;this.touche=mode==='part'?1:0;this.cap=CAP_N;this.niveler();this.c=mode==='livre'?{x,z,y:0,h:0,etat:0}:null;this.placer(0)}
+  // Le sol sous chaque pied : elle se pose sur la moyenne, et les pieds rattrapent le reste
+  niveler(){const c=cos(CAP_N),s=sin(CAP_N),T0=M.barge.os.p;this.sols=this.pieds.map(i=>{const q=T0[i];return sol(this.x+q.x*c+q.z*s,this.z-q.x*s+q.z*c)});this.ys=this.sols.reduce((a,b)=>a+b,0)/4}
   get la(){return this.t>=0}
-  get posee(){return this.t>=0&&this.mode==='pose'&&!this.part&&this.t>=12.3}
-  // Le camp a ete refait pendant qu'il attendait : il n'a pas bouge
-  reposer(){this.mode='pose';this.part=0;this.x=QUAI[0];this.z=QUAI[1];this.t=12.4;this.f=.16;this.c=null;this.placer()}
-  partir(){if(this.t>=0&&this.mode==='pose'&&!this.part){this.part=1;this.son=0;if(this.t<12.4)this.t=max(this.t,12.4)}}
-  // Trajectoire douce, sans cassure de vitesse : arrivee du sud-ouest, station, depart au nord-est
-  chemin(t,o){const {x,z}=this,A=T6.set(x-430,Y0+150,z+620),H=26,po=this.mode==='pose',dep=max(0,t-(po?12.4:10.6)),u=doux(min(1,t/7.2)),e=1-(1-u)*(1-u);o.set(mix(A.x,x,e),mix(A.y,Y0+H,doux(min(1,t/7.6))),mix(A.z,z,e));if(po)o.y=mix(o.y,sol(x,z)+3.1,doux(lim((t-7.2)/5,0,1)))+sin(U.temps.value*.9)*.10;else o.y+=sin(t*1.1)*.35;if(dep>0){const k=dep*dep*(1+dep*.10);o.x+=k*3.1;o.y+=k*2.0;o.z-=k*6.4}return o}
-  placer(){const p=this.chemin(this.t,this.p),a=this.chemin(this.t+.12,T1),b=this.chemin(max(0,this.t-.12),T2);this.v.copy(a).sub(b).divideScalar(.24);const ac=T3.copy(a).add(b).addScaledVector(p,-2).divideScalar(.0144),vh=hypot(this.v.x,this.v.z),cv=vh>3?atan2(this.v.x,this.v.z):this.cap??0;if(this.cap===undefined||this.t<.02)this.cap=cv;this.cap=angle(this.cap+lim(angle(cv-this.cap),-.012,.012)*(vh>3?1:0));const c=cos(this.cap),s=sin(this.cap),av=ac.x*s+ac.z*c,la=ac.x*c-ac.z*s;this.ta=(this.ta||0)+(lim(av*.018,-.30,.34)-(this.ta||0))*.06;this.ro=(this.ro||0)+(lim(-la*.02,-.35,.35)-(this.ro||0))*.06;this.q.setFromEuler(EUL.set(this.ta,this.cap,this.ro,'YXZ'))}
+  // On peut marcher dessus : posee, quelle que soit la raison de sa venue
+  get solide(){return this.t>=T_SOL&&!this.fuite&&this.mode!=='livre'&&this.t<T_OUV+T_DEC}
+  // Le passager debout sur le pont, tant qu'elle vole
+  asseoir(){const J=G_J,o=T4.set(0,3.28,2.4).applyQuaternion(this.q).add(this.p);J.p.copy(o);J.v.set(0,0,0);J.sol=true;J.air=0;J.oy=undefined}
+  get posee(){return this.t>=T_SOL+.4&&this.mode==='pose'&&!this.part}
+  // Le bas de la rampe, dans le monde
+  get rampe(){return this.bas.copy(M.barge.points.soute).applyQuaternion(this.q).add(this.p)}
+  // Assez pres pour traiter : au pied de la rampe, ou deja sur le pont
+  aPortee(p){if(!this.posee)return false;const r=this.rampe;return hypot(r.x-p.x,r.z-p.z)<6.5||hypot(this.p.x-p.x,this.p.z-p.z)<14&&p.y>this.p.y+1.2}
+  // Le camp a ete refait pendant qu'elle attendait : elle n'a pas bouge
+  reposer(){this.mode='pose';this.part=0;this.fuite=null;this.x=QUAI[0];this.z=QUAI[1];this.t=T_OUV;this.pu=0;this.touche=1;this.cap=CAP_N;this.niveler();this.c=null;this.placer(0)}
+  // Elle s'en va. En pleine approche, elle remet les gaz de la ou elle est : jamais de saut
+  partir(){if(this.t<0||this.mode!=='pose'&&this.mode!=='amener'||this.part)return;this.part=1;this.son=0;if(this.t<T_SOL)this.fuite={p:this.p.clone(),v:this.v.clone(),t:0};else this.t=T_OUV}
+  // Trajectoire douce, sans cassure de vitesse : arrivee du sud-ouest, descente a la verticale, depart au nord-est
+  chemin(t,o){
+    const F=this.fuite;if(F){const k=F.t+(t-this.t),a=max(0,k),q=a<5?a*a:25+10*(a-5);return o.copy(F.p).addScaledVector(F.v,a*exp(-a*.25)).add(T7.set(q*2.6,q*2.0,-q*5.2))}
+    const {x,z}=this,A=T6.set(x-690,Y0+230,z+995),po=this.mode!=='livre',H=po?24:17,dep=max(0,t-(po?T_OUV+T_DEC:T_APP+3.4)),u=doux(min(1,t/T_APP)),e=1-(1-u)*(1-u);
+    o.set(mix(A.x,x,e),mix(A.y,Y0+H,doux(min(1,t/(T_APP+.4)))),mix(A.z,z,e));
+    if(po){const d=lim((t-T_APP+.4)/(T_SOL-T_APP+.4),0,1);o.y=mix(o.y,this.ys,doux(d)*.35+.65*(1-(1-d)*(1-d)*(1-d)));if(t>T_SOL&&!dep){const a=t-T_SOL;o.y-=.20*exp(-a*2.6)*sin(a*8)}else if(d<1)o.y+=sin(t*1.3)*.25*(1-d)}else o.y+=sin(t*1.1)*.35;
+    if(dep>0){const m=max(0,dep-(po?1.3:0)),k=m<5?m*m*(1+m*.10):37.5+17.5*(m-5);o.x+=k*3.1;o.y+=k*2.0+(po?min(dep,3)**2*1.15+max(0,dep-3)*6.9:0);o.z-=k*6.4}return o}
+  placer(dt){
+    const p=this.chemin(this.t,this.p),a=this.chemin(this.t+.12,T1),b=this.chemin(max(0,this.t-.12),T2);this.v.copy(a).sub(b).divideScalar(this.t<.12?.12+this.t:.24);const ac=T3.copy(a).add(b).addScaledVector(p,-2).divideScalar(.0144),vh=hypot(this.v.x,this.v.z),auSol=!this.fuite&&this.mode!=='livre'&&this.t>=T_SOL&&this.t<T_OUV+T_DEC;
+    if(vh>4&&!auSol)this.cap=angle(this.cap+lim(angle(atan2(this.v.x,this.v.z)-this.cap),-.5*dt,.5*dt));
+    const c=cos(this.cap),s=sin(this.cap),av=auSol?0:ac.x*s+ac.z*c,la=auSol?0:ac.x*c-ac.z*s,k=vers(4,dt);this.ta=(this.ta||0)+(lim(av*.018,-.22,.26)-(this.ta||0))*k;this.ro=(this.ro||0)+(lim(-la*.02,-.28,.28)-(this.ro||0))*k;if(auSol){this.ta*=exp(-dt*6);this.ro*=exp(-dt*6)}this.q.setFromEuler(EUL.set(this.ta,this.cap,this.ro,'YXZ'));
+    // Pieds sortis avant de toucher, rampe baissee apres ; tout se referme dans l'ordre inverse
+    const t=this.t,F=this.fuite,po=this.mode!=='livre',P=this.P.repos(),de=!po?0:F?lim(this.pied-dt*.5,0,1):t<T_OUV+T_DEC?doux((t-T_APP+.8)/2.8):1-doux((t-T_OUV-T_DEC-1)/2.4),ou=!po||F?0:this.part?1-doux((t-T_OUV)/1.7):doux((t-T_SOL-.5)/(T_OUV-T_SOL-.5));this.pied=de;this.ouv=ou;
+    this.pieds.forEach((i,n)=>{const g=auSol?lim(this.sols[n]-this.ys,-.9,1.1):0;P.d[i].y=1.75*(1-de)+g+(auSol?.12*exp(-(t-T_SOL)*3):0)});P.tourne('rampe',-1.80*(1-ou));
+    this.rot+=dt*(1.2+30*this.pu)*(this.pu>.01?1:0);for(const [i,n,s_] of this.axes)P.l[i].setFromAxisAngle(n,this.rot*s_);P.calcul().ecrire()}
   maj(dt){
     for(const c of this.caisses)if(c.vy!==undefined&&c.h>0){c.vy+=16*dt;c.h=max(0,c.h-c.vy*dt);if(!c.h){const y=sol(c.x,c.z);G_FX.poussiere(c.x,y,c.z,6,22,1.6);G_SON?.a('largage',c.x,y+1,c.z,1);G_FX.sec=max(G_FX.sec,.5/(1+hypot(c.x-G_J.p.x,c.z-G_J.p.z)*.05))}}
-    if(this.t<0)return;this.t+=dt;if(this.mode==='pose'&&!this.part&&this.t>12.4)this.t=12.4;if(this.t>(this.mode==='pose'?23:21)){this.t=-1;this.eteindre();return}this.placer();const p=this.p,sl=sol(p.x,p.z),h=p.y-sl,pres=1-rampe(h,26,95);this.f+=((this.posee?.16:this.t>17?.9:1)-this.f)*vers(1.2,dt);
-    if(!this.son&&this.t>1.2){this.son=1;G_SON?.a('decollage',p.x,p.y,p.z,1.6,1.12,4)}G_SON?.boucle(SONS.vaisseau?'vaisseau':SONS.navette?'navette':'reacteur_loin',this.f*.9/(1+p.distanceTo(G_J.p)*.018));
-    // Lumiere : elle suit la navette, faiblit avec la hauteur, et ne traverse jamais le sol
-    this.lum.position.set(p.x,p.y-7.5,p.z);this.lum.intensity=this.f*(VAIS==='vaisseau'?mix(260,120,U.nuit.value):mix(420,560,U.nuit.value))*(.35+.65*pres);
-    TUY.forEach(([x,y,z],i)=>{const m=this.fl[i],o=T4.set(x,y,z).multiplyScalar(ECH_N).applyQuaternion(this.q).add(p),L=(5.2+1.2*sin(U.temps.value*31+i*2))*this.f;m.visible=true;m.position.copy(o);m.quaternion.copy(this.q);m.scale.set(1.0,L,1.0);m.updateMatrixWorld();if(random()<dt*22*this.f)G_FX.p(HALO,o.x,o.y-.4,o.z,this.v.x,this.v.y,this.v.z,.09,2.6,2.1,1.0,.62,.34,.55*this.f)});this.fm.uniforms.f.value=this.f;
-    // Le souffle chasse le sable
-    if(h<52&&dedans(p.x,p.z)){let n=dt*70*pres*this.f;while(random()<n){n--;const a=random()*TAU,r=hasard(2,12),X=p.x+cos(a)*r,Z=p.z+sin(a)*r;G_FX.p(FUMEE,X,sol(X,Z)+.2,Z,cos(a)*hasard(8,17),hasard(.3,1.6),sin(a)*hasard(8,17),hasard(1,2.3),.5,hasard(2.4,4.6),.52,.40,.27,.30,1.1,0,0,1)}}
-    const c=this.c;if(c&&this.t>7.0){if(c.etat===0){c.etat=1;c.x=p.x;c.z=p.z}if(c.etat===1){const u=doux((this.t-7.0)/2.6);c.x=p.x;c.z=p.z;c.h=mix(h-2.6,2.6,u);if(this.t>9.7){c.etat=2;c.vy=1;this.caisses.push(c);if(this.caisses.length>6)this.caisses.shift();this.c=null;G_P?.ravitaille?.()}}}
+    if(this.t<0)return;this.t+=dt;if(this.fuite)this.fuite.t+=dt;if((this.mode==='pose'||this.mode==='amener')&&!this.part&&this.t>T_OUV)this.t=T_OUV;const po=this.mode!=='livre';if(this.fuite?this.fuite.t>12:this.t>(po?T_OUV+T_DEC+11:T_APP+14)){this.t=-1;this.fuite=null;this.eteindre();return}
+    this.placer(dt);const p=this.p,sl=sol(p.x,p.z),h=p.y-sl,pres=1-rampe(h,24,90),auSol=po&&!this.fuite&&this.t>=T_SOL&&this.t<T_OUV+T_DEC,veut=auSol?this.part?rampe(this.t,T_OUV+.5,T_OUV+T_DEC):0:1;this.pu+=(veut-this.pu)*vers(auSol&&!this.part?.8:2.4,dt);if(this.pu<.004)this.pu=0;
+    if(!this.son&&this.t>1.2&&(!this.touche||this.part)){this.son=1;G_SON?.a('decollage',p.x,p.y,p.z,1.3,1.0,4)}if(this.pu>.02)G_SON?.boucle(SONS.vaisseau?'vaisseau':SONS.navette?'navette':'reacteur_loin',this.pu*.85/(1+p.distanceTo(G_J.p)*.018));
+    // Le poids du choc : la terre, le bruit, la poussiere chassee tout autour
+    if(auSol&&!this.touche){this.touche=1;for(let k=0;k<4;k++){const i=this.pieds[k],q=T4.copy(M.barge.os.p[i]).applyQuaternion(this.q).add(p);G_FX.poussiere(q.x,this.sols[k],q.z,4,14,1.2)}G_SON?.a('largage',p.x,p.y+1,p.z,1.5,.72);G_FX.sec=max(G_FX.sec,.55/(1+p.distanceTo(G_J.p)*.035))}if(auSol&&this.ouv>.97&&!this.cla&&!this.part){this.cla=1;const r=this.rampe;G_FX.poussiere(r.x,sol(r.x,r.z),r.z,2.4,8);G_SON?.a('impact_metal',r.x,r.y+.4,r.z,1.1,.7)}else if(this.ouv<.5)this.cla=0;
+    if(this.passager){this.asseoir();if(this.t>=T_SOL+1.1)this.passager=0}
+    // Une seule lumiere : sous le ventre en vol, au-dessus du pont une fois posee
+    const n=U.nuit.value,s=po&&!this.fuite?rampe(this.t,T_SOL-1.5,T_SOL+1)*(1-rampe(this.t,T_OUV+T_DEC,T_OUV+T_DEC+2)):0;this.lum.position.set(0,mix(-1.4,8.2,s),mix(0,3.5,s)).applyQuaternion(this.q).add(p);this.lum.intensity=mix(mix(26,80,n)*(.35+.65*pres),mix(10,52,n),s);
+    // Feux de position : rouge a gauche, vert a droite, un eclat blanc sur la cabine
+    const f=(x,y,z,r,g,b,e)=>{const o=T4.set(x,y,z).applyQuaternion(this.q).add(p);G_FX.p(HALO,o.x,o.y,o.z,this.v.x,this.v.y,this.v.z,.05,e,e*.5,r,g,b,.5+.5*n)};f(6.4,4.9,9.5,2.4,.12,.06,.5);f(-6.4,4.9,9.5,.1,2.0,.5,.5);if(sin(U.temps.value*4.6)>.86)f(0,9.4,-11.5,2.6,2.4,2.1,1.1);
+    // Le souffle des rotors chasse le sable
+    if(h<30&&this.pu>.12&&dedans(p.x,p.z)){let k=dt*110*(1-rampe(h,6,30))*this.pu;while(random()<k){k--;const u=choix(this.souf),o=T4.copy(u).applyQuaternion(this.q).add(p),a=random()*TAU,w=hasard(.5,3),X=o.x+cos(a)*w,Z=o.z+sin(a)*w;G_FX.p(FUMEE,X,sol(X,Z)+.2,Z,cos(a)*hasard(7,16),hasard(.3,1.6),sin(a)*hasard(7,16),hasard(1,2.2),.5,hasard(2.2,4.4),.52,.40,.27,.28,1.1,0,0,1)}}
+    const c=this.c;if(c&&this.t>T_APP){if(c.etat===0){c.etat=1;c.x=p.x;c.z=p.z}if(c.etat===1){const u=doux((this.t-T_APP)/2.6);c.x=p.x;c.z=p.z;c.h=mix(h-2.6,2.6,u);if(this.t>T_APP+2.7){c.etat=2;c.vy=1;this.caisses.push(c);if(this.caisses.length>6)this.caisses.shift();this.c=null;G_P?.ravitaille?.()}}}
   }
-  dessiner(cam){const c=cam.position;if(this.lot){for(const l of this.lot)l.debut();if(this.t>=0){const p=this.p,q=this.q;this.lot[p.distanceTo(c)<160?0:1].ajoute(p.x,p.y,p.z,ECH_N,q.x,q.y,q.z,q.w,16777215,0,.3,-1,0,0,0,2.2)}for(const l of this.lot)l.fin()}
-    if(this.lc){this.lc.debut();const f=o=>{QA.setFromAxisAngle(HAUT,(o.a??=hasard(-.6,.6))+(o.etat===1?sin(this.t*1.7)*.05:0));this.lc.ajoute(o.x,sol(o.x,o.z)+o.h,o.z,.62,QA.x,QA.y,QA.z,QA.w)};for(const o of this.caisses)f(o);if(this.c&&this.c.etat===1){f(this.c);const o=this.c,y=sol(o.x,o.z)+o.h+1.6;for(const [a,b] of [[-1.4,-.5],[1.4,-.5],[-1.4,.5],[1.4,.5]])G_FX.trait(T4.set(this.p.x,this.p.y-3,this.p.z),T5.set(o.x+a,y,o.z+b),.022,.05,.016,.016,.018)}this.lc.fin()}}
+  dessiner(cam){const c=cam.position;for(const l of this.lot)l.debut();if(this.t>=0){const p=this.p;relais(this.lot,p.distanceTo(c),[75,260],l=>l.ajoute(p.x,p.y,p.z,ECH_N,this.q,this.P.ligne,1,0,0))}for(const l of this.lot)l.fin();
+    // Ce qui a ete commande attend au pied de la rampe
+    if(this.lk){for(const l of this.lk)l.debut();const n=this.posee&&this.ouv>.9?min(3,G_P.prof.cmd.length):0;if(n){const r=this.rampe,c_=cos(this.cap),s_=sin(this.cap);for(let i=0;i<n;i++){const X=r.x+c_*(i-(n-1)/2)*2.2+s_*.9,Z=r.z-s_*(i-(n-1)/2)*2.2+c_*.9;QA.setFromAxisAngle(HAUT,this.cap+.2*i);this.lk[0].ajoute(X,sol(X,Z)-.02,Z,1,QA.x,QA.y,QA.z,QA.w,16777215,0,.3+i*.2)}}for(const l of this.lk)l.fin()}
+    if(this.lc){this.lc.debut();const f=o=>{QA.setFromAxisAngle(HAUT,(o.a??=hasard(-.6,.6))+(o.etat===1?sin(this.t*1.7)*.05:0));this.lc.ajoute(o.x,sol(o.x,o.z)+o.h,o.z,.62,QA.x,QA.y,QA.z,QA.w)};for(const o of this.caisses)f(o);if(this.c&&this.c.etat===1){f(this.c);const o=this.c,y=sol(o.x,o.z)+o.h+1.6;for(const [a,b] of [[-1.4,-.5],[1.4,-.5],[-1.4,.5],[1.4,.5]])G_FX.trait(T4.set(this.p.x,this.p.y+1.6,this.p.z),T5.set(o.x+a,y,o.z+b),.022,.05,.016,.016,.018)}this.lc.fin()}}
 }
 let G_NAVETTE=null;
-// Ou le vaisseau se pose : au bord du camp, face aux comptoirs
+// Ou la barge se pose : au bord du camp, la rampe vers les comptoirs
 const QUAI=[-41,29];
 
 // ===== 75-tourelles.js
@@ -2444,21 +2692,21 @@ const QUAI=[-41,29];
 // des : gardes gagnees avant de pouvoir le construire. bat : assemble en pieces du fort, donc destructible morceau par morceau.
 // feu : compte dans les places de tourelles. allie : compte dans les places d'allies
 const DEFENSES={
-  butte:{nom:'Butte',txt:'Quatre mètres de terre tassée, un sommet plat de huit mètres, une rampe derrière pour monter. Les tourelles tirent par-dessus la foule.',prix:22,des:1,max:10,terre:1},
-  fosse:{nom:'Fossé',txt:'Treize mètres de sol meuble. Elles y perdent les quatre cinquièmes de leur vitesse et s’y entassent. Une grenade dedans.',prix:16,des:1,max:16,terre:1},
-  tour_guet:{nom:'Tour de guet',txt:'Six mètres. Elles passent dessous sans pouvoir grimper, mais elles en rongent les pieds. Bondis au pied pour monter.',prix:38,des:1,max:6,bat:1},
-  tour_haute:{nom:'Grande tour',txt:'Onze mètres. On voit la plaine entière, et on recharge deux fois plus vite.',prix:120,des:5,max:3,bat:1},
-  sacs:{nom:'Sacs de sable',txt:'Un parapet à hauteur de genou. Elles ralentissent, tu tires par-dessus.',prix:6,des:1,max:40,bat:1,vieux:1},
-  barricade:{nom:'Barricade',txt:'Trois mètres de tôle soudée. Elle s’accroche au bout de la voisine. Ça gagne du temps, pas plus.',prix:11,des:1,max:60,bat:1,vieux:1},
-  mitrailleuse:{nom:'Mitrailleuse',txt:'Deux canons lourds, soixante-six mètres. Elle couvre un côté pendant que tu tiens l’autre.',prix:64,des:2,pv:900,port:66,cad:12,deg:7,n:'tour_mitrailleuse',feu:1},
-  plancher:{nom:'Plancher',txt:'Six mètres sur six, à deux mètres quarante. S’empile jusqu’à quatre étages. De haut, tu recharges deux fois plus vite.',prix:32,des:3,max:32,bat:1,vieux:1},
-  eclaireur:{nom:'Éclaireur',txt:'Un allié léger et rapide. Il tient son poste et couvre ton dos.',prix:96,des:4,allie:1},
-  mur:{nom:'Mur',txt:'Six mètres de béton, accrochés bout à bout. Elles l’escaladent, ou montent sur leurs mortes.',prix:28,des:5,max:48,bat:1,vieux:1},
-  mine:{nom:'Quatre mines',txt:'Un pas de trop, un cratère.',prix:36,des:5,pv:1,n:'mine',max:48,lot:4},
-  flammes:{nom:'Lance-flammes',txt:'Dix-neuf mètres de feu sur ce qui arrive au contact.',prix:130,des:6,pv:1100,port:19,cad:12,deg:9.5,n:'tour_flammes',feu:1},
-  robot:{nom:'Marcheur',txt:'Vingt tonnes, un canon rotatif et des missiles. Lui aussi fait peur.',prix:310,des:7,allie:1},
-  mortier:{nom:'Mortier',txt:'Pilonne de vingt-deux à cent trente-cinq mètres. Fait pour le défilé.',prix:190,des:8,pv:700,port:135,cad:.48,deg:105,n:'tour_mortier',feu:1},
-  bobine:{nom:'Bobine',txt:'Paralyse jusqu’à neuf insectes à vingt-deux mètres.',prix:170,des:9,pv:800,port:22,cad:1.2,deg:26,n:'tour_bobine',feu:1},
+  butte:{nom:'Butte',txt:'Quatre mètres de terre tassée, un sommet plat de huit mètres, une rampe derrière pour monter. Les tourelles tirent par-dessus la foule.',prix:220,des:1,max:10,terre:1},
+  fosse:{nom:'Fossé',txt:'Treize mètres de sol meuble. Elles y perdent les quatre cinquièmes de leur vitesse et s’y entassent. Une grenade dedans.',prix:160,des:1,max:16,terre:1},
+  tour_guet:{nom:'Tour de guet',txt:'Six mètres. Elles passent dessous sans pouvoir grimper, mais elles en rongent les pieds. Bondis au pied pour monter.',prix:380,des:1,max:6,bat:1},
+  tour_haute:{nom:'Grande tour',txt:'Onze mètres. On voit la plaine entière, et on recharge deux fois plus vite.',prix:1200,des:5,max:3,bat:1},
+  sacs:{nom:'Sacs de sable',txt:'Un parapet à hauteur de genou. Elles ralentissent, tu tires par-dessus.',prix:60,des:1,max:40,bat:1,vieux:1},
+  barricade:{nom:'Barricade',txt:'Trois mètres de tôle soudée. Elle s’accroche au bout de la voisine. Ça gagne du temps, pas plus.',prix:110,des:1,max:60,bat:1,vieux:1},
+  mitrailleuse:{nom:'Mitrailleuse',txt:'Deux canons lourds, soixante-six mètres. Elle couvre un côté pendant que tu tiens l’autre.',prix:640,des:2,pv:900,port:66,cad:12,deg:7,n:'tour_mitrailleuse',feu:1},
+  plancher:{nom:'Plancher',txt:'Six mètres sur six, à deux mètres quarante. S’empile jusqu’à quatre étages. De haut, tu recharges deux fois plus vite.',prix:320,des:3,max:32,bat:1,vieux:1},
+  eclaireur:{nom:'Éclaireur',txt:'Deux pattes, un phare de moto, deux mitrailleuses de fortune. Rapide. Il couvre ton dos, ou fait la ronde que tu lui traces.',prix:960,des:4,allie:1},
+  mur:{nom:'Mur',txt:'Six mètres de béton, accrochés bout à bout. Elles l’escaladent, ou montent sur leurs mortes.',prix:280,des:5,max:48,bat:1,vieux:1},
+  mine:{nom:'Quatre mines',txt:'Un pas de trop, un cratère.',prix:360,des:5,pv:1,n:'mine',max:48,lot:4},
+  flammes:{nom:'Lance-flammes',txt:'Dix-neuf mètres de feu sur ce qui arrive au contact.',prix:1300,des:6,pv:1100,port:19,cad:12,deg:9.5,n:'tour_flammes',feu:1},
+  robot:{nom:'Marcheur',txt:'Vingt tonnes de tôle soudée, un canon de bateau, des roquettes. Il tousse, il fume, il tient. Trace-lui sa ronde, ou laisse-le de garde.',prix:3100,des:7,allie:1},
+  mortier:{nom:'Mortier',txt:'Pilonne de vingt-deux à cent trente-cinq mètres. Fait pour le défilé.',prix:1900,des:8,pv:700,port:135,cad:.48,deg:105,n:'tour_mortier',feu:1},
+  bobine:{nom:'Bobine',txt:'Paralyse jusqu’à neuf insectes à vingt-deux mètres.',prix:1700,des:9,pv:800,port:22,cad:1.2,deg:26,n:'tour_bobine',feu:1},
 },TAILLES={butte:[16.6,3.7,21],fosse:[14,.4,10.6],tour_guet:[4.4,6,4.4],tour_haute:[5.4,11,5.4],mur:[6,3.6,.7],barricade:[3,2.3,.7],sacs:[2.4,1.1,.8],plancher:[6,2.4,6],robot:[4,7,4],eclaireur:[2,3.4,2],mine:[4,.4,4]};
 class Tourelles{
   constructor(scene,ombres){
@@ -2481,28 +2729,30 @@ class Tourelles{
   // p.a : angle, p.h : hauteur de pose d'un plancher
   va(p,k,libre){const D=DEFENSES[k];if(!G_BASE.permis(p.x,p.z,libre))return false;if(D.bat&&PONTS[k]?.[0]>3&&G_FORT.autour(p.x,p.z,4).some(e=>G_FORT.ecart(e,p.x,p.z)<PONTS[k][1]+.6))return false;if(D.bat&&LONG[k]){const l=LONG[k]*.45,c=cos(p.a||0),s=sin(p.a||0);if(!G_BASE.permis(p.x+c*l,p.z-s*l,libre)||!G_BASE.permis(p.x-c*l,p.z+s*l,libre))return false}const pe=normaleDe(HS,p.x,p.z,T1,D.bat||D.allie?2:1).y;if(D.allie)return pe>.9&&!G_FORT.autour(p.x,p.z,1).some(e=>e.y<Y0+3&&(e.R>4?G_FORT.ecart(e,p.x,p.z)<.6+1.6*ALLIES[k].h:hypot(e.x-p.x,e.z-p.z)<e.R*.8+2.4*ALLIES[k].h))&&!G_ROBOTS.L.some(r=>r.a&&r.pv>0&&hypot(r.x0-p.x,r.z0-p.z)<2.6*(ALLIES[k].h+r.S.h));return (pe>(D.bat?.94:.80)||p.h>0)&&!this.L.some(t=>t.pv>0&&hypot(t.x-p.x,t.z-p.z)<(D.bat?k==='plancher'?(p.h>0?0:3.6):1.7:2.2))&&!(k==='mine'&&this.mines.some(m=>hypot(m.x-p.x,m.z-p.z)<1.5))&&(!D.bat||G_FORT.libre(k,p.x,p.z,p.a||0,p.h||0)&&(G_P.etat==='titre'||hypot(p.x-G_J.p.x,p.z-G_J.p.z)>(k==='plancher'&&!(p.h>G_J.p.y-sol(p.x,p.z)-.5)?4.3:.9)))}
   // Achat en pleine bataille : l'ouvrage rejoint la base si l'on gagne
-  construire(k,p,cap){const o=G_P.offre(k),D=DEFENSES[k];if(o.etat!=='libre'||G_P.phase!=='vague'&&G_P.phase!=='camp'||!this.valide(p,k)){G_SON?.j('ui_refus');return false}G_P.mat-=o.prix;if(p.a!==undefined)cap=p.a;const q={k,x:+p.x.toFixed(2),s:+p.z.toFixed(2),a:+cap.toFixed(3)};if(D.bat&&p.h>.1)q.h=+p.h.toFixed(2);if(D.terre){G_BASE.terrasserUn(q);for(let i=0;i<10;i++)G_FX.poussiere(p.x+autour0(6),p.y+.5,p.z+autour0(6),3,8,1.2);G_SON?.a(SONS.pose_terre?'pose_terre':SONS.eboulement?'eboulement':'creuse',p.x,p.y,p.z,1.3)}else if(D.allie){const r=G_ROBOTS.poster(k,p.x,p.z,cap,1);if(r)r.ref=q;G_HUD?.dire('Allié en poste',1.6)}else if(D.bat)G_FORT.batir(k,p.x,p.z,cap,G_P.phase==='camp',q.h||0).ref=q;else if(k==='mine')for(const [a,b] of QUATRE)this.poser(k,{x:p.x+a,z:p.z+b,y:praticable(p.x+a,p.z+b)},cap,q);else{const h=p.y-sol(p.x,p.z);if(h>.4)q.h=+h.toFixed(2);this.poser(k,p,cap,q)}if(G_P.phase==='camp'){const C=G_P.camp;if(G_PLAN)G_PLAN.pile.length=0;C.base.push(q);if(!G_P.atelier)C.mat=round(G_P.mat);G_P.sauver()}else G_BASE.neufs.push(q);G_SON?.j('ui_achat',.6);return true}
+  construire(k,p,cap){const o=G_P.offre(k),D=DEFENSES[k];if(o.etat!=='libre'||G_P.phase!=='vague'&&G_P.phase!=='camp'||!this.valide(p,k)){G_SON?.j('ui_refus');return false}G_P.mat-=o.prix;if(p.a!==undefined)cap=p.a;const q={k,x:+p.x.toFixed(2),s:+p.z.toFixed(2),a:+cap.toFixed(3)};if(D.bat&&p.h>.1)q.h=+p.h.toFixed(2);if(D.terre){G_BASE.terrasserUn(q);for(let i=0;i<10;i++)G_FX.poussiere(p.x+autour0(6),p.y+.5,p.z+autour0(6),3,8,1.2);G_SON?.a(SONS.pose_terre?'pose_terre':SONS.eboulement?'eboulement':'creuse',p.x,p.y,p.z,1.3)}else if(D.allie){const r=G_ROBOTS.poster(k,p.x,p.z,cap,1);if(r)r.ref=q;G_HUD?.dire('Allié en poste',1.6)}else if(D.bat)G_FORT.batir(k,p.x,p.z,cap,G_P.phase==='camp',q.h||0).ref=q;else if(k==='mine')for(const [a,b] of QUATRE)this.poser(k,{x:p.x+a,z:p.z+b,y:praticable(p.x+a,p.z+b)},cap,q);else{const h=p.y-sol(p.x,p.z);if(h>.4)q.h=+h.toFixed(2);this.poser(k,p,cap,q)}if(G_P.phase==='camp'){const C=G_P.camp;if(G_PLAN)G_PLAN.pile.length=0;C.base.push(q);G_P.sauver()}else G_BASE.neufs.push(q);G_SON?.j('ui_achat',.6);return true}
   poser(k,p,cap,ref=null){
     const d=DEFENSES[k];if(k==='mine'){this.mines.push({ref,x:p.x,y:p.y,z:p.z,t:0,g:random()*6});if(enBataille())G_SON?.a('tour_pose',p.x,p.y,p.z,.5,1.5);return}
     // Une pose par tourelle, epaves comprises. Une pose remplacee rend sa ligne d'animation : il n'y en a que cent soixante pour tout le jeu
     const prise=n=>this.L.some(t=>t.ip===n);let i=this.poses.findIndex((q,n)=>!prise(n)&&(!q||q.nomM===d.n));if(i<0)i=this.poses.findIndex((q,n)=>!prise(n));if(i<0){const e=this.L.findIndex(t=>t.pv<=0);if(e<0)return;i=this.L[e].ip;this.L.splice(e,1)}const an=this.poses[i];let P=an;if(!an||an.nomM!==d.n){P=new Pose(d.n);if(an){P.ligne=an.ligne;ligneLibre--}}P.nomM=d.n;this.poses[i]=P;
-    const m=M[d.n],h=m.os.p[m.os.i.tete]?.y??1.4;this.L.push({ref,k,d,P,ip:i,x:p.x,y:p.y,z:p.z,cap,pv:d.pv,pan:0,til:k==='mortier'?.95:0,c:0,ang:0,chaud:0,re:0,v:-1,g:0,t:0,h,pop:0,ecl:0,n:0});const t=this.L[this.L.length-1];if(enBataille()){G_SON?.a('tour_pose',p.x,p.y,p.z,1.1);G_FX.poussiere(p.x,p.y,p.z,2,8)}else t.pop=1;return t;
+    const m=M[d.n],h=m.os.p[m.os.i.tete]?.y??1.4;this.L.push({ref,k,d,P,ip:i,x:p.x,y:p.y,z:p.z,cap,pv:d.pv,pan:0,til:k==='mortier'?.95:0,c:0,ang:0,chaud:0,re:0,v:-1,g:0,t:0,h,pop:0,ecl:0,n:0,munM:MUNI[k]?.n||0,mun:(MUNI[k]?.n||0)*lim(ref?.mu??1,0,1),sec:0,cli:0});const t=this.L[this.L.length-1];if(enBataille()){G_SON?.a('tour_pose',p.x,p.y,p.z,1.1);G_FX.poussiere(p.x,p.y,p.z,2,8)}else t.pop=1;return t;
   }
   maj(dt,J,actif){
     if(actif&&!J.bot&&appuyeA('KeyT'))G_P.demanderPlan();
+    this.surveiller(dt);
     // Plus rien dessous : elles tombent, et se brisent de haut
     for(const t of this.L){const g=praticable(t.x,t.z);if(t.y>g+.45&&!enBataille()){t.y=g;t.vy=0}if(t.y>g+.45||t.vy){t.vy=(t.vy||0)+20*dt;t.y=max(g,t.y-t.vy*dt);if(t.y<=g+.01){const v=t.vy;t.vy=0;if(v>6){G_FX.poussiere(t.x,g,t.z,2.5,9);if(t.pv>0)this.blesser(this.L.indexOf(t),v>9?1e6:t.d.pv*.4,t.x,t.z)}}}}for(const m of this.mines){const g=praticable(m.x,m.z);if(m.y>g+.2||m.vy){m.vy=(m.vy||0)+20*dt;m.y=max(g,m.y-m.vy*dt);if(m.y<=g+.01)m.vy=0}}
     // Celles qu'un Convoyeur pose ne durent qu'un temps
     for(let i=this.L.length-1;i>=0;i--){const t=this.L[i];if(t.tmp&&((t.tmp-=dt)<=0||t.pv<=0)){this.L.splice(i,1);G_FX.poussiere(t.x,t.y,t.z,2,7);G_FX.p(ECLAT,t.x,t.y+.8,t.z,0,0,0,.08,.4,1.4,1.2,1.0,.6,.6)}}
     for(const t of this.L){t.t+=dt;t.pop=min(1,t.pop+dt*2.6);t.ecl=max(0,t.ecl-dt*22);t.chaud=max(0,t.chaud-dt*.25);if(t.pv<=0){if(random()<dt*3)G_FX.p(FUMEE,t.x+autour0(.4),t.y+1.2,t.z+autour0(.4),autour0(.3),hasard(1,2),autour0(.3),hasard(2,4),.3,1.7,.08,.075,.07,.45,.5,-.4);if(random()<dt*1.4)G_FX.p(ETINCELLE,t.x,t.y+1.3,t.z,autour0(4),hasard(2,6),autour0(4),.5,.04,.01,3,2,.8,1,1,14,.03);continue}
-      if(t.pop<1)continue;const d=t.d,x=t.x,y=t.y+t.h*(t.ech||1),z=t.z,fd=t.mul||G_P.fd,pa=t.tmp?'poste':'tour';t.re-=dt;
+      if(t.pop<1||this.aSec(t,dt))continue;const d=t.d,x=t.x,y=t.y+t.h*(t.ech||1),z=t.z,fd=t.mul||G_P.fd,pa=t.tmp?'poste':'tour';t.re-=dt;
       if(t.re<=0){const av=t.v;t.re=hasard(.16,.3);t.v=-1;if(!enBataille())continue;if(t.k!=='bobine'){const mn=t.k==='mortier'?22:0,R=d.port,B=[];for(const r of [min(R,24),R]){B.length=0;G_ESSAIM.autour(x,z,r,(i,q)=>{const l=sqrt(q);if(l<mn||fPor[i])return;const s=t.k==='mortier'?-pNb[lim(floor((fX[i]+256)*.5),0,PN-1)+PN*lim(floor((fZ[i]+256)*.5),0,PN-1)]*12+l*.2+random()*8:l*(fEsp[i]===1?.8:1)+(fX[i]===0?0:abs(angle(atan2(fX[i]-x,fZ[i]-z)-t.cap-t.pan))*5)-(i===av?9:0);/* Elle finit ce qu'elle a commence */if(B.length<9||s<B[B.length-1][0]){B.push([s,i,l]);B.sort((u,v)=>u[0]-v[0]);if(B.length>9)B.pop()}});for(const [,i,l] of B)if(t.k==='mortier'||this.voit(t,x,y,z,i,l)){t.v=i;t.gen=fGen[i];break}if(t.v>=0)break}for(let q=0;q<GEANTS.length;q++){const g=GEANTS[q];if(g.vif&&g.centre(T1)&&hypot(T1.x-x,T1.z-z)<R&&t.v<0)t.v=-10-q}}}
-      if(t.k==='bobine'){t.c-=dt;if(t.c<=0&&enBataille()){let n=0,k=0;const o=T2.set(x,t.y+(M[d.n].points?.haut?.y??3)-.2,z).clone();const L=[];G_ESSAIM.autour(x,z,d.port,(i,q)=>{if(L.length<30)L.push(i)});for(const i of L){if(n>=9)break;const c=G_ESSAIM.centre(i,T3);G_FX.arc(o,c.clone(),[.5,1.2,2.8],.05,.16);k+=G_ESSAIM.blesser(i,d.deg*G_P.fd*G_P.puissance,{genre:'arc',sonne:1.5,par:'tour'});n++}if(n){t.c=1/d.cad;t.ecl=1;G_FX.lumiere(o.x,o.y,o.z,170,.45,.75,1,26,9);G_SON?.a('arc',o.x,o.y,o.z,1);G_ARMES.compter(k);t.n+=k}else t.c=.15}continue}
+      if(t.k==='bobine'){t.c-=dt;if(t.c<=0&&enBataille()&&!(t.munM&&!t.tmp&&!G_P.atelier&&t.mun<1&&(t.sec=1))){let n=0,k=0;const o=T2.set(x,t.y+(M[d.n].points?.haut?.y??3)-.2,z).clone();const L=[];G_ESSAIM.autour(x,z,d.port,(i,q)=>{if(L.length<30)L.push(i)});for(const i of L){if(n>=9)break;const c=G_ESSAIM.centre(i,T3);G_FX.arc(o,c.clone(),[.5,1.2,2.8],.05,.16);k+=G_ESSAIM.blesser(i,d.deg*G_P.fd*G_P.puissance,{genre:'arc',sonne:1.5,par:'tour'});n++}if(n){this.coup(t);t.c=1/d.cad;t.ecl=1;G_FX.lumiere(o.x,o.y,o.z,170,.45,.75,1,26,9);G_SON?.a('arc',o.x,o.y,o.z,1);G_ARMES.compter(k);t.n+=k}else t.c=.15}continue}
       if(!G_ESSAIM.vivante(t.v,t.v>=0?t.gen:undefined)){t.v=-1;t.pan+=sin(t.t*.7)*dt*.3;continue}
       const c=G_ESSAIM.centre(t.v,T3),dx=c.x-x,dy=c.y-y,dz=c.z-z,l=hypot(dx,dz),pv=angle(atan2(dx,dz)-t.cap),mo=t.k==='mortier',tv=mo?.95:atan2(dy,l);t.pan=angle(t.pan+lim(angle(pv-t.pan),-4.2*dt,4.2*dt));t.til+=lim(tv-t.til,-3*dt,3*dt);t.c-=dt;const e=abs(angle(pv-t.pan));if(e>.09||t.c>0)continue;t.c=max(t.c,-dt)+1/d.cad;
       if(t.tmp)G_ARMES.auteur=t.id;this.tenir(t);const P=M[d.n].points,al=t.alt=!t.alt,b=this.point(t,al&&P.bouche2?'bouche2':'bouche',T4),D=T5.copy(c).sub(b).normalize();t.ecl=1;t.chaud=min(1,t.chaud+.02);t.rec=1;
+      if(!mo&&TirAmi.gene(t,b,D,t.k==='flammes'?d.port:l+4,1/d.cad)){t.c=.09;t.ecl=0;t.rec=0;continue}if(mo&&hypot(c.x-J.p.x,c.z-J.p.z)<8){t.v=-1;t.c=.4;continue}if(!this.coup(t)){t.ecl=0;t.rec=0;continue}
       if(t.k==='mitrailleuse'){D.x+=autour0(.018);D.y+=autour0(.014);D.z+=autour0(.018);D.normalize();const k=G_ARMES.balle(b.clone(),D.clone(),{deg:d.deg*fd,port:d.port+20,perce:2,pousse:5,par:pa},'balle',b.clone(),[2.6,1.4,.4],random()<.6)[0];G_ARMES.compter(k);t.n+=k;G_FX.p(ECLAT,b.x,b.y,b.z,0,0,0,.045,.25,.6,2.8,1.35,.38,.9);G_FX.p(FEU,b.x,b.y,b.z,D.x*12,D.y*12,D.z*12,.07,.08,.24,2.8,1.35,.38,.9,2);if(random()<.4)G_FX.lumiere(b.x,b.y,b.z,40,1,.7,.35,14,26);if(random()<.55)G_SON?.a('tour_tir',b.x,b.y,b.z,.8);if(random()<.5)G_ARMES.douilles.ajoute(x,y,z,cos(t.t*9)*3,2,sin(t.t*9)*3,1.3)}
-      else if(t.k==='flammes'){let k=0;for(let i=0;i<3;i++){const v=hasard(18,28);G_FX.p(FEU,b.x,b.y,b.z,D.x*v+autour0(2),D.y*v+autour0(1.4),D.z*v+autour0(2),hasard(.45,.8),.12,hasard(1.4,2.5),2.7,1.02,.2,.95,.8,-2,0,1)}G_ESSAIM.autour(x+D.x*8,z+D.z*8,11,i=>{const q=T1.set(fX[i]-x,0,fZ[i]-z),r=q.length();if(r<d.port&&abs(angle(atan2(q.x,q.z)-t.cap-t.pan))<.34)k+=G_ESSAIM.blesser(i,d.deg*fd*G_P.puissance*(random()<.5?2:0),{genre:'feu',feu:4,feuD:11,par:pa})});G_ARMES.compter(k);t.n+=k;if(random()<.1)G_ARMES.enflammer(x+D.x*hasard(5,14),z+D.z*hasard(5,14),1.7,3,1,pa);if(random()<.25)G_FX.lumiere(x+D.x*5,y,z+D.z*5,90,1,.52,.18,24,9);G_SON?.a('flamme_allume',x,y,z,.18)}
+      else if(t.k==='flammes'){let k=0;for(let i=0;i<3;i++){const v=hasard(18,28);G_FX.p(FEU,b.x,b.y,b.z,D.x*v+autour0(2),D.y*v+autour0(1.4),D.z*v+autour0(2),hasard(.45,.8),.12,hasard(1.4,2.5),2.7,1.02,.2,.95,.8,-2,0,1)}G_ESSAIM.autour(x+D.x*8,z+D.z*8,11,i=>{const q=T1.set(fX[i]-x,0,fZ[i]-z),r=q.length();if(r<d.port&&abs(angle(atan2(q.x,q.z)-t.cap-t.pan))<.34)k+=G_ESSAIM.blesser(i,d.deg*fd*G_P.puissance*(random()<.5?2:0),{genre:'feu',feu:4,feuD:11,par:pa})});{const e=TirAmi.joueur(b,D,d.port,.7);if(e>0)J.prendre(d.deg*fd,x,z)}G_ARMES.compter(k);t.n+=k;if(random()<.1)G_ARMES.enflammer(x+D.x*hasard(5,14),z+D.z*hasard(5,14),1.7,3,1,pa);if(random()<.25)G_FX.lumiere(x+D.x*5,y,z+D.z*5,90,1,.52,.18,24,9);G_SON?.a('flamme_allume',x,y,z,.18)}
       else if(mo){const tx=c.x+(t.v>=0?fVX[t.v]:0)*2,tz=c.z+(t.v>=0?fVZ[t.v]:0)*2,di=hypot(tx-b.x,tz-b.z),T0=max(1.5,sqrt(di*2/15)*.92),vy=(praticable(tx,tz)-b.y)/T0+.5*15*T0;G_ARMES.pr.push({ty:'obus',p:b.clone(),v:new V3((tx-b.x)/T0,vy,(tz-b.z)/T0),t:0,R:6.2,D:d.deg*G_P.fd});G_SON?.a('roquette',b.x,b.y,b.z,.57,.7);G_FX.p(ECLAT,b.x,b.y,b.z,0,0,0,.07,.5,1.4,2.8,1.35,.38,1);for(let i=0;i<8;i++)G_FX.p(FUMEE,b.x,b.y,b.z,autour0(2),hasard(2,7),autour0(2),hasard(1,2),.3,1.8,.5,.48,.45,.5,1.6);G_FX.lumiere(b.x,b.y,b.z,150,1,.7,.35,22,16)}
       if(t.tmp)G_ARMES.auteur=null;
     }
@@ -2518,7 +2768,7 @@ class Tourelles{
   point(t,n,o){const m=M[t.d.n],P=t.P,os=n.startsWith('bouche')&&m.os.i.canons!==undefined?'canons':m.os.i.tete!==undefined?'tete':m.os.noms[0];P.point(os,m.points[n],o);o.multiplyScalar(t.ech||1);const c=cos(t.cap),s=sin(t.cap),x=o.x*c+o.z*s,z=-o.x*s+o.z*c;return o.set(x+t.x,o.y+t.y,z+t.z)}
   dessiner(cam,fr){
     for(const k in this.lots)for(const l of this.lots[k])l.debut();const c=cam.position,b=G_ESSAIM.bo;
-    for(const vif of [true,false])for(const t of this.L){const L=this.lots[t.d.n];if(!L||t.pv>0!==vif)continue;const d=hypot(t.x-c.x,t.y-c.y,t.z-c.z),P=t.P;t.rec=max(0,(t.rec||0)-dtG*9);this.tenir(t).ecrire();b.center.set(t.x,t.y+1,t.z);b.radius=3;if(d>30&&!fr.intersectsSphere(b))continue;const l=L[min(L.length-1,d<16?0:d<45?1:d<110?2:3)];l.ajoute(t.x,t.y-(1-doux(t.pop))*.6,t.z,(doux(t.pop)*.25+.75)*(t.ech||1),QA.setFromAxisAngle(HAUT,t.cap),P.ligne,max(0,t.pv/t.d.pv),t.chaud,t.ecl)}
+    for(const vif of [true,false])for(const t of this.L){const L=this.lots[t.d.n];if(!L||t.pv>0!==vif)continue;const d=hypot(t.x-c.x,t.y-c.y,t.z-c.z),P=t.P;t.rec=max(0,(t.rec||0)-dtG*9);this.tenir(t).ecrire();b.center.set(t.x,t.y+1,t.z);b.radius=3;if(d>30&&!fr.intersectsSphere(b))continue;QA.setFromAxisAngle(HAUT,t.cap);relais(L,d,[16,45,110],l=>l.ajoute(t.x,t.y-(1-doux(t.pop))*.6,t.z,(doux(t.pop)*.25+.75)*(t.ech||1),QA,P.ligne,max(0,t.pv/t.d.pv),t.chaud,t.ecl))}
     const L=this.lots.mine;if(L)for(const m of this.mines){const d=hypot(m.x-c.x,m.z-c.z);if(d>90)continue;const n=normaleDe(HS,m.x,m.z,T1,.5);QA.setFromUnitVectors(HAUT,n);L[d<20?0:1].ajoute(m.x,m.y,m.z,1.25,QA.x,QA.y,QA.z,QA.w,16777215,0,m.g*.1,-1,0,0,0,(m.t*1.4|0)%2?3:.4)}
     for(const k in this.lots)for(const l of this.lots[k])l.fin();
   }
@@ -2549,7 +2799,7 @@ const BAT_D=.55,bat=p=>{p=rondF(p);return p<BAT_D?cos(PI*p/BAT_D):-cos(PI*(p-BAT
   // Repli du poignet : seulement pendant la remontee, ouvert avant le sommet
   repli=p=>{p=rondF(p)-(BAT_D-.05);if(p<0||p>.46)return 0;const s=sin(PI*pow(p/.46,.86));return s*s};
 class Oiseau{
-  constructor(e,v,per){this.e=e;this.V=v;this.per=per;this.P=new Pose('planeur');this.g=random()*99;this.poser(0,200,0,0)}
+  constructor(e,v,per){this.e=e;this.V=v;this.per=per;this.P=new Pose('dragon');this.g=random()*99;this.poser(0,200,0,0)}
   poser(x,y,z,cap){this.x=x;this.y=y;this.z=z;this.cap=cap;this.vy=0;this.ay=0;this.w=0;this.aw=0;this.vx=sin(cap)*this.V;this.vz=cos(cap)*this.V;this.ph=.8;this.A=0;this.nb=0;this.tg=hasard(1,6);this.t=random()*50;this.roul=0;this.tang=0;this.c1=this.c2=this.c3=cap;this.p1=this.p2=this.p3=0;this.rg=0}
   // Une serie de battements, puis un long plane. eff : 0 il se laisse porter, 1 il monte
   rythme(dt,eff){
@@ -2587,34 +2837,43 @@ class Oiseau{
     return P.calcul().ecrire();
   }
   dessiner(L,c,f){
-    const dx=this.x-c.x,dy=this.y-c.y,dz=this.z-c.z,d=hypot(dx,dy,dz)||1,R=80*this.e;this.dc=d;if(dx*f.x+dy*f.y+dz*f.z<-R-8&&this.e<.5)return;this.animer();
-    const q=d/this.e;QA.setFromEuler(EUL.set(this.tang-.03,this.cap,this.roul,'YXZ'));L[min(L.length-1,q<520?0:q<1700?1:2)].ajoute(this.x,this.y,this.z,this.e,QA,this.P.ligne,1,0,0,this.g%1,0,.6,0)}
+    if(this.la===false)return;const dx=this.x-c.x,dy=this.y-c.y,dz=this.z-c.z,d=hypot(dx,dy,dz)||1,R=80*this.e;this.dc=d;if(dx*f.x+dy*f.y+dz*f.z<-R-8&&this.e<.5)return;if(!this.pose_)this.animer();
+    const q=d/this.e,T_=this.e===1&&G_COLERE?.T.planeur;L[min(L.length-1,q<270?0:q<900?1:q<2200?2:3)].ajoute(this.x,this.y,this.z,this.e,this.orienter(),this.P.ligne,(this.ch||0)+.07+.05*sin(this.t*1.7+this.g)-(this.sole||0)*.09,T_&&(T_.vif||this.sole)?lim(1.15*(1-T_.pv/T_.pvm),0,1):0,0,(this.sole||0)*.5,0,.021,this.imp||0)}
 }
 const OS_AILE=[['g1','g2','g3','g4'],['d1','d2','d3','d4']];
 // Le grand : il rode a l'ecart, prend parfois une ascendance, et de temps en temps passe bas au-dessus du camp
 class Planeur extends Oiseau{
   constructor(){super(1,31,6.2);this.placer()}
-  placer(){const a=hasard(3.0,4.85),R=hasard(760,980);this.poser(sin(a)*R,Y0+hasard(190,260),-cos(a)*R,0);this.cap=this.c1=this.c2=this.c3=atan2(cos(a),sin(a));this.a=a;this.y=max(this.y,this.relief()+130);this.et='rode';this.tp=hasard(30,50);this.ta=hasard(70,120);this.cri=hasard(14,30);this.but()}
-  but(){let y=0;for(let q=0;q<7;q++){this.a+=hasard(.5,.9)*(this.sens??=random()<.5?1:-1);const R=hasard(480,960)-q*50;this.bx=sin(this.a)*R;this.bz=-cos(this.a)*R;y=this.crete(this.bx,this.bz);if(y<Y0+150)break}this.by=max(Y0+hasard(150,300),y+105)}
+  placer(){this.V=31;this.colere=0;const a=hasard(3.0,4.85),R=hasard(760,980);this.poser(sin(a)*R,Y0+hasard(190,260),-cos(a)*R,0);this.cap=this.c1=this.c2=this.c3=atan2(cos(a),sin(a));this.a=a;this.y=max(this.y,this.relief()+130);this.et='rode';this.tp=hasard(30,50);this.ta=hasard(70,120);this.cri=hasard(14,30);this.but()}
+  but(){let y=0;for(let q=0;q<7;q++){this.a+=hasard(.5,.9)*(this.sens??=random()<.5?1:-1);const R=hasard(480,960)-q*50;this.bx=sin(this.a)*R;this.bz=-cos(this.a)*R;y=this.crete(this.bx,this.bz);if(y<Y0+150)break}this.by=max(Y0+hasard(230,360),y+140)}
   crete(bx,bz){let y=0;for(let k=1;k<=9;k++){const x=mix(this.x,bx,k/8),z=mix(this.z,bz,k/8);y=max(y,sol(x,z),sol(x+70,z),sol(x-70,z),sol(x,z+70),sol(x,z-70))}return y}
   // Sol le plus haut sur les huit cents metres qui viennent
   relief(D=840){let m=sol(this.x,this.z);const s=sin(this.cap),c=cos(this.cap);for(let d=120;d<=D;d+=120)m=max(m,sol(this.x+s*d,this.z+c*d),sol(this.x+s*d+c*70,this.z+c*d-s*70),sol(this.x+s*d-c*70,this.z+c*d+s*70));return m}
   // Aligne un passage : l'ombre, plutot que la bete, traverse le camp quand le soleil est assez haut
   passer(){const d=U.soleilDir.value,h=108,k=d.y>.30?h/d.y:0,ox=lim(d.x*k,-190,190)*.8,oz=lim(d.z*k,-190,190)*.8,a=atan2(ox-this.x,oz-this.z);this.et='passe';this.px=ox;this.pz=oz;this.tq=0;this.crie=0;this.crP=this.crete(ox,oz)}
+  // En colere : il s'eloigne, se retourne, pique, et crache tout le long de son passage. Une fois sur deux c'est pour le chasseur
+  attaquer(){this.colere=1;this.et='fond';this.ap=0;this.nT=0;this.viserT();this.nb=6}
+  viserT(){this.lui=!G_J.mort&&(this.nT++%3!==1);const e=this.lui?G_J.p:G_COLERE.cibleCamp();this.qx=e.x;this.qz=e.z;this.tirs=0;this.crie=0;this.te=0}
+  fondre(dt){
+    const J=G_J;if(this.lui&&!this.tirs){this.qx=J.p.x+J.v.x*1.1;this.qz=J.p.z+J.v.z*1.1}this.te+=dt;this.V+=(56-this.V)*vers(.5,dt);const dx=this.qx-this.x,dz=this.qz-this.z,d=hypot(dx,dz),e=abs(angle(atan2(dx,dz)-this.cap));let bx=this.qx,bz=this.qz,by=max(Y0+(d<420?52:96),this.rg*.0+sol(this.x,this.z)+46);
+    if(this.ap>0){this.ap-=dt;bx=this.x+sin(this.cap)*200;bz=this.z+cos(this.cap)*200;by=Y0+120;if(this.ap<=0)this.viserT()}
+    else{if(d<430&&!this.crie){this.crie=1;G_SON?.a('geant_appel',this.x,this.y,this.z,1.6,1.5)}if(d<215&&e<.5)this.tirs=1;if(this.tirs){this.tb=(this.tb||0)-dt;while(this.tb<=0){this.tb+=.17/min(2,G_COLERE.fureur);const s=sin(this.cap),c=cos(this.cap),b=T1.set(this.x+s*22,this.y-6,this.z+c*22),D=T2.set(s*58+autour0(9)*1.2,-62,c*58+autour0(9)*1.2).normalize();if(this.lui&&d<130&&random()<.45){D.set(J.p.x+J.v.x*.5+autour0(5)-b.x,J.p.y-b.y,J.p.z+J.v.z*.5+autour0(5)-b.z).normalize()}G_ARMES.pr.push({ty:'bolide',p:b.clone(),v:D.clone().multiplyScalar(96),t:0,R:7.5,D:0,col:1});G_SON?.a('colosse_tir',b.x,b.y,b.z,1.2,1.25)}}if(this.tirs&&(d>150&&e>1.4||d<26)||this.te>26){this.ap=hasard(3.2,4.6)/min(1.5,G_COLERE.fureur);this.nb=6}}
+    this.piloter(dt,atan2(bx-this.x,bz-this.z),by,this.ap>0?.10:.62,24);this.suivreCorps(dt);const p0=this.ph;this.rythme(dt,.8);if(this.ph<p0&&this.A>.3)G_SON?.a(SONS.grand_vol?'grand_vol':'vent_crete',this.x,this.y,this.z,1.1,1)}
   maj(dt){
-    this.tr=(this.tr||0)-dt;if(this.tr<0){this.tr=.7;this.rg=this.relief(this.et==='passe'?max(120,hypot(this.px-this.x,this.pz-this.z)+60):840)}let bx=this.bx,bz=this.bz,by=max(this.by,this.rg+115),wm=.085,vm=3.4,eff=this.vy>1.2?1:0;
+    if(this.et==='fond'){if((this.tr=(this.tr||0)-dt)<0){this.tr=.5;this.rg=this.relief(300)}this.fondre(dt);return}if(this.V>31.2)this.V+=(31-this.V)*vers(.2,dt);
+    this.tr=(this.tr||0)-dt;if(this.tr<0){this.tr=.7;this.rg=this.relief(this.et==='passe'?max(120,hypot(this.px-this.x,this.pz-this.z)+60):840)}let bx=this.bx,bz=this.bz,by=max(this.by,this.rg+150),wm=.085,vm=3.4,eff=this.vy>1.2?1:0;
     const dc=hypot(this.x,this.z);
-    if(this.et==='rode'){this.tp-=dt;this.ta-=dt;if(hypot(bx-this.x,bz-this.z)<270)this.but();if(this.tp<0&&dc>620&&dc<1150&&this.y-Y0<330&&this.crete(0,0)<Y0+75)this.passer();else if(this.ta<0&&this.tp>40&&dc>420&&dc<900&&this.rg<Y0+130){this.et='spire';this.tc=0;this.sp=sign(this.w||1);this.nb=min(this.nb,1)}}
+    if(this.et==='rode'){this.tp-=dt;this.ta-=dt;if(hypot(bx-this.x,bz-this.z)<270)this.but();if(this.tp<0&&dc>620&&dc<1150&&this.y-Y0<400&&this.crete(0,0)<Y0+95)this.passer();else if(this.ta<0&&this.tp>40&&dc>420&&dc<900&&this.rg<Y0+130){this.et='spire';this.tc=0;this.sp=sign(this.w||1);this.nb=min(this.nb,1)}}
     else if(this.et==='spire'){this.tc+=abs(this.w)*dt;eff=-1;bx=this.x+sin(this.cap+this.sp*1.2)*200;bz=this.z+cos(this.cap+this.sp*1.2)*200;by=min(Y0+430,this.y+90);wm=.155;vm=3.0;if(this.tc>TAU*2.4||this.y>Y0+415){this.et='rode';this.ta=hasard(130,220);this.a=atan2(this.x,-this.z);this.but()}}
-    else{const a=hypot(this.px-this.x,this.pz-this.z);this.tq+=dt;bx=this.px;bz=this.pz;by=max(Y0+100,this.rg+62);eff=-.6;if(a<520&&!this.crie){this.crie=1;G_SON?.a('geant_appel',this.x,this.y,this.z,.75,1.42)}
+    else{const a=hypot(this.px-this.x,this.pz-this.z);this.tq+=dt;bx=this.px;bz=this.pz;by=max(Y0+158,this.rg+100);eff=-.6;if(a<520&&!this.crie){this.crie=1;this.hurler(.75,2.6)}
       // Passe : il reprend de la hauteur du cote de la plaine, a grands coups d'aile
       if(a<70||this.tq>75){this.et='rode';this.tp=hasard(110,190);this.ta=max(this.ta,30);this.a=atan2(this.x,-this.z);this.but();this.nb=max(this.nb,4)}vm=6.4;wm=.10}
     if(this.et!=='passe'&&this.y<this.rg+110||this.y<this.rg+50){vm=max(vm,8.5);by=max(by,this.rg+150);eff=1}this.piloter(dt,atan2(bx-this.x,bz-this.z),by,wm,vm);this.suivreCorps(dt);const p0=this.ph;this.rythme(dt,eff);
     // Un battement s'entend : le son part avec l'abattee
-    if(this.ph<p0&&this.A>.3)G_SON?.a(SONS.grand_vol?'grand_vol':'vent_crete',this.x,this.y,this.z,.5+.7*this.A,1);
-    if((this.cri-=dt)<0){this.cri=hasard(55,110);if(this.et!=='passe')G_SON?.a('geant_appel',mix(this.x,G_J.p.x,.25),this.y,mix(this.z,G_J.p.z,.25),.42,1.42)}
+    if(this.ph<p0&&this.A>.3)G_SON?.a(sonOu('dragon_aile',sonOu('grand_vol','vent_crete')),this.x,this.y,this.z,.5+.7*this.A,1);
+    if((this.cri-=dt)<0){this.cri=hasard(55,110);if(this.et!=='passe')this.hurler(.42,2.4)}
     // Le souffle : le vent se leve sous lui, et chaque abattee couche la poussiere
-    const J=G_J.p,dj=hypot(this.x-J.x,this.z-J.z),b=this.y-Y0;if(dj<330&&b<190){const f=(1-dj/330)*(1-rampe(b,110,190)),e=this.A*max(0,effort(this.ph));G_SON?.boucle('vent_crete',f*(.9+.9*e),.72);if(random()<dt*60*f*(.35+e)){const a=random()*TAU,r=hasard(4,58),x=mix(this.x,J.x,.35)+cos(a)*r,z=mix(this.z,J.z,.35)+sin(a)*r,s=sin(this.cap),c=cos(this.cap);G_FX.p(FUMEE,x,sol(x,z)+.4,z,s*9+cos(a)*5,hasard(.3,1.4),c*9+sin(a)*5,hasard(1.6,3.2),.8,hasard(3.5,7),.42,.34,.24,.20,.7,-.05,0,1)}}
+    const J=G_J.p,dj=hypot(this.x-J.x,this.z-J.z),b=this.y-Y0;if(dj<360&&b<240){const f=(1-dj/360)*(1-rampe(b,150,240)),e=this.A*max(0,effort(this.ph));G_SON?.boucle('vent_crete',f*(.9+.9*e),.72);if(random()<dt*60*f*(.35+e)){const a=random()*TAU,r=hasard(4,58),x=mix(this.x,J.x,.35)+cos(a)*r,z=mix(this.z,J.z,.35)+sin(a)*r,s=sin(this.cap),c=cos(this.cap);G_FX.p(FUMEE,x,sol(x,z)+.4,z,s*9+cos(a)*5,hasard(.3,1.4),c*9+sin(a)*5,hasard(1.6,3.2),.8,hasard(3.5,7),.42,.34,.24,.20,.7,-.05,0,1)}}
   }
 }
 // La volee : un meneur, et ceux qui suivent sa trace avec du retard, chacun a sa place et a son rythme
@@ -2652,7 +2911,7 @@ class Arpenteur{
   // Point de la boucle a s metres du depart
   sur(s,o){const u=((s/this.L)%1+1)%1*this.N,i=floor(u)%this.N,j=(i+1)%this.N,k=u-floor(u);o.x=mix(this.rx[i],this.rx[j],k);o.z=mix(this.rz[i],this.rz[j],k);return o}
   placer(s=hasard(60,1150)){
-    this.s=s+95;this.sur(s,this.p);this.sur(s+30,AR_);this.cap=atan2(AR_.x-this.p.x,AR_.z-this.p.z);this.humeur='calme';this.v=7.4;this.w=0;this.ph=random();this.off=0;this.tOff=99;this.tH=0;this.fr=0;this.frT=0;this.vo=0;this.detour=0;this.tD=0;this.cri=hasard(16,34);this.ty=this.tx=0;this.lx=this.lz=this.vlx=this.vlz=0;this.pi=this.ro=this.vpi=this.vro=0;this.vh=0;this.fx=this.fz=0;this.vfx=this.vfz=0;this.vieux=this.v;this.fre=1;
+    this.s=s+95;this.sur(s,this.p);this.sur(s+30,AR_);this.cap=atan2(AR_.x-this.p.x,AR_.z-this.p.z);this.humeur='calme';this.colere=0;this.v=7.4;this.w=0;this.ph=random();this.off=0;this.tOff=99;this.tH=0;this.fr=0;this.frT=0;this.vo=0;this.detour=0;this.tD=0;this.cri=hasard(16,34);this.ty=this.tx=0;this.lx=this.lz=this.vlx=this.vlz=0;this.pi=this.ro=this.vpi=this.vro=0;this.vh=0;this.fx=this.fz=0;this.vfx=this.vfz=0;this.vieux=this.v;this.fre=1;
     const D=.27;for(const f of this.F){const u=rondF(this.ph+f.ph),S=78,av=u<D?28:(1-(u-D)/(1-D)-.5)*S*(1-D);this.maison(f,av,this.p.x,this.p.z,this.cap);f.x=f.bx;f.z=f.bz;f.y=sol(f.x,f.z);f.u=-1;f.du=0;f.fr=0;f.n=floor(this.ph+f.ph)}
     this.h=this.assise();
   }
@@ -2661,7 +2920,11 @@ class Arpenteur{
   assise(){let s=0,n=0;for(const f of this.F)if(f.u<0){s+=f.y;n++}return n?s/n:sol(this.p.x,this.p.z)}
   // Le joueur lui a tire dessus. Une fois : il le regarde. Encore : il vient
   offenser(){if(this.humeur==='vient'||this.tOff<1&&this.off)return;this.off++;this.tOff=0;if(this.off===1){this.humeur='regarde';this.tH=0;this.vu=0}else{this.humeur='vient';this.tH=0;this.fr=0;G_SON?.a('geant_appel',mix(this.p.x,G_J.p.x,.35),150,mix(this.p.z,G_J.p.z,.35),1.5,.82);G_SISMIQUE=max(G_SISMIQUE,.5)}}
-  apaiser(){this.humeur='calme';this.fr=0;this.tH=0;let m=1e9,k=0;for(let i=0;i<this.N;i+=4){const d=hypot(this.rx[i]-this.p.x,this.rz[i]-this.p.z);if(d<m){m=d;k=i}}this.s=k/this.N*this.L+95}
+  attaquer(){this.colere=1;this.humeur='vient';this.tH=0;this.fr=0;this.nT=0;this.viserT();G_SISMIQUE=max(G_SISMIQUE,.6)}
+  viserT(){const n=this.nT++;if(!G_J.mort&&n%3!==2)this.vic=null;else{const e=G_COLERE.cibleCamp();this.vic={x:e.x,z:e.z}}}
+  // Ce qu'il vise : le chasseur, ou un morceau du camp
+  get but(){return this.vic||G_J.p}
+  apaiser(){if(this.colere)return;this.humeur='calme';this.fr=0;this.tH=0;let m=1e9,k=0;for(let i=0;i<this.N;i+=4){const d=hypot(this.rx[i]-this.p.x,this.rz[i]-this.p.z);if(d<m){m=d;k=i}}this.s=k/this.N*this.L+95}
   // Rayon contre la silhouette : le corps, la tete, et dix-huit troncons de pattes
   ligne(a,d,L){
     const ox=this.p.x-a.x,oy=this.h+100-a.y,oz=this.p.z-a.z,q=ox*d.x+oy*d.y+oz*d.z;if(q<-150||ox*ox+oy*oy+oz*oz-q*q>150*150)return -1;let b=-1;const S=this.sg;
@@ -2685,21 +2948,21 @@ class Arpenteur{
     if(!fort&&dedans(x,z)){G_TERRAIN.creuser(x,z,4.6,.9);G_ESSAIM.zone(x,y,z,6.5,3000,{par:'colosse',brule:false,geants:false})}
   }
   maj(dt){
-    this.t+=dt;this.tOff+=dt;this.tH+=dt;const J=G_J,p=this.p,jx=J.p.x-p.x,jz=J.p.z-p.z,dj=hypot(jx,jz),aj=atan2(jx,jz),H_=this.humeur;let S=78,D=.27,mx=2,vv=7.4*(1+.10*sin(this.ph*TAU*2+.6)),cv,wm=.045;
+    this.t+=dt;this.tOff+=dt;this.tH+=dt;const J=G_J,p=this.p,jx=this.but.x-p.x,jz=this.but.z-p.z,dj=hypot(jx,jz),aj=atan2(jx,jz),H_=this.humeur;let S=78,D=.27,mx=2,vv=7.4*(1+.10*sin(this.ph*TAU*2+.6)),cv,wm=.045;
     if(H_==='calme'){while(hypot(this.sur(this.s,AR_).x-p.x,AR_.z-p.z)<95)this.s+=2;cv=atan2(AR_.x-p.x,AR_.z-p.z);if((this.cri-=dt)<0){this.cri=hasard(75,140);if(dj<1500)G_SON?.a('geant_appel',mix(p.x,J.p.x,.3),150,mix(p.z,J.p.z,.3),1)}if(this.off&&this.tOff>150)this.off=0;
       // Loin de sa boucle, il allonge le pas pour y retourner
       if(dj<420&&this.off){vv*=1.5;S=96}}
     else if(H_==='regarde'){vv=0;cv=abs(angle(aj-this.cap))>.75?aj:this.cap;if(this.v<.8&&!this.vu){this.vu=1;this.tH=0;G_SON?.a('geant_appel',mix(p.x,J.p.x,.35),150,mix(p.z,J.p.z,.35),1.25,.92)}if(this.vu&&this.tH>6||this.tH>16)this.apaiser()}
-    else{D=.35;mx=3;wm=.16;cv=aj;const el=lim(this.v/30,0,1);S=mix(100,182,el);const but=dj-66;vv=min(9+this.tH*1.9,29,sqrt(max(0,2*2.6*but)));vv=min(vv,mix(29,8,rampe(abs(angle(aj-this.cap)),.25,1.0)));if(this.fr)vv=0;
+    else{D=.35;mx=3;wm=.16;cv=aj;const el=lim(this.v/30,0,1);S=mix(100,182,el);const but=dj-66;vv=min(9+this.tH*(this.colere?4:1.9),this.colere?46:29,sqrt(max(0,2*(this.colere?5:2.6)*but)));if(this.colere){S=mix(110,236,lim(this.v/44,0,1));wm=.24}vv=min(vv,mix(this.colere?46:29,8,rampe(abs(angle(aj-this.cap)),.25,1.0)));if(this.fr)vv=0;
       if(!this.fr&&dj<128&&this.v<13&&abs(angle(aj-this.cap))<.85)this.armer(jx*cos(this.cap)-jz*sin(this.cap)>0?0:1);if(J.mort&&!this.fr||this.tH>95&&!this.fr)this.apaiser()}
     if((this.tD-=dt)<0){this.tD=.45;this.contourner(cv)}cv+=this.detour*(H_==='vient'&&dj<230?0:1);
     // Vitesse et cap : une masse pareille ne change d'avis que lentement
-    const ac=H_==='vient'?this.v<vv?2.1:6.5:1.5;this.v+=lim(vv-this.v,-ac*dt,ac*dt);const wv=lim(angle(cv-this.cap)*.5,-wm,wm)*(H_==='regarde'?.8:lim(this.v/3,.25,1));this.w+=(wv-this.w)*vers(1.2,dt);
+    const ac=H_==='vient'?this.colere?this.v<vv?5:11:this.v<vv?2.1:6.5:1.5;this.v+=lim(vv-this.v,-ac*dt,ac*dt);const wv=lim(angle(cv-this.cap)*.5,-wm,wm)*(H_==='regarde'?.8:lim(this.v/3,.25,1));this.w+=(wv-this.w)*vers(1.2,dt);
     // Personne ne tire sur un pied plante : si une patte est au bout de sa course, le corps attend
     const s=sin(this.cap),c=cos(this.cap);let te=0;for(const f of this.F)if(f.u<0){const X=f.x-p.x,Z=f.z-p.z,lz=X*s+Z*c-f.hz,lx=X*c-Z*s-f.hx,q=hypot(lx,lz);f.te=q;if(lz<0)te=max(te,q)}const f0=1-rampe(te,66,100),fre=this.fre=te>104?0:(this.fre??1)+(f0-(this.fre??1))*vers(5,dt);
     this.cap=angle(this.cap+this.w*fre*dt);p.x+=sin(this.cap)*this.v*fre*dt;p.z+=cos(this.cap)*this.v*fre*dt;
     this.ph+=(this.v*fre+58*abs(this.w))/S*dt;let na=0;for(const f of this.F)if(f.u>=0)na++;
-    const Ts=this.v>.5||abs(this.w)>.01?lim(D*S/max(this.v+58*abs(this.w),.1),H_==='vient'?1.45:2.7,4.2):3.4;
+    const Ts=this.v>.5||abs(this.w)>.01?lim(D*S/max(this.v+58*abs(this.w),.1),this.colere?.95:H_==='vient'?1.45:2.7,4.2):3.4;
     for(const f of this.F){
       if(f.fr)continue;const n=floor(this.ph+f.ph);if(n!==f.n){f.n=n;if(f.u<0&&!f.du)f.du=.001}
       if(f.u<0){if(f.te>(H_==='vient'?64:46)&&this.v>1&&!f.du)f.du=.001;if(f.du)f.du+=dt*(1+f.te*.05);continue}
@@ -2709,7 +2972,7 @@ class Arpenteur{
     // Celui qui attend depuis le plus longtemps, ou qui traine le plus loin, part le premier
     while(na<mx&&!this.fr){let m=null;for(const f of this.F)if(f.u<0&&f.du&&(!m||f.du>m.du)&&!this.voisin(f))m=f;if(!m)break;if(m.te>9||this.v>1){na++;this.lever(m,D,S,Ts*(1-.3*rampe(m.te,50,85)))}else m.du=0}
     if(this.fr)this.abattre(dt);
-    this.porter(dt);
+    this.porter(dt);if(this.colere)this.poser();
   }
   // Deux pattes voisines du meme cote ne quittent jamais le sol ensemble
   voisin(f){if(f.te>66)return false;for(const g of this.F)if(g.u>=0&&(g.i%2===f.i%2)&&abs(g.i-f.i)===2)return true;return false}
@@ -2726,11 +2989,11 @@ class Arpenteur{
   }
   // Le coup : la patte avant se leve au-dessus de lui, hesite, tombe
   armer(i){const f=this.F[i];if(f.u>=0)return;this.fr=1;this.frT=0;this.frap=0;f.fr=1;f.ax=f.x;f.ay=f.y;f.az=f.z;this.fp=f;f.u=.01;G_SON?.a('geant_appel',this.p.x,this.h+80,this.p.z,1.3,1.12)}
-  abattre(dt){const f=this.fp,J=G_J.p,t=this.frT+=dt,s=sin(this.cap),c=cos(this.cap);
-    if(t<1.75){const X=J.x+G_J.v.x*.25-this.p.x,Z=J.z+G_J.v.z*.25-this.p.z,hx=sign(f.hx)*8,hz=28;let lx=X*c-Z*s-hx,lz=max(X*s+Z*c-hz,22);const d=hypot(lx,lz),m=min(1,122/d);lx=lx*m+hx;lz=lz*m+hz;const bx=this.p.x+lx*c+lz*s,bz=this.p.z-lx*s+lz*c;f.bx=bx;f.bz=bz;f.by=sol(bx,bz);const u=doux(t/1.35);f.x=mix(f.ax,bx,u);f.z=mix(f.az,bz,u);f.y=mix(f.ay,f.by+66,doux(t/1.25))+4*sin(t*2.2)*u;return}
+  abattre(dt){const f=this.fp,J=this.but,t=this.frT+=dt*(this.colere?min(1.7,1.15*G_COLERE.fureur):1),s=sin(this.cap),c=cos(this.cap);
+    if(t<1.75){const mv=this.vic?0:this.colere?.42:.25,X=J.x+G_J.v.x*mv-this.p.x,Z=J.z+G_J.v.z*mv-this.p.z,hx=sign(f.hx)*8,hz=28;let lx=X*c-Z*s-hx,lz=max(X*s+Z*c-hz,22);const d=hypot(lx,lz),m=min(1,122/d);lx=lx*m+hx;lz=lz*m+hz;const bx=this.p.x+lx*c+lz*s,bz=this.p.z-lx*s+lz*c;f.bx=bx;f.bz=bz;f.by=sol(bx,bz);const u=doux(t/1.35);f.x=mix(f.ax,bx,u);f.z=mix(f.az,bz,u);f.y=mix(f.ay,f.by+66,doux(t/1.25))+4*sin(t*2.2)*u;return}
     if(!this.frap){const u=min(1,(t-1.75)/.42);f.x+=(f.bx-f.x)*u;f.z+=(f.bz-f.z)*u;f.y=mix(f.by+66,f.by,u*u*u);if(u>=1){this.frap=1;f.u=-1;this.touche(f,1);
 G_J.ecraser?.(f.bx,f.bz)}return}
-    if(t>3.9){f.fr=0;f.n=floor(this.ph+f.ph);this.apaiser();this.off=1;this.tOff=0}}
+    if(this.colere){if(t>2.9){f.fr=0;this.fr=0;f.n=floor(this.ph+f.ph);this.viserT()}}else if(t>3.9){f.fr=0;f.n=floor(this.ph+f.ph);this.apaiser();this.off=1;this.tOff=0}}
   // Du monde vers le modele, puis hanche, genou, cheville ; le tarse ferme la chaine exactement sur le pied
   poser(){
     const P=this.P.repos(),s=sin(this.cap),c=cos(this.cap),t=this.t,p=this.p,h=this.h;P.l[0].setFromEuler(EUL.set(this.pi,.02*sin(this.ph*TAU),this.ro,'YXZ'));P.d[0].set(this.lx,0,this.lz);P.tourne('tete',this.tx-this.pi*.6,this.ty,-.16*this.ty);
@@ -2759,7 +3022,11 @@ function filamenter(){
 const EPAS=4,EN=420,ESEG=15;
 class Echine{
   constructor(){for(const k of ['X','Y','Z','G'])this[k]=new Float32Array(EN);this.S=Array.from({length:ESEG+1},(_,i)=>({k:1.25*(i?mix(1.02,.30,pow((i-1)/(ESEG-1),1.25)):1),x:0,y:0,z:0,cap:0,ta:0,ro:0,g:0,on:0,av:0}));this.o={x:0,y:0,z:0,g:0};this.vif=0;this.at=14}
-  vider(){this.vif=0;this.at=hasard(12,20)}
+  vider(){this.vif=0;this.colere=0;this.at=hasard(12,20)}
+  attaquer(){this.colere=1;this.plonger()}
+  // Un trajet droit : cent cinquante metres sous terre, la gueule sous le chasseur, un arc, et la chute sur un morceau du camp
+  plonger(){const J=G_J,x0=J.p.x+J.v.x*1.5,z0=J.p.z+J.v.z*1.5,e=G_COLERE.cibleCamp();let dx=e.x-x0,dz=e.z-z0,l=hypot(dx,dz);if(l<12){const a=random()*TAU;dx=sin(a);dz=cos(a);l=1}dx/=l;dz/=l;const L=lim(l<12?90:l,62,170),D=150,H_=mix(30,52,(L-62)/108);for(let i=0;i<EN;i++){const u=i*EPAS-D,x=x0+dx*u,z=z0+dz*u;this.X[i]=x;this.Z[i]=z;this.G[i]=sol(x,z)}this.B=[{a:D,L,H:H_,e:0,s:0}];const g0=this.G[round(D/EPAS)],g1=this.G[round((D+L)/EPAS)];for(let i=0;i<EN;i++){const s=(i*EPAS-D)/L,p=s<-.5||s>1.5?-1:sin(PI*s),h=p<0?-30*tanh(-p*H_*1.55/30):p*H_;this.Y[i]=max(p<0?this.G[i]+h:mix(g0,g1,lim(s,0,1))+h,this.G[i]-30)}this.fin=D+L+70;this.vif=1;this.u=30;this.t=0;this.r=random()*9;for(const s of this.S){s.on=0;s.av=0}G_SON?.a('geant_sable',x0-dx*70,Y0,z0-dz*70,1.6,1.15)}
+  gronder(dt){const o=this.en(this.u),b=this.B[0];if(this.u<b.a){G_SISMIQUE=max(G_SISMIQUE,.8);if(dedans(o.x,o.z)&&random()<dt*26){G_TERRAIN.bourrelet(o.x+autour0(3),o.z+autour0(3),4,.7);G_FX.poussiere(o.x+autour0(4),o.g,o.z+autour0(4),5,9,1.8)}}}
   // Un couloir plat a l'ouest ou au sud : douze essais, on garde le moins bossu
   naitre(){
     let best=1e9,B=null;for(let q=0;q<12;q++){const a=hasard(2.75,4.55),R=hasard(620,860),s=random()<.5?1:-1,c=a+s*PI/2+autour0(.3),g=random()*TAU,x=sin(a)*R-sin(c)*430,z=-cos(a)*R-cos(c)*430;let lo=1e9,hi=-1e9,X=x,Z=z;for(let d=0;d<900;d+=30){const h=c+.32*sin(d/230+g);X+=sin(h)*30;Z+=cos(h)*30;const y=sol(X,Z);lo=min(lo,y);hi=max(hi,y)}if(hi-lo<best){best=hi-lo;B=[x,z,c,g]}}
@@ -2772,9 +3039,9 @@ class Echine{
   // Longueur vraie du trace a cet endroit : sur une pente raide, elle avance moins vite a plat
   pente(u){const i=lim(u/EPAS|0,1,EN-2),d=(this.Y[i+1]-this.Y[i-1])/(2*EPAS);return sqrt(1+d*d)}
   maj(dt){
-    if(!this.vif){if((this.at-=dt)<0)this.naitre();return}this.t+=dt;const T_=this.t;
+    if(!this.vif){if((this.at-=dt)<0)this.colere?this.plonger():this.naitre();return}this.t+=dt;if(this.colere)this.gronder(dt);const T_=this.t;
     // Elle se hisse en ralentissant, retombe en accelerant
-    const h=this.en(this.u),i=lim(this.u/EPAS|0,1,EN-2),pe=(this.Y[i+1]-this.Y[i-1])/(2*EPAS);this.v=(this.v||32)+((33-13*pe/sqrt(1+pe*pe)-6*rampe(h.y-h.g,18,60))-(this.v||32))*vers(1.1,dt);this.u+=this.v/sqrt(1+pe*pe)*dt;
+    const h=this.en(this.u),i=lim(this.u/EPAS|0,1,EN-2),pe=(this.Y[i+1]-this.Y[i-1])/(2*EPAS);this.v=(this.v||32)+((33-13*pe/sqrt(1+pe*pe)-6*rampe(h.y-h.g,18,60))-(this.v||32))*vers(1.1,dt);this.u+=this.v*(this.colere?1.75:1)/sqrt(1+pe*pe)*dt;
     let u=this.u,vu=0;for(let q=0;q<this.S.length;q++){const s=this.S[q],l=s.k*26;if(q){const e=(this.S[q-1].k+s.k)*.5*26*.74;for(let n=0;n<3;n++)u-=e/3/this.pente(u-e/6)}
       const A=this.en(u+l*.36/this.pente(u),EC1),D=this.en(u-l*.36/this.pente(u),EC2),dx=A.x-D.x,dy=A.y-D.y,dz=A.z-D.z,n=hypot(dx,dz)||1,ph=u/38-T_*1.5+this.r,am=1.1+q*.16;
       // Ondulation propre, faible et lente : elle court de la tete vers la queue
@@ -2784,153 +3051,713 @@ class Echine{
     const f=this.S[this.S.length-1].u;if(vu)G_SISMIQUE=max(G_SISMIQUE,.09);
     // Les deux bouches de chaque bond : la terre s'ouvre, crache tant que le corps passe, puis retombe
     for(const b of this.B)for(let e=0;e<2;e++){const w=b.a+(e?b.L:0),q=this.u-w;if(q<-22||f-w>8)continue;const o=this.en(w),i=lim(w/EPAS|0,0,EN-2),hx=(this.X[i+1]-this.X[i])/EPAS,hz=(this.Z[i+1]-this.Z[i])/EPAS,cle=e?'s':'e';
-      if(!b[cle]&&q>-6){b[cle]=1;const F_=b.H/45;for(let n=0;n<(e?34:26);n++){const a=random()*TAU,v=hasard(6,19)*F_;G_FX.p(FUMEE,o.x+cos(a)*9,o.g+2,o.z+sin(a)*9,cos(a)*v+hx*(e?14:9),hasard(8,30)*F_,sin(a)*v+hz*(e?14:9),hasard(4,8),7,hasard(26,46)*(.7+.3*F_),.54,.43,.30,.42,.75,3.2)}G_SISMIQUE=max(G_SISMIQUE,.16);G_SON?.a(e?'geant_pas':'geant_sable',o.x*.6,60,o.z*.6,e?.7*F_:.55,e?.8:1.15)}
+      if(!b[cle]&&q>-6){b[cle]=1;if(this.colere&&dedans(o.x,o.z))G_COLERE.frappe(o.x,o.z,e?15:14,e?3.4:4.2,1700*G_COLERE.fureur);const F_=b.H/45;for(let n=0;n<(e?34:26);n++){const a=random()*TAU,v=hasard(6,19)*F_;G_FX.p(FUMEE,o.x+cos(a)*9,o.g+2,o.z+sin(a)*9,cos(a)*v+hx*(e?14:9),hasard(8,30)*F_,sin(a)*v+hz*(e?14:9),hasard(4,8),7,hasard(26,46)*(.7+.3*F_),.54,.43,.30,.42,.75,3.2)}G_SISMIQUE=max(G_SISMIQUE,.16);G_SON?.a(e?'geant_pas':'geant_sable',o.x*.6,60,o.z*.6,e?.7*F_:.55,e?.8:1.15)}
       if(random()<dt*17){const a=random()*TAU,r=hasard(8,17),s=random()<.5?1:-1;G_FX.p(FUMEE,o.x+hz*r*s,o.g+2,o.z-hx*r*s,hz*s*hasard(3,11)+hx*5,hasard(5,16),-hx*s*hasard(3,11)+hz*5,hasard(3,6),6,hasard(20,36),.54,.43,.30,.34,.7,2.6)}}
     // Entre deux bonds, un bourrelet file sous la surface
     const o=this.en(this.u);if(o.y<o.g-3&&o.y>o.g-32&&random()<dt*9)G_FX.p(FUMEE,o.x+autour0(9),o.g+1.5,o.z+autour0(9),autour0(4),hasard(2,6),autour0(4),hasard(2.5,5),5,hasard(14,24),.52,.42,.30,.26,.8,.6,0,1);
-    if(f>this.fin){this.vif=0;this.at=hasard(50,100)}}
+    if(f>this.fin){this.vif=0;this.at=this.colere?1.3/G_COLERE.fureur:hasard(50,100)}}
   dessiner(L,T_,c){if(!this.vif)return;for(let q=this.S.length-1;q>=0;q--){const s=this.S[q];if(!s.on)continue;QA.setFromEuler(EUL.set(s.ta,s.cap,s.ro,'YXZ'));const l=q?L:T_||L;l[hypot(s.x-c.x,s.z-c.z)<520?0:l.length-1].ajoute(s.x,s.y,s.z,s.k,QA.x,QA.y,QA.z,QA.w)}}
 }
 const EC1={x:0,y:0,z:0,g:0},EC2={x:0,y:0,z:0,g:0};
 // ---------- L'ensemble
 class Lointains{
   constructor(scene,ombres){
-    Ponte.preparer(scene,ombres);const act=(n,L,o)=>M[n]?.os?L.filter((q,l)=>l<M[n].lods.length).map((p,l)=>new LotActeur(scene,ombres,n,l,p,'tour',o(l))):null,pie=(n,p)=>M[n]?[0,1].filter(l=>l<M[n].lods.length).map(l=>new LotPiece(scene,ombres,n,l,p,{ombre:false})):null;
-    this.la=act('arpenteur',[2,2],()=>({casc:2}));this.lp=act('planeur',[3,10,10],l=>l<2?{casc:2}:{ombre:false});this.le=pie('echine',16);this.lt=pie('echine_tete',2);
-    if(this.la)this.AR=new Arpenteur();if(this.le)this.EC=new Echine();if(this.lp){this.PL=new Planeur();this.VO=new Volee()}this.t=hasard(0,40);this.vider();
+    Ponte.preparer(scene,ombres);const act=(n,L,o,g='tour')=>M[n]?.os?L.filter((q,l)=>l<M[n].lods.length).map((p,l)=>new LotActeur(scene,ombres,n,l,p,g,o(l))):null,pie=(n,p)=>M[n]?[0,1].filter(l=>l<M[n].lods.length).map(l=>new LotPiece(scene,ombres,n,l,p,{ombre:false})):null;
+    this.la=act('arpenteur',[2,2],()=>({casc:2}));this.lp=act('dragon',[2,4,10,10],l=>l<3?{casc:2}:{ombre:false},'monstre');G_RAYON??=new RayonFeu(G_R);this.le=pie('echine',16);this.lt=pie('echine_tete',2);
+    if(this.la)this.AR=new Arpenteur();if(this.le)this.EC=new Echine();if(this.lp){this.PL=new Dragon();this.VO=new Volee()}this.t=hasard(0,40);this.vider();
   }
   // Nouvelle mission : chacun retrouve sa place, au loin et calme
   vider(){this.EC?.vider();this.AR?.placer();this.PL?.placer();this.VO?.placer()}
   get humeur(){return this.AR?.humeur||'calme'}
   get pa(){return this.AR?.p}
-  offenser(){this.AR?.offenser()}
-  ligne(a,d,L){return this.AR?this.AR.ligne(a,d,L):-1}
+  // Rayon contre l'un des trois. Pour le planeur, le corps et la racine des ailes ; pour l'echine, ce qui depasse du sable
+  touche(k,a,d,L){const S=(x,y,z,R)=>{const X=x-a.x,Y=y-a.y,Z=z-a.z,p=X*d.x+Y*d.y+Z*d.z,q=X*X+Y*Y+Z*Z-p*p;return p>0&&q<R*R&&p-R<L?max(0,p-sqrt(R*R-q)):-1};if(k==='arpenteur')return this.AR?this.AR.ligne(a,d,L):-1;if(k==='planeur')return this.PL?this.PL.ligne(a,d,L):-1;if(!this.EC?.vif)return -1;let m=-1;for(const s of this.EC.S)if(s.on&&s.y>s.g-4){const t=S(s.x,s.y+3*s.k,s.z,12*s.k);if(t>=0&&(m<0||t<m))m=t}return m}
+  vise(a,d,L){let b=null,m=L;for(const k of ['arpenteur','planeur','echine']){const t=this.touche(k,a,d,max(L,2600));if(t>=0&&t<m){m=t;b=k}}return b}
+  // Les titans portent aussi leurs marques, plus larges a leur taille
+  percer(k,x,y,z,d,r,ty){if(k==='arpenteur'&&this.AR){const A=this.AR;G_IMPACTS.geant(A,'arpenteur',A.P,QA.setFromAxisAngle(HAUT,A.cap).clone(),TP1.set(A.p.x,A.h,A.p.z),1,x,y,z,d,r*9,ty)}else if(k==='planeur'&&this.PL?.qM){const P=this.PL;G_IMPACTS.geant(P,'dragon',P.P,P.qM,TP1.set(P.x,P.y,P.z),P.e,x,y,z,d,r*7/P.e,ty)}}
+  attaquer(k){({arpenteur:this.AR,planeur:this.PL,echine:this.EC})[k]?.attaquer()}
+  fuir(k){if(k==='arpenteur'){const A=this.AR;A.colere=0;A.fr=0;for(const f of A.F)f.fr=0;A.vic=null;A.apaiser();A.off=0}else if(k==='planeur')this.PL.mourir();else this.EC.colere=0}
   maj(dt){this.t+=dt;if(!(dt>0))return;this.AR?.maj(dt);this.PL?.maj(dt);this.VO?.maj(dt);
     this.EC?.maj(dt)}
   dessiner(cam){const c=cam.position,f=cam.getWorldDirection(AV_);
-    if(this.la){for(const l of this.la)l.debut();const A=this.AR,d=hypot(A.p.x-c.x,A.p.z-c.z),P=A.poser();QA.setFromAxisAngle(HAUT,A.cap);this.la[d<620?0:this.la.length-1].ajoute(A.p.x,A.h,A.p.z,1,QA,P.ligne,1,0,0,.4,0,.6,0);for(const l of this.la)l.fin()}
+    if(this.la){for(const l of this.la)l.debut();const A=this.AR,d=hypot(A.p.x-c.x,A.p.z-c.z),P=A.poser();QA.setFromAxisAngle(HAUT,A.cap);this.la[d<620?0:this.la.length-1].ajoute(A.p.x,A.h,A.p.z,1,QA,P.ligne,1,0,0,.4,0,.6,A.imp||0);for(const l of this.la)l.fin()}
     if(this.lp){const L=this.lp;for(const l of L)l.debut();this.PL.dessiner(L,c,f);this.VO.M.dessiner(L,c,f);for(const o of this.VO.S)o.dessiner(L,c,f);for(const l of L)l.fin()}
     if(this.le){for(const l of this.le)l.debut();for(const l of this.lt||[])l.debut();this.EC.dessiner(this.le,this.lt,c);for(const l of this.le)l.fin();for(const l of this.lt||[])l.fin()}}
 }
-let G_GEANTS=null;
+const TP1=new V3();let G_GEANTS=null;
+
+// ===== 76-tir-ami.js
+// Le tir allie. Une balle ne choisit pas : celles du joueur blessent les siens et son camp, celles des siens le blessent. Degats complets dans les deux sens.
+// Cent points de degats d'arme valent un segment d'armure
+const TirAmi={t:-99,n:0,s:0,vu:null,
+  // Un corps debout : la distance le long du tir, ou -1. Tirer depuis l'interieur (sous les jambes d'un marcheur) ne compte pas
+  corps(o,d,x,y0,y1,z,r){const w=d.x*d.x+d.z*d.z;if(w<1e-5)return -1;const t0=((x-o.x)*d.x+(z-o.z)*d.z)/w,a=o.x+d.x*t0-x,b=o.z+d.z*t0-z,h=a*a+b*b;if(h>r*r)return -1;const t=t0-sqrt((r*r-h)/w);if(t<=0)return -1;const y=o.y+d.y*t;return y>y0&&y<y1?t:-1},
+  // Le premier des siens sur la ligne, avant L : [distance, qui, genre]
+  siens(o,d,L){let m=null,b=L;const v=(t,q,k)=>{if(t>0&&t<b){b=t;m=[t,q,k]}};
+    for(const r of G_ROBOTS.L)if(r.a&&r.pv>0&&!(r.ciel>0)&&!r.pil){const h=r.S.h,p=r.p;v(this.corps(o,d,p.x,p.y,p.y+3.4*h,p.z,.95*h),r,'robot');v(this.corps(o,d,p.x,p.y+3.4*h,p.y+6.4*h,p.z,1.5*h),r,'robot')}
+    for(const q of G_BAUDETS.L)if(q.a&&q.pv>0)v(this.corps(o,d,q.p.x,q.p.y,q.p.y+1.5,q.p.z,.32),q,'baudet');
+    for(const t of G_TOURS.L)if(t.pv>0)v(this.corps(o,d,t.x,t.y,t.y+(t.h+.45)*(t.ech||1),t.z,.55*(t.ech||1)),t,'tour');return m},
+  // Le joueur sur la ligne de tir d'un allie
+  joueur(o,d,L,marge=0){const J=G_J;if(!J||J.mort||J.pilote||J.saisi||G_P?.etat!=='jeu')return -1;const t=this.corps(o,d,J.p.x,J.p.y-.05-marge*.5,J.p.y+1.85+marge*.5,J.p.z,.34+marge);return t<L?t:-1},
+  // Un allie voit le joueur passer devant son canon : il relache la detente, un quart de seconde trop tard
+  gene(t,b,D,L,dt){const g=this.joueur(b,D,L,.30)>=0;t.gar=g?(t.gar||0)+dt:max(0,(t.gar||0)-dt*1.5);return g&&t.gar>.26},
+  blesser([,q,k],dg,x,z){if(k==='tour')G_TOURS.blesser(G_TOURS.L.indexOf(q),dg,x,z);else q.blesser(dg);this.gronder(dg)},
+  // Mado le remarque, pas a chaque balle
+  gronder(dg){const t=U.temps.value;if(G_P.etat!=='jeu')return;this.s=(t-(this.ts||-9)<4?this.s:0)+dg;this.ts=t;if(this.s<60||t-this.t<16)return;this.t=t;this.s=0;const id=this.n++%2?'tir_ami_2':'tir_ami_1';if(G_P.phase==='camp')G_P.paroles?.([id],.1);else G_HUD?.radio(id)},
+  // L'explosion d'une arme du joueur n'epargne personne
+  zone(x,y,z,R,D){if(D<8)return;const f=d=>d<R?1-.75*d/R:0;let s=0;
+    for(const r of G_ROBOTS.L)if(r.a&&r.pv>0&&!(r.ciel>0)&&!r.pil){const h=r.S.h,k=f(max(0,hypot(r.p.x-x,max(0,max(r.p.y-y,y-r.p.y-6.4*h)),r.p.z-z)-1.1*h));if(k){r.blesser(D*k);s+=D*k}}
+    for(const q of G_BAUDETS.L)if(q.a&&q.pv>0){const k=f(max(0,hypot(q.p.x-x,q.p.y+.7-y,q.p.z-z)-.3));if(k){q.blesser(D*k);s+=D*k}}
+    for(let i=G_TOURS.L.length-1;i>=0;i--){const t=G_TOURS.L[i];if(t.pv>0){const k=f(max(0,hypot(t.x-x,t.y+.8-y,t.z-z)-.6));if(k){G_TOURS.blesser(i,D*k,x,z);s+=D*k}}}
+    if(s)this.gronder(s)},
+  // Une balle amie passe tout pres de l'oreille
+  siffle(o,d,L){const t=U.temps.value;if(t-(this.tb||0)<.11)return;if(this.joueur(o,d,L,.95)>=0){this.tb=t;if(SONS.balle_siffle)G_SON?.j('balle_siffle',.8,hasard(.9,1.15))}},
+};
+
+// ===== 77-dragon.js
+// Le dragon : cent cinquante metres d'envergure, une machoire du bas fendue en deux, une poche de feu sous la gorge.
+// Il s'arrete en l'air, la poche gonfle et s'allume, il ouvre la gueule : un rayon laboure le camp, et ce qu'il a touche saute une seconde plus tard.
+// Tirer dans la poche pendant qu'elle brille : la charge lui eclate dans la gorge. Quand il meurt, il tombe, et il reste la.
+const AILES=[['g1','g2','g3','g4','g5'],['d1','d2','d3','d4','d5']],
+  // Angle de chaque troncon d'aile au-dessus de l'horizon : au repos dans le modele, en plane, au milieu du battement, son ampleur, son retard, couche au sol, dans la chute
+  AREP=[.653,1.008,.437,.204,-.03],APLA=[.40,.27,.03,-.05,.03],AMOY=[.30,.26,.12,.04,-.02],AAMP=[.60,.66,.74,.80,.86],ALAG=[0,.045,.10,.165,.235],ASOL=[-.12,-.20,-.10,-.01,.03],AFLO=[.95,1.02,.80,.62,.45],APIQ=[.10,.26,.34,.40,.42],
+  QUEUE=[.26,.08,.02,-.04,-.05],CORPS_DR=[['corps',0,-1,2,8.5],['cou1',0,1,16,5],['cou2',0,1,26,4.6],['tete',0,-.5,38,5],['queue1',0,-7,-21,4.6],['queue3',0,-22,-48,3.4],['queue5',0,-27,-76,3],['g2',14,9,1,6],['g3',29,20,5,7],['g4',44,26,4,7],['g5',60,27,1,6],['d2',-14,9,1,6],['d3',-29,20,5,7],['d4',-44,26,4,7],['d5',-60,27,1,6]].map(([o,x,y,z,r])=>({o,v:new V3(x,y,z),r,p:new V3()})),
+  DR1=new V3(),DR2=new V3(),DR3=new V3(),DR4=new V3(),POCHE=new V3(0,-5.4,32.5);
+// ---------- La pose, pour le grand comme pour la volee
+Oiseau.prototype.animer=function(){
+  const P=this.P.repos(),A=this.A,p=this.ph,t=this.t,g=this.g,G=1-A,S=this.sur||0,so=this.sole||0,mo=(this.mou||0)*(1-so),ou=this.ouv||0,ch=this.ch||0,va=this.va||0,pl=lim(-this.vy/max(this.V,8)*2.2,0,.5)*(1-S)*(1-so),cr=1/max(.6,cos(this.roul))-1,dr=lim(this.aw*1.6,-.09,.09);
+  const n1=.018*sin(t*.61+g)+.010*sin(t*1.37+g*2),n2=.030*sin(t*.83+g*3)+.016*sin(t*1.9+g),r1=repli(p),r2=repli(p-.035),r3=repli(p-.075),e1=effort(p),e2=effort(p-.05),e3=effort(p-.10);
+  for(let c=0;c<2;c++){const s=c?-1:1,d=AILES[c],k=n2*(c?1:.8);let av=0;
+    for(let i=0;i<5;i++){
+      const pla=APLA[i]+n1*(1+i*.5)+k*(i>2?.8:.3)+cr*.05*(i+1)+s*dr*(.5+.25*i)-pl*APIQ[i],ba=AMOY[i]+AAMP[i]*(1+.08*S)*bat(p-ALAG[i])-.18*(i===2?r2:i>2?r3:0),flo=AFLO[i]+.17*sin(t*(4.6+i*.9)+g+c*1.9+i),
+        v=mix(mix(G*pla+A*ba,flo,mo),ASOL[i]+.035*sin(g*9+c*2.3+i*1.7),so),dev=v-AREP[i],z=dev-av;av=dev;
+      const y=(i===0?G*pl*.10-A*.10*r1:i===1?-G*pl*.10-A*.12*r1:i===2?G*(pl*.50+.04)+A*.42*r2:i===3?G*(.03+pl*.2)+A*.22*r3:A*.15*r3)+so*[.10,-.05,.16,.10,.08][i]*(c?1.3:.7),x=(i===0?A*.09*e1+S*A*.10*e1:i===1?A*.05*e2:i===2?A*.10*e2-s*dr*.6:A*.12*e3-s*dr*.7)*(1-so);
+      P.tourne(d[i],x,s*y,s*z)}}
+  // Le corps monte quand l'aile appuie et s'enfonce quand elle remonte ; le cou rattrape l'ecart
+  const H=(-3.6*A*bat(p-.13)+.5*G*sin(t*.55+g))*(1-so),tb=(-.045*A*e2-.02)*(1-so),co=-this.roul*(1-so),la=lim(this.w*(1.1+this.V*.02),-.42,.42)*(1-so);
+  P.l[0].setFromEuler(EUL.set(tb,0,.012*G*sin(t*.4+g)*(1-so),'YXZ'));P.d[0].set(0,H,.6*A*e2);
+  const nk=lim(H/21,-.2,.2),ta=this.tangV??this.tang,X=((this.vp||0)-.42*ou)-(ta-.03+tb),Y=this.vl||0,tr=ch*.018*sin(t*41+g);
+  P.tourne('cou1',mix(mix(nk*.5-tb*.4-ta*.18-.10,lim(X*.30,-.62,.62),va),.022,so),mix(la*.35,lim(Y*.30,-.4,.4),va)+so*.22,co*.2);
+  P.tourne('cou2',mix(mix(nk*.5-ta*.16+.04,lim(X*.34,-.70,.70),va),.012,so)+tr,mix(la*.35,lim(Y*.35,-.45,.45),va)+so*.30,co*.2);
+  P.tourne('tete',mix(mix(-nk-tb*.5-ta*.30+.10,lim(X*.36,-.80,.80),va),-.09,so)+tr,mix(la*.40+.05*sin(t*.23+g),lim(Y*.35,-.5,.5),va)+so*.10,co*.4+so*.34);
+  // La machoire du bas : deux mandibules, qui s'abaissent et s'ecartent
+  const mx=mix(-.68,.30,ou)+ch*.03*sin(t*37),my=mix(-.02,.36,ou*ou);P.tourne('mach_g',mx,my,0);P.tourne('mach_d',mx+ch*.02*sin(t*29),-my,0);
+  P.e[P.i('poche')]=1+.05*sin(t*1.7+g)*(1-so)+.45*ch+.05*ch*sin(t*23)-.16*so;
+  for(const [h,s] of [['g',1],['d',-1]]){P.tourne('cuisse_'+h,mix(-.02-S*.50-A*.08*effort(p-.15)+pl*.2+mo*.4*sin(t*3.1+s),1.05,so),s*.06,s*(.05+.12*S+.5*so));P.tourne('pied_'+h,mix(.10+S*.40+A*.10*effort(p-.25)-mo*.3,-.5,so),0,0)}
+  // La traine : meme mouvement que le corps, en retard de troncon en troncon
+  const q1=angle(this.c1-this.cap),q2=angle(this.c2-this.c1),q3=angle(this.c3-this.c2),L=lim,QY=[q1*.45,q1*.40,q2*.45,q2*.45,q3*.8],QP=[this.p1-this.tang,0,this.p2-this.p1,0,this.p3-this.p2];
+  for(let i=0;i<5;i++)P.tourne('queue'+(i+1),mix(QUEUE[i]*(1-.7*S)-A*.055*effort(p-.18-.07*i)+L(QP[i],-.26,.26)+mo*.16*sin(t*3.4-i*.9),[.30,.16,.10,.02,-.02][i],so),mix(L(QY[i],-.3,.3)+(.018+.012*i)*sin(t*.7+g-i*.6)*(1+S),[.05,.12,.18,.22,.20][i],so),co*.10);
+  return P.calcul().ecrire();
+};
+Oiseau.prototype.orienter=function(){QA.setFromEuler(EUL.set((this.tangV??this.tang)-.03,this.cap,this.roul,'YXZ'));(this.qM??=new T.Quaternion()).copy(QA);return QA};
+// ---------- Le rayon : un ruban de feu tourne vers l'oeil, dessine avec les effets
+class RayonFeu{
+  constructor(rendu){
+    const u=this.u={...U,...rendu.zu,A:{value:new V3()},B:{value:new V3()},w:{value:0},f:{value:0}},m=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,side:T.DoubleSide,blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,glslVersion:T.GLSL3,uniforms:u,
+      vertexShader:GLSL_BASE+`uniform vec3 A,B;uniform float w;out vec2 q;out float vz,L;void main(){vec3 D=B-A;L=length(D);D/=max(L,.01);float s=position.y+.5;vec3 p=mix(A,B,s),e=normalize(cross(D,normalize(cameraPosition-p)));float k=w*(.55+.45*smoothstep(0.,.06,s))*(1.+.55*smoothstep(.90,1.,s));p+=e*position.x*k;q=vec2(position.x,s*L);vec4 m=viewMatrix*vec4(p,1.);vz=-m.z;gl_Position=projectionMatrix*m;}`,
+      fragmentShader:GLSL_BASE+`uniform sampler2D tP;uniform vec4 pj;uniform vec2 rs;uniform float f;in vec2 q;in float vz,L;layout(location=0) out vec4 S;void main(){float z=pj.w/(texelFetch(tP,ivec2(gl_FragCoord.xy),0).r*2.-1.+pj.z);if(z<vz-.05)discard;
+        float n=texture(tBruit,vec2(q.x*.16+.3,q.y*.010-temps*2.6)).r,n2=texture(tBruit,vec2(q.x*.45,q.y*.028-temps*5.1)).g,x=abs(q.x+(n-.5)*.34),c=smoothstep(.34+.12*n2,.05,x),b=smoothstep(1.,.18,x+(n2-.5)*.75),h=smoothstep(1.,.0,abs(q.x));
+        vec3 k=vec3(2.2,.20,.03)*b*(.55+.9*n)+vec3(3.4,1.35,.28)*smoothstep(.62,.10,x)*(.6+.7*n2)+vec3(5.2,4.0,2.4)*c+vec3(.70,.12,.02)*h*h*.7;S=vec4(k*f,b*.35*f);}`});
+    this.m=new T.Mesh(new T.PlaneGeometry(2,1,1,1),m);this.m.frustumCulled=false;this.m.renderOrder=9;this.m.visible=false;rendu.fx.add(this.m)}
+  tirer(A,B,w,f){this.u.A.value.copy(A);this.u.B.value.copy(B);this.u.w.value=w;this.u.f.value=f;this.m.visible=f>.01}
+  eteindre(){this.m.visible=false}
+}
+// ---------- La bete
+class Dragon extends Planeur{
+  placer(){super.placer();this.y=max(this.y,this.relief()+150);this.acte='';this.ta_=0;this.sur=this.ouv=this.ch=this.mou=this.sole=this.va=this.vp=this.vl=0;this.tangV=undefined;this.etf=0;this.expl=[];this.criT=0;this.st=null;this.nR=0;this.pose_=0;this.bloc=null;this.fonte=null;this.tMal=0;this.st0=this.pX=this.pZ=this.vx_=this.vz_=undefined;this.ap=this.tb=this.fini_=0;this.taire();G_RAYON?.eteindre();if(G_P?.prof&&!G_P.atelier&&(G_P.prof.drJ||0)>G_P.prof.jour)this.et='parti'}
+  get la(){return this.et!=='parti'}
+  // Un point du modele, dans le monde
+  monde(os,v,o=new V3()){return this.P.point(os,v,o).applyQuaternion(this.qM||QA.identity()).add(DR4.set(this.x,this.y,this.z))}
+  gueule(o){return this.monde('tete',M.dragon.points.gueule,o)}
+  gorge(o){return this.monde('poche',POCHE,o)}
+  // Un gros calibre lui fait mal, et il le dit
+  souffrir(){const t=U.temps.value;if(this.et!=='fond'||t<(this.tMal||0))return;this.tMal=t+hasard(2.6,4.4);this.criT=max(this.criT,.9);this.criD=.9;G_SON?.a(sonOu('dragon_mal','geant_appel'),mix(this.x,G_J.p.x,.3),this.y,mix(this.z,G_J.p.z,.3),1.2,hasard(.94,1.06))}
+  // Ce que visent les tourelles : la gorge quand elle brille, le corps sinon
+  visee(o){if(this.et==='parti')return o.set(9999,-60,9999);return this.ch>.25&&this.qM?this.gorge(o):o.set(this.x,this.y,this.z)}
+  ligne(a,d,L){if(/^(parti|chute|sol)$/.test(this.et))return -1;const X=this.x-a.x,Y=this.y-a.y,Z=this.z-a.z,q=X*d.x+Y*d.y+Z*d.z;if(q<-90||X*X+Y*Y+Z*Z-q*q>95*95)return -1;let m=-1;const S=(p,R)=>{const x=p.x-a.x,y=p.y-a.y,z=p.z-a.z,k=x*d.x+y*d.y+z*d.z,e=x*x+y*y+z*z-k*k;if(k>0&&e<R*R&&k-R<L){const t=max(0,k-sqrt(R*R-e));if(m<0||t<m)m=t}};if(!this.qM){this.animer();this.orienter()}for(const c of CORPS_DR)S(this.monde(c.o,c.v,DR1),c.r);S(this.gorge(DR1),this.ch>.2?7:5);return m}
+  hurler(g=1,d=2.2){this.criT=this.criD=d;G_SON?.a(sonOu('dragon_cri','geant_appel'),mix(this.x,G_J.p.x,.3),this.y,mix(this.z,G_J.p.z,.3),g,hasard(.92,1.06),SONS.dragon_cri?1:1.4)}
+  // Il laisse tomber : il reprend de la hauteur et s'en va roder
+  calmer(){G_RAYON?.eteindre();this.taire();this.colere=0;this.acte='';this.et='rode';this.st=null;this.st0=undefined;this.tp=hasard(200,300);this.ta=99;this.a=atan2(this.x,-this.z);this.but();this.nb=8}
+  attaquer(){this.colere=1;this.et='fond';this.nT=0;this.nR=0;this.viserT();this.nb=8;this.aller('monte');this.hurler(1.6,2.8)}
+  aller(k){this.acte=k;this.ta_=0;this.st=null}
+  viser(x,y,z,dt,k=2.4){const s=sin(this.cap),c=cos(this.cap),hx=this.x+s*28,hy=this.y+14*this.sur,hz=this.z+c*28,dx=x-hx,dz=z-hz,h=hypot(dx,dz)||1,f=vers(k,dt);this.vp+=(atan2(hy-y,h)-this.vp)*f;this.vl+=(lim(angle(atan2(dx,dz)-this.cap),-1.2,1.2)-this.vl)*f}
+  // ---------- En colere : il prend sa place, freine, charge, crache, passe en bombardant, et recommence
+  fondre(dt){
+    const J=G_J,fu=G_COLERE.fureur,t=this.ta_+=dt,a=this.acte;let bx=this.qx,bz=this.qz,by=this.y,V=52,kV=.5,wm=.62,vm=24,sur=0,ou=0,ch=0,va=0,vite=1.35;
+    if(a==='monte'){
+      // Loin, haut, avec une vue degagee sur sa proie
+      if(!this.st){const dx=this.x-this.qx,dz=this.z-this.qz,a0=atan2(dx,dz);let m=1e9;for(let q=-4;q<=4;q++){const an=a0+q*.36,x=this.qx+sin(an)*186,z=this.qz+cos(an)*186,s=max(0,this.crete(x,z)-Y0-70)*2+max(0,sol(x,z)-Y0-40)+abs(q)*11;if(s<m){m=s;this.st=[x,z,max(Y0+116,sol(x,z)+80)]}}}
+      [bx,bz,by]=this.st;const d=hypot(bx-this.x,bz-this.z);V=d<190?mix(24,54,d/190):58;kV=.9;if(d<62||t>17)this.aller('freine')}
+    else if(a==='freine'){V=5;kV=1.5;wm=.95;sur=1;vite=2.5;va=.8;by=this.st0??(this.st0=max(this.y,Y0+104));if(this.lui)this.suivreProie();const e=abs(angle(atan2(this.qx-this.x,this.qz-this.z)-this.cap));if(t>1.7&&e<.35||t>4.6){this.aller('charge');this.charger()}}
+    else if(a==='charge'){
+      const D=3.4/min(1.35,sqrt(fu)),u=t/D;V=3;kV=2;wm=.5;sur=1;vite=2.3;va=1;by=this.st0;ch=lim(u*1.05,0,1);ou=doux(lim(u/.6,0,1));if(this.lui&&u<.78)this.suivreProie();this.braiser(dt,u);
+      if(this.etf>SEUIL_POCHE)this.etouffer();else if(u>=1)this.cracher()}
+    else if(a==='rayon'){const D=1.75,u=t/D;V=2;kV=2;wm=.2;sur=1;vite=2.1;va=1;by=this.st0+4;ch=mix(1,.55,u);ou=1;this.labourer(dt,min(1,u));if(u>=1){G_RAYON.eteindre();this.expl.push({x:this.qx,z:this.qz,t:.85,fin:1});this.nR++;this.aller('reprend')}}
+    else if(a==='reprend'){this.st0=undefined;const s=this.sens||1,q=atan2(this.x-this.qx,this.z-this.qz)+s*1.3;bx=this.qx+sin(q)*260;bz=this.qz+cos(q)*260;by=Y0+150;V=56;kV=.9;vite=1.9;wm=.5;if(t>3.6/min(1.5,fu)){this.viserT();this.aller(this.nR%2?'passe':'monte');this.nb=6}}
+    else if(a==='etouffe'){V=13;kV=1.6;by=max(Y0+58,sol(this.x,this.z)+44);vm=30;wm=.12;bx=this.x+sin(this.cap)*90;bz=this.z+cos(this.cap)*90;ou=.75+.25*sin(t*19);vite=.7;if(random()<dt*26){const g=this.gorge(DR1);G_FX.p(FUMEE,g.x,g.y,g.z,autour0(6),hasard(0,5),autour0(6),hasard(1.4,2.8),2,hasard(7,12),.05,.045,.04,.75,.8,-1);G_FX.p(FEU,g.x,g.y,g.z,autour0(9),autour0(9),autour0(9),.7,1.4,5,2.4,.8,.18,1,1.4,2);G_SANG.gicler(g.x,g.y,g.z,autour0(.6),-.6,autour0(.6),.35)}if(t>3.4){this.nR=1;this.aller('reprend');this.hurler(1.3,1.8)}}
+    else{const r=this.strafer(dt);bx=r[0];bz=r[1];by=r[2];V=56;wm=this.ap>0?.10:.62;if(this.fini_){this.fini_=0;this.viserT();this.aller('monte')}}
+    this.V+=(V-this.V)*vers(kV,dt);const k=(o,v,q)=>this[o]+=(v-this[o])*vers(q,dt);k('sur',sur,1.7);k('ch',ch,ch>this.ch?9:5);k('va',va,2.6);k('mou',a==='etouffe'?.5*(1-rampe(t,2,3.4)):0,3);
+    if(this.criT>0){this.criT-=dt;ou=max(ou,sin(PI*lim(this.criT/this.criD,0,1))*.85)}k('ouv',ou,7);if(va){const y=praticable(this.vx_??this.qx,this.vz_??this.qz);this.viser(this.vx_??this.qx,y+1,this.vz_??this.qz,dt,a==='rayon'?14:2.8)}if(a!=='rayon')this.vx_=this.vz_=undefined;
+    this.piloter(dt,atan2(bx-this.x,bz-this.z),by,wm,vm);this.suivreCorps(dt);this.tangV=mix(this.tang,-.74+.04*sin(this.t*1.1),doux(this.sur));this.nb=max(this.nb,2);const p0=this.ph;this.rythme(dt*vite,.8);if(this.ph<p0&&this.A>.3)this.battre();this.souffler(dt)}
+  suivreProie(){const J=G_J;this.qx=J.p.x+J.v.x*.35;this.qz=J.p.z+J.v.z*.35}
+  battre(){G_SON?.a(sonOu('dragon_aile',sonOu('grand_vol','vent_crete')),this.x,this.y,this.z,1.1,1)}
+  // Un passage a pleine vitesse, plus haut qu'avant, en crachant tout le long
+  strafer(dt){
+    const J=G_J;if(this.lui&&!this.tirs){this.qx=J.p.x+J.v.x*1.1;this.qz=J.p.z+J.v.z*1.1}this.te+=dt;const dx=this.qx-this.x,dz=this.qz-this.z,d=hypot(dx,dz),e=abs(angle(atan2(dx,dz)-this.cap));let r=[this.qx,this.qz,max(Y0+(d<420?84:128),sol(this.x,this.z)+62)];
+    if(this.ap>0){this.ap-=dt;r=[this.x+sin(this.cap)*200,this.z+cos(this.cap)*200,Y0+150];if(this.ap<=0)this.fini_=1;return r}
+    if(d<430&&!this.crie){this.crie=1;this.hurler(1.4,2)}if(d<250&&e<.5)this.tirs=1;
+    if(this.tirs){this.tb=(this.tb||0)-dt;while(this.tb<=0){this.tb+=.17/min(2,G_COLERE.fureur);const s=sin(this.cap),c=cos(this.cap),b=this.qM?this.gueule(T1):T1.set(this.x+s*40,this.y-6,this.z+c*40),D=T2.set(s*58+autour0(9)*1.2,-74,c*58+autour0(9)*1.2).normalize();if(this.lui&&d<150&&random()<.45)D.set(J.p.x+J.v.x*.6+autour0(5)-b.x,J.p.y-b.y,J.p.z+J.v.z*.6+autour0(5)-b.z).normalize();G_ARMES.pr.push({ty:'bolide',p:b.clone(),v:D.clone().multiplyScalar(104),t:0,R:7.5,D:0,col:1});G_SON?.a('colosse_tir',b.x,b.y,b.z,1.2,1.25);this.criT=max(this.criT,.3);this.criD=1}}
+    if(this.tirs&&(d>150&&e>1.4||d<26)||this.te>26)this.ap=hasard(2.6,3.8)/min(1.5,G_COLERE.fureur);return r}
+  // ---------- La charge : l'air, la poussiere et la lumiere entrent dans sa gueule
+  charger(){this.etf=0;this.tE_=0;const g=this.gueule(DR1);this.sC=G_SON?.a(sonOu('dragon_charge','foudre_appel'),mix(g.x,G_J.p.x,.35),g.y,mix(g.z,G_J.p.z,.35),2,min(1.35,sqrt(G_COLERE.fureur)),SONS.dragon_charge?1:3);G_HUD.alerte('dragon_charge',34);apres(2.3,()=>{if(this.acte==='charge'&&this.ch>.3)G_HUD.alerte('cal_gorge',70)})}
+  braiser(dt,u){
+    const g=this.gueule(DR1),q=this.gorge(DR2),F=G_FX,n=(40+150*u)*dt*F.qual;for(let i=0;i<n||random()<n-floor(n)&&i<n+1;i++){const a=random()*TAU,b=autour0(1),R=hasard(16,34)*(1-.35*u),v=hasard(.5,.95),c=sqrt(max(0,1-b*b)),x=cos(a)*c*R,y=b*R,z=sin(a)*c*R;F.p(random()<.5?ETINCELLE:HALO,g.x+x,g.y+y,g.z+z,-x/v,-y/v,-z/v,v,random()<.5?.35:.9,.12,2.8,.95,.22,1.1,0,0,.02)}
+    if((this.tE_-=dt)<0){this.tE_=.05;const k=.6+3.6*u*u;F.p(HALO,g.x,g.y,g.z,0,0,0,.13,k*2.4,k*2.8,2.4*u,.80*u,.16*u,1.4);F.p(ECLAT,g.x,g.y,g.z,0,0,0,.10,k*1.1,k*1.5,3.2*u,1.7*u,.6*u,1.1);F.p(HALO,q.x,q.y,q.z,0,0,0,.16,6+5*u,8+6*u,1.3*u,.36*u,.05*u,.9);F.lumiere(g.x,g.y-3,g.z,1400*u*u+60,1,.5,.16,170,16);
+      // La ou il vise, le sol tremble deja : la poussiere se souleve et de petites braises montent
+      if(u>.4){const x=this.qx+autour0(16),z=this.qz+autour0(16),y=praticable(x,z);F.p(FUMEE,x,y+.3,z,0,hasard(1.5,4),0,1.2,.5,hasard(1.6,3.2),.42,.30,.20,.5,.6,-1,0,0);F.p(ETINCELLE,x,y+.2,z,autour0(1),hasard(5,12),autour0(1),.8,.10,.03,3,1.1,.25,1.2,.4,-2,.02)}}
+    if(u>.5)G_SISMIQUE=max(G_SISMIQUE,.7*(u-.4));G_FX.sec=max(G_FX.sec,.28*u*u)}
+  taire(){try{this.sC?.stop()}catch(e){}this.sC=null}
+  // On a tire assez fort dans la poche : tout lui eclate dans la gorge
+  etouffer(){G_RAYON.eteindre();this.taire();const g=this.gorge(DR1);this.aller('etouffe');G_FX.explosion(g.x,g.y,g.z,17,'feu',G_J.p.distanceTo(g)*.5);for(let i=0;i<4;i++)G_SANG.gicler(g.x,g.y,g.z,autour0(1),-.5,autour0(1),1);G_SON?.a(sonOu('dragon_etouffe','explo_grosse'),mix(g.x,G_J.p.x,.35),g.y,mix(g.z,G_J.p.z,.35),2.2,1,2);G_TEMPS.ralentir(.4,.35);const T_=G_COLERE.T.planeur;T_.pv-=T_.pvm*.11;T_.moi+=T_.pvm*.05;G_HUD.geant(T_);G_HUD.dits_={};G_HUD.radio('dragon_coupe');this.etf=0;if(T_.pv<=0){T_.vif=false;G_COLERE.vaincu(T_)}}
+  // ---------- Le rayon : il part court, court vers sa cible et la depasse. La terre fond dessous
+  cracher(){this.taire();const dx=this.qx-this.x,dz=this.qz-this.z,h=hypot(dx,dz)||1,ux=dx/h,uz=dz/h,s=autour0(1)*9;this.rA=[this.qx-ux*46-uz*s,this.qz-uz*46+ux*s];this.rB=[this.qx+ux*34+uz*s,this.qz+uz*34-ux*s];this.tr_=0;this.dr_=9;this.tJ=0;this.aller('rayon');G_J.secouer(.6);G_SON?.a(sonOu('dragon_cri','geant_appel'),mix(this.x,G_J.p.x,.4),this.y,mix(this.z,G_J.p.z,.4),1.5,.72,2)}
+  labourer(dt,u){
+    const J=G_J,F=G_FX,e=u<.5?2*u*u*.5+u*.5:u,x=mix(this.rA[0],this.rB[0],e),z=mix(this.rA[1],this.rB[1],e),y=praticable(x,z);this.vx_=x;this.vz_=z;const g=this.gueule(DR1),c=DR2.set(x,y,z),f=min(1,this.ta_*9)*(u>.93?(1-u)/.07:1);
+    G_RAYON.tirer(g,DR3.copy(c).addScaledVector(DR4.subVectors(c,g).normalize(),2.5),3.9*(1+.08*sin(U.temps.value*61)),max(.02,f));G_SON?.boucle(SONS.dragon_rayon?'dragon_rayon':'foudre',1.7/(1+min(hypot(x-J.p.x,z-J.p.z),J.p.distanceTo(g)*.7)*.010),SONS.dragon_rayon?1:.62);G_SISMIQUE=max(G_SISMIQUE,1);F.sec=max(F.sec,.9/(1+hypot(x-J.p.x,z-J.p.z)*.018));
+    F.lumiere(x,y+5,z,3400,1,.52,.18,190,14);F.lumiere(g.x,g.y-3,g.z,1500,1,.55,.2,150,14);
+    for(let i=0;i<3;i++){F.p(FEU,x+autour0(3),y+.6,z+autour0(3),autour0(12),hasard(6,20),autour0(12),hasard(.5,1.1),1.4,hasard(4,8),2.6,.85,.16,1,1.6,-2);F.p(ETINCELLE,x,y+.8,z,autour0(26),hasard(8,34),autour0(26),hasard(.5,1.3),.14,.03,4,1.5,.35,1.4,.8,20,.035)}F.p(FUMEE,x+autour0(3),y+2,z+autour0(3),autour0(5),hasard(5,13),autour0(5),hasard(2.4,4.6),2.4,hasard(9,16),.07,.06,.055,.8,.7,-1.4,0,0,.1);for(let i=0;i<4;i++)F.p(DEBRIS,x+autour0(2),y+.6,z+autour0(2),autour0(13),hasard(8,24),autour0(13),hasard(1,2.2),hasard(.1,.45),.08,.30,.10,.04,1,.12,23,0,1);
+    if((this.tr_-=dt)<0){this.tr_=.05;const de=dedans(x,z);if(de){G_TERRAIN.creuser(x,z,2.7,.34);G_TERRAIN.marques.poser(x,z,5.4,1,0,0,0,1);G_ARMES.enflammer(x+autour0(2),z+autour0(2),2.6,8);G_COLERE.trouer(x,z,4.4,TROUE[G_BASE.etat_]*.16);G_CADAVRES.souffler(x,z,8,1);G_DEBRIS.souffler(x,y,z,9,9)}G_ESSAIM.zone(x,y,z,7,9000,{par:'colosse',geants:false,brule:true});G_COLERE.meurtrir(x,z,5.4,460)}
+    this.dr_+=0;if(!this.pX||hypot(x-this.pX,z-this.pZ)>8.5){this.pX=x;this.pZ=z;this.expl.push({x:x+autour0(1.5),z:z+autour0(1.5),t:.95+random()*.12})}
+    this.tJ-=dt;if(this.tJ<0&&hypot(x-J.p.x,z-J.p.z)<5.4&&abs(J.p.y-y)<9){this.tJ=.34;J.frapper(1.5*(G_P.rang(G_P.cl)>2?.62:1),x,z,10)}}
+  // Ce que le rayon a touche saute, dans l'ordre ou il l'a touche. La cible, en dernier
+  eclater(dt){for(let i=this.expl.length-1;i>=0;i--){const o=this.expl[i];if((o.t-=dt)>0)continue;this.expl.splice(i,1);if(o.fin){G_COLERE.cataclysme(o.x,o.z);this.fonte={x:o.x,z:o.z,t:16}}else G_COLERE.frappe(o.x,o.z,10,1.7,820*G_COLERE.fureur,{fort:.12,trou:.7,troue:.22})}}
+  // Le vent de ses ailes, au sol
+  souffler(dt){const J=G_J.p,dj=hypot(this.x-J.x,this.z-J.z),b=this.y-Y0,R=mix(330,430,this.sur);if(dj<R&&b<230){const f=(1-dj/R)*(1-rampe(b,130,230))*(1+.8*this.sur),e=this.A*max(0,effort(this.ph));G_SON?.boucle('vent_crete',f*(.9+.9*e),.72);if(random()<dt*60*f*(.35+e)){const a=random()*TAU,r=hasard(4,58),x=mix(this.x,J.x,.5)+cos(a)*r,z=mix(this.z,J.z,.5)+sin(a)*r,s=sin(this.cap),c=cos(this.cap);G_FX.p(FUMEE,x,sol(x,z)+.4,z,s*9+cos(a)*7,hasard(.3,1.4),c*9+sin(a)*7,hasard(1.6,3.2),.8,hasard(3.5,7),.42,.34,.24,.20,.7,-.05,0,1)}}}
+  // ---------- La mort : il ne s'en va pas, il tombe
+  mourir(){
+    G_RAYON?.eteindre();this.taire();this.et='chute';this.ta_=0;this.acte='';this.tx_=0;const g=this.gorge(DR1);G_FX.explosion(g.x,g.y,g.z,13,'feu',G_J.p.distanceTo(g)*.6);for(let i=0;i<5;i++)G_SANG.gicler(g.x,g.y,g.z,autour0(1),-.4,autour0(1),1);G_SON?.a(sonOu('dragon_chute','geant_appel'),mix(this.x,G_J.p.x,.3),this.y,mix(this.z,G_J.p.z,.3),1.5,1,2);
+    // Il s'ecrase dans la plaine, assez pres pour qu'on aille voir, jamais sur le puits
+    const h=max(20,this.y-sol(this.x,this.z)),T_=this.dT=lim(sqrt(2*h/15)+.5,2.2,5.2);let m=1e9;for(let q=0;q<26;q++){const a=q/13*PI+random()*.2,R=q<13?92:128,x=sin(a)*R,z=cos(a)*R,d=hypot(x-this.x,z-this.z),s=abs(d-70)*.6+max(0,d/T_-62)*9+abs(angle(atan2(x-this.x,z-this.z)-this.cap))*22+abs(sol(x,z)-Y0)*4+(hypot(x-G_J.p.x,z-G_J.p.z)<34?60:0);if(s<m){m=s;this.cx=x;this.cz=z}}
+    this.fx_=(this.cx-this.x)/T_;this.fz_=(this.cz-this.z)/T_;this.vy=6;this.sr=random()<.5?-1:1}
+  tomber(dt){
+    const t=this.ta_+=dt,F=G_FX;this.t+=dt;const k=(o,v,q)=>this[o]+=(v-this[o])*vers(q,dt);k('ch',0,1.2);k('va',0,3);k('sur',0,3);
+    if(this.et==='chute'){
+      k('mou',1,2.6);k('A',0,3);k('ouv',.8+.2*sin(t*9),6);this.x+=this.fx_*dt;this.z+=this.fz_*dt;this.vy-=17*dt;this.vy*=exp(-dt*.10);this.y+=this.vy*dt;this.cap=angle(this.cap+angle(atan2(this.fx_,this.fz_)-this.cap)*vers(1.4,dt));this.w=0;this.aw=0;this.roul+=this.sr*dt*(.55+t*.42);this.tangV=(this.tangV??this.tang)+(.62-(this.tangV??this.tang))*vers(1.1,dt);
+      this.tx_-=dt;if(this.tx_<0){this.tx_=.045;const g=this.gorge(DR1);F.p(FUMEE,g.x,g.y,g.z,autour0(4),autour0(4),autour0(4),hasard(2.6,5),2.4,hasard(9,16),.05,.045,.042,.8,.6,-1);F.p(FEU,g.x,g.y,g.z,autour0(7),autour0(7),autour0(7),hasard(.5,1),1.4,hasard(4,7),2.5,.85,.18,1,1.2,1);if(random()<.5)G_SANG.gicler(this.x+autour0(12),this.y-4,this.z+autour0(12),autour0(.3),-1,autour0(.3),.5)}
+      const y=sol(this.x,this.z)+7;if(this.y<=y&&this.vy<0){this.y=y;this.ecraser()}}
+    else{
+      // Il glisse, puis il ne bouge plus
+      const v=this.vg*=exp(-dt*1.5);if(v>.6){const s=sin(this.cg),c=cos(this.cg);this.x+=s*v*dt;this.z+=c*v*dt;this.gl=(this.gl||0)+v*dt;if(this.gl>3){this.gl=0;if(dedans(this.x,this.z)){G_TERRAIN.creuser(this.x-s*4,this.z-c*4,9,1.1);for(const q of [1,-1])G_TERRAIN.bourrelet(this.x+c*q*11,this.z-s*q*11,4,1.6)}for(let i=0;i<9;i++){const q=random()<.5?1:-1;F.p(FUMEE,this.x+c*q*9,this.y-5,this.z-s*q*9,c*q*hasard(6,20)+s*v*.4,hasard(3,12),-s*q*hasard(6,20)+c*v*.4,hasard(2.5,5),3.5,hasard(11,20),.44,.35,.25,.5,1,1.5,0,1)}G_ESSAIM.zone(this.x+s*20,this.y,this.z+c*20,17,9000,{par:'colosse',geants:false});if(hypot(this.x+s*18-G_J.p.x,this.z+c*18-G_J.p.z)<13)G_J.frapper(2,this.x,this.z,18)}G_SISMIQUE=max(G_SISMIQUE,min(1.2,v*.05))}
+      const g=sol(this.x,this.z);this.y+=(g+4.6-this.y)*vers(4,dt);k('sole',1,2.8);k('mou',0,2);k('ouv',.12,2);this.roul+=(this.sr*.10-this.roul)*vers(3.4,dt);const s=sin(this.cap),c=cos(this.cap),pe=(sol(this.x+s*22,this.z+c*22)-sol(this.x-s*22,this.z-c*22))/44;this.tangV+=(-Math.atan(pe)*.8-this.tangV)*vers(3.2,dt);this.p1=this.p2=this.p3=this.tang=0;
+      if(t<9&&(this.tx_-=dt)<0){this.tx_=.35;const g=this.gorge(DR1),a=random()*TAU;G_SANG.gicler(mix(g.x,this.x,random()),sol(this.x,this.z)+5,mix(g.z,this.z,random()),cos(a),.2,sin(a),.55*(1-t/11))}
+      if(t<70&&random()<dt*5*(1-t/80)){const g=this.gorge(DR1);F.p(FUMEE,g.x+autour0(2),g.y,g.z+autour0(2),autour0(.6),hasard(1.4,3.2),autour0(.6),hasard(4,7),1.6,hasard(6,11),.075,.068,.062,.5,.3,-.5)}
+      if(t>12&&v<.6&&!this.pose_){this.orienter();this.animer();this.pose_=1;/* On bute contre son corps */this.bloc=[['corps',2,6.5,10],['corps',-9,5.6,8],['cou1',16,4.4,7],['cou2',25,4,6.4],['tete',33,4.4,7],['tete',42,3.2,5.6],['queue1',-18,3.8,6],['queue2',-30,3.2,5],['queue3',-42,2.6,4.2],['queue4',-55,2.2,3.6],['queue5',-70,2.2,3.2]].map(([o,z,r,h])=>{const p=this.monde(o,DR1.set(0,z<-20?-10+(z+20)*.42:0,z),new V3()),y=sol(p.x,p.z);return {n:'dragon',x:p.x,y,z:p.z,r,h:max(1.2,min(h,p.y-y+r*.8)),R:r}})}}
+    if(!this.pose_){this.orienter();this.animer()}}
+  ecraser(){
+    this.et='sol';this.ta_=0;this.sole=.15;this.vg=hypot(this.fx_,this.fz_)*.62;this.cg=atan2(this.fx_,this.fz_);this.vy=0;this.roul=angle(this.roul);const x=this.x,z=this.z,y=sol(x,z),d=hypot(x-G_J.p.x,z-G_J.p.z),F=G_FX;G_SON?.a(sonOu('dragon_ecrase','geant_pas'),x,y+4,z,1.6,1,3);G_SISMIQUE=1.6;G_J.secouer(1.25*(1-rampe(d,40,260)));F.sec=max(F.sec,1.4*(1-rampe(d,30,220)));
+    for(let i=0;i<110*F.qual;i++){const a=random()*TAU,v=hasard(20,56);F.p(FUMEE,x+cos(a)*9,y+1.5,z+sin(a)*9,cos(a)*v,hasard(1,12),sin(a)*v,hasard(3,6.5),4,hasard(14,26),.45,.36,.26,.5,1.1,0,0,1)}for(let i=0;i<34*F.qual;i++)F.p(FUMEE,x+autour0(14),y+3,z+autour0(14),autour0(8),hasard(10,30),autour0(8),hasard(4,8),5,hasard(18,32),.40,.32,.23,.4,.9,2);for(let i=0;i<90;i++){const a=random()*TAU,v=hasard(6,26);F.p(DEBRIS,x+cos(a)*7,y+1,z+sin(a)*7,cos(a)*v,hasard(9,28),sin(a)*v,hasard(1.6,3.4),hasard(.15,.7),.1,.17,.135,.10,1,.12,22,0,1)}
+    F.p(ONDE,x,y,z,0,0,0,1.0,8,70,.9,.75,.6,.7);if(dedans(x,z))G_TERRAIN.creuser(x,z,15,3.2);G_ESSAIM.zone(x,y,z,30,9000,{par:'colosse',geants:false});G_CADAVRES.souffler(x,z,26,1);G_SANG.vidanger(x,z,24,7);apres(.7,()=>{if(this.et==='sol')G_SANG.vidanger(this.x,this.z,30,6)});if(d<17)G_J.frapper(4.5,x,z,24);G_TEMPS.ralentir(.45,.4)}
+  maj(dt){
+    if(this.expl.length)this.eclater(dt);/* La terre fondue bout encore un moment */if(this.fonte){const f=this.fonte,d=hypot(f.x-G_J.p.x,f.z-G_J.p.z);if((f.t-=dt)<=0)this.fonte=null;else if(d<90)G_SON?.boucle('sol_fond',1.3*min(1,f.t/8)/(1+d*.045))}if(this.et==='parti')return;if(this.et==='chute'||this.et==='sol'){this.tomber(dt);return}
+    super.maj(dt);if(this.et==='fond'){this.orienter();this.animer();return}
+    // Au calme, tout se referme
+    const k=(o,v,q)=>this[o]+=(v-this[o])*vers(q,dt);if(this.criT>0)this.criT-=dt;k('sur',0,1.4);k('ch',0,2);k('va',0,2);k('mou',0,2);k('ouv',this.criT>0?sin(PI*lim(this.criT/this.criD,0,1))*.8:0,6);this.tangV=this.sur>.01?mix(this.tang,-.74,this.sur):undefined}
+}
+const SEUIL_POCHE=2100;let G_RAYON=null;
 
 // ===== 77-robots.js
 // Les allies : on les achete, on leur donne un poste, ils le tiennent. L'eclaireur est leger et rapide, le marcheur pese vingt tonnes.
+// perce : corps traverses par un obus. ecl : rayon de son eclat.
 // h : taille par rapport au marcheur. deg, degG : degats sur la foule, sur un colosse. mis : missiles par salve
-const NROB=14,ALLIES={robot:{mod:'robot',h:1,pv:2600,deg:4.4,degG:16,cad:9,port:100,portG:310,vit:4.2,mis:4,cap:.9,pas:'robot_pas',tir:'robot_tir'},eclaireur:{mod:'eclaireur',h:.47,pv:1000,deg:4,degG:8,cad:10,port:74,portG:170,vit:8,mis:2,cap:2.2,pas:'eclaireur_pas',tir:'eclaireur_tir'}};
+// L : metres par cycle de pas. ge : le genou part devant (1) ou derriere (-1). un : tire coup par coup. fum : le moteur fume
+// D'abord des machines soudees ici, aussi lentes et brutales que nos armes. Celles de la corporation viennent plus tard, et se payent
+const NROB=14,ALLIES={robot:{mod:'marcheur',h:1,pv:2600,deg:40,degG:40,cad:4,perce:2,ecl:1.6,port:96,portG:300,vit:3.6,mis:4,cap:.8,pas:'marcheur_pas',tir:'marcheur_tir',L:3.7,ge:1,un:1,fum:1},eclaireur:{mod:'vedette',h:.47,pv:1000,deg:24,degG:16,cad:6,perce:2,port:70,portG:160,vit:6.6,mis:0,cap:2,pas:'eclaireur_pas',tir:'marcheur_tir',L:3.7,ge:1,un:1,fum:1}},
+  ALLIES_C={robot:{mod:'robot',h:1,pv:4200,deg:24,degG:28,cad:9,perce:3,port:110,portG:330,vit:4.2,mis:4,cap:.9,pas:'robot_pas',tir:'robot_tir',L:4.6,ge:-1},eclaireur:{mod:'eclaireur',h:.47,pv:1600,deg:20,degG:15,cad:10,perce:2,port:80,portG:180,vit:8,mis:2,cap:2.2,pas:'eclaireur_pas',tir:'eclaireur_tir',L:4.6,ge:-1}},ALLIE_C={robot:2600,eclaireur:900};
 const doublureRobot=()=>{const O=[['bassin','',[0,3.5,0]],['torse','bassin',[0,3.9,0]],['tete','torse',[0,5.7,.8]],['bras_g','torse',[1.7,5.1,.1]],['canons','bras_g',[1.9,4.9,1.6]],['bras_d','torse',[-1.7,5.1,.1]]];for(const [h,s] of [['g',1],['d',-1]])O.push(['cuisse_'+h,'bassin',[s*.95,3.4,0]],['tibia_'+h,'cuisse_'+h,[s*1.15,2.1,-.95]],['pied_'+h,'tibia_'+h,[s*1.2,.45,.05]]);
   const B=[['bassin',[0,3.5,0],[1.7,.8,1.3]],['torse',[0,5,-.1],[2.6,2.1,2.3]],['tete',[0,5.9,1],[1,.6,.9],1],['bras_g',[1.9,4.9,.6],[.8,.9,2]],['canons',[1.9,4.9,2.5],[.45,.45,1.9]],['bras_d',[-1.9,4.95,.6],[1.1,1.1,2.4]]];for(const [h,s] of [['g',1],['d',-1]])B.push(['cuisse_'+h,[s*1.05,2.75,-.45],[.6,1.7,.9]],['tibia_'+h,[s*1.18,1.3,-.45],[.45,1.8,.6]],['pied_'+h,[s*1.2,.25,.3],[.9,.5,1.7]]);const P={bouche:[1.9,4.9,3.5],missile:[-1.9,4.95,1.9],echappement:[0,5.6,-1.4],oeil:[0,5.9,1.5]};doublureOs('robot',O,B,P);const k=.47,q=v=>v.map(x=>x*k);doublureOs('eclaireur',O.map(([a,b,c])=>[a,b,q(c)]),B.map(([a,b,c,d])=>[a,q(b),q(c),d]),Object.fromEntries(Object.entries(P).map(([n,v])=>[n,q(v)])))};
 class Robot{
   get x(){return this.p.x}get y(){return this.p.y}get z(){return this.p.z}
-  constructor(k){this.k=k;this.PP={robot:new Pose('robot'),eclaireur:new Pose('eclaireur')};this.S=ALLIES.robot;this.P=this.PP.robot;this.p=new V3();this.q=new T.Quaternion();this.pv=0;this.a=0;this.pas=[0,0]}
-  naitre(x,z,ciel=0,ty='robot',cap=PI){this.S=ALLIES[ty];this.ty=ty;this.P=this.PP[ty];this.ref=null;Object.assign(this,{pil:0,sien:0,mul:1,a_:null,pvM:this.S.pv,vyS:0,sautC:0,vx:0,vz:0,cx:0,cz:0,feu:0,mis_:0,a:1,pv:this.S.pv,x0:x,z0:z,cap,cap0:cap,pan:0,til:0,v:0,ph:random(),c:0,cm:hasard(2,6),t:0,ang:0,rec:0,cib:-1,g:0,re:random()*.3,mo:0,tomb:0,ciel:ciel?150:0,cr:0,recul:0,n:0,to:0,chu:0,vc:0,sp:0,tb:0,nb:0,dir:1});this.pas[0]=this.pas[1]=0;this.p.set(x,sol(x,z)+this.ciel,z)}
+  constructor(k){this.k=k;this.PP={};this.S=ALLIES.robot;this.P=this.pose_('marcheur');this.p=new V3();this.q=new T.Quaternion();this.pv=0;this.a=0;this.pas=[0,0]}
+  // Une pose par modele, mais une seule ligne d'animation par machine : elle n'en montre qu'un a la fois
+  pose_(m){let P=this.PP[m];if(!P){P=this.PP[m]=new Pose(m);if(this.li===undefined)this.li=P.ligne;else{P.ligne=this.li;ligneLibre--}}return P}
+  // co : modele de la corporation. Ce qui tombe du ciel en vient toujours
+  naitre(x,z,ciel=0,ty='robot',cap=PI,co=ciel?1:0){this.co=co?1:0;this.S=(co?ALLIES_C:ALLIES)[ty];this.ty=ty;this.P=this.pose_(this.S.mod);this.ref=null;Object.assign(this,{route:null,ordre:null,points:null,detour:null,carteVersion:0,attend:0,appui:0,foulee:0,pivot:0,pil:0,sien:0,mul:1,a_:null,pvM:this.S.pv,vyS:0,sautC:0,vx:0,vz:0,cx:0,cz:0,feu:0,mis_:0,a:1,pv:this.S.pv,x0:x,z0:z,cap,cap0:cap,pan:0,til:0,v:0,ph:random(),c:0,cm:hasard(2,6),t:0,ang:0,rec:0,cib:-1,g:0,re:random()*.3,mo:0,tomb:0,ciel:ciel?150:0,cr:0,recul:0,n:0,to:0,chu:0,vc:0,sp:0,tb:0,nb:0,dir:1});this.pas[0]=this.pas[1]=0;this.p.set(x,sol(x,z)+this.ciel,z)}
   blesser(d){if(this.pv<=0||this.ciel>0)return;this.pv-=d;const p=this.p;for(let i=0;i<3;i++)G_FX.p(ETINCELLE,p.x+autour0(1.3),p.y+hasard(1,5)*this.S.h,p.z+autour0(1.3),autour0(7),hasard(1,8),autour0(7),.5,.06,.01,3,2,.8,1,1,14,.03);if(random()<.35)G_SON?.a('impact_metal',p.x,p.y+3,p.z,1.1,.7);if(this.pv<=0)this.mourir()}
   mourir(){this.mo=.001;const p=this.p;G_SON?.a('robot_meurt',p.x,p.y+3,p.z,2);G_HUD?.dire(this.ty==='robot'?'Marcheur perdu':'Éclaireur perdu',1.8);if(G_P?.etat==='jeu'&&random()<.6)G_HUD?.radio('allie_tombe');G_ARMES.explosion(p.x,p.y+3.4*this.S.h,p.z,4.6*mix(.6,1,this.S.h),140*this.S.h,{sansFort:1,tour:1})}
   maj(dt,L){
     const p=this.p;if(this.ciel>0){this.vc=(this.vc||8)+34*dt;this.ciel-=this.vc*dt;if(this.ciel<26)this.vc=max(16,this.vc-190*dt);p.y=sol(p.x,p.z)+max(0,this.ciel);if(!this.cr&&this.ciel<32){this.cr=1;G_SON?.a('largage',p.x,p.y,p.z,2.2)}for(let i=0;i<3;i++)G_FX.p(FEU,p.x+autour0(1.2),p.y-.4,p.z+autour0(1.2),autour0(3),-22,autour0(3),.4,.8,2.4,2.4,1.2,.4,.9);if(this.ciel<=0){this.ciel=0;this.vc=0;G_FX.poussiere(p.x,p.y,p.z,9,30,2);G_TERRAIN.creuser(p.x,p.z,3,.6);if(this.sien)G_ARMES.auteur=this.a_;G_ESSAIM.zone(p.x,p.y+1,p.z,8,300*G_ESSAIM.force,{pousse:26,haut:9,par:this.sien?'poste':'tour'});if(this.sien)G_ARMES.auteur=null;G_FX.sec=max(G_FX.sec,9/(9+hypot(p.x-G_J.p.x,p.z-G_J.p.z)))}this.poser(dt);return}
     if(this.mo){this.mo+=dt;this.chu=min(1,(this.chu||0)+dt*(.4+(this.chu||0)*3));if(this.chu>=1&&!this.tomb){this.tomb=1;G_FX.poussiere(p.x,p.y,p.z,6,16);G_SON?.a('chute_corps',p.x,p.y,p.z,2,.7)}if(random()<dt*5)G_FX.p(FUMEE,p.x+autour0(1),p.y+2,p.z+autour0(1),autour0(.4),hasard(1.4,3),autour0(.4),hasard(3,6),.6,3.4,.06,.055,.05,.5,.5,-.5);this.poser(dt);return}
     this.chu=0;if(this.pil){this.t+=dt;this.conduire(dt);this.poser(dt);return}
-    this.t+=dt;this.re-=dt;let nb=0,rx=0,rz=0;if(this.re<=0){this.re=.35;G_ESSAIM.autour(p.x,p.z,12,(i,r2)=>{nb++;const d=sqrt(r2)||1;rx-=(fX[i]-p.x)/d;rz-=(fZ[i]-p.z)/d});this.nb=nb;this.cib=this.choisir()}
-    // Deborde, il recule vers la butte en tirant ; soulage, il reprend sa place
-    const db=hypot(p.x,p.z);this.recul=lim(this.recul+(this.nb>7?1:-.35)*dt*.5,0,1);const lb=hypot(this.x0,this.z0-4)||1,rk=this.recul*min(10,lb*.5)/lb,X=this.x0*(1-rk)-p.x,Z=this.z0-(this.z0-4)*rk-p.z,d=hypot(X,Z);let ve=d>1.4?min(this.S.vit*(this.recul>.3?1.3:1),d*.9):0;for(const r of L)if(r!==this&&r.a&&!r.mo){const a=p.x-r.p.x,b=p.z-r.p.z,l=hypot(a,b);if(l<3.4*(this.S.h+r.S.h)&&l>.1){p.x+=a/l*dt*2;p.z+=b/l*dt*2}}
-    this.v+=(ve-this.v)*vers(2.4,dt);const di=d>.1?[X/d,Z/d]:[0,0];p.x+=di[0]*this.v*dt;p.z+=di[1]*this.v*dt;const y=G_FORT.contact(T7.set(p.x,p.y,p.z),1.6*mix(.5,1,this.S.h),5*this.S.h,1.2);p.x=T7.x;p.z=T7.z;p.y+=((y-p.y>2?sol(p.x,p.z):y)-p.y)*vers(7,dt);
-    const face=this.cib>=0||this.cib<=-10?this.vers_():this.cap0;this.cap=angle(this.cap+lim(angle(face-this.cap),-this.S.cap*dt,this.S.cap*dt));this.dir=ve>.6?cos(atan2(X,Z)-this.cap)<-.2?-1:1:1;this.ph+=this.dir*this.v*dt/(4.6*this.S.h);for(let i=0;i<2;i++){const u=((this.ph+i*.5)%1+1)%1,b=u<.6?1:0;if(b&&!this.pas[i]&&this.v>.6){const dj=hypot(p.x-G_J.p.x,p.z-G_J.p.z);G_SON?.a(SONS[this.S.pas]?this.S.pas:'robot_pas',p.x,p.y,p.z,mix(.5,1.1,this.S.h));G_FX.poussiere(p.x,p.y,p.z,2*this.S.h,4*this.S.h);if(dj<14)G_FX.sec=max(G_FX.sec,.22*this.S.h*(1-dj/14));if(this.S.h>.8)G_ESSAIM.zone(p.x,p.y,p.z,1.8,160*G_ESSAIM.force,{brule:false,sansSouffle:1,par:'tour'})}this.pas[i]=b}
-    this.tirer(dt);this.poser(dt);
+    const R=G_ROBOTS.rondes,avant=this.cap;this.t+=dt;this.appui=0;
+    if(R.attaque){
+      this.re-=dt;if(this.re<=0){this.re=.35;this.nb=0;G_ESSAIM.autour(p.x,p.z,12,()=>this.nb++);this.cib=this.choisir()}
+      if(this.cib!==-1&&!G_ESSAIM.vivante(this.cib,this.cib>=0?this.g:undefined))this.cib=-1
+    }else{this.cib=-1;this.re=0;this.tb=0}
+    if(this.cib!==-1){
+      this.v=0;const da=this.S.cap*dt;this.cap=angle(this.cap+lim(angle(this.vers_()-this.cap),-da,da))
+    }else{
+      R.marcher(this,dt);
+      if(!this.ref?.t){const da=this.S.cap*dt;this.cap=angle(this.cap+lim(angle(this.cap0-this.cap),-da,da))}}
+    // Les pieds se reposent progressivement à l'arrêt. En pivot, alterner les appuis
+    // suivant l'angle parcouru, sans déclencher le bruit ni les dégâts d'un pas en avant.
+    if(!this.v){
+      this.foulee*=exp(-14*dt);const da=abs(angle(this.cap-avant));
+      if(da>.0001){this.pivot+=da;this.appui=sin(this.pivot*5)}else this.pivot=0}
+    p.y+=(sol(p.x,p.z)-p.y)*vers(10,dt);
+    for(let i=0;i<2;i++){const u=((this.ph+i*.5)%1+1)%1,b=u<.6?1:0;if(R.attaque&&b&&!this.pas[i]&&this.v>.6){const dj=hypot(p.x-G_J.p.x,p.z-G_J.p.z);G_SON?.a(SONS[this.S.pas]?this.S.pas:'robot_pas',p.x,p.y,p.z,mix(.5,1.1,this.S.h));G_FX.poussiere(p.x,p.y,p.z,2*this.S.h,4*this.S.h);if(dj<14)G_FX.sec=max(G_FX.sec,.22*this.S.h*(1-dj/14));if(this.S.h>.8)G_ESSAIM.zone(p.x,p.y,p.z,1.8,160*G_ESSAIM.force,{brule:false,sansSouffle:1,par:'tour'})}this.pas[i]=b}
+    if(R.attaque)this.tirer(dt);
+    else{this.rec=this.sp=0;this.pan+=(.35*sin(.54*this.t+this.k)-this.pan)*vers(1,dt);this.til*=exp(-2*dt)}
+    this.poser(dt);
   }
   vers_(){const c=this.cible(T6);return atan2(c.x-this.p.x,c.z-this.p.z)}
   cible(o){return G_ESSAIM.centre(this.cib,o)}
-  choisir(){if(!enBataille())return -1;const p=this.p,B=[];for(let q=2;q<GEANTS.length;q++){const g=GEANTS[q];if(g.vif&&(q!==0||g.et==='ouvert')){const d=g.centre(T1).distanceTo(p);if(d<(this.nb>4?0:g.rage?this.S.portG:this.S.portG*.68))return -10-q}}let m=-1,b=1e9;for(const R of [26,60,this.S.port]){G_ESSAIM.autour(p.x,p.z,R,(i,r2)=>{if(fPor[i])return;const s=sqrt(r2)*(fEsp[i]===1?.8:1)+abs(angle(atan2(fX[i]-p.x,fZ[i]-p.z)-this.cap-this.pan))*7+random()*6;if(s<b){b=s;m=i}});if(m>=0)break}if(m>=0){this.g=fGen[m];return m}return -1}
+  choisir(){if(!enBataille())return -1;const p=this.p,B=[];for(let q=2;q<GEANTS.length;q++){const g=GEANTS[q];if(g.vif&&(q!==0||g.et==='ouvert')){const d=g.centre(T1).distanceTo(p);if(d<(this.nb>4?0:g.rage?this.S.portG:this.S.portG*.68))return -10-q}}let m=-1,b=1e9;for(const R of [26,60,this.S.port]){G_ESSAIM.autour(p.x,p.z,R,(i,r2)=>{if(fPor[i])return;const s=sqrt(r2)*(fEsp[i]===1?.8:1)+abs(angle(atan2(fX[i]-p.x,fZ[i]-p.z)-this.cap-this.pan))*7+random()*4-(i===this.cib&&fGen[i]===this.g?14:0);if(s<b){b=s;m=i}});if(m>=0)break}if(m>=0){this.g=fGen[m];return m}return -1}
   tirer(dt){
     this.rec=max(0,this.rec-dt*9);this.tb=max(0,(this.tb||0)-dt);const E=G_ESSAIM,ok=E.vivante(this.cib,this.cib>=0?this.g:undefined);if(!ok){this.cib=-1;this.pan+=(sin(this.t*.6+this.k)*.5-this.pan)*vers(1,dt);this.til+=(0-this.til)*vers(2,dt);this.sp=max(0,(this.sp||0)-dt);return}
     const p=this.p,c=this.cible(T3),dx=c.x-p.x,dz=c.z-p.z,l=hypot(dx,dz),a=angle(atan2(dx,dz)-this.cap);this.pan=lim(angle(this.pan+lim(angle(a-this.pan),-2.6*dt,2.6*dt)),-1.7,1.7);this.til+=(atan2(c.y-p.y-4.9*this.S.h,l)-this.til)*vers(6,dt);this.ang+=(this.sp||0)*dt*30;const e=abs(angle(a-this.pan));this.sp=min(1,(this.sp||0)+dt*1.6);this.c-=dt;
-    if(e<.12&&this.sp>.7&&this.c<=0){this.c=max(this.c,-dt)+1/this.S.cad;const b=this.pt('canons','bouche',T4),D=T5.copy(c).sub(b).normalize();D.x+=autour0(.016);D.y+=autour0(.012);D.z+=autour0(.016);D.normalize();const k=G_ARMES.balle(b.clone(),D.clone(),{deg:(this.cib<=-10?this.S.degG:this.S.deg*G_P.fd)*this.mul,port:this.cib<=-10?this.S.portG:this.S.port+50,perce:1,pousse:9,par:'tour'},'balle',b.clone(),[2.8,1.5,.4],random()<.6)[0];this.n+=k;this.rec=1;G_FX.p(ECLAT,b.x,b.y,b.z,0,0,0,.05,.4,1,2.8,1.35,.38,.9);if(random()<.4)G_FX.lumiere(b.x,b.y,b.z,70,1,.7,.35,18,26);this.tb=.14;if(random()<.4)G_ARMES.douilles.ajoute(p.x+autour0(.5),p.y+4.6*this.S.h,p.z+autour0(.5),autour0(3),1.5,autour0(3),1.8)}
+    if(e<.12&&this.sp>.7&&this.c<=0){this.c=max(this.c,-dt)+1/this.S.cad;const b=this.pt('canons','bouche',T4),D=T5.copy(c).sub(b).normalize();D.x+=autour0(.016);D.y+=autour0(.012);D.z+=autour0(.016);D.normalize();if(TirAmi.gene(this,b,D,l+4,1/this.S.cad)){this.c=.09;this.cm-=dt;return}const k=G_ARMES.balle(b.clone(),D.clone(),{deg:(this.cib<=-10?this.S.degG:this.S.deg*G_P.fd)*this.mul,port:this.cib<=-10?this.S.portG:this.S.port+50,perce:this.S.perce,pousse:this.S.un?14:9,eclat:this.cib>-10?this.S.ecl:0,eclatD:.5,par:'tour'},'balle',b.clone(),[2.8,1.5,.4],random()<.6)[0];this.n+=k;this.rec=1;if(this.S.un){G_SON?.a(SONS[this.S.tir]?this.S.tir:'tour_tir',b.x,b.y,b.z,mix(.7,1.2,this.S.h),mix(1.35,1,this.S.h)*hasard(.95,1.05));for(let i=0;i<4;i++)G_FX.p(FEU,b.x,b.y,b.z,D.x*hasard(6,16)+autour0(1.5),D.y*10+autour0(1.5),D.z*hasard(6,16)+autour0(1.5),.09,.14,.5*mix(.6,1,this.S.h),2.8,1.3,.36,.9,2);if(random()<.5)G_FX.p(FUMEE,b.x,b.y,b.z,D.x*5+autour0(1),1+random(),D.z*5+autour0(1),hasard(.6,1.2),.2,1.4,.30,.28,.26,.35,1.4)}G_FX.p(ECLAT,b.x,b.y,b.z,0,0,0,.05,.4,1,2.8,1.35,.38,.9);if(random()<.4)G_FX.lumiere(b.x,b.y,b.z,70,1,.7,.35,18,26);this.tb=this.S.un?0:.14;if(random()<.4)G_ARMES.douilles.ajoute(p.x+autour0(.5),p.y+4.6*this.S.h,p.z+autour0(.5),autour0(3),1.5,autour0(3),1.8)}
     // Quatre missiles, sur un colosse ou dans la masse
-    this.cm-=dt;if(this.cm<=0&&l>26&&e<.4&&enBataille()){const gros=this.cib<=-10;let tx=c.x,tz=c.z,n=0;if(!gros){E.autour(c.x,c.z,7,()=>n++);if(n<6&&l<80){this.cm=.8;return}}this.cm=hasard(8,11);for(let i=0;i<this.S.mis;i++)apres(i*.13+.01,()=>{if(this.pv<=0)return;const b=this.pt('bras_d','missile',T4).clone(),q=gros&&E.vivante(this.cib)?this.cible(T3).clone():new V3(tx+autour0(7),0,tz+autour0(7));if(!gros)q.y=praticable(q.x,q.z);q.x+=autour0(1.6);q.z+=autour0(1.6);const v=q.sub(b).normalize().multiplyScalar(105);v.y+=5;G_ARMES.pr.push({ty:'missile',p:b,v,t:0,R:3.8,D:gros?150:55*G_P.fd});G_SON?.a('robot_missile',b.x,b.y,b.z,1.2);for(let j=0;j<5;j++)G_FX.p(FUMEE,b.x,b.y,b.z,autour0(3),hasard(0,2),autour0(3),1,.4,2.2,.5,.48,.45,.5,1.6)})}
+    this.cm-=dt;if(this.S.mis&&this.cm<=0&&l>26&&e<.4&&enBataille()){const gros=this.cib<=-10;let tx=c.x,tz=c.z,n=0;if(!gros){E.autour(c.x,c.z,7,()=>n++);if(n<6&&l<80){this.cm=.8;return}}if(hypot(tx-G_J.p.x,tz-G_J.p.z)<9){this.cm=1;return}this.cm=hasard(8,11);for(let i=0;i<this.S.mis;i++)apres(i*.13+.01,()=>{if(this.pv<=0||!enBataille()||G_P.gagne)return;const b=this.pt('bras_d','missile',T4).clone(),q=gros&&E.vivante(this.cib)?this.cible(T3).clone():new V3(tx+autour0(7),0,tz+autour0(7));if(!gros)q.y=praticable(q.x,q.z);q.x+=autour0(1.6);q.z+=autour0(1.6);const v=q.sub(b).normalize().multiplyScalar(105);v.y+=5;G_ARMES.pr.push({ty:'missile',p:b,v,t:0,R:3.8,D:gros?150:55*G_P.fd});G_SON?.a('robot_missile',b.x,b.y,b.z,1.2);for(let j=0;j<5;j++)G_FX.p(FUMEE,b.x,b.y,b.z,autour0(3),hasard(0,2),autour0(3),1,.4,2.2,.5,.48,.45,.5,1.6)})}
   }
   monde(v,o){return o.copy(v).applyQuaternion(this.q).add(this.p)}
   pt(os,n,o){return this.monde(this.P.point(os,M[this.S.mod].points[n],o),o)}
   poser(dt){
-    const P=this.P.repos(),o=P.o,H=this.S.h,am=min(1,this.v/(2.4*mix(.7,1,H))),ph=this.ph*TAU,TP=U.temps.value+this.k,m=doux(this.chu||0);this.q.setFromAxisAngle(HAUT,this.cap);P.d[0].set(sin(ph)*.10*am*H,(-.10*am-abs(sin(ph))*.12*am-m*1.5-(this.ciel>0?-.2:0))*H,0);P.tourne('bassin',.03*am,0,sin(ph)*.05*am+m*.5);P.tourne('torse',.02*sin(TP)+m*.5-this.rec*.012,this.pan,-sin(ph)*.03*am);P.tourne('tete',-this.til*.5,.15*sin(TP*.5),0);P.tourne('bras_g',-this.til+this.rec*.03+m*.7,0,0);P.tourne('bras_d',-this.til*.8-.05+m*.5,0,0);P.tourne('canons',0,0,this.ang);P.calcul();
-    for(const [n,k,c] of [['g',1,0],['d',-1,.5]]){const R=o.p[o.i['pied_'+n]];let u=((this.ph+c)%1+1)%1,z,h=0,le=0;const A=4.6*.3*H;if(u<.6)z=mix(A,-A,u/.6);else{const w=(u-.6)/.4;z=mix(-A,A,w*w*(3-2*w));h=sin(PI*w)*.75*H;le=sin(PI*w)}z*=am;h*=am;le*=am;const x=R.x,Z=R.z+z+k*.25*(1-am)*H,c1=cos(this.cap),s1=sin(this.cap),dy=this.ciel>0?.2:lim(sol(this.p.x+x*c1+Z*s1,this.p.z-x*s1+Z*c1)-this.p.y,-.7,.7);P.ik('cuisse_'+n,'tibia_'+n,R,CV[0].set(x,R.y+h+dy*(1-m),Z),CV[1].set(k*.05,.1,-1));P.suit('pied_'+n,QA.setFromEuler(EUL.set(le*.4,0,0,'YXZ')))}
+    const P=this.P.repos(),o=P.o,H=this.S.h,am=this.pil?min(1,this.v/(2.4*mix(.7,1,H))):this.foulee,ph=this.ph*TAU,TP=U.temps.value+this.k,m=doux(this.chu||0);this.q.setFromAxisAngle(HAUT,this.cap);P.d[0].set((sin(ph)*.10*am+(.08*sin(TP*.73)-.12*this.appui)*(1-am)*(1-m))*H,(-.10*am-abs(sin(ph))*.12*am-m*1.5-(this.ciel>0?-.2:0))*H,0);P.tourne('bassin',.03*am,0,sin(ph)*.05*am+m*.5);P.tourne('torse',.02*sin(TP)+m*.5-this.rec*.012,this.pan,-sin(ph)*.03*am);P.tourne('tete',-this.til*.5,.15*sin(TP*.5),0);P.tourne('bras_g',-this.til+this.rec*.03+m*.7,0,0);P.tourne('bras_d',-this.til*.8-.05+m*.5,0,0);if(this.S.un)P.d[o.i.canons].set(0,0,-.17*this.rec*H);else P.tourne('canons',0,0,this.ang);if(this.S.fum&&this.pv>0){const v=.006*H,w=TP*47;P.d[o.i.torse].set(v*sin(w),v*sin(w*1.31),v*sin(w*.77));P.d[o.i.tete].set(v*2*sin(w*1.7),v*2*sin(w*1.13),0)}P.calcul();
+    if(this.S.fum&&this.pv>0&&this.ciel<=0&&(this.fu=(this.fu||0)-dt)<0){this.fu=this.v>.4||this.rec>.2?hasard(.09,.18):hasard(.35,.8);const e=this.pt('torse','echappement',T4);G_FX.p(FUMEE,e.x,e.y,e.z,autour0(.3),hasard(1,2)*mix(.6,1,H),autour0(.3),hasard(1,2),.10*mix(.6,1,H),mix(.5,1.1,H),.13,.12,.11,.42,.8,-.4)}
+    for(const [n,k,c] of [['g',1,0],['d',-1,.5]]){const R=o.p[o.i['pied_'+n]];let u=((this.ph+c)%1+1)%1,z,h=0,le=0;const A=this.S.L*.3*H;if(u<.6)z=mix(A,-A,u/.6);else{const w=(u-.6)/.4;z=mix(-A,A,w*w*(3-2*w));h=sin(PI*w)*.75*H;le=sin(PI*w)}z*=am;h=h*am+max(0,k*this.appui)*.22*H;le*=am;const x=R.x,Z=R.z+z+k*.25*(1-am)*H,c1=cos(this.cap),s1=sin(this.cap),dy=this.ciel>0?.2:lim(sol(this.p.x+x*c1+Z*s1,this.p.z-x*s1+Z*c1)-this.p.y,-.7,.7);P.ik('cuisse_'+n,'tibia_'+n,R,CV[0].set(x,R.y+h+dy*(1-m),Z),CV[1].set(k*.05,.1,this.S.ge));P.suit('pied_'+n,QA.setFromEuler(EUL.set(le*.4,0,0,'YXZ')))}
     if(m){QCO.setFromAxisAngle(CV[5].set(sin(this.cap),0,cos(this.cap)),m*1.25*(this.k%2?1:-1));this.q.premultiply(QCO)}
   }
 }
 class Robots{
-  constructor(scene,ombres){doublureRobot();this.lo={};for(const n of ['robot','eclaireur']){const m=M[n];this.lo[n]=[0,1,2,3].filter(l=>l<m.lods.length).map(l=>new LotActeur(scene,ombres,n,l,NROB,'tour'))}this.L=Array.from({length:NROB},(_,i)=>new Robot(i))}
-  vider(){for(const r of this.L){r.a=0;r.mo=0;r.pv=0;r.ciel=0;r.ref=null}}
+  constructor(scene,ombres){this.rondes=new Rondes();doublureRobot();this.lo={};for(const n of ['marcheur','vedette','robot','eclaireur']){const m=M[n]||M.robot;this.lo[n]=[0,1,2,3].filter(l=>l<m.lods.length).map(l=>new LotActeur(scene,ombres,n,l,NROB,'tour'))}this.L=Array.from({length:NROB},(_,i)=>new Robot(i))}
+  vider(){this.rondes.vider();for(const r of this.L){r.a=0;r.mo=0;r.pv=0;r.ciel=0;r.ref=null}}
   // Un allie prend son poste. ciel : il est largue
-  poster(ty,x,z,cap=PI,ciel=0){const r=this.L.find(r=>!r.a)||this.L.filter(r=>r.mo).sort((a,b)=>b.mo-a.mo)[0];if(!r)return null;r.naitre(x,z,ciel,ty,cap);return r}
+  poster(ty,x,z,cap=PI,ciel=0,co=ciel?1:0){const r=this.L.find(r=>!r.a)||this.L.filter(r=>r.mo).sort((a,b)=>b.mo-a.mo)[0];if(!r)return null;r.naitre(x,z,ciel,ty,cap,co);return r}
   compte(ty){let n=0;for(const r of this.L)if(r.a&&r.pv>0&&(!ty||r.ty===ty))n++;return n}
   get vivants(){let n=0;for(const r of this.L)if(r.a&&r.pv>0)n++;return n}
-  maj(dt){const T={};for(const r of this.L)if(r.a){r.maj(dt,this.L);if(r.tb>0){const d=hypot(r.p.x-G_J.p.x,r.p.z-G_J.p.z);T[r.ty]=(T[r.ty]||0)+1/(1+d*.03)}}for(const k in T)G_SON?.boucle(SONS[ALLIES[k].tir]?ALLIES[k].tir:'robot_tir',min(1.2,.5*sqrt(T[k]))*(k==='robot'?1:.7),k==='robot'||SONS[ALLIES[k].tir]?1:1.4)}
-  dessiner(cam){const c=cam.position;for(const k in this.lo)for(const l of this.lo[k])l.debut();for(const r of this.L){if(!r.a)continue;r.P.ecrire();const d=hypot(r.p.x-c.x,r.p.y-c.y,r.p.z-c.z)/mix(.6,1,r.S.h),l=this.lo[r.ty];l[min(l.length-1,d<40?0:d<110?1:d<260?2:3)].ajoute(r.p.x,r.p.y,r.p.z,1,r.q,r.P.ligne,max(0,r.pv/r.pvM),(r.sp||0)*.5*(r.tb>0?1:.4),r.rec*.12)}for(const k in this.lo)for(const l of this.lo[k])l.fin()}
+  maj(dt){this.rondes.debut(dt,this.L);const T={};for(const r of this.L)if(r.a){r.maj(dt,this.L);if(r.tb>0){const d=hypot(r.p.x-G_J.p.x,r.p.z-G_J.p.z);const k=r.S.tir;T[k]=(T[k]||0)+1/(1+d*.03)}}this.rondes.passages(dt,this.L);for(const k in T)G_SON?.boucle(SONS[k]?k:'robot_tir',min(1.2,.5*sqrt(T[k]))*(k==='robot_tir'?1:.7),k==='robot_tir'||SONS[k]?1:1.4);
+    // Leur moteur tourne au ralenti : on l'entend de pres, et un seul a la fois
+    let v=0,h=1;for(const r of this.L)if(r.a&&r.pv>0&&r.S.fum&&!(r.ciel>0)){const q=mix(.35,.6,r.S.h)/(1+hypot(r.p.x-G_J.p.x,r.p.z-G_J.p.z)*.22);if(q>v){v=q;h=mix(1.18,.96,r.S.h)*(1+.20*min(1,r.v/3)+.05*sin(U.temps.value*1.7)+.03*sin(U.temps.value*4.3+r.k))}}if(v>.05&&SONS.marcheur_moteur)G_SON?.boucle('marcheur_moteur',v,h)}
+  dessiner(cam){const c=cam.position;for(const k in this.lo)for(const l of this.lo[k])l.debut();for(const r of this.L){if(!r.a)continue;r.P.ecrire();const d=hypot(r.p.x-c.x,r.p.y-c.y,r.p.z-c.z)/mix(.6,1,r.S.h),l=this.lo[r.S.mod];relais(l,d,[40,110,260],l=>l.ajoute(r.p.x,r.p.y,r.p.z,1,r.q,r.P.ligne,max(0,r.pv/r.pvM),(r.sp||0)*.5*(r.tb>0?1:.4),r.rec*.12))}for(const k in this.lo)for(const l of this.lo[k])l.fin()}
 }
 let G_ROBOTS=null;
+
+// ===== 77-rondes.js
+// Les ordres restent en coordonnées du camp. On ne sauve ni les détours ni la position en marche.
+const rayonRonde=S=>2*S.h,distRonde=(a,b)=>hypot(a[0]-b[0],a[1]-b[1]);
+function distancePas(x,z,a,b,X,Z){
+  const u=X-a,v=Z-b,t=lim(((x-a)*u+(z-b)*v)/(u*u+v*v||1),0,1);
+  return hypot(x-a-u*t,z-b-v*t)}
+function ecartRonde(x,z,L){
+  let d=Infinity;for(let i=1;i<L.length;i++)d=min(d,distancePas(x,z,...L[i-1],...L[i]));return d}
+
+// Même A* et même test continu que les Baudets. À demi-échelle, la grille couvre aussi
+// les 112 m de l'atelier. Une carte par gabarit pour ne jamais gonfler les portes des ouvriers.
+class CarteRonde{
+  constructor(S){this.S=S;this.nav=new Nav()}
+  lire(){
+    const n=this.nav,R=rayonRonde(this.S),h=7*this.S.h;
+    n.sale=false;n.b.fill(0);n.zones.fill(0);for(const l of n.actives)l.length=0;n.actives.length=0;
+    // Le tri vertical se fait en mètres réels, avant réduction. Nav ajoute déjà NAV_R.
+    const bloc=(x,z,a,b,c,s,bas,haut)=>{
+      const y=sol(x,z);if(bas>=y+h+.3||haut<y+.2)return;
+      n.marque(x/2,z/2,(a+R)/2-NAV_R,(b+R)/2-NAV_R,c,s,-Infinity,Infinity)};
+    const forme=(x,y,z,c,s,L)=>{for(const [u,v,a,b,t,l] of L)bloc(x+u*c+v*s,z-u*s+v*c,a,b,c,s,y+l,y+t)};
+    for(const e of G_FORT.E)if(e.vif&&abs(e.x)<136+e.R&&abs(e.z)<136+e.R){
+      const L=boites(e.nom);
+      if(e.vif===e.n&&L.length)forme(e.x,e.y,e.z,e.c,e.s,L);
+      else for(let i=0;i<e.n;i++)if(e.dans(i)){
+        const {c,b}=e.C[i],p=e.monde(c,T1);bloc(p.x,p.z,b[0],b[2],e.c,e.s,p.y-b[1],p.y+b[1])}}
+    for(const o of G_FORT.objets)if(o.pv>0&&!o.plat)forme(o.x,o.y,o.z,cos(o.a||0),sin(o.a||0),boites(o.nom));
+    for(const t of G_TOURS.L)if(!(t.tmp>0&&t.t<.6)){
+      const c=cos(t.cap),s=sin(t.cap);bloc(t.x,t.z,.9,.9,c,s,t.y,t.y+2);
+      forme(t.x,t.y,t.z,c,s,boites(t.d.n,t.ech||1))}
+    for(const o of G_NAV.fixes||[])if(!o.vu||o.vu()){
+      if(o.L)forme(o.x,o.y,o.z,o.c,o.s,o.L);else bloc(o.x,o.z,o.r,o.r,1,0,o.y,o.y+o.h)}
+    for(const o of G_DECOR.obj)if(!o.parti&&!o.vol&&abs(o.x)<140&&abs(o.z)<140){
+      const y=sol(o.x,o.z),a=G_SOLIDES.cap(o.q);forme(o.x,y,o.z,cos(a),sin(a),boites(o.mod||o.n,1,y-o.y,o.ro||0))}
+    const N=G_NAVETTE;
+    if(N.posee){const p=N.p,y=sol(p.x,p.z),a=G_SOLIDES.cap(N.q);forme(p.x,y,p.z,cos(a),sin(a),boites(VAIS,ECH_N,round((y-p.y)*2)/2))}
+    for(const o of N.caisses)if(o.h<=0)forme(o.x,sol(o.x,o.z),o.z,cos(o.a),sin(o.a),boites('conteneur',.62))}
+  libre(x,z,X=x,Z=z){return this.nav.droit(x/2,z/2,X/2,Z/2)}
+  joindre(a,b){
+    if(this.libre(...a,...b))return [b];
+    if(!this.libre(...a)||!this.libre(...b))return null;
+    const L=this.nav.chemin(a[0]/2,a[1]/2,b[0]/2,b[1]/2).map(([x,z])=>[x*2,z*2]);
+    // Nav peut rendre le bord accessible d'une enceinte fermée. Ici il faut atteindre le vrai but.
+    if(!L.length||distRonde(L[L.length-1],b)>.001)return null;
+    return L}
+}
+// Enveloppe convexe du camp, avec une marge de virage. Un ouvrage éloigné étire
+// son côté seulement. Le premier sommet est celui que le marcheur rejoint le plus vite.
+function tourRonde(poste,S){
+  const P=[],ajouter=(x,z,r)=>{for(let i=0;i<8;i++){
+    const a=i*PI/4,d=(r+rayonRonde(S)+2)*1.09;P.push([x+d*sin(a),z+d*cos(a)])}};
+  ajouter(0,0,9);
+  for(const e of G_FORT.E)if(e.vif&&!e.K.ennemi&&(e.camp||e.lot||e.coeur))ajouter(e.x,e.z,e.R);
+  for(const t of G_TOURS.L)if(t.pv>0&&!t.tmp)ajouter(t.x,t.z,1.8);
+  P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const bord=L=>{const B=[];for(const p of L){
+    while(B.length>1){const a=B[B.length-2],b=B[B.length-1];
+      if((b[0]-a[0])*(p[1]-a[1])>(b[1]-a[1])*(p[0]-a[0])+1e-6)break;B.pop()}
+    B.push(p)}B.pop();return B};
+  const L=bord(P).concat(bord(P.reverse()));let j=0;
+  for(let i=1;i<L.length;i++)if(distRonde(poste,L[i])<distRonde(poste,L[j]))j=i;
+  return L.slice(j).concat(L.slice(0,j))}
+function calculRonde(o,carte){
+  const A=[o.x,G_BASE.z(o.s)],tour=o.t==='tour',L=[A],echec=erreur=>({erreur,L,d});
+  let d=0,debut=0;
+  if(!tour&&(!o.r?.length||o.t!=='tracee'))return {L,d};
+  const P=tour?tourRonde(A,ALLIES[o.k]):o.r.map(([x,s])=>[x,G_BASE.z(s)]);
+  // Un premier clic suffit pour un aller-retour depuis le poste.
+  if(!tour&&P.length===1)P.unshift(A);
+  const fin=P[P.length-1],boucle=tour||P.length>=3&&distRonde(fin,P[0])<=2.5;
+  if(boucle&&distRonde(fin,P[0])>0)P.push(P[0]);
+  for(let i=0;i<P.length;i++){
+    let b=P[i];const a=L[L.length-1];
+    if(tour&&!carte.libre(...b)){const p=carte.nav.place(b[0]/2,b[1]/2);if(p)b=[p[0]*2,p[1]*2]}
+    const C=carte.joindre(a,b);
+    if(!C)return echec('Aucun passage pour cet allié');
+    for(const p of C){const l=distRonde(L[L.length-1],p);if(l<1e-6)continue;
+      d+=l;if(!tour&&d>160)return echec('160 m maximum, détours compris');L.push(p)}
+    if(i===0)debut=L.length-1}
+  if(L.length<2||debut===L.length-1)return echec('Trace un trajet plus long');
+  return {L,d,debut,boucle,i:1,sens:1}}
+
+// On partage les cartes et on garde l'index du prochain virage quand un ennemi interrompt la marche.
+class Rondes{
+  constructor(){this.cartes={};this.vider()}
+  // Défaire rebâtit tout le camp. Conserver les tableaux d'A* et invalider seulement les obstacles.
+  vider(){
+    for(const k in this.cartes)this.cartes[k].sale=true;
+    if(this.mobile)this.mobile.droit=Nav.prototype.droit;
+    this.etat=[];this.seul=this.actif=null;this.chantier=false;
+    this.attente=hasard(40,90);this.reste=0;this.prochain=0}
+  changer(){
+    let i=0,sale=false;const note=v=>{if(this.etat[i]!==v){this.etat[i]=v;sale=true}i++};
+    for(const e of G_FORT.E){note(e);note(e.masque)}
+    for(const t of G_TOURS.L){note(t);note(t.pv>0);note(t.y);note(t.tmp>0&&t.t<.6)}
+    for(const o of G_FORT.objets)if(o.pv>0&&!o.plat)note(o);
+    note(G_NAVETTE.posee);for(const q of G_NAVETTE.caisses)if(q.h<=0)note(q);
+    note(G_PLAN?.vt);note(G_BASE.etat_);
+    if(this.etat.length!==i){this.etat.length=i;sale=true}
+    if(sale)for(const k in this.cartes)this.cartes[k].sale=true}
+  carte(k){
+    let c=this.cartes[k];if(!c||c.sale){if(!c)c=this.cartes[k]=new CarteRonde(ALLIES[k]);c.lire();c.sale=false;c.version=(c.version||0)+1}return c}
+  ordre(r){
+    const o=r.ref;if(!o?.t)return null;
+    const c=this.carte(r.ty);
+    if(r.carteVersion!==c.version||r.ordre!==o.t||r.points!==o.r){
+      r.ordre=o.t;r.points=o.r;r.carteVersion=c.version;r.detour=null;
+      const avant=r.route,q=r.route=calculRonde(o,c);
+      // Un dégât à l'autre bout du camp ne doit pas inverser un trajet de retour.
+      if(avant&&!avant.erreur&&!q.erreur&&q.L.length>1&&avant.L.length===q.L.length&&
+        q.L.every((p,i)=>distRonde(p,avant.L[i])<.001)&&c.libre(r.x,r.z,...q.L[avant.i])){
+        q.i=avant.i;q.sens=avant.sens;return q}
+      // Une réparation peut couper la route en pleine vague. Rejoindre le tronçon
+      // le plus proche par un vrai chemin, sans revenir brutalement au poste.
+      if(!q.erreur&&q.L.length>1&&hypot(r.x-r.x0,r.z-r.z0)>.01){
+        let j=1,d=Infinity;for(let i=1;i<q.L.length;i++){
+          const l=distancePas(r.x,r.z,...q.L[i-1],...q.L[i]);if(l<d){j=i;d=l}}
+        q.i=j;const L=c.joindre([r.x,r.z],q.L[j]);
+        if(!L||d>20||L.some(p=>ecartRonde(...p,q.L)>19.9))q.erreur='Trajet coupé';
+        else r.detour=L.slice(0,-1)}
+    }
+    const q=r.route;return q&&!q.erreur&&q.L.length>1?q:null}
+  debut(dt,L){
+    this.attaque=enBataille()&&G_P.phase==='vague';
+    const calme=G_P.etat==='jeu'&&G_P.phase==='camp'&&!G_TOURS.pose&&!G_PLAN?.actif;
+    // Le chantier du camp représente les postes enregistrés, même si on ouvre
+    // le plan au milieu d'une sortie. La pause de mission conserve les positions réelles.
+    if(G_PLAN?.actif&&G_P.etat==='titre'&&!this.chantier){
+      this.chantier=true;this.reste=0;
+      for(const r of L)if(r.a&&r.ref&&!r.pil&&!r.ciel){
+        r.p.set(r.x0,sol(r.x0,r.z0),r.z0);r.cap=r.cap0;r.carteVersion=0;r.detour=r.route=null;r.foulee=0}}
+    if(!G_PLAN?.actif)this.chantier=false;
+    this.actif=null;if(!calme&&!this.attaque||!L.some(r=>r.a&&r.ref))return;
+    this.changer();
+    if(this.attaque){this.reste=0;return}
+    if((this.attente-=dt)<=0){
+      this.attente=hasard(40,90);this.reste=this.seulDebut=hasard(7,12);this.seul=null;
+      for(let i=0;i<L.length;i++){const r=L[this.prochain++%L.length];
+        if(!r.a||r.pv<=0||r.pil||r.ciel||!r.ref)continue;
+        this.seul=r;break}}
+    if((this.reste-=dt)>0)this.actif=this.seul}
+  // Les corps mobiles restent hors de la grille statique. Tester le segment entier, y compris au ralenti.
+  obstacle(r,x,z,X,Z){
+    const R=rayonRonde(r.S);
+    for(const a of G_ROBOTS.L)if(a!==r&&a.a&&a.pv>0&&!a.ciel&&distancePas(a.x,a.z,x,z,X,Z)<R+rayonRonde(a.S)+.04)return a;
+    for(const L of [G_BAUDETS.L,G_BAUDETS.V])for(const a of L)if(a.a&&distancePas(a.x,a.z,x,z,X,Z)<R+.42)return a;
+    return null}
+  // Deux tailles de grille, une seule mémoire de travail. Borner la recherche au
+  // voisinage du segment : un cul-de-sac provisoire ne doit pas faire explorer la carte.
+  passage(c,x,z,X,Z,libre){
+    const n=this.mobile??=new Nav();
+    n.sale=false;n.zones.fill(0);n.b.fill(1);
+    const a=n.c(min(x,X)-6,min(z,Z)-6),b=n.c(max(x,X)+6,max(z,Z)+6);
+    for(let i=a;i<=b;i+=NAV_N)n.b.set(c.b.subarray(i,i+b%NAV_N-a%NAV_N+1),i);
+    n.droit=(u,v,U,V)=>c.droit(u,v,U,V)&&libre(u,v,U,V);
+    // Le nœud le plus proche du but peut être sous le pied d'un autre allié.
+    n.proche=(u,v,vu,zone)=>Nav.prototype.proche.call(n,u,v,true,zone);
+    if(!n.droit(X,Z,X,Z))return [];
+    return n.chemin(x,z,X,Z)}
+  // Un obstacle mobile peut occuper précisément le virage à rejoindre. Dans ce cas
+  // on vise le suivant, sans perdre le sens du trajet ni passer à travers un angle.
+  eviter(r,c,q){
+    const L=q.L;
+    let j=q.i,sens=q.sens,[x,z]=L[j];
+    if(this.obstacle(r,x,z,x,z)){
+      let k=j+sens;
+      if(sens<0&&k<q.debut||k>=L.length){
+        // Un garde posé au bout d'un aller-retour tient lieu de butoir.
+        if(q.boucle)k=q.debut+1;
+        else{sens=-sens;k=j+sens}}
+      j=k;[x,z]=L[j];if(this.obstacle(r,x,z,x,z))return}
+    // Même test continu que pour un pas. Isoler la recherche ponctuelle pour que les
+    // positions des autres alliés ne contaminent pas les composantes de la carte fixe.
+    const libre=(u,v,U,V)=>!this.obstacle(r,2*u,2*v,2*U,2*V);
+    const C=this.passage(c.nav,r.x/2,r.z/2,x/2,z/2,libre).map(([x,z])=>[x*2,z*2]);
+    if(!C.length||distRonde(C[C.length-1],L[j])>.001)return;
+    C.pop();while(C.length&&hypot(C[0][0]-r.x,C[0][1]-r.z)<.05)C.shift();
+    if(C.some(p=>ecartRonde(...p,L)>12))return;
+    q.i=j;q.sens=sens;r.detour=C}
+  // Les Baudets jouent juste après nous. Si leur prochain pas entre dans un marcheur,
+  // recalculer leur trajet avec les mêmes murs et les disques présents à cet instant.
+  passages(dt,L){
+    if(!G_BAUDETS||!dt||!L.some(r=>r.a&&r.pv>0&&!r.ciel))return;
+    for(const b of G_BAUDETS.L){
+      if(!b.a||b.et!=='marche'||!b.L?.length)continue;
+      const [x,z]=b.L[0],d=hypot(x-b.x,z-b.z),pas=min(d,dt*b.vm);
+      if(!pas)continue;
+      const libre=(u,v,U,V,m=0)=>!L.some(r=>r.a&&r.pv>0&&!r.ciel&&
+        distancePas(r.x,r.z,u,v,U,V)<rayonRonde(r.S)+.42+m);
+      const X=b.x+(x-b.x)*pas/d,Z=b.z+(z-b.z)*pas/d;
+      // Une poussée de voisin n'est possible qu'en cours de segment, jamais à son arrivée.
+      const marge=dt*(3+1.4*(G_BAUDETS.L.length-1));
+      if(libre(b.x,b.z,X,Z,marge)){b.attenteRonde=0;continue}
+      let C=b.L;
+      if(!libre(b.x,b.z,X,Z)){
+        C=this.passage(G_NAV,b.x,b.z,b.butX,b.butZ,libre);
+        while(C.length&&hypot(C[0][0]-b.x,C[0][1]-b.z)<.0001)C.shift()}
+      // Pas de poussée entre ouvriers sur le premier pas au ras du marcheur.
+      const p=C[0],l=p&&hypot(p[0]-b.x,p[1]-b.z);
+      // Attendre le passage. Si le but reste occupé, laisser le Baudet choisir un autre poste.
+      if(!l){
+        b.attenteRonde=(b.attenteRonde||0)+dt;
+        if(b.attenteRonde>5){b.L=[];b.attenteRonde=0}else b.L.unshift([b.x,b.z]);
+        continue}
+      b.attenteRonde=0;
+      const angleBut=atan2(p[0]-b.x,p[1]-b.z),a=angle(angleBut-b.cap);
+      const k=min(1,b.vm*dt*max(0,cos(a-lim(a,-6*dt,6*dt)))*.99/l);
+      if(k>0&&k<1)C.unshift([b.x+(p[0]-b.x)*k,b.z+(p[1]-b.z)*k]);
+      b.L=C}}
+  marcher(r,dt){
+    r.v=0;if(!dt||!this.attaque&&this.actif!==r)return;
+    const q=this.ordre(r);
+    if(!q){
+      // Deux appuis sur place, même sur un poste serré. Le centre du garde ne dérive jamais.
+      if(!this.attaque&&this.reste>0){const t=this.seulDebut-this.reste;if(t<3)r.appui=sin(PI*t/1.5)}
+      return}
+    const c=this.carte(r.ty),L=q.L;
+    let but=r.detour?.[0]||L[q.i],d=hypot(but[0]-r.x,but[1]-r.z);
+    if(d<.001){
+      if(r.detour?.length)r.detour.shift();
+      else if(q.i===L.length-1){if(q.boucle)q.i=q.debut+1;else{q.sens=-1;q.i--}}
+      else{if(q.i===q.debut)q.sens=1;q.i+=q.sens}
+      but=r.detour?.[0]||L[q.i];d=hypot(but[0]-r.x,but[1]-r.z);if(d<.001)return}
+    let [x,z]=but;
+    const l=min(1,(rayonRonde(r.S)+2)/d),a=this.obstacle(r,r.x,r.z,r.x+(x-r.x)*l,r.z+(z-r.z)*l);
+    r.attend-=dt;
+    if(a&&r.attend<=0){
+      r.attend=.65+r.k*.023;
+      this.eviter(r,c,q);[x,z]=r.detour?.[0]||L[q.i];d=hypot(x-r.x,z-r.z);if(d<.001)return}
+    const cap=atan2(x-r.x,z-r.z),da=r.S.cap*dt;
+    r.cap=angle(r.cap+lim(angle(cap-r.cap),-da,da));
+    // D'abord le pivot, puis le pas. La phase du pied dépend des mètres effectivement parcourus.
+    if(abs(angle(cap-r.cap))>.12)return;
+    const pas=min(d,(this.attaque?r.S.vit:.95)*dt),X=r.x+(x-r.x)*pas/d,Z=r.z+(z-r.z)*pas/d;
+    if(this.obstacle(r,r.x,r.z,X,Z)||!c.libre(r.x,r.z,X,Z)||ecartRonde(X,Z,L)>20)return;
+    r.p.x=X;r.p.z=Z;r.v=pas/dt;r.foulee=this.attaque?1:.52;r.ph+=pas/(r.S.L*r.S.h*r.foulee)}
+}
 
 // ===== 78-baudets.js
 // Les Baudets : les robots de bat de la caravane. Ils forent, portent le minerai, reparent ce qui casse, et se cachent quand ca approche.
 // Chaque bac livre est a nous : c'est eux qui paient la base.
-const NBAU=8,NAV_N=136,NAV_0=-68,REFUGES=[[-8.6,4.4],[8.9,6.4],[-3.6,12.6],[6.2,11.6],[-9.2,-3.4],[9.8,-1.6],[2.6,3.6],[-2.8,3.4]];
+const NBAU=8,REFUGES=[[-8.6,4.4],[8.9,6.4],[-3.6,12.6],[6.2,11.6],[-9.2,-3.4],[9.8,-1.6],[2.6,3.6],[-2.8,3.4]];
 const doublureBaudet=()=>{if(M.baudet)return;const O=[['bassin','',[0,.62,0]],['torse','bassin',[0,.76,0]],['tete','torse',[0,1.28,.10]],['bras1_g','torse',[.30,1.12,.02]],['bras2_g','bras1_g',[.36,.86,-.02]],['bras1_d','torse',[-.30,1.12,.02]],['bras2_d','bras1_d',[-.36,.86,-.02]],['cuisse_g','bassin',[.14,.60,0]],['tibia_g','cuisse_g',[.15,.34,.07]],['pied_g','tibia_g',[.15,.08,0]],['cuisse_d','bassin',[-.14,.60,0]],['tibia_d','cuisse_d',[-.15,.34,.07]],['pied_d','tibia_d',[-.15,.08,0]]],
   B=[['bassin',[0,.62,0],[.34,.18,.26]],['torse',[0,1,-.02],[.52,.50,.36]],['tete',[0,1.36,.14],[.30,.26,.24],1]];for(const [h,s] of [['g',1],['d',-1]])B.push(['bras1_'+h,[s*.34,.99,0],[.10,.28,.10]],['bras2_'+h,[s*.38,.72,.02],[.09,.30,.09]],['cuisse_'+h,[s*.145,.47,.03],[.12,.28,.12]],['tibia_'+h,[s*.15,.21,.03],[.10,.28,.10]],['pied_'+h,[s*.15,.05,.06],[.18,.10,.32]]);
   doublureOs('baudet',O,B,{pince_g:[.39,.54,.04],pince_d:[-.39,.54,.04],dos:[0,1.22,-.30],oeil:[0,1.36,.27],torche:[-.39,.52,.14]})};
-// ---------- Trajets : une grille d'un metre autour du puits, relue quand le relief change
+// Le moteur est sur le flanc gauche. Des la salle des pompes il reste deux allees de chargement, au nord et au sud.
+const MOTEUR=[[-2.88,-.36,PI/2]],POMPES=[[-2.88,.04,1.92],[-2.88,.94,2.43]],
+  BACS=[[2.98,2.48],[-1.52,-2.98],[2.14,2.98],[1.24,2.98],[1.54,-2.98]],
+  DEPOTS=[[8.4,4.52],POSTES.depot[1],POSTES.depot[2],[8.4,6.65],POSTES.depot[0]];
+// Un emplacement par porteur, y compris au retour de fuite. Le trajet vers la roulotte passe par la porte nord.
+const posteBau=(i,role)=>G_BASE.etat_<2?(role==='foreur'?MOTEUR[0]:POSTES[role][i%3]):
+  role==='foreur'?POMPES[i]:(role==='charge'?BACS:DEPOTS)[i%5];
+// Le pas des boites aligne les noeuds sur les deux portes, dont une seule est centree.
+const NAV_P=.4,NAV_N=341,NAV_0=-68,NAV_R=.32,navX=k=>NAV_0+k%NAV_N*NAV_P,navZ=k=>NAV_0+floor(k/NAV_N)*NAV_P;
 class Nav{
-  constructor(){const n=NAV_N*NAV_N;this.b=new Uint8Array(n);this.g=new Float32Array(n);this.de=new Int32Array(n);this.vu=new Int32Array(n);this.tas=new Int32Array(n*2);this.cle=new Float32Array(n*2);this.k=0;this.sale=true}
-  c(x,z){return lim(floor(x-NAV_0),0,NAV_N-1)+NAV_N*lim(floor(z-NAV_0),0,NAV_N-1)}
-  lire(){this.sale=false;const B=this.b;for(let j=0;j<NAV_N;j++)for(let i=0;i<NAV_N;i++){let m=0;for(const [a,b] of [[.25,.25],[.75,.25],[.25,.75],[.75,.75]]){const k=icm(NAV_0+i+a,NAV_0+j+b);if(HS[k]-HC[k]-H[k]>.5||HC[k]>1.4)m++}B[i+j*NAV_N]=m?1:0}
-    // Une marge d'une case autour des obstacles, sans fermer les passages deja etroits
-    const A=B.slice();for(let j=1;j<NAV_N-1;j++)for(let i=1;i<NAV_N-1;i++){const k=i+j*NAV_N;if(!A[k]&&(A[k-1]||A[k+1]||A[k-NAV_N]||A[k+NAV_N]))B[k]=2}}
-  libre(c){if(this.b[c]!==1)return c;const i=c%NAV_N,j=c/NAV_N|0;for(let r=1;r<7;r++)for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++){if(max(abs(a),abs(b))!==r)continue;const x=i+a,y=j+b;if(x<0||y<0||x>=NAV_N||y>=NAV_N)continue;const k=x+y*NAV_N;if(this.b[k]!==1)return k}return c}
-  droit(x0,z0,x1,z1){const d=hypot(x1-x0,z1-z0),n=ceil(d*2);for(let q=1;q<=n;q++)if(this.b[this.c(x0+(x1-x0)*q/n,z0+(z1-z0)*q/n)]===1)return false;return true}
+  constructor(){const n=NAV_N*NAV_N;this.b=new Uint8Array(n);this.plafond=new Float32Array(n);this.g=new Float32Array(n);this.de=new Int32Array(n);this.vu=new Int32Array(n);this.tas=new Int32Array(n*2);this.cle=new Float32Array(n*2);this.k=0;this.sale=true;this.cas=Array.from({length:69*69},()=>[]);this.actives=[];this.etat=[];this.zones=new Int32Array(n);this.file=new Int32Array(n)}
+  // Extraction des triangles une seule fois au chargement, en partageant le cache de Solides.
+  preparer(){
+    const noms=new Set([...ETATS.flatMap(e=>e.pieces.filter(p=>p[1]<5).map(p=>p[0])),...COMPTOIRS.map(c=>c.m),...CONVOI.map(p=>p[0]),
+      ...Object.keys(KIT).filter(n=>!n.startsWith('puits')),...Object.values(DEFENSES).map(d=>d.n),'lampe_camp','camion','blinde','camion_ecrase']);
+    for(const n of noms)if(M[n])boites(n);
+    for(const k of ['mitrailleuse','flammes'])boites(DEFENSES[k].n,.72);
+    boites('conteneur',.62);boites('barge',1,0)}
+  c(x,z){return lim(round((x-NAV_0)/NAV_P),0,NAV_N-1)+NAV_N*lim(round((z-NAV_0)/NAV_P),0,NAV_N-1)}
+  // La liste mobile de Solides est centree sur le joueur. Ici on surveille le camp entier, sans relire les triangles.
+  change(){
+    const E=this.etat,N=G_NAVETTE;let i=0;
+    const note=v=>{if(E[i]!==v){this.sale=true;E[i]=v}i++};
+    for(const t of G_BASE.terres)note(t);
+    for(const e of G_FORT.E)if(abs(e.x)<68+e.R&&abs(e.z)<68+e.R){note(e);note(e.masque)}
+    for(const o of G_FORT.objets)if(!o.plat&&o.pv>0&&o.y<sol(o.x,o.z)+2)note(o);
+    for(const t of G_TOURS.L)if(!(t.tmp>0&&t.t<.6)){note(t);note(t.y);note(t.ech)}
+    for(const o of G_DECOR.obj)if(!o.parti&&!o.vol&&abs(o.x)<77&&abs(o.z)<77){note(o);note(o.x);note(o.y);note(o.z);note(o.mod);note(o.ro);note(o.q.y)}
+    for(const o of this.fixes)if(!o.vu||o.vu())note(o);
+    note(N.posee);if(N.posee){note(N.p.x);note(N.p.z)}
+    for(const c of N.caisses)if(c.h<=0){note(c);note(c.a)}
+    if(E.length!==i){this.sale=true;E.length=i}return this.sale}
+  debut(){
+    const F=new Set();for(const L of G_SOLIDES.cas.values())for(const o of L)if(abs(o.x)<69+o.R&&abs(o.z)<69+o.R)F.add(o);this.fixes=[...F];
+    this.sale=true;this.change();this.lire()}
+  // Index de deux metres pour les segments, grille fine pour les pas d'A*. On dilate dans le repere de la piece.
+  marque(x,z,a,b,c,s,bas,haut){
+    // Une butte peut remonter sous un seul bord de l'auvent. Borner le sol sur toute l'emprise du corps.
+    const u=abs(c)*(a+NAV_R)+abs(s)*(b+NAV_R),v=abs(s)*(a+NAV_R)+abs(c)*(b+NAV_R);
+    const g0=floor((x-u-MX)/MP-.5),g1=ceil((x+u-MX)/MP-.5),g2=ceil((z+v-MX)/MP-.5);let lo=Infinity,hi=-Infinity;
+    for(let j=floor((z-v-MX)/MP-.5);j<=g2;j++)for(let i=g0;i<=g1;i++){const y=H[i+j*MN];lo=min(lo,y);hi=max(hi,y)}
+    if(haut<=lo+.30)return;
+    // Les mortes s'empilent en cours de vague. Garder la hauteur libre sans relire la grille a chaque bosse.
+    if(bas>=hi+1.6){
+      const i=this.c(x-u,z-v),j=this.c(x+u,z+v),P=this.plafond;
+      for(let r=i;r<=j;r+=NAV_N)for(let k=r;k<=r+j%NAV_N-i%NAV_N;k++)P[k]=min(P[k],bas-1.6);
+      return}
+    if((bas>=lo+1.6||haut<=hi+.30)&&max(a,b)>.4){
+      const A=a>b?a/2:a,B=a>b?b:b/2,dx=(a-A)*c+(b-B)*s,dz=(b-B)*c-(a-A)*s;
+      this.marque(x-dx,z-dz,A,B,c,s,bas,haut);this.marque(x+dx,z+dz,A,B,c,s,bas,haut);return}
+    a+=NAV_R;b+=NAV_R;const o={x,z,a,b,c,s};
+    for(let j=max(0,floor((z-v-NAV_0)/2));j<=min(68,floor((z+v-NAV_0)/2));j++)
+      for(let i=max(0,floor((x-u-NAV_0)/2));i<=min(68,floor((x+u-NAV_0)/2));i++){const l=this.cas[i+j*69];if(!l.length)this.actives.push(l);l.push(o)}
+    const i0=max(0,ceil((x-u-NAV_0)/NAV_P)),i1=min(NAV_N-1,floor((x+u-NAV_0)/NAV_P)),j1=min(NAV_N-1,floor((z+v-NAV_0)/NAV_P));
+    for(let j=max(0,ceil((z-v-NAV_0)/NAV_P));j<=j1;j++){const Z=NAV_0+j*NAV_P-z;for(let i=i0;i<=i1;i++){const X=NAV_0+i*NAV_P-x;if(abs(X*c-Z*s)<=a&&abs(X*s+Z*c)<=b)this.b[i+j*NAV_N]=1}}}
+  forme(x,y,z,c,s,L){for(const [u,v,a,b,h,l] of L)this.marque(x+u*c+v*s,z-u*s+v*c,a,b,c,s,y+l,y+h)}
+  lire(){
+    this.sale=false;this.b.fill(0);this.plafond.fill(Infinity);this.zones.fill(0);for(const l of this.actives)l.length=0;this.actives.length=0;
+    for(const e of G_FORT.E){
+      if(!e.vif||e.y>sol(e.x,e.z)+5||abs(e.x)>68+e.R||abs(e.z)>68+e.R)continue;
+      const L=boites(e.nom);
+      // Les cellules de rupture du camp englobent aussi le vide des portes et des auvents.
+      if((e.camp||e.vif===e.n)&&L.length)this.forme(e.x,e.y,e.z,e.c,e.s,L);
+      else for(let i=0;i<e.n;i++)if(e.dans(i)){const {c,b}=e.C[i],p=e.monde(c,T1);this.marque(p.x,p.z,b[0],b[2],e.c,e.s,p.y-b[1],p.y+b[1])}}
+    for(const o of G_FORT.objets)if(o.pv>0&&!o.plat&&o.y<sol(o.x,o.z)+2)this.forme(o.x,o.y,o.z,cos(o.a||0),sin(o.a||0),boites(o.nom));
+    for(const o of this.fixes)if(!o.vu||o.vu()){if(o.L)this.forme(o.x,o.y,o.z,o.c,o.s,o.L);else this.marque(o.x,o.z,o.r,o.r,1,0,o.y,o.y+o.h)}
+    for(const t of G_TOURS.L)if(!(t.tmp>0&&t.t<.6))this.forme(t.x,t.y,t.z,cos(t.cap),sin(t.cap),boites(t.d.n,t.ech||1));
+    for(const o of G_DECOR.obj)if(!o.parti&&!o.vol&&abs(o.x)<77&&abs(o.z)<77){const y=sol(o.x,o.z),a=G_SOLIDES.cap(o.q);this.forme(o.x,y,o.z,cos(a),sin(a),boites(o.mod||o.n,1,y-o.y,o.ro||0))}
+    const N=G_NAVETTE;if(N.solide){const p=N.p,a=G_SOLIDES.cap(N.q);this.forme(p.x,N.ys,p.z,cos(a),sin(a),boites(VAIS,ECH_N,0))}
+    for(const o of N.caisses)if(o.h<=0)this.forme(o.x,sol(o.x,o.z),o.z,cos(o.a||0),sin(o.a||0),boites('conteneur',.62))}
+  // Test continu sur les axes du rectangle et la normale au segment : meme un coin entre deux pas compte.
+  droit(x,z,X,Z){
+    if(max(abs(x),abs(z),abs(X),abs(Z))>68)return false;
+    const i0=floor((min(x,X)-NAV_0)/2),i1=floor((max(x,X)-NAV_0)/2),j1=floor((max(z,Z)-NAV_0)/2),dx=(X-x)*.5,dz=(Z-z)*.5;
+    for(let j=floor((min(z,Z)-NAV_0)/2);j<=j1;j++)for(let i=i0;i<=i1;i++)for(const o of this.cas[i+j*69]){
+      const u=x+dx-o.x,v=z+dz-o.z,p=dx*o.c-dz*o.s,q=dx*o.s+dz*o.c;
+      if(abs(u*o.c-v*o.s)<=o.a+abs(p)&&abs(u*o.s+v*o.c)<=o.b+abs(q)&&abs(u*dz-v*dx)<=o.a*abs(q)+o.b*abs(p))return false}
+    return true}
+  // Un objectif peut etre dans une enceinte fermee. Borner les longues recherches a la zone du depart.
+  zone(k){
+    const Z=this.zones,N=NAV_N;if(Z[k])return Z[k];
+    const q=k+1,F=this.file;let i=0,n=1;F[0]=k;Z[k]=q;
+    while(i<n){const c=F[i++],x=c%N;
+      for(let j=c>=N?c-N:c;j<=min(c+N,Z.length-1);j+=N){
+        for(let l=j-(x>0?1:0);l<=j+(x<N-1?1:0);l++)if(!Z[l]&&!this.b[l]){Z[l]=q;F[n++]=l}}}
+    return q}
+  // Cercle croissant autour du vrai point, sans sauter un mur pour rejoindre le premier noeud.
+  proche(x,z,vu=false,zone=0){
+    const N=NAV_N,k=this.c(x,z),i=k%N,j=floor(k/N);let d=Infinity,m=-1;
+    for(let r=0;r<N;r++){
+      for(let v=max(0,j-r);v<=min(N-1,j+r);v++)for(let u=max(0,i-r);u<=min(N-1,i+r);u++){
+        if(abs(v-j)<r&&abs(u-i)<r){u=i+r-1;continue}const h=u+v*N;if(this.b[h]||zone&&this.zones[h]!==zone)continue;
+        const X=navX(h),Z=navZ(h),l=(X-x)**2+(Z-z)**2;if(l<d&&(!vu||this.droit(x,z,X,Z))){m=h;d=l}}
+      if(d<=((r+.5)*NAV_P)**2||vu&&r>=3)break}
+    return m}
+  place(x,z){if(this.droit(x,z,x,z))return [x,z];const k=this.proche(x,z);return k<0?null:[navX(k),navZ(k)]}
   chemin(x0,z0,x1,z1){
     if(this.sale)this.lire();if(this.droit(x0,z0,x1,z1))return [[x1,z1]];
-    const N=NAV_N,a=this.libre(this.c(x0,z0)),b=this.libre(this.c(x1,z1)),bx=b%N,bz=b/N|0,q=++this.k,{g,de,vu,tas,cle}=this,h=c=>{const u=abs(c%N-bx),v=abs((c/N|0)-bz);return max(u,v)+.414*min(u,v)};let t=0,n=0;
+    const N=NAV_N,a=this.proche(x0,z0,true);if(a<0)return [];const b=this.proche(x1,z1,false,this.zones[a]);if(b<0)return [];
+    let n=0;const bx=b%N,bz=floor(b/N),q=++this.k,{g,de,vu,tas,cle}=this,h=c=>{const u=abs(c%N-bx),v=abs(floor(c/N)-bz);return max(u,v)+.414*min(u,v)};let t=0;
     const pousse=(i,k)=>{let p=t++;while(p>0){const r=p-1>>1;if(cle[r]<=k)break;tas[p]=tas[r];cle[p]=cle[r];p=r}tas[p]=i;cle[p]=k},tire=()=>{const r=tas[0],i=tas[--t],k=cle[t];let p=0;for(;;){let s=p*2+1;if(s>=t)break;if(s+1<t&&cle[s+1]<cle[s])s++;if(cle[s]>=k)break;tas[p]=tas[s];cle[p]=cle[s];p=s}tas[p]=i;cle[p]=k;return r};
-    g[a]=0;vu[a]=q;de[a]=-1;pousse(a,h(a));let ok=false;while(t&&n++<7000){const c=tire();if(c===b){ok=true;break}const i=c%N,j=c/N|0;for(let w=0;w<8;w++){const x=i+VOIS[w][0],y=j+VOIS[w][1];if(x<0||y<0||x>=N||y>=N)continue;const o=x+y*N;if(this.b[o]===1)continue;if(w&1&&(this.b[i+y*N]===1||this.b[x+j*N]===1))continue;const e=g[c]+(w&1?1.414:1)*(this.b[o]===2?1.9:1);if(vu[o]!==q||e<g[o]-1e-4){vu[o]=q;g[o]=e;de[o]=c;pousse(o,e+h(o))}}}
-    if(!ok)return [[x1,z1]];const L=[];for(let c=b;c>=0;c=de[c])L.push([NAV_0+c%N+.5,NAV_0+(c/N|0)+.5]);L.reverse();const R=[];let i=0;while(i<L.length-1){let j=min(L.length-1,i+24);while(j>i+1&&!this.droit(L[i][0],L[i][1],L[j][0],L[j][1]))j--;R.push(L[j]);i=j}if(this.b[this.c(x1,z1)]!==1)R.push([x1,z1]);return R}
+    // Si le but est enferme, garder le noeud accessible le plus proche, jamais la ligne a travers le mur.
+    g[a]=0;vu[a]=q;de[a]=-1;pousse(a,h(a));let fin=a,d=Infinity;
+    while(t){const c=tire();if(vu[c]===-q)continue;vu[c]=-q;
+      const X=navX(c),Z=navZ(c),l=(X-x1)**2+(Z-z1)**2;if(l<d){fin=c;d=l}if(c===b)break;
+      if(++n===600&&!this.zones[a]){const z=this.zone(a);if(this.zones[b]!==z)return this.chemin(x0,z0,x1,z1)}
+      const i=c%N,j=floor(c/N);for(let w=0;w<8;w++){
+        const x=i+VOIS[w][0],z=j+VOIS[w][1],o=x+z*N;if(x<0||z<0||x>=N||z>=N||this.b[o]||vu[o]===-q)continue;
+        const e=g[c]+(w&1?1.414:1);if(vu[o]===q&&e>=g[o]-1e-4||!this.droit(X,Z,navX(o),navZ(o)))continue;
+        vu[o]=q;g[o]=e;de[o]=c;pousse(o,e+h(o))}}
+    const L=[],R=[];for(let c=fin;c>=0;c=de[c])L.push([navX(c),navZ(c)]);L.reverse();
+    if(fin===b&&this.droit(navX(b),navZ(b),x1,z1))L.push([x1,z1]);
+    for(let i=0;i<L.length;){let j=min(L.length-1,i+24);while(j>i&&!this.droit(x0,z0,L[j][0],L[j][1]))j--;
+      [x0,z0]=L[j];R.push(L[j]);i=j+1}return R}
 }
 const G_NAV=new Nav();
 class Baudet{
   get x(){return this.p.x}get y(){return this.p.y}get z(){return this.p.z}
   constructor(k){this.k=k;this.P=new Pose('baudet');this.p=new V3();this.q=new T.Quaternion();this.a=0;this.pv=0;this.S={pv:170};this.mA=new V3();this.mq=new T.Quaternion();this.pas=[0,0]}
-  naitre(x,z,cap,role){Object.assign(this,{a:1,pv:170,cap,v:0,ph:random(),role,et:'repos',t:hasard(0,1.2),L:null,bac:0,peur:0,mo:0,re:random()*.3,cib:null,an:random()*9,bas:0,oe:1,bip:hasard(3,14),so:0,sou:0,reg:0,regA:0,poste:this.k});this.p.set(x,sol(x,z),z);this.q.setFromAxisAngle(HAUT,cap)}
-  aller(x,z,v,f){this.L=G_NAV.chemin(this.p.x,this.p.z,x,z);this.vm=v;this.fin=f;this.et='marche'}
-  blesser(d){if(this.pv<=0||G_P.gagne||G_P.phase!=='vague')return;this.pv-=d;const p=this.p;for(let i=0;i<3;i++)G_FX.p(ETINCELLE,p.x+autour0(.3),p.y+hasard(.4,1.4),p.z+autour0(.3),autour0(5),hasard(1,6),autour0(5),.4,.035,.01,3,2,.8,1,1,14,.03);if(random()<.4)G_SON?.a('impact_metal',p.x,p.y+1,p.z,.7,1.3);if(this.pv<=0)this.tomber()}
-  tomber(){this.pv=0;this.fuit=this.peur=0;this.fin=null;this.cib=null;this.et='terre';this.mo=.001;this.t=0;this.L=null;const p=this.p;if(this.bac)this.bac=0;G_SON?.a(SONS.baudet_tombe?'baudet_tombe':'robot_meurt',p.x,p.y+1,p.z,1.1,SONS.baudet_tombe?1:1.7);G_FX.poussiere(p.x,p.y,p.z,1.6,6);G_BAUDETS.perdus++;G_HUD?.baudet?.(this);G_HUD?.alerte('baudet_tombe',35)}
+  naitre(x,z,cap,role){Object.assign(this,{a:1,pv:170,bl:0,fuit:0,fin:null,cap,v:0,ph:random(),role,et:'repos',t:hasard(0,1.2),L:null,bac:0,cai:0,peur:0,mo:0,re:random()*.3,cib:null,an:random()*9,bas:0,oe:1,bip:hasard(3,14),so:0,sou:0,reg:0,regA:0,poste:this.k});this.p.set(x,sol(x,z),z);this.q.setFromAxisAngle(HAUT,cap)}
+  aller(x,z,v,f){this.butX=x;this.butZ=z;this.bl=0;this.L=G_NAV.chemin(this.p.x,this.p.z,x,z);this.vm=v;this.fin=f;this.et='marche'}
+  blesser(d){if(this.pv<=0||G_P.gagne||!G_P.expose)return;this.pv-=d;const p=this.p;for(let i=0;i<3;i++)G_FX.p(ETINCELLE,p.x+autour0(.3),p.y+hasard(.4,1.4),p.z+autour0(.3),autour0(5),hasard(1,6),autour0(5),.4,.035,.01,3,2,.8,1,1,14,.03);if(random()<.4)G_SON?.a('impact_metal',p.x,p.y+1,p.z,.7,1.3);if(this.pv<=0)this.tomber()}
+  tomber(){this.pv=0;this.fuit=this.peur=0;this.fin=null;this.cib=null;this.et='terre';this.mo=.001;this.t=0;this.L=null;const p=this.p;if(this.bac)this.bac=0;if(this.cai){this.cai=0;G_P.camp.mun=(G_P.camp.mun||0)+1}G_SON?.a(SONS.baudet_tombe?'baudet_tombe':'robot_meurt',p.x,p.y+1,p.z,1.1,SONS.baudet_tombe?1:1.7);G_FX.poussiere(p.x,p.y,p.z,1.6,6);G_BAUDETS.perdus++;G_HUD?.baudet?.(this);G_HUD?.alerte('baudet_tombe',35)}
   relever(){this.pv=110;this.mo=0;this.et='repos';this.t=.8;G_SON?.a(SONS.baudet_bip?'baudet_bip':'ui_survol',this.p.x,this.p.y+1,this.p.z,.9);G_HUD?.baudet?.(this)}
   // ---------- Que faire maintenant
   decider(B){
     const p=this.p;
-    if(this.role==='foreur'){const [x,z,a]=POSTES.foreur[this.k%3];if(hypot(x-p.x,z-p.z)>.7)this.aller(x,z,2.2,()=>{this.et='fore';this.capV=a;this.t=hasard(4,9)});else{this.et='fore';this.capV=a;this.t=hasard(5,11)}return}
-    const r=B.aReparer(this);if(r){const c=this.cib=r;const d=hypot(p.x-c.x,p.z-c.z)||1,R=c.R??1.6,tx=c.x+(p.x-c.x)/d*R,tz=c.z+(p.z-c.z)/d*R;this.aller(tx,tz,2.6,()=>{this.et='soude';this.capV=atan2(c.x-this.p.x,c.z-this.p.z);this.t=0});return}
-    if(!this.bac){const [x,z]=POSTES.charge[this.k%3],a=this.k*.9;this.aller(x+cos(a)*.5,z+sin(a)*.5,2.35,()=>{this.et='charge';this.capV=atan2(-this.p.x,-this.p.z);this.t=1.5})}
-    else{const [x,z]=POSTES.depot[this.k%3],a=this.k*1.3;this.aller(x+cos(a)*.6,z+sin(a)*.6,1.75,()=>{this.et='depose';this.t=1.0;this.capV=atan2(x-this.p.x,z-this.p.z)||this.cap})}}
-  fuir(m){let b=-1e9,R=null;const p=this.p,mx=m?fX[m-1]:0,mz=m?fZ[m-1]:0;for(const [x,z] of REFUGES){const s=hypot(x-mx,z-mz)*1.2-hypot(x-p.x,z-p.z)*.8+random()*3;if(s>b&&G_NAV.b[G_NAV.c(x,z)]!==1){b=s;R=[x,z]}}if(!R)R=[p.x-(mx-p.x)*.3,p.z-(mz-p.z)*.3];this.cib=null;if(!this.peur)G_SON?.a(SONS.baudet_peur?'baudet_peur':'ui_refus',p.x,p.y+1,p.z,1.1);this.peur=3;this.aller(R[0]+autour0(.7),R[1]+autour0(.7),4.7,()=>{this.et='cache';this.t=3});this.fuit=1}
+    if(this.role==='foreur'){const [x,z,a]=posteBau(this.k,'foreur');if(hypot(x-p.x,z-p.z)>.7)this.aller(x,z,2.2,()=>{this.et='fore';this.capV=a;this.t=hasard(4,9)});else{this.et='fore';this.capV=a;this.t=hasard(5,11)}return}
+    if(this.servir())return;const r=G_P.phase==='vague'&&B.aReparer(this);if(r){const c=this.cib=r;const d=hypot(p.x-c.x,p.z-c.z)||1,R=c.R??1.6,tx=c.x+(p.x-c.x)/d*R,tz=c.z+(p.z-c.z)/d*R;this.aller(tx,tz,2.6,()=>{this.et='soude';this.capV=atan2(c.x-this.p.x,c.z-this.p.z);this.t=0});return}
+    if(!this.bac){const [x,z]=posteBau(this.poste,'charge');this.aller(x,z,2.35,()=>{this.et='charge';this.capV=atan2(-this.p.x,-this.p.z);this.t=1.5})}
+    else{const [x,z]=posteBau(this.poste,'depot');this.aller(x,z,1.75,()=>{this.et='depose';this.t=1.0;this.capV=atan2((x<0?-12.8:13)-this.p.x,(x<0?1.4:3.4)-this.p.z)})}}
+  fuir(m){let b=-1e9,R=null;const p=this.p,mx=m?fX[m-1]:0,mz=m?fZ[m-1]:0;for(const [x,z] of REFUGES){const s=hypot(x-mx,z-mz)*1.2-hypot(x-p.x,z-p.z)*.8+random()*3;if(s>b&&G_NAV.droit(x,z,x,z)){b=s;R=[x,z]}}if(!R)R=[p.x-(mx-p.x)*.3,p.z-(mz-p.z)*.3];this.cib=null;if(!this.peur)G_SON?.a(SONS.baudet_peur?'baudet_peur':'ui_refus',p.x,p.y+1,p.z,1.1);this.peur=3;this.aller(R[0]+autour0(.7),R[1]+autour0(.7),4.7,()=>{this.et='cache';this.t=3});this.fuit=1}
   maj(dt,B){
-    const p=this.p,jeu=G_P.phase==='vague'&&G_P.etat==='jeu'&&!G_P.gagne;this.an+=dt;this.re-=dt;this.bip-=dt;this.so=max(0,this.so-dt*6);if(this.bip<0){this.bip=hasard(9,26);if(this.pv>0&&random()<.7)G_SON?.a(SONS.baudet_bip?'baudet_bip':'ui_survol',p.x,p.y+1.2,p.z,.5,hasard(.9,1.15))}
+    const p=this.p,jeu=G_P.expose&&!G_P.gagne&&(G_P.phase==='vague'||G_ESSAIM.proche<60);this.an+=dt;this.re-=dt;this.bip-=dt;this.so=max(0,this.so-dt*6);if(this.bip<0){this.bip=hasard(9,26);if(this.pv>0&&random()<.7)G_SON?.a(SONS.baudet_bip?'baudet_bip':'ui_survol',p.x,p.y+1.2,p.z,.5,hasard(.9,1.15))}
     if(this.et==='terre'){this.t+=dt;this.mo=min(1,this.mo+dt*2.4);if(random()<dt*3)G_FX.p(FUMEE,p.x+autour0(.2),p.y+.5,p.z+autour0(.2),autour0(.3),hasard(.8,1.6),autour0(.3),hasard(1.5,3),.15,1.1,.08,.075,.07,.45,.6,-.4);if(random()<dt*1.6)G_FX.p(ETINCELLE,p.x,p.y+.6,p.z,autour0(3),hasard(1,4),autour0(3),.4,.03,.01,3,2,.8,1,1,14,.03);if(this.t>40||!jeu&&this.t>4)this.relever();this.poser(dt);return}
     if(this.re<0){this.re=.28;const m=jeu?G_ESSAIM.plusProche(p.x,p.y,p.z,this.role==='foreur'?7.5:10.5,i=>!fPor[i]):-1;if(m>=0){this.peur=3;if(!this.fuit)this.fuir(m+1);else if(this.et==='cache'&&hypot(fX[m]-p.x,fZ[m]-p.z)<4.5&&random()<.3)this.fuir(m+1)}}
+    if(G_COLERE.actif&&this.pv>0){this.peur=3;if(this.et!=='marche'&&(this.pa_=(this.pa_??random())-dt)<0){this.pa_=hasard(.3,1.4);this.fuit=0;this.fuir(0)}}
     this.peur=max(0,this.peur-dt);if(this.fuit&&!this.peur&&this.et==='cache'){this.fuit=0;this.et='repos';this.t=hasard(.2,.9)}
-    let vv=0;if(this.et==='marche'){const c=this.L?.[0];if(!c){this.et='repos';this.L=null;const f=this.fin;this.fin=null;f?.()}else{const dx=c[0]-p.x,dz=c[1]-p.z,d=hypot(dx,dz);if(d<(this.L.length>1?.55:.22)){this.L.shift()}else{vv=min(this.vm,d*3+.6);const cv=atan2(dx,dz);this.cap=angle(this.cap+lim(angle(cv-this.cap),-6*dt,6*dt));const k=max(0,cos(angle(cv-this.cap)));vv*=k;p.x+=sin(this.cap)*vv*dt;p.z+=cos(this.cap)*vv*dt;
-        // Ils s'evitent, et s'ecartent du joueur
-        for(const o of B.L){if(o===this||!o.a)continue;const a=p.x-o.p.x,b=p.z-o.p.z,l=hypot(a,b);if(l<.85&&l>.01){p.x+=a/l*dt*1.4;p.z+=b/l*dt*1.4}}const a=p.x-G_J.p.x,b=p.z-G_J.p.z,l=hypot(a,b);if(l<1.1&&l>.01&&abs(p.y-G_J.p.y)<2){p.x+=a/l*dt*3;p.z+=b/l*dt*3}
-        this.bl=(this.bl||0)+(hypot(p.x-(this.ox??p.x),p.z-(this.oz??p.z))<vv*dt*.35?dt:-dt);this.bl=max(0,this.bl);if(this.bl>1.6){this.bl=0;G_NAV.sale=true;const e=this.L[this.L.length-1];this.L=G_NAV.chemin(p.x,p.z,e[0],e[1])}this.ox=p.x;this.oz=p.z}}}
-    else if(this.et==='repos'){this.t-=dt;if(this.t<0&&(jeu||G_P.etat==='titre'||G_P.phase==='choix'))this.decider(B)}
+    let vv=0;if(this.et==='marche'){
+      const c=this.L?.[0];if(!c){this.et='repos';this.L=null;const f=this.fin;this.fin=null;
+        if(this.fuit||hypot(p.x-this.butX,p.z-this.butZ)<(this.role==='foreur'?.75:1.6))f?.();
+        else{this.cib=null;this.t=1;this.poste++}}
+      else{
+        const dx=c[0]-p.x,dz=c[1]-p.z,d=hypot(dx,dz),cv=atan2(dx,dz);
+        this.cap=angle(this.cap+lim(angle(cv-this.cap),-6*dt,6*dt));
+        // Le corps tourne, mais les pieds suivent le segment jusqu'au virage. Une poussee doit laisser la suite praticable.
+        const pas=min(d,this.vm*dt*max(0,cos(angle(cv-this.cap))));
+        if(d<=pas){p.x=c[0];p.z=c[1];this.L.shift();vv=dt?d/dt:0}
+        else if(pas>0){
+          let x=p.x+dx/d*pas,z=p.z+dz/d*pas,u=0,v=0;
+          for(const o of B.L)if(o!==this&&o.a){const a=x-o.x,b=z-o.z,l=hypot(a,b);if(l<.85&&l>.01){u+=a/l*1.4;v+=b/l*1.4}}
+          const a=x-G_J.p.x,b=z-G_J.p.z,l=hypot(a,b);if(l<1.1&&l>.01&&abs(p.y-G_J.p.y)<2){u+=a/l*3;v+=b/l*3}
+          if(u||v){const X=x+u*dt,Z=z+v*dt;if(hypot(c[0]-X,c[1]-Z)<d-pas*.55&&G_NAV.droit(p.x,p.z,X,Z)&&G_NAV.droit(X,Z,c[0],c[1])){x=X;z=Z}}
+          vv=hypot(x-p.x,z-p.z)/dt;p.x=x;p.z=z}
+        this.bl=pas<.001&&d>.01?this.bl+dt:0;if(this.bl>1){this.bl=0;this.cap=cv;this.L=G_NAV.chemin(p.x,p.z,this.butX,this.butZ)}}}
+    else if(this.et==='repos'){this.t-=dt;if(this.t<0&&(jeu||G_P.phase==='camp'||G_P.etat==='titre'||G_P.phase==='choix'))this.decider(B)}
     else if(this.et==='cache'){this.t-=dt}
+    else if(this.et==='prend'||this.et==='arme')this.majServir(dt);
     else if(this.et==='fore'){this.tourner(dt);this.t-=dt;if(random()<dt*1.1)this.so=1;if(this.t<0){this.t=hasard(5,11);this.reg=hasard(-1,1)}}
     else if(this.et==='charge'){this.tourner(dt);this.t-=dt;if(this.t<0){this.bac=1;G_SON?.a(SONS.bac_pose?'bac_pose':'impact_metal',p.x,p.y+.6,p.z,.5,.8);this.et='repos';this.t=.1}}
     else if(this.et==='depose'){this.tourner(dt);this.t-=dt;if(this.t<.35&&this.bac){this.bac=0;G_SON?.a(SONS.bac_pose?'bac_pose':'impact_metal',p.x,p.y+.4,p.z,.8,.7);G_FX.poussiere(p.x+sin(this.cap)*.6,p.y,p.z+cos(this.cap)*.6,.8,3);G_P.livrer?.(p.x,p.y+1,p.z)}if(this.t<0){this.et='repos';this.t=.15}}
     else if(this.et==='soude'){this.tourner(dt);this.t+=dt;this.sou=1;const c=this.cib;if(random()<dt*26){const b=this.monde(this.P.point('bras2_d',M.baudet.points.torche,T4),T5);G_FX.p(ETINCELLE,b.x,b.y,b.z,autour0(3)+sin(this.cap)*2,hasard(0,4),autour0(3)+cos(this.cap)*2,.5,.025,.008,2.6,2.8,3.4,1,1,13,.03);if(random()<.25)G_FX.p(HALO,b.x,b.y,b.z,0,0,0,.06,.9,.6,1.2,1.8,3,1)}if(random()<dt*7){const b=this.p;G_FX.lumiere(b.x+sin(this.cap)*.6,b.y+1.1,b.z+cos(this.cap)*.6,26,.6,.8,1,9,16)}G_SON?.boucle(SONS.soudure?'soudure':'feu',.5/(1+hypot(p.x-G_J.p.x,p.z-G_J.p.z)*.12),SONS.soudure?1:1.6);
       if(c.bau){if(c.bau.pv>0||this.t>4.2){if(c.bau.pv<=0)c.bau.relever();this.cib=null;this.et='repos';this.t=.2}}else if(this.t>B.rep){this.t=0;const e=c.e;if(!e.vif&&!e.nPort||e.vif>=e.n||!G_FORT.reparer(e)){this.cib=null;this.et='repos';this.t=.2}else G_SON?.a('construire',e.x,e.y+1,e.z,.45,1.3)}}
-    if(this.et!=='soude')this.sou=max(0,this.sou-dt*3);this.v+=(vv-this.v)*vers(9,dt);this.ph+=this.v*dt/(1.05);const y=sol(p.x,p.z)+(dedans(p.x,p.z)?lireG(HC,p.x,p.z)*.85:0);p.y+=(y-p.y)*vers(12,dt);
+    if(this.et!=='soude')this.sou=max(0,this.sou-dt*3);this.v+=(vv-this.v)*vers(9,dt);this.ph+=this.v*dt/(1.05);const solP=sol(p.x,p.z),y=solP+(dedans(p.x,p.z)?lireG(HC,p.x,p.z)*.85:0);p.y=lim(p.y+(y-p.y)*vers(12,dt),solP-.08,min(y+.15,max(solP,G_NAV.plafond[G_NAV.c(p.x,p.z)])));
     for(let i=0;i<2;i++){const u=((this.ph+i*.5)%1+1)%1,b=u<.6?1:0;if(b&&!this.pas[i]&&this.v>.5){const d=hypot(p.x-G_J.p.x,p.z-G_J.p.z);if(d<26)G_SON?.a(SONS.baudet_pas?'baudet_pas':'eclaireur_pas',p.x,p.y,p.z,.35,SONS.baudet_pas?1:1.5);G_FX.p(FUMEE,p.x,p.y+.05,p.z,autour0(.3),.4,autour0(.3),.7,.08,.45,.46,.37,.27,.28,2)}this.pas[i]=b}
     this.poser(dt)}
   tourner(dt){this.cap=angle(this.cap+lim(angle((this.capV??this.cap)-this.cap),-5*dt,5*dt))}
   monde(v,o){return o.copy(v).applyQuaternion(this.q).add(this.p)}
   // ---------- Le corps
   poser(dt){
-    const P=this.P.repos(),o=P.o,am=min(1,this.v/1.4),ph=this.ph*TAU,t=this.an,mo=doux(this.mo),pe=this.pe=(this.pe||0)+((this.et==='cache'?1:0)-(this.pe||0))*vers(6,dt),fu=this.fuit&&this.et==='marche'?1:0,ba=this.kb=(this.kb||0)+((this.bac||this.et==='charge'&&this.t<.7?1:0)-(this.kb||0))*vers(9,dt),fo=this.et==='fore'?1:0,sd=this.sou,ch=this.et==='charge'?sin(PI*lim(this.t/1.5,0,1)):this.et==='depose'?sin(PI*lim(this.t/1.0,0,1)):0;this.kf=(this.kf||0)+(fo-(this.kf||0))*vers(5,dt);const kf=this.kf,lv=sin(t*3.1);
+    const P=this.P.repos(),o=P.o,am=min(1,this.v/1.4),ph=this.ph*TAU,t=this.an,mo=doux(this.mo),pe=this.pe=(this.pe||0)+((this.et==='cache'?1:0)-(this.pe||0))*vers(6,dt),fu=this.fuit&&this.et==='marche'?1:0,ba=this.kb=(this.kb||0)+((this.bac||this.cai||this.et==='charge'&&this.t<.7?1:0)-(this.kb||0))*vers(9,dt),fo=this.et==='fore'?1:0,sd=this.sou,ch=this.et==='charge'||this.et==='arme'?sin(PI*lim(this.t/1.5,0,1)):this.et==='depose'||this.et==='prend'?sin(PI*lim(this.t/1.0,0,1)):0;this.kf=(this.kf||0)+(fo-(this.kf||0))*vers(5,dt);const kf=this.kf,lv=sin(t*3.1);
     // L'oeil cherche : il regarde sa tache, le joueur, ou ce qui lui fait peur
     if((this.regA-=dt)<0){this.regA=hasard(.8,3);this.reg=hasard(-.9,.9)*(1-ba*.5);if(this.k%2&&hypot(this.p.x-G_J.p.x,this.p.z-G_J.p.z)<9)this.reg=lim(angle(atan2(G_J.p.x-this.p.x,G_J.p.z-this.p.z)-this.cap),-1.1,1.1)}this.tt=(this.tt||0)+(this.reg-(this.tt||0))*vers(7,dt);
     const des=-.26*pe-.20*ch-.42*mo-.02*am;P.d[0].set(sin(ph)*.03*am,des-abs(sin(ph))*.035*am+.012*lv*kf,0);P.tourne('bassin',.06*am+.18*fu+.30*pe+.30*ch,sin(ph)*.05*am,sin(ph)*.06*am);P.tourne('torse',.05*sin(t*1.3)*.4+.26*pe+.38*ch-.12*ba+.10*kf+.06*lv*kf+.10*sd+(pe?.02*sin(t*41):0),-sin(ph)*.05*am,0);P.tourne('tete',.10*sin(t*.7)-.10*kf-.30*ch+.38*pe-.22*sd+.5*mo,this.tt*(1-pe),.10*sin(t*.9+this.k));P.calcul();
@@ -2943,10 +3770,19 @@ class Baudet{
 }
 const MURMURES=[['Moins fort, la foreuse. Moins fort.','On nous a dit de creuser. On ne nous a pas dit au-dessus de quoi.','Le Nid est loin. Le Nid est loin. Le Nid est loin.'],['Hier, on nous entendait à six kilomètres. Le Nid est à vingt.','Ne dis pas son nom près du trou. Ça résonne.','Le dernier Baudet qui a vu le Nid ne sait plus compter.','Elles ne viennent pas pour nous. Elles viennent pour que ça s’arrête.'],['Il ne dort plus. Il fait semblant.','J’ai posé l’oreille au sol. Quelque chose a posé la sienne.','Vingt kilomètres. On y est.']];
 class Baudets{
-  constructor(scene,ombres){doublureBaudet();const m=M.baudet;this.lo=[0,1,2,3].filter(l=>l<m.lods.length).map(l=>new LotActeur(scene,ombres,'baudet',l,NBAU+3,'baudet'));this.lb=M.bac_minerai?[0,1].map(l=>new LotPiece(scene,ombres,'bac_minerai',l,NBAU+12)):null;this.L=Array.from({length:NBAU},(_,i)=>new Baudet(i));/* Un robot tient chaque comptoir : il regarde qui arrive, et rentre quand ca commence */this.V=COMPTOIRS.map((c,i)=>{const b=new Baudet(20+i),u=1.5,w=1.55,x=c.x+cos(c.a)*u+sin(c.a)*w,z=c.z-sin(c.a)*u+cos(c.a)*w;b.naitre(x,z,c.a,'vendeur');b.et='vend';b.x0=x;b.z0=z;b.c0=c.a;return b});this.vider()}
+  constructor(scene,ombres){doublureBaudet();G_NAV.preparer();const m=M.baudet;this.lo=[0,1,2,3].filter(l=>l<m.lods.length).map(l=>new LotActeur(scene,ombres,'baudet',l,NBAU+3,'baudet'));this.lb=M.bac_minerai?[0,1].map(l=>new LotPiece(scene,ombres,'bac_minerai',l,NBAU+12)):null;this.lc=M.caisse_mun?[0,1].map(l=>new LotPiece(scene,ombres,'caisse_mun',l,NBAU+16)):null;this.L=Array.from({length:NBAU},(_,i)=>new Baudet(i));/* Un robot tient chaque comptoir : il regarde qui arrive, et rentre quand ca commence */this.V=COMPTOIRS.map((c,i)=>{const b=new Baudet(20+i),u=1.5,w=1.55,x=c.x+cos(c.a)*u+sin(c.a)*w,z=c.z-sin(c.a)*u+cos(c.a)*w;b.naitre(x,z,c.a,'vendeur');b.et='vend';b.x0=x;b.z0=z;b.c0=c.a;return b});this.vider()}
   vider(){for(const b of this.L){b.a=0;b.pv=0;b.et='';b.mo=0;b.fuit=0;b.peur=0;b.bac=0}this.perdus=0;this.livres=0;this.rep=1.15;G_NAV.sale=true}
   // Au debut d'une mission : un ou deux au moteur, les autres portent
-  poster(){const n=G_BASE.N.baudets,f=n>4?2:1;this.vider();for(let i=0;i<min(n,NBAU);i++){const fo=i<f,[x,z]=fo?POSTES.foreur[i]:POSTES[i&1?'charge':'depot'][i%3];this.L[i].naitre(x+autour0(.6),z+autour0(.6),fo?POSTES.foreur[i][2]:random()*TAU,fo?'foreur':'porteur')}}
+  poster(){const n=G_BASE.N.baudets,f=n>4?2:1;this.vider();G_NAV.debut();
+    for(let i=0;i<min(n,NBAU);i++){const fo=i<f,[x,z,a]=posteBau(i,fo?'foreur':i&1?'charge':'depot'),p=G_NAV.place(x,z);
+      if(p)this.L[i].naitre(p[0],p[1],fo?a:random()*TAU,fo?'foreur':'porteur')}
+    this.replacer()}
+  // Une construction, une chute ou une reparation peut recouvrir un ouvrier deja en place.
+  replacer(){
+    for(const b of this.L)if(b.a){const p=G_NAV.place(b.x,b.z);if(!p)continue;
+      if(p[0]!==b.x||p[1]!==b.z)b.p.set(p[0],sol(...p),p[1]);
+      if(b.et==='marche')b.L=G_NAV.chemin(b.x,b.z,b.butX,b.butZ)}
+    for(const b of this.V){const p=G_NAV.place(b.x0,b.z0);if(p){b.vx=p[0];b.vz=p[1];b.p.set(p[0],sol(...p),p[1])}}}
   get debout(){let n=0;for(const b of this.L)if(b.a&&b.pv>0)n++;return n}
   get total(){let n=0;for(const b of this.L)if(b.a)n++;return n}
   // Combien travaillent vraiment au moteur
@@ -2958,13 +3794,610 @@ class Baudets{
     let m=null,s=0;for(const e of G_FORT.E){if(e.K.ennemi||e.vif>=e.n||!e.vif||pris(e)||e.y>sol(e.x,e.z)+3.2)continue;const q=(1-e.vif/e.n)*(e.coeur?3:1)*(hypot(e.x,e.z)<34?1:.3);if(q>s&&calme(e.x,e.z,15)){s=q;m=e}}if(!m)return null;return {e:m,x:m.x,z:m.z,R:min(m.l,m.p)*.5+.9}}
   // Les Baudets parlent entre eux quand on passe. Toujours a voix basse, toujours du Nid
   murmurer(dt){this.mu=(this.mu??9)-dt;if(this.mu>0||G_P.phase!=='camp')return;const J=G_J.p,b=this.L.find(b=>b.a&&b.pv>0&&hypot(b.p.x-J.x,b.p.z-J.z)<4.2);if(!b)return;this.mu=hasard(24,40);const n=G_P.avancee(),L=n<2?MURMURES[0]:n<7?[...MURMURES[0],...MURMURES[1]]:[...MURMURES[1],...MURMURES[2]],t=choix(L.filter(x=>x!==this.mD));this.mD=t;G_SON?.a(SONS.baudet_bip?'baudet_bip':'ui_survol',b.p.x,b.p.y+1.2,b.p.z,.7,.8);G_HUD?.murmure(t)}
-  maj(dt){this.murmurer(dt);for(const b of this.L)if(b.a)b.maj(dt,this);const vu=G_P.phase!=='vague'||G_P.etat==='titre';for(const b of this.V){b.a=vu?1:0;if(!vu)continue;b.an+=dt;b.p.set(b.x0,sol(b.x0,b.z0),b.z0);const J=G_J.p,d=hypot(J.x-b.x0,J.z-b.z0),v=d<13?atan2(J.x-b.x0,J.z-b.z0):b.c0;b.cap=angle(b.cap+lim(angle(v-b.cap),-2.4*dt,2.4*dt));if(d<5&&!b.salue){b.salue=1;G_SON?.a(SONS.baudet_bip?'baudet_bip':'ui_survol',b.p.x,b.p.y+1.2,b.p.z,.8,.9)}else if(d>9)b.salue=0;b.poser(dt)}}
-  dessiner(cam){const c=cam.position;for(const l of this.lo)l.debut();if(this.lb)for(const l of this.lb)l.debut();for(const b of [...this.L,...this.V]){if(!b.a)continue;const d=hypot(b.p.x-c.x,b.p.y-c.y,b.p.z-c.z);this.lo[min(this.lo.length-1,d<13?0:d<34?1:d<90?2:3)].ajoute(b.p.x,b.p.y,b.p.z,1,b.q,b.P.ligne,b.pv/170,b.peur>0?1:0,b.oe,b.sou*(.6+.4*random()));if(this.lb&&b.kb>.5)this.lb[d<22?0:1].ajoute(b.mA.x,b.mA.y,b.mA.z,1,b.mq.x,b.mq.y,b.mq.z,b.mq.w,16777215,0,b.k*.13)}
+  maj(dt){if(G_NAV.change()){G_NAV.lire();this.replacer()}this.murmurer(dt);for(const b of this.L)if(b.a)b.maj(dt,this);const vu=G_P.phase!=='vague'||G_P.etat==='titre';for(const b of this.V){b.a=vu?1:0;if(!vu)continue;b.an+=dt;b.p.set(b.vx,sol(b.vx,b.vz),b.vz);const J=G_J.p,d=hypot(J.x-b.vx,J.z-b.vz),v=d<13?atan2(J.x-b.vx,J.z-b.vz):b.c0;b.cap=angle(b.cap+lim(angle(v-b.cap),-2.4*dt,2.4*dt));if(d<5&&!b.salue){b.salue=1;G_SON?.a(SONS.baudet_bip?'baudet_bip':'ui_survol',b.p.x,b.p.y+1.2,b.p.z,.8,.9)}else if(d>9)b.salue=0;b.poser(dt)}}
+  dessiner(cam){const c=cam.position;for(const l of this.lo)l.debut();if(this.lb)for(const l of this.lb)l.debut();if(this.lc)for(const l of this.lc)l.debut();for(const b of [...this.L,...this.V]){if(!b.a)continue;const d=hypot(b.p.x-c.x,b.p.y-c.y,b.p.z-c.z);this.lo[min(this.lo.length-1,d<13?0:d<34?1:d<90?2:3)].ajoute(b.p.x,b.p.y,b.p.z,1,b.q,b.P.ligne,b.pv/170,b.peur>0?1:0,b.oe,b.sou*(.6+.4*random()));if(b.cai&&this.lc&&b.kb>.5)this.lc[d<22?0:1].ajoute(b.mA.x,b.mA.y-.10,b.mA.z,.52,b.mq.x,b.mq.y,b.mq.z,b.mq.w,16777215,0,b.k*.13);else if(this.lb&&b.kb>.5)this.lb[d<22?0:1].ajoute(b.mA.x,b.mA.y,b.mA.z,1,b.mq.x,b.mq.y,b.mq.z,b.mq.w,16777215,0,b.k*.13)}
     // Les bacs livres s'empilent pres du camion
     if(this.lb)for(let i=0;i<min(12,this.livres);i++){const x=9.4+(i%3)*.95,z=-3.4-(i/3|0)%2*.7,y=(i/6|0)*.5;QA.setFromAxisAngle(HAUT,.12*((i*7)%5-2));this.lb[hypot(x-c.x,z-c.z)<22?0:1].ajoute(x,sol(x,z)+y,z,1,QA.x,QA.y,QA.z,QA.w,16777215,0,i*.17)}
-    for(const l of this.lo)l.fin();if(this.lb)for(const l of this.lb)l.fin()}
+    // Le depot : autant de caisses que ce qu'on a paye
+    if(this.lc){const [X,Z,A]=depotP(),n=min(14,G_P.camp.mun||0),c1=cos(A),s1=sin(A);for(let i=0;i<n;i++){const u=(i<7?-1:1)*(1.75+.06*((i*5)%3)),v=-.55+(i%7%3)*.62,y=(i%7/3|0)*.40,x=X+c1*u-s1*(1.2-v),z=Z-s1*u-c1*(1.2-v);QA.setFromAxisAngle(HAUT,A+.16*((i*7)%5-2));this.lc[hypot(x-c.x,z-c.z)<22?0:1].ajoute(x,sol(x,z)+y,z,.56,QA.x,QA.y,QA.z,QA.w,16777215,0,i*.17)}}
+    for(const l of this.lo)l.fin();if(this.lb)for(const l of this.lb)l.fin();if(this.lc)for(const l of this.lc)l.fin()}
 }
 let G_BAUDETS=null;
+
+// ===== 78-evacuation.js
+// Les deux convois partagent la chaussée. Un centre et un cap ne suffisent pas
+// pour valider un virage : le porte-à-faux balaie aussi l'extérieur du virage.
+let G_EVACUATION=null,G_RAMASSAGE=null;
+const vehiculesCamp=new Set();
+function coupeConvoi(x,z,c,s,a,b,o){
+  const u=o.x-x,v=o.z-z;
+  if(abs(u)>a+b+o.a+o.b||abs(v)>a+b+o.a+o.b)return false;
+  const C=abs(c*o.c+s*o.s),S=abs(s*o.c-c*o.s);
+  return abs(u*c-v*s)<a+C*o.a+S*o.b&&abs(u*s+v*c)<b+S*o.a+C*o.b&&
+    abs(u*o.c-v*o.s)<o.a+C*a+S*b&&abs(u*o.s+v*o.c)<o.b+S*a+C*b}
+function dansConvoi(o,p,r){
+  const x=p.x-o.x,z=p.z-o.z;
+  return abs(x*o.c-z*o.s)<o.a+r&&abs(x*o.s+z*o.c)<o.b+r}
+// Complément du contact du héros : il peut aussi venir heurter un camion arrêté.
+function contactConvoi(p,r,h){
+  for(const o of vehiculesCamp)if(p.y+h>o.y&&p.y<o.y+o.h&&dansConvoi(o,p,r)){
+    const x=p.x-o.x,z=p.z-o.z,u=x*o.c-z*o.s,v=x*o.s+z*o.c,A=o.a+r-abs(u),B=o.b+r-abs(v);
+    if(A<B){p.x+=o.c*A*sign(u||1);p.z-=o.s*A*sign(u||1)}
+    else{p.x+=o.s*B*sign(v||1);p.z+=o.c*B*sign(v||1)}}}
+class RouteConvoi{
+  constructor(x,z,cap,l=3.6,p=10.5,h=4){
+    Object.assign(this,{x,z,cap,c:cos(cap),s:sin(cap),a:l/2,b:p/2,h,y:sol(x,z),roue:0,v:0,route:[],cases:new Map()})}
+  viser(x,z,r,cote=0){this.but={x,z,r,cote};this.route=[];this.recherche=null;this.attente=0;this.echec=false;this.v=0}
+  // Index de huit mètres, relu avant chaque recherche et avant de parcourir la route.
+  // Seules les pièces proches sont testées pendant l'exploration.
+  obstacles(local=false){
+    // Pendant la marche on ne contrôle que le prochain pas. Inutile de
+    // réindexer les centaines de décors de la plaine à chaque image.
+    const C=this.cases;
+    if(local){this.proches??=[];this.proches.length=0}
+    else for(const l of C.values())l.length=0;
+    const bloc=(x,z,a,b,c=1,s=0)=>{
+      const R=a+b+this.a+this.b+2;
+      if(local&&(abs(x-this.x)>R||abs(z-this.z)>R))return;
+      const o={x,z,a,b,c,s};
+      if(local){this.proches.push(o);return}
+      if(abs(x)>170+R||abs(z)>170+R)return;
+      for(let j=floor((z-R)/8);j<=floor((z+R)/8);j++)
+        for(let i=floor((x-R)/8);i<=floor((x+R)/8);i++){
+          const k=i+j*128;let l=C.get(k);if(!l)C.set(k,l=[]);l.push(o)}};
+    for(const e of G_FORT.E)if(e!==this.origine&&e.vif&&e.y<sol(e.x,e.z)+this.h){
+      if(e.vif===e.n&&e.l&&e.p)bloc(e.x,e.z,e.l/2,e.p/2,e.c,e.s);
+      else for(let j=0;j<e.n;j++)if(e.dans(j)){
+        const q=e.C[j],p=e.monde(q.c,T1);
+        if(p.y-q.b[1]<sol(p.x,p.z)+this.h)bloc(p.x,p.z,q.b[0],q.b[2],e.c,e.s)}}
+    for(const t of G_TOURS.L)if(t.pv>0&&!(t.tmp>0&&t.t<.6)){
+      const m=M[t.d.n]?.lods[0],r=t.ech||1;
+      const cote=k=>m?max(.95,max(abs(m.lo[k]),m.hi[k])*r):.95;
+      bloc(t.x,t.z,cote(0),cote(2),cos(t.cap),sin(t.cap))}
+    for(const o of G_FORT.objets)if(o.pv>0&&!o.plat&&o.y<sol(o.x,o.z)+this.h)bloc(o.x,o.z,o.r,o.r);
+    const N=G_NAVETTE;if(N.posee)bloc(N.p.x,N.p.z,12,12);
+    for(const o of N.caisses)if(o.h<=0)bloc(o.x,o.z,2.1,2.1);
+    for(const o of G_DECOR?.obj||[])if(!o.parti&&!o.vol){
+      const m=M[o.mod||o.n]?.lods[0],a=G_SOLIDES.cap(o.q);
+      bloc(o.x,o.z,m?max(abs(m.lo[0]),m.hi[0]):1,m?max(abs(m.lo[2]),m.hi[2]):1,cos(a),sin(a))}
+    if(!this.fixes){
+      this.fixes=new Set();for(const l of G_SOLIDES.cas.values())for(const o of l)
+        if(abs(o.x)<177+o.R&&abs(o.z)<177+o.R)this.fixes.add(o)}
+    for(const o of this.fixes)if((!local||abs(o.x-this.x)<o.R+10&&abs(o.z-this.z)<o.R+10)&&(!o.vu||o.vu()))
+      bloc(o.x,o.z,o.R,o.R);
+    for(const v of vehiculesCamp)if(v!==this)bloc(v.x,v.z,v.a,v.b,v.c,v.s);
+    const pieton=(p,r)=>bloc(p.x,p.z,r,r);
+    pieton(G_J.p,.65);
+    for(const b of G_BAUDETS.L)if(b.a)pieton(b.p,.42);
+    for(const b of G_BAUDETS.V)if(b.a)pieton(b.p,.42);
+    for(const b of G_RAMASSAGE?.equipe||[])if(b.a)pieton(b.p,.42);
+    for(const r of G_ROBOTS.L)if(r.a&&!r.ciel)pieton(r.p,rayonRonde(r.S))}
+  libre(x,z,cap,m,local=false){
+    const c=cos(cap),s=sin(cap),l=local?this.proches:this.cases.get(floor(x/8)+128*floor(z/8));
+    if(l)for(const o of l)if(coupeConvoi(x,z,c,s,this.a+m,this.b+m,o))return false;
+    return abs(x)<170&&abs(z)<170&&abs(sol(x+s*2,z+c*2)-sol(x-s*2,z-c*2))<2.6}
+  // Arrivé ? Pour charger, le tas doit tomber sur le flanc, au droit de la grue
+  arrive(p){
+    const B=this.but,x=B.x-p.x,z=B.z-p.z;if(!B.cote)return hypot(x,z)<=B.r;
+    const c=cos(p.cap),s=sin(p.cap),u=abs(x*c-z*s),w=x*s+z*c-RA_Z;return u>2.75&&u<B.r&&abs(w)<1.1*B.cote}
+  // Arc de cercle exact. Chaque commande est rejouée avec le pas du jeu.
+  arc(p,d,k){
+    const cap=p.cap+d*k,x=p.x+(k?(cos(p.cap)-cos(cap))/k:d*sin(cap)),
+      z=p.z+(k?(sin(cap)-sin(p.cap))/k:d*cos(cap));
+    return {x,z,cap}}
+  // A* hybride : des positions continues, une grille de visite incluant le cap.
+  // Fractionner la recherche pour ne pas bloquer le jeu derrière un mur fermé.
+  *chercher(){
+    const B=this.but,file=[],vus=new Map(),budget=this.origine?2:4,dist=p=>hypot(p.x-B.x,p.z-B.z);
+    const ajouter=p=>{
+      const cle=round(p.x)+512*round(p.z)+262144*round(angle(p.cap)*4);
+      if(vus.get(cle)<=p.g)return;
+      vus.set(cle,p.g);p.f=p.g+1.55*dist(p);
+      let i=file.length;while(i&&file[(i-1)>>1].f>p.f){file[i]=file[(i-1)>>1];i=(i-1)>>1}file[i]=p};
+    ajouter({x:this.x,z:this.z,cap:this.cap,g:0,sens:1});
+    let meilleur=null,but=null;
+    for(let n=0;file.length&&n<2600;n++){
+      const p=file[0],q=file.pop();
+      if(file.length){let i=0;while(i*2+1<file.length){let j=i*2+1;if(file[j+1]?.f<file[j].f)j++;
+        if(q.f<=file[j].f)break;file[i]=file[j];i=j}file[i]=q}
+      if(!meilleur||dist(p)<dist(meilleur))meilleur=p;
+      if(this.arrive(p)){but=p;break}
+      if(n%budget===budget-1)yield;
+      for(const sens of [1,-1])for(const k of [0,1/7,-1/7]){
+        let a;
+        // La marge couvre le déplacement du coin le plus rapide entre deux échantillons.
+        for(let j=1;j<=10;j++){a=this.arc(p,sens*j*.28,k);if(!this.libre(a.x,a.z,a.cap,.27)){a=null;break}}
+        // Une courte marche arrière dégage le nez. Passé deux longueurs
+        // d'arc, un demi-tour est préférable à la traversée en marche arrière.
+        const recul=sens<0?(p.recul||0)+1:0;
+        if(a)ajouter({...a,k,sens,recul,avant:p,g:p.g+(sens>0?2.8:recul>2?6.2:4.1)+(k ? .24 : 0)+(sens===p.sens?0:4)})}}
+    if(!but){this.echec=true;return}
+    for(let p=but;p.avant;p=p.avant)this.route.push({k:p.k,sens:p.sens,reste:2.8});
+    this.route.reverse()}
+  rouler(dt,vitesse){
+    if((this.attente-=dt)>0)return false;
+    if(!this.route.length){
+      if(!this.recherche){this.echec=false;this.obstacles();this.recherche=this.chercher()}
+      if(!this.recherche.next().done)return false;
+      this.recherche=null;if(this.echec){this.attente=.6;return false}
+      if(!this.route.length)return true}
+    this.obstacles(true);
+    const r=this.route[0];if(this.v*r.sens<0)this.v=0;
+    this.v=r.sens*min(r.sens<0?5:r.k?7.8:vitesse,abs(this.v)+dt*7);
+    let pas=min(r.reste,abs(this.v)*dt);
+    while(pas>1e-7){
+      const d=min(.16,pas),a=this.arc(this,d*r.sens,r.k);
+      if(!this.libre(a.x,a.z,a.cap,.16,true)){this.viser(this.but.x,this.but.z,this.but.r);return false}
+      Object.assign(this,a);this.c=cos(a.cap);this.s=sin(a.cap);this.roue+=d*r.sens/.7;
+      this.y=sol(this.x,this.z);r.reste-=d;pas-=d}
+    if(r.reste<1e-6)this.route.shift();
+    if(!this.route.length){this.v=0;return true}return false}
+}
+// Les ouvriers conservent leur squelette et leur cadence de pas, mais leurs
+// décisions habituelles (réparer, se cacher) ne peuvent plus annuler la course.
+function pasConvoi(b,dt,v){
+  b.v+=(v-b.v)*vers(10,dt);b.ph+=b.v*dt/1.05;b.an+=dt;
+  b.p.y=sol(b.x,b.z)+.85*lireG(HC,b.x,b.z);b.poser(dt)}
+// Si un Baudet vient lui-même au contact, conserver son dernier appui libre.
+function marcheCamp(dt){
+  const v=G_RAMASSAGE.camion;
+  if(!v){G_BAUDETS.maj(dt);return}
+  for(const b of G_BAUDETS.L)if(b.a){b.avantX=b.x;b.avantZ=b.z}
+  G_BAUDETS.maj(dt);
+  for(const b of G_BAUDETS.L)if(b.a&&dansConvoi(v,b.p,.43)){
+    b.p.x=b.avantX;b.p.z=b.avantZ;
+    if(b.et==='marche')b.L=G_NAV.chemin(b.x,b.z,b.butX,b.butZ)}}
+class Evacuation{
+  constructor(){this.vider()}
+  vider(){
+    for(const v of this.L||[])vehiculesCamp.delete(v);
+    this.L=[];this.coureurs=new Map();this.active=false;this.temps=0;this.embarques=0}
+  alerte(){
+    this.finir();this.active=true;this.temps=0;this.embarques=0;let x=0,z=0;
+    G_HUD?.alerte('evac_2');apres(4.2,()=>{if(G_P.phase==='vague')G_HUD?.alerte('evac_1')});
+    const F=G_CERVEAU.V?.fr||[];
+    for(const k of F)if(VOIES[k]){const a=VOIES[k].cap*PI/180;x-=sin(a);z+=cos(a)}
+    this.cap=hypot(x,z)>.01?atan2(x,z):-(VOIES[F[0]]?.cap||0)*PI/180;
+    for(const e of G_FORT.E)if(e.camp&&e.coeur&&e.vif===e.n&&['roulotte','camion_9','citerne_eau'].includes(e.nom)){
+      const v=new RouteConvoi(e.x,e.z,e.a,e.l,e.p,e.h);v.origine=e;v.passagers=[];this.L.push(v)}
+    this.coureurs=new Map();for(const b of G_BAUDETS.L)if(b.a&&b.pv>0){
+      Object.assign(b,{bac:0,kb:0,fin:null,cib:null,sou:0,fuit:1,et:'marche',L:null});
+      this.coureurs.set(b,{})}}
+  affecter(b,q){
+    q.v=null;q.L=null;q.monte=0;q.delai=.65;
+    const D=[];
+    for(const v of this.L)if(!v.parti&&v.origine.vif===v.origine.n){
+      for(const s of [-1,1])for(const u of [0,-.6,.6]){
+        const x=v.x+s*(v.a+.64)*v.c+u*v.b*v.s,z=v.z-s*(v.a+.64)*v.s+u*v.b*v.c;
+        D.push({v,x,z,d:hypot(x-b.x,z-b.z)+v.passagers.length*2})}}
+    D.sort((a,b)=>a.d-b.d);
+    for(const {v,x,z} of D){
+      if(!G_NAV.droit(x,z,x,z))continue;
+      const L=G_NAV.chemin(b.x,b.z,x,z),p=L.at(-1);
+      if(p&&hypot(p[0]-x,p[1]-z)<.1){q.L=L;q.v=v;return}}}
+  courir(dt,b,q){
+    if(!b.a||b.pv<=0){this.coureurs.delete(b);if(b.a)b.maj(dt,G_BAUDETS);return}
+    if(q.v&&(q.v.parti||q.v.origine.vif!==q.v.origine.n))q.delai=0;
+    if(!q.L)q.delai=(q.delai||0)-dt;
+    if((!q.L&&q.delai<=0)||(q.v&&q.v.origine.vif!==q.v.origine.n))this.affecter(b,q);
+    let vitesse=0;
+    if(q.L){
+      const [x,z]=q.L[0],d=hypot(x-b.x,z-b.z),a=atan2(x-b.x,z-b.z);
+      b.cap=angle(b.cap+lim(angle(a-b.cap),-9*dt,9*dt));
+      const l=min(d,5.6*dt*max(0,cos(a-b.cap))),X=b.x+l*sin(a),Z=b.z+l*cos(a);
+      if(!G_NAV.droit(b.x,b.z,X,Z)||[...vehiculesCamp].some(v=>dansConvoi(v,{x:X,z:Z},.33))){
+        q.L=null;q.delai=.2}
+      else{b.p.x=X;b.p.z=Z;vitesse=l/dt;
+        if(l>=d){q.L.shift();if(!q.L.length){q.monte=.001;q.L=null;q.delai=1}}}}
+    if(q.monte&&q.v&&q.v.origine.vif===q.v.origine.n){
+      q.monte+=dt;q.delai=1;b.cap=atan2(q.v.x-b.x,q.v.z-b.z);
+      if(q.monte>=.45){q.v.passagers.push(b);this.embarques++;b.a=0;this.coureurs.delete(b);return}}
+    pasConvoi(b,dt,vitesse);if(q.monte)b.p.y+=doux(q.monte/.45)*1.1}
+  // Le camp a tenu. Ceux qui n'étaient pas partis descendent, les autres font demi-tour et reprennent leur place, un par un
+  rentrer(){
+    if(!this.active)return;this.active=false;
+    for(const b of this.coureurs.keys())if(b.a)this.calmer(b);this.coureurs.clear();
+    for(const v of this.L)if(!v.parti)this.debarquer(v);
+    this.L=this.L.filter(v=>v.parti);this.ret=hasard(6,9);
+    if(this.L.length)G_P.paroles(['evac_retour'],4.5)}
+  calmer(b){Object.assign(b,{fuit:0,peur:0,cib:null,L:null,fin:null,bac:0,cai:0,sou:0,et:'repos',t:hasard(.3,1.6)})}
+  debarquer(v){
+    v.passagers.forEach((b,i)=>{
+      const u=(i%2?1:-1)*(v.a+.9),w=(i>>1)*1.1-1,x=v.x+u*v.c+w*v.s,z=v.z-u*v.s+w*v.c,p=G_NAV.place(x,z)||[x,z];
+      b.a=1;b.pv=170;b.mo=0;b.p.set(p[0],sol(...p),p[1]);this.calmer(b)});
+    v.passagers=[]}
+  // Tout remettre en place d'un coup : un contrat commence, ou le camp se rebâtit
+  finir(){
+    for(const v of this.L){vehiculesCamp.delete(v);if(v.parti)G_FORT.remettre(v.origine);v.x=v.origine.x;v.z=v.origine.z;v.c=v.origine.c;v.s=v.origine.s;this.debarquer(v)}
+    for(const b of this.coureurs.keys())if(b.a)this.calmer(b);
+    this.L=[];this.coureurs.clear();this.active=false;G_FORT.ancre=null}
+  ramener(dt){
+    if((this.ret-=dt)>0)return;
+    for(const v of this.L){
+      const e=v.origine;
+      if(v.gare>0){
+        // Les derniers mètres : il se cale entre ses marques
+        v.gare=min(1,v.gare+dt/v.dur);const k=doux(v.gare);v.x=mix(v.x0,e.x,k);v.z=mix(v.z0,e.z,k);v.cap=angle(v.cap0+angle(e.a-v.cap0)*k);
+        v.c=cos(v.cap);v.s=sin(v.cap);v.y=sol(v.x,v.z);
+        if(v.gare>=1){vehiculesCamp.delete(v);G_FORT.remettre(e);this.debarquer(v);v.fini=1;G_FX.poussiere(v.x,v.y,v.z,3,9);G_SON?.a('chute_corps',v.x,v.y,v.z,.5,.8)}
+        continue}
+      if(!v.rentre){
+        v.rentre=1;v.essai=0;v.sorti=false;v.cap=atan2(e.x-v.x,e.z-v.z);v.c=cos(v.cap);v.s=sin(v.cap);v.y=sol(v.x,v.z);vehiculesCamp.add(v);v.viser(e.x,e.z,3.6);this.ret=hasard(2,4);return}
+      if(v.rouler(dt,13)||v.echec&&++v.essai>2){v.gare=.001;v.x0=v.x;v.z0=v.z;v.cap0=v.cap;v.dur=max(1.4,hypot(e.x-v.x,e.z-v.z)/4.5)}
+      else if(v.echec)v.viser(e.x,e.z,3.6+4.4*v.essai)}
+    this.L=this.L.filter(v=>!v.fini);if(!this.L.length)G_FORT.ancre=null}
+  maj(dt){
+    if(dt<=0)return this.active;
+    if(!this.active&&this.L.length)this.ramener(dt);
+    if(!this.active){
+      if(G_P.etat!=='jeu'||G_P.phase!=='vague'||G_P.gagne||
+        G_FORT.coeur>=G_P.seuilB+.18*(1-G_P.seuilB))return false;
+      this.alerte()}
+    this.temps+=dt;
+    if(G_NAV.change()){G_NAV.lire();for(const q of this.coureurs.values())if(!q.monte){q.L=null;q.delai=0}}
+    for(const b of G_BAUDETS.L)if(b.a&&!this.coureurs.has(b)){
+      if(b.pv>0){b.fuit=1;b.et='marche';this.coureurs.set(b,{})}else b.maj(dt,G_BAUDETS)}
+    for(const [b,q] of this.coureurs)this.courir(dt,b,q);
+    for(const [i,v] of this.L.entries()){
+      if(v.sorti)continue;
+      const e=v.origine;
+      if(!v.parti){
+        if(e.vif!==e.n){
+          for(const b of v.passagers){b.a=1;this.embarques--;this.coureurs.set(b,{})}
+          v.passagers=[];continue}
+        if(this.temps<1+i*.36||[...this.coureurs.values()].some(q=>q.v===v)||this.temps<4&&this.coureurs.size)continue;
+        if(!G_FORT.E.some(q=>q!==e&&q.coeur&&q.vif))continue;
+        if(!v.but){const a=this.cap+(i-(this.L.length-1)/2)*.11;v.viser(148*sin(a),148*cos(a),6)}
+        // Un véhicule bloqué reste une cible. Il quitte le fort au premier départ réel.
+        if(!v.route.length){
+          if((v.attente-=dt)>0)continue;
+          if(!v.recherche){v.obstacles();v.echec=false;v.recherche=v.chercher()}
+          if(v.recherche.next().done)v.recherche=null;else continue;
+          if(!v.route.length){v.attente=.6;continue}}
+        v.obstacles(true);
+        const r=v.route[0],p=v.arc(v,.15*r.sens,r.k);
+        if(!v.libre(p.x,p.z,p.cap,.16,true)){v.route=[];continue}
+        if(!G_FORT.evacuer(e))continue;
+        v.parti=true;vehiculesCamp.add(v);G_SON?.a(SONS.klaxon?'klaxon':'camion',v.x,v.y+2,v.z,1.3,hasard(.88,1.12))}
+      if(v.rouler(dt,14)){vehiculesCamp.delete(v);v.sorti=true}
+      else if(v.echec){
+        const a=this.cap+((v.deviation=(v.deviation||0)+1)%5-2)*.24;
+        v.viser(148*sin(a),148*cos(a),7)}}
+    return true}
+  dessiner(L){
+    let pres=0;const t=U.temps.value;
+    for(const v of this.L)if(v.parti&&!v.sorti){
+      // Le châssis tangue, la poussière suit
+      const w=min(1,abs(v.v)*.1),e=v.origine,q=QA.setFromEuler(EUL.set(.012*sin(t*6.1+v.x)*w,v.cap,.016*sin(t*4.7+v.z)*w,'YXZ'));
+      if(abs(v.v)>1&&random()<dtG*30)G_FX.p(FUMEE,v.x-v.s*v.b*.8+autour0(1),v.y+.1,v.z-v.c*v.b*.8+autour0(1),autour0(1),hasard(.4,1.4),autour0(1),hasard(1,2.2),.5,2.8,.50,.40,.28,.32,1.4,0,0,1);
+      pres=max(pres,1/(1+hypot(v.x-G_J.p.x,v.z-G_J.p.z)*.05));
+      L[e.nom][0].ajoute(v.x,v.y,v.z,1,q.x,q.y,q.z,q.w,e.plein,0,e.sem,-1,0,0,0,1)}
+    if(pres>.06)G_SON?.boucle(SONS.camion_moteur?'camion_moteur':'foreuse',.8*pres,1.12)}
+}
+
+// ===== 78-ramassage.js
+// Le camion de la corporation. Il vient quand le calme est revenu, charge les corps à la grue et repart. Il n'aime pas qu'on lui tire dessus.
+const RA_ARC=3.1,RA_Z=.72; // hauteur du passage par-dessus la ridelle, et place de la grue sur le châssis
+class Ramassage{
+  constructor(scene,ombres){
+    this.P=new Pose('ramasseuse');this.q=new T.Quaternion();
+    this.equipe=Array.from({length:3},(_,i)=>new Baudet(30+i));
+    if(scene){this.lot=M.ramasseuse.lods.map((_,l)=>new LotActeur(scene,ombres,'ramasseuse',l,1,'tour'));this.lot.debut=()=>{for(const l of this.lot)l.debut()};this.lot.fin=()=>{for(const l of this.lot)l.fin()};
+      this.pieds=new LotActeur(scene,ombres,'baudet',min(1,M.baudet.lods.length-1),3,'baudet')}
+    this.vider()}
+  vider(){
+    vehiculesCamp.delete(this.camion);this.camion=null;this.charge=this.reste=this.gain=this.temps=0;
+    this.etat='absent';this.chute=null;this.tas=[];this.prise=[];this.t=0;
+    for(const b of this.equipe)b.a=0}
+  // Au retour de mission, le terrain vient d'être refait. Ne pas recopier HS :
+  // il contenait aussi les murs détruits. Rejouer seulement les bosses survivantes.
+  relief(){
+    const C=G_CADAVRES;
+    for(let i=0;i<C.n;i++)if(C.v[i]&&C.h[i]>0)C.bosse(C.x[i],C.z[i],C.r[i],C.h[i]);
+    for(let i=0;i<C.n;i++)if(C.v[i]){
+      const base=praticable(C.x[i],C.z[i])-C.h[i]*.8;
+      C.poserA(i,min(base,max(sol(C.x[i],C.z[i]),C.b0[i])))}}
+  appeler(){
+    if(this.camion||G_P.phase!=='camp'||G_COLERE.actif)return false;
+    this.vider();const C=G_CADAVRES;
+    // Une graine par amas, puis recentrage. La limite porte sur chaque corps,
+    // y compris lorsqu'une même case de deux mètres coupe le cercle des 130 m.
+    for(const l of C.cases.values())for(const i of l){
+      const x=C.x[i],z=C.z[i];if(!C.v[i]||x*x+z*z>16900)continue;
+      let t=this.tas.find(t=>(t.x-x)**2+(t.z-z)**2<144);
+      if(!t){t={x,z,L:[]};this.tas.push(t)}
+      t.L.push({i,x,z,g:C.g[i]});t.x+=(x-t.x)/t.L.length;t.z+=(z-t.z)/t.L.length;this.reste++}
+    if(!this.reste)return false;
+    // Le premier point lu peut être au bord d'un talus. Réunir ses franges
+    // après recentrage au lieu de refaire un trajet pour une patte isolée.
+    this.tas.sort((a,b)=>b.L.length-a.L.length);
+    for(let i=this.tas.length-1;i>0;i--){
+      const t=this.tas[i],q=this.tas.find(o=>o!==t&&o.L.length>=t.L.length&&hypot(o.x-t.x,o.z-t.z)<13);
+      if(q){q.L.push(...t.L);this.tas.splice(i,1)}}
+    for(const t of this.tas)t.L.sort((a,b)=>C.y[a.i]-C.y[b.i]);
+    const t=this.suivant(),a=atan2(t.x,t.z);
+    for(let j=0;j<24;j++){
+      const cap=a+ceil(j/2)*(j%2?1:-1)*PI/12;
+      const v=new RouteConvoi(143*sin(cap),143*cos(cap),cap+PI);v.obstacles();
+      if(!v.libre(v.x,v.z,v.cap,.4))continue;
+      this.camion=v;vehiculesCamp.add(v);this.enRoute(t);return true}
+    return false}
+  suivant(){
+    let m=null,best=-1;const v=this.camion;
+    for(const t of this.tas)if(t.L.length&&!t.inaccessible){
+      const d=hypot(t.x,t.z),l=v?hypot(v.x-t.x,v.z-t.z):0;
+      const score=sqrt(t.L.length)/(1+d/55+l/12)*(t===this.cible&&t.depl?2.2:1);
+      if(score>best){best=score;m=t}}
+    return m}
+  // Un gros tas se balaie d'abord : il traverse, fait demi-tour, recommence. La grue finit les bords
+  traverser(t){
+    const v=this.camion,L=t.L;let x=0,z=0;for(const p of L){x+=p.x;z+=p.z}x/=L.length;z/=L.length;
+    const d=hypot(x-v.x,z-v.z)||1,l=d<9?0:9;t.passes=(t.passes||0)+1;this.etat='passe';this.t=0;v.viser(l?x+(x-v.x)/d*l:x+(random()<.5?-1:1)*16*v.c,l?z+(z-v.z)/d*l:z-(random()<.5?-1:1)*16*v.s,5)}
+  balayer(dt){
+    const v=this.camion;let n=0;if(abs(v.v)<.6)return;
+    for(const t of this.tas)for(let i=t.L.length-1;i>=0;i--){
+      const p=t.L[i],X=p.x-v.x,Z=p.z-v.z;if(abs(X)>8||abs(Z)>8)continue;const u=X*v.c-Z*v.s,w=X*v.s+Z*v.c;if(abs(u)>2.05||w<1||w>5.6)continue;
+      t.L.splice(i,1);this.reste--;if(!this.existe(p))continue;G_CADAVRES.retirer(p.i);this.charge++;if(n++<3){for(let k=0;k<3;k++)G_FX.p(DEBRIS,p.x+autour0(.6),v.y+.4,p.z+autour0(.6),v.s*v.v*.7+autour0(3),hasard(2,5),v.c*v.v*.7+autour0(3),1,hasard(.06,.16),.05,.05,.045,.03,1,.2,20);G_FX.sucs(p.x,v.y+.5,p.z,autour0(.4),.6,autour0(.4),.8,.8)}}
+    if(n&&(this.sL=(this.sL||0)-dt)<0){this.sL=.32;const p=this.monde(0,.6,4.6,RG[6]);G_SON?.a(SONS.pince_ferme?'pince_ferme':'impact_chitine',p.x,p.y,p.z,.8,hasard(.7,.9))}}
+  enRoute(t){
+    if(!t){this.partir();return}
+    if(t.L.length>16&&(t.passes||0)<7&&((t.gr||0)>=2||t.sec)){t.gr=0;t.sec=0;this.cible=t;this.dernier=null;this.traverser(t);return}
+    this.cible=t;this.etat='route';this.dernier=null;this.camion.viser(t.x,t.z,3.9,1)}
+  // Un seul enregistrement par déchargement, même pour un tas de mille corps.
+  payer(){
+    const du=ceil(this.charge/20)-this.gain;
+    if(du>0&&!G_P.atelier&&G_P.phase==='camp'){G_P.recyclage(du);this.gain+=du}}
+  // Attendre que le joueur ait souffle, puis venir
+  prevoir(){this.attend=hasard(5,7.5)}
+  partir(){
+    if(!this.camion||this.etat==='sortie')return;
+    // Aucune transaction en vol. Lâcher la prise avant le départ, même si
+    // le joueur lance la mission pendant la fermeture des mâchoires.
+    this.payer();
+    if(this.prise.length)this.chute={L:this.prise,f:doux((this.t-.72)/1.82)};
+    this.prise=[];this.etat='sortie';this.t=0;
+    const v=this.camion,a=atan2(v.x,v.z);
+    this.sortie=a;this.fuir()}
+  fuir(){
+    const v=this.camion;v.viser(155*sin(this.sortie),155*cos(this.sortie),6)}
+  // Un tir réel, limité au premier impact. Les rayons de visée et les tirs alliés
+  // ne doivent pas faire fuir la corporation.
+  tir(o,d,L){
+    const v=this.camion;if(!v||this.etat==='sortie')return;
+    const x=o.x-v.x,z=o.z-v.z;let a=0,b=L;
+    for(const [u,w,r] of [[x*v.c-z*v.s,d.x*v.c-d.z*v.s,v.a],[x*v.s+z*v.c,d.x*v.s+d.z*v.c,v.b],[o.y-v.y-v.h/2,d.y,v.h/2]]){
+      if(abs(w)<1e-8){if(abs(u)>r)return;continue}
+      const p=(-r-u)/w,q=(r-u)/w;a=max(a,min(p,q));b=min(b,max(p,q));if(a>b)return}
+    apres(1.1,()=>G_HUD?.radio?.('ram_tir'));G_SON?.a(SONS.klaxon?'klaxon':'ui_refus',v.x,v.y+2,v.z,1);this.partir()}
+  existe(p){
+    const C=G_CADAVRES,i=p.i;
+    return C.v[i]&&C.x[i]===p.x&&C.z[i]===p.z&&C.g[i]===p.g}
+  prendre(){
+    const C=G_CADAVRES,v=this.camion,t=this.cible;
+    // Budget de gestes, jamais d'accélération des bras. Un grand tas se traite
+    // en grappes. Les petits tas éloignés coûtent déjà une manœuvre chacun.
+    const n=this.tas.filter(q=>q.L.length&&!q.inaccessible).length;
+    const trajets=max(0,n-4)*5;
+    const tours=max(1,round((52-this.temps-trajets)/3.2)-n+1),taille=min(28,ceil(t.L.length/tours));
+    let x=0,y=0,z=0;
+    // Seulement ce que la grue atteint : sur le flanc, jamais sous le châssis. Une poignée se prend au même endroit
+    for(let i=t.L.length-1;i>=0;i--)if(!this.existe(t.L[i])){t.L.splice(i,1);this.reste--}
+    const acces=p=>{const X=p.x-v.x,Z=p.z-v.z,u=X*v.c-Z*v.s,w=X*v.s+Z*v.c-RA_Z,d=hypot(u,w);return abs(u)>2.15&&d<5.3?d:0};
+    let g=null,b=1e9;for(const p of t.L){const d=acces(p);if(d&&abs(d-3.6)<b){b=abs(d-3.6);g=p}}
+    if(!g){
+      // Plus rien à portée : il se gare plus loin, le long de ce qui reste
+      if(t.L.length&&(t.depl=(t.depl||0)+1)<=10){const q=t.L[floor(random()*t.L.length)],V=t.L.filter(o=>hypot(o.x-q.x,o.z-q.z)<5);t.x=V.reduce((s,o)=>s+o.x,0)/V.length;t.z=V.reduce((s,o)=>s+o.z,0)/V.length;t.essais=0}
+      else if(t.L.length)t.inaccessible=true;
+      this.replier();return}
+    const lot=t.L.filter(o=>acces(o)&&hypot(o.x-g.x,o.z-g.z)<3.1).sort((o,q)=>hypot(o.x-g.x,o.z-g.z)-hypot(q.x-g.x,q.z-g.z)).slice(0,taille),pris=new Set(lot);t.L=t.L.filter(o=>!pris.has(o));
+    while(lot.length){
+      const p=lot.pop();
+      p.y=mix(C.y0[p.i],C.y[p.i],doux(C.t[p.i]*3.4));
+      x+=p.x;y+=p.y;z+=p.z;this.prise.push(p)}
+    const N=this.prise.length;
+    if(!N){this.replier();return}
+    x=x/N-v.x;z=z/N-v.z;
+    this.point=new V3(x*v.c-z*v.s,y/N-v.y+1.12,x*v.s+z*v.c);this.bru=0;
+    this.etat='levage';this.t=0;t.gr=(t.gr||0)+1;
+    for(const [i,b] of this.equipe.entries())if(!b.a){
+      const u=i===1?-2.45:2.45,w=i===2?-2.8:1.55,X=v.x+u*v.c+w*v.s,Z=v.z-u*v.s+w*v.c;
+      if(max(abs(X),abs(Z))<=68&&!G_NAV.droit(X,Z,X,Z))continue;
+      b.naitre(X,Z,v.cap,'porteur');b.u=u;b.w=w;b.et='marche'}}
+  ouvriers(dt){
+    const v=this.camion;
+    for(const [i,b] of this.equipe.entries())if(b.a){
+      const aller=this.etat!=='repli'&&this.etat!=='sortie',u=b.u+(aller?sign(b.u)*1.45:0),w=b.w+(aller?1.35:0),
+        x=v.x+u*v.c+w*v.s,z=v.z-u*v.s+w*v.c,d=hypot(x-b.x,z-b.z),a=atan2(x-b.x,z-b.z);
+      let pas=min(d,dt*(this.etat==='sortie'?5.5:2.9)),X=b.x+sin(a)*pas,Z=b.z+cos(a)*pas;
+      if(max(abs(X),abs(Z),abs(b.x),abs(b.z))<=68&&!G_NAV.droit(b.x,b.z,X,Z)||hypot(X-G_J.p.x,Z-G_J.p.z)<.87)pas=0;
+      if(pas){b.p.x=X;b.p.z=Z}
+      b.cap=angle(b.cap+lim(angle((d>.05?a:atan2(this.cible.x-b.x,this.cible.z-b.z))-b.cap),-dt*7,dt*7));
+      b.et=d>.05?'marche':'charge';b.t=1.5*((this.t*.55+i*.28)%1);pasConvoi(b,dt,pas/dt);
+      if(!aller&&d<.1)b.p.y+=doux((this.t-.36)/.3)*.95}}
+  replier(){this.dernier=null;this.etat='repli';this.t=0}
+  maj(dt){
+    if(this.attend>0&&G_P.phase==='camp'&&G_P.etat==='jeu'&&(this.attend-=dt)<=0){this.attend=0;if(this.appeler())G_P.annonceRamassage()}
+    const v=this.camion;if(!v||dt<=0||G_P.etat!=='jeu'&&G_P.etat!=='mort')return;
+    if(G_P.phase==='vague'||G_COLERE.actif)this.partir();
+    this.temps+=dt;this.t+=dt;
+    if(this.etat==='sortie'){
+      if(this.t>.48)this.chute=null;
+      if(this.equipe.some(b=>b.a)){
+        this.ouvriers(dt);if(this.t<.65)return;
+        for(const b of this.equipe)b.a=0}
+      if(v.rouler(dt,17)){vehiculesCamp.delete(v);this.camion=null;this.etat='absent'}
+      else if(v.echec){this.sortie+=.52;this.fuir()}return}
+    this.balayer(dt);
+    if(this.etat==='passe'){
+      const t=this.cible;
+      if(v.rouler(dt,7.5)||v.echec||this.t>26){this.payer();t.L=t.L.filter(p=>this.existe(p)||(this.reste--,false));this.enRoute(t.L.length?t:this.suivant())}return}
+    if(this.etat==='route'){
+      if(v.rouler(dt,12))this.prendre();
+      else if(v.echec){
+        const t=this.cible;t.essais=(t.essais||0)+1;
+        if(t.L.length>16&&!t.sec&&(t.passes||0)<7){t.sec=1;this.enRoute(t)}else if(t.essais===1)v.viser(t.x,t.z,4.6,2);
+        else{t.inaccessible=true;this.enRoute(this.suivant())}}
+      return}
+    this.ouvriers(dt);
+    if(this.etat==='repli'){
+      if(this.t>=.8){for(const b of this.equipe)b.a=0;this.enRoute(this.suivant())}return}
+    if(this.etat==='levage'&&this.t>=.74&&!this.bru){this.bru=1;const p=this.monde(this.point.x,this.point.y-.9,this.point.z,RG[6]);G_SON?.a(SONS.pince_ferme?'pince_ferme':'impact_metal',p.x,p.y,p.z,1.1);for(let i=0;i<5;i++)G_FX.sucs(p.x+autour0(.5),p.y,p.z+autour0(.5),autour0(.4),.6,autour0(.4),.8,.7)}
+    if(this.etat==='levage'&&this.t>=2.55){this.etat='depot';const p=this.monde(0,2,-2.3,RG[6]);G_SON?.a(SONS.benne_chute?'benne_chute':'chute_corps',p.x,p.y,p.z,1.1+min(.5,this.prise.length*.02));G_FX.poussiere(p.x,p.y+.6,p.z,1.2,4)}
+    if(this.etat==='depot'){
+      // Étaler le tassement de la grille et ne payer que les indices retirés.
+      const k=max(1,ceil(this.prise.length*dt/max(dt,3.12-this.t)));
+      for(let j=0;j<k&&this.prise.length;j++){
+        const p=this.prise.pop();this.reste--;
+        if(this.existe(p)){G_CADAVRES.retirer(p.i);this.charge++}}
+      if(!this.prise.length)this.payer();
+      if(!this.prise.length&&this.t>=3.2){
+        const t=this.cible;if(t.L.length&&!(t.L.length>16&&t.gr>=2&&(t.passes||0)<7))this.prendre();else this.replier()}}}
+  // Mêmes instances et mêmes ombres que les mortes au sol. La simulation garde
+  // les coordonnées de la grille, même si le rendu lève une exception.
+  dessinerEssaim(cam){
+    const L=this.chute?.L||this.prise;
+    if(!L.length)return G_ESSAIM.dessiner(cam);
+    const C=G_CADAVRES,v=this.camion,u=this.chute?1-doux(this.t/.48):1,
+      phase=this.chute?.f??doux((this.t-.72)/1.82),f=phase*u,haut=RA_ARC*sin(PI*phase)*u;
+    try{
+      for(const p of L)if(this.existe(p)){
+        const i=p.i;p.y0=C.y0[i];p.y1=C.y[i];
+        // Décoller avant de pivoter, puis répartir la chute sur le fond
+        // de la benne au lieu de confondre toutes les silhouettes.
+        const s=doux(f),u=(i%5-2)*.28,w=-2.3+(i%7-3)*.41;
+        C.x[i]=mix(p.x,v.x+u*v.c+w*v.s,s);C.z[i]=mix(p.z,v.z-u*v.s+w*v.c,s);
+        C.y0[i]=C.y[i]=mix(p.y,v.y+1.9,f)+haut}
+      G_ESSAIM.dessiner(cam)}
+    finally{for(const p of L)if(p.y0!==undefined){
+      const i=p.i;C.x[i]=p.x;C.z[i]=p.z;C.y0[i]=p.y0;C.y[i]=p.y1;p.y0=undefined}}}
+  // La tourelle tourne, les deux bras plient, la rallonge ne sort que s'il le faut. Le grappin pend toujours droit.
+  // p : où va son moyeu, dans le repère du camion. ouv : mâchoires ouvertes, de 0 à 1
+  grue(P,p,ouv,tour=0){
+    const o=P.o,k=n=>o.i[n],B=o.p[k('tourelle')],H=o.p[k('grue1')],C=o.p[k('grue2')],R=o.p[k('rallonge')],G=o.p[k('grappin')];
+    const yaw=atan2(-(p.x-B.x),-(p.z-B.z));P.tourne('tourelle',0,yaw,0);P.calcul();
+    const bout=RG[0].copy(R),axe=RG[1].copy(R).sub(C).normalize(),pend=RG[2].copy(G).sub(R).applyQuaternion(P.q[k('tourelle')]);
+    const cible=RG[3].copy(p).sub(pend),D=cible.distanceTo(P.p[k('grue1')]),l1=RG[4].copy(C).sub(H).length(),l2=RG[4].copy(R).sub(C).length();
+    bout.addScaledVector(axe,lim(D/.97-l1-l2,0,1.42));
+    const E=RG[5].copy(P.charniere('grue1','grue2',bout,cible,RG[4].set(0,1,0)));
+    const r=k('rallonge');P.q[r].copy(P.q[k('grue2')]);P.p[r].copy(E);
+    const g=k('grappin');P.q[g].setFromAxisAngle(HAUT,yaw+tour);P.p[g].copy(E).add(pend);
+    for(const [n,s_] of [['pince_a',1],['pince_b',-1]]){P.tourne(n,0,0,s_*.62*ouv);P.suit(n)}}
+  // Où est le moyeu en ce moment : au repos dans la benne, vers le tas, puis par-dessus la ridelle
+  moyeu(o){
+    const T0=this.P.o.p[this.P.o.i.grappin],f=doux((this.t-.72)/1.82),d=doux((this.t-2.55)/.6);
+    o.copy(T0);if(!this.camion||this.etat==='route'||this.etat==='passe'||this.etat==='sortie'||this.etat==='repli')return o.lerp(this.dernier||T0,this.dernier?1-doux(this.t/.9):0);
+    if(this.t<.72){const k=doux(this.t/.72);o.lerp(this.point,k);o.y+=1.1*sin(PI*k);return o}
+    o.set(mix(this.point.x,0,f),mix(this.point.y,2.95,f)+RA_ARC*sin(PI*f)*.86,mix(this.point.z,-2.35,f));return o.lerp(T0,d)}
+  dessiner(){
+    const A=this.lot,B=this.pieds,v=this.camion;A.debut();B.debut();
+    if(v){
+      const P=this.P.repos(),q=this.q.setFromAxisAngle(HAUT,v.cap),lev=this.etat==='levage'||this.etat==='depot',f=doux((this.t-.72)/1.82);
+      P.tourne('godet',lev?0:this.etat==='passe'?.05:-.12+.02*sin(U.temps.value*9)*min(1,abs(v.v)*.2));
+      for(let i=1;i<=6;i++)P.tourne('roue_'+i,v.roue);
+      // Il tangue un peu sur ses ressorts quand il roule
+      const w=min(1,abs(v.v)*.12);P.d[0].set(0,.03*sin(U.temps.value*7.3)*w,0);
+      P.calcul();const m=this.moyeu(T1);
+      this.grue(P,m,lev?this.t<.55?1:this.t<.80?1-doux((this.t-.55)/.25):this.t<2.55?.16*min(1,this.prise.length/6):doux((this.t-2.55)/.2):.12,lev?.7*sin(f*PI):0);
+      P.ecrire();
+      const c=G_R.cam.position,d=hypot(v.x-c.x,v.z-c.z);A[d<26?0:d<70?1:d<190?2:min(3,A.length-1)].ajoute(v.x,v.y,v.z,1,q,P.ligne,1,0,0);
+      for(const b of this.equipe)if(b.a)B.ajoute(b.x,b.y,b.z,1,b.q,b.P.ligne,1,0,b.oe);
+      this.effets(v,m)}
+    A.fin();B.fin()}
+  // Gyrophares, gasoil, poussière, et ce que la grue fait entendre
+  monde(x,y,z,o){const v=this.camion;return o.set(v.x+x*v.c+z*v.s,v.y+y,v.z-x*v.s+z*v.c)}
+  effets(v,m){
+    const t=U.temps.value,dt=dtG,Q=M.ramasseuse.points,J=G_J.p,loin=hypot(v.x-J.x,v.z-J.z);
+    for(const [n,k] of [['gyro_g',0],['gyro_d',PI]]){const u=max(0,sin(t*6.2+k)),p=this.monde(...Q[n].toArray(),RG[6]);if(u>.35)G_FX.p(HALO,p.x,p.y+.12,p.z,0,0,0,.05,.5+u,.3,2.6*u,1.15*u,.12*u,.9)}
+    if(G_P.nuit||U.nuit?.value>.4){const p=this.monde(0,3.6,1.7,RG[6]);if(sin(t*6.2)>.2)G_FX.lumiere(p.x,p.y,p.z,46,1,.55,.12,20,9)}
+    if(random()<dt*(abs(v.v)>.5?13:5)){const p=this.monde(...Q.echappement.toArray(),RG[6]);G_FX.p(FUMEE,p.x,p.y,p.z,autour0(.3),hasard(1.4,2.6),autour0(.3),hasard(1,2),.12,1.1,.10,.095,.09,.45,.8,-.4)}
+    if(abs(v.v)>1&&random()<dt*22){const p=this.monde(random()<.5?1.2:-1.2,.1,-3.6,RG[6]);G_FX.p(FUMEE,p.x,p.y,p.z,autour0(.8),hasard(.3,1.1),autour0(.8),hasard(.8,1.8),.4,2.2,.50,.40,.28,.30,1.6,0,0,1)}
+    if(loin<150){G_SON?.boucle('camion_moteur',(.75+.25*min(1,abs(v.v)/8))/(1+loin*.055),.86+.24*min(1,abs(v.v)/12));if((this.etat==='levage'||this.etat==='depot')&&loin<60)G_SON?.boucle('grue_servo',.6/(1+loin*.09),.95+.05*sin(this.t*3))}
+    if(v.v<-.4&&(this.bi=(this.bi||0)-dt)<0){this.bi=.9;G_SON?.a('bip_recul',v.x,v.y+1,v.z-2,.8)}}
+}
+const RG=Array.from({length:7},()=>new V3());
+
+// ===== 79-colere.js
+// La colere : tirer sur plus grand que soi, c'est finir l'operation. Le geant vient, tout le monde panique, le camp y passe, et le chasseur avec.
+// Quatre visages : le colosse qui passait et qui charge, l'arpenteur qui enjambe la plaine, le grand planeur qui bombarde, l'echine qui sort sous les pieds.
+// Rien n'est joue d'avance : il a une resistance, la meme pour tous. Au pistolet, il faudrait des heures. Avec les plus grosses armes et une vraie base, une minute.
+const TITANS={colosse:{nom:'Le passant',pv:60000},arpenteur:{nom:'L’arpenteur',pv:84000},planeur:{nom:'Le dragon',pv:62000},echine:{nom:'L’échine',pv:27000}},
+// Leur cuir : un petit calibre s'y ecrase, une tres grosse arme passe presque entiere. d : degats d'un coup
+CUIR=2200,percee=d=>d*d/(d+CUIR);
+// Ce que le camp laisse passer, du trepied au phare : une vraie base tient, une halte s'envole
+const SOLIDE=[1.2,.9,.30,.15,.09];
+// Ce que visent les armes et les tourelles : le geant du fond, seulement quand il est en colere
+// Ce que le feu du dragon arrache, pour cent, au centre : un camp de toile y laisse les deux tiers, le phare un quart. Toujours de vrais trous
+const TROUE=[.80,.64,.50,.42,.36];
+class Titan{
+  constructor(k){this.k=k;this.nom=TITANS[k].nom;this.vif=false;this.pv=this.pvm=1;this.moi=this.eux=0;this.titan=1}
+  centre(o){const G=G_GEANTS;if(this.k==='arpenteur')return o.set(G.AR.p.x,G.AR.h+126,G.AR.p.z);if(this.k==='planeur')return G.PL.visee(o);const s=G.EC.S.find(s=>s.on);return s?o.set(s.x,s.y,s.z):o.set(9999,-60,9999)}
+  ligne(a,d,L){const t=G_GEANTS.touche(this.k,a,d,L);if(t>=0&&t<=L)this.im=[a.x+d.x*t,a.y+d.y*t,a.z+d.z*t,U.temps.value];return t}
+  percer(x,y,z,d,r,ty){this.hx=x;this.hy=y;this.hz=z;this.ht=U.temps.value;G_GEANTS.percer(this.k,x,y,z,d,r,ty)}
+  zone(x,y,z,R,D,o={}){if(o.par==='colosse')return 0;const c=this.centre(T7),r={arpenteur:46,planeur:30,echine:26}[this.k];return hypot(c.x-x,c.y-y,c.z-z)<R+r?this.blesser(D*.8,{...o,lieu:[x,y,z]}):0}
+  blesser(d,o={}){if(!this.vif)return 0;d=percee(d);/* La poche de feu : quatre fois plus tendre quand elle brille, et ce qu'on y met s'ajoute */if(this.k==='planeur'){const P=G_GEANTS.PL,I=o.lieu||(this.im&&U.temps.value-this.im[3]<.001?this.im:null);if(P.ch>.2&&I&&P.gorge(T8).distanceTo(T7.set(I[0],I[1],I[2]))<9.5){d*=4;P.etf+=d;if(random()<.5)G_FX.p(ECLAT,I[0],I[1],I[2],0,0,0,.12,2,5,3,1.4,.4,1)}}if(!o.par||o.par==='poste')this.moi+=d;else this.eux+=d;this.pv-=d;G_HUD?.geant(this);{const q=lim(d/this.pvm*(this.k==='planeur'?46:26),.06,1);if(q>.14||random()<.3){const h=this.hx!==undefined&&U.temps.value-this.ht<.05,c=h?T7.set(this.hx,this.hy,this.hz):this.centre(T7);G_SANG.gicler(c.x,c.y,c.z,o.dx||0,o.dy||0,o.dz||0,q)}if(q>.30&&this.k==='planeur')G_GEANTS.PL.souffrir()}if(this.pv<=0){this.vif=false;G_COLERE.vaincu(this);return 1}return 0}
+  maj(){}
+}
+class Colere{
+  constructor(){this.T={};for(const k of ['arpenteur','planeur','echine'])GEANTS.push(this.T[k]=new Titan(k));this.vider()}
+  vider(){this.garde=null;this.ty=null;this.t=0;this.ar=0;this.fin=0;this.dit=0;this.col=null;this.vu={};this.sir=0;this.apo=0;for(const k in this.T)this.T[k].vif=false}
+  get actif(){return !!this.ty&&!this.fin}
+  // Fin du contrat : si la bete est encore la, elle se calme. Un dragon mort reste ou il est tombe
+  apaiser(){const k=this.ty;if(this.actif){if(k==='planeur')G_GEANTS.PL.calmer();else if(k!=='colosse')G_GEANTS.fuir(k)}this.vider()}
+  // Plus ca dure, plus il s'enerve
+  get fureur(){return 1+max(0,this.ar-14)/26}
+  // Une balle perdue : il l'a sentie, et Mado aussi. La deuxieme est pour l'eternite
+  toucher(k){if(this.ty||G_P.gagne)return;const t=U.temps.value,v=this.vu[k];if(!v||t-v>150){this.vu[k]=t;if(k==='arpenteur'){G_GEANTS.AR.off=0;G_GEANTS.AR.offenser()}else if(k==='planeur')G_GEANTS.PL.hurler(1.2,2.6);G_HUD.radio('geant_tir_1');return}if(t-v>.8)this.declencher(k)}
+  declencher(k,c=null){
+    if(this.ty||G_P.gagne||G_P.etat!=='jeu'||k==='colosse'&&!c?.vif)return;if(G_P.phase==='camp')G_P.lancerIci('Tu as tiré sur plus grand que toi');if(G_P.phase!=='vague')return;
+    this.vider();this.ty=k;this.col=c;const D=TITANS[k];noter('colere : '+k);G_HUD.al={};/* Le reste de la mission attend qu'il soit tombe */this.garde=[G_CERVEAU.t,G_CERVEAU.sc.slice()];G_CERVEAU.sc.length=0;G_CERVEAU.fini=false;
+    if(c){c.fige=0;c.colere=1;c.rou=null;c.nom=D.nom;c.pv=c.pvm=D.pv;for(const m in c.me)c.me[m]=D.pv*.14;for(let i=0;i<c.pl.length;i++)c.pl[i]=D.pv*.012;c.etour=0;c.libre_()}else{const t=this.T[k];t.pv=t.pvm=D.pv;t.moi=t.eux=0;t.vif=true;G_GEANTS.attaquer(k)}
+    const p=this.ou(T1);G_SON?.a(k==='colosse'?'colosse_cri':'geant_appel',mix(p.x,G_J.p.x,.4),p.y,mix(p.z,G_J.p.z,.4),2.6,.8,3);G_SISMIQUE=1;G_J.secouer(.9);G_HUD.titreBataille('Fuis',D.nom+' vient');
+    // Tout le monde perd la tete, chacun a sa facon
+    const S=[[.5,'colere_1'],[4.4,k==='planeur'?'colere_ciel':k==='echine'?'colere_sable':'geant_tir_2'],[9,'colere_2'],[13.6,'equ_fuite'],[17,'cal_fuite'],[22,'com_fuite']];for(const [t,id] of S)apres(t,()=>{if(this.actif&&G_P.etat==='jeu'){G_HUD.dits_={};G_HUD.radio(id)}})}
+  ou(o){return this.col?this.col.centre(o):this.ty?this.T[this.ty].centre(o):o.set(0,0,0)}
+  // Un coup de geant. seg : segments d'armure perdus au centre. D : ce que prennent les murs
+  frappe(x,z,R,seg,D,o={}){
+    const J=G_J,y=o.y??praticable(x,z),d=hypot(x-J.p.x,z-J.p.z),de=dedans(x,z);if(!o.muet){G_FX.explosion(x,y+.4,z,min(16,R),'feu',d);G_SON?.a(R>9?'explo_grosse':'explo_moyenne',x,y,z,1.5)}G_FX.sec=max(G_FX.sec,min(1.4,26/(12+d)));
+    if(de){G_TERRAIN.creuser(x,z,R*.42,R*.13);G_TERRAIN.marques.poser(x,z,R*1.1,1,0,0,0,1);G_FORT.zone(x,y+1.5,z,R*.8,(D<5e5?D*SOLIDE[G_BASE.etat_]:D)*(o.fort??1));if(o.trou)this.trouer(x,z,R*o.trou,TROUE[G_BASE.etat_]*(o.troue??1));G_ESSAIM.zone(x,y,z,R*.9,4000,{par:'colosse',geants:false});G_DECOR?.zone(x,y,z,R,D);G_DEBRIS.souffler(x,y,z,R*1.2,R*1.6);G_CADAVRES.souffler(x,z,R*.9,1);G_ARMES.enflammer(x+autour0(R*.4),z+autour0(R*.4),2.4,7);for(const r of G_ROBOTS.L)if(r.a&&r.pv>0&&hypot(r.p.x-x,r.p.z-z)<R+1.6)r.blesser(D*.55);G_TOURS.L.forEach((t,i)=>{if(t.pv>0&&hypot(t.x-x,t.z-z)<R)G_TOURS.blesser(i,D*.55,x,z)});for(const b of G_BAUDETS.L)if(b.a&&b.pv>0&&hypot(b.p.x-x,b.p.z-z)<R*.8)b.tomber()}
+    if(d<R&&abs(J.p.y-y)<R*.9)J.frapper(seg*(1.15-.75*d/R)*(G_P.rang(G_P.cl)>2?.62:1),x,z,20)}
+  // Une cible du camp encore debout, au hasard
+  cibleCamp(){const L=G_FORT.E.filter(e=>e.coeur&&e.vif>e.n*.2);if(L.length)return choix(L);const M_=[...G_TOURS.L.filter(t=>t.pv>0),...G_FORT.E.filter(e=>e.camp&&e.vif)];return M_.length?choix(M_):{x:autour0(8),z:autour0(8)}}
+  maj(dt){
+    if(!this.ty)return;this.t+=dt;const J=G_J,p=this.ou(T2),d=hypot(p.x,p.z),dj=hypot(p.x-J.p.x,p.z-J.p.z);if(min(d,dj)<150||this.ar)this.ar+=dt;
+    if(this.fin){this.fin+=dt;return}
+    // La sirene, et la fin quand le camp ou le chasseur est tombe
+    if((this.sir-=dt)<0&&G_P.etat==='jeu'){this.sir=9;G_SON?.j('sirene',.5)}G_SISMIQUE=max(G_SISMIQUE,min(.7,30/(60+min(d,dj))));
+    if(G_P.etat==='mort'&&!this.apo){this.apo=1;this.apocalypse()}}
+  // Le camp saute, piece par piece, pendant qu'on regarde
+  apocalypse(){G_P.annihile=1;G_HUD.dits_={};apres(1.1,()=>G_HUD.radio('colere_3'));const L=[...G_FORT.E.filter(e=>e.camp&&e.vif),...G_TOURS.L.filter(t=>t.pv>0)].sort(()=>random()-.5);L.slice(0,16).forEach((e,i)=>apres(.25+i*.30+random()*.2,()=>{this.frappe(e.x,e.z,7.5,0,9e5);if(i%3===0)G_NAVETTE.partir?.()}))}
+  // Il plie. Personne n'y croit, surtout pas Mado
+  vaincu(){if(this.fin)return;G_RAYON?.eteindre();this.fin=.001;if(this.garde){const [t0,L]=this.garde,q=G_CERVEAU.t-t0+5;G_CERVEAU.sc=L.map(e=>[e[0]+q,...e.slice(1)]);this.garde=null}const k=this.ty;G_HUD.titreBataille(k==='colosse'||k==='planeur'?'Il est tombé':'Il s’en va',TITANS[k].nom);if(k==='planeur'&&!G_P.atelier)G_P.prof.drJ=G_P.prof.jour+3;G_SON?.jouerPonct?.('mus_aube');if(k!=='colosse')G_GEANTS.fuir(k);if(!G_P.atelier){G_P.compterPrises(1500);const v=(300+120*G_P.ch)*(k==='planeur'?4:1);G_P.mat+=v;G_P.matG+=v;G_HUD.materiaux(v,1)}apres(k==='planeur'?6.4:3,()=>{G_HUD.dits_={};G_HUD.radio(k==='planeur'?'dragon_tombe':'colere_fin')});if(k==='planeur')apres(15,()=>G_HUD.radio('com_dragon'))}
+  // Arrache des morceaux au hasard, d'autant plus qu'on est pres
+  trouer(x,z,R,K){K*=[.85,1,1.1][G_P.d]||1;for(const e of [...G_FORT.E]){if(!(e.coeur||e.camp)||e.K?.ennemi||hypot(e.x-x,e.z-z)>R+(e.R||8))continue;for(let i=0;i<e.n;i++){if(!e.dans(i))continue;const w=e.monde(e.C[i].c,T5),dx=w.x-x,dz=w.z-z,d=hypot(dx,dz);if(d<R&&random()<K*pow(1-d/R,.6)){const h=d||1,v=hasard(6,17)*(1-d/R*.6);G_FORT.blesserCellule(e,i,1e6,dx/h*v,hasard(5,14),dz/h*v)}}}}
+  // Ce que le feu touche en passant : tourelles, marcheurs, Baudets, ouvrages poses
+  meurtrir(x,z,R,D){for(const r of G_ROBOTS.L)if(r.a&&r.pv>0&&hypot(r.p.x-x,r.p.z-z)<R+1.6)r.blesser(D);G_TOURS.L.forEach((t,i)=>{if(t.pv>0&&hypot(t.x-x,t.z-z)<R)G_TOURS.blesser(i,D,x,z)});for(const b of G_BAUDETS.L)if(b.a&&b.pv>0&&hypot(b.p.x-x,b.p.z-z)<R*.8)b.tomber()}
+  // La plus grosse explosion du jeu : l'eclair, l'onde qui court au sol, le champignon, les braises, puis le roulement qui revient des montagnes
+  cataclysme(x,z){
+    const J=G_J,F=G_FX,y=praticable(x,z),d=hypot(x-J.p.x,z-J.p.z),dp=hypot(x,z),c=G_R.cam.position,dc=hypot(x-c.x,y-c.y,z-c.z),fu=this.fureur,n=k=>max(1,round(k*F.qual));
+    F.flash=max(F.flash,.95*(1-rampe(dc,70,460)));F.p(ECLAT,x,y+12,z,0,0,0,.36,36,82,3.6,2.0,.75,1.6);F.p(HALO,x,y+18,z,0,0,0,1.8,46,74,1.7,.66,.17,1.1);F.lumiere(x,y+28,z,20000,1,.62,.28,460,1.7);F.explosion(x,y+.5,z,20,'feu',dc*.3);
+    F.p(ONDE,x,y,z,0,0,0,.75,4,66,2.6,1.4,.55,1);F.p(ONDE,x,y,z,0,0,0,1.35,6,118,1.4,.95,.6,.85);
+    for(let i=n(96);i--;){const a=random()*TAU,v=hasard(48,82);F.p(FUMEE,x+cos(a)*8,y+1,z+sin(a)*8,cos(a)*v,hasard(.5,6),sin(a)*v,hasard(2.4,4.4),3,hasard(12,22),.44,.35,.25,.5,1.12,0,0,1)}
+    // Le pied, la colonne, puis la tete qui s'etale
+    for(let i=n(54);i--;){const a=random()*TAU,r=random()*9;F.p(FEU,x+cos(a)*r,y+2,z+sin(a)*r,cos(a)*hasard(2,10),hasard(14,50),sin(a)*hasard(2,10),hasard(1.5,3.4),6,hasard(15,27),2.6,.92,.19,1,.72,-3,0,0,random()*.4)}
+    for(let i=n(66);i--;){const a=random()*TAU,r=random()*8,k=hasard(.05,.12);F.p(FUMEE,x+cos(a)*r,y+3,z+sin(a)*r,cos(a)*hasard(1,5),hasard(14,46),sin(a)*hasard(1,5),hasard(7,14),8,hasard(20,36),k,k*.92,k*.85,.88,.52,-.7,0,0,random()*.7)}
+    for(let i=n(34);i--;){const a=random()*TAU,k=hasard(.05,.11),v=hasard(7,17);F.p(random()<.35?FEU:FUMEE,x+cos(a)*6,y+hasard(44,64),z+sin(a)*6,cos(a)*v,hasard(3,9),sin(a)*v,random()<.35?2.6:hasard(8,13),9,hasard(24,38),k,k*.92,k*.85,.86,.42,-.3,0,0,.9+random()*.8)}
+    // Des braises et des blocs qui retombent partout, et le feu ou ils tombent
+    for(let i=n(150);i--;){const a=random()*TAU,e=hasard(.5,1.45),v=hasard(24,74);F.p(random()<.55?ETINCELLE:DEBRIS,x,y+3,z,cos(a)*cos(e)*v,sin(e)*v,sin(a)*cos(e)*v,hasard(2,5),hasard(.2,.7),.06,random()<.5?3.4:.14,random()<.5?1.3:.10,.10,1.2,.22,21,random()<.5?.03:0,1)}
+    for(let i=0;i<9;i++)apres(1+random()*1.6,()=>{const a=random()*TAU,r=hasard(12,46),X=x+cos(a)*r,Z=z+sin(a)*r;G_ARMES.enflammer(X,Z,2.4,9);F.explosion(X,praticable(X,Z)+.3,Z,3.5,'feu',90)});
+    for(let i=0;i<6;i++)apres(.14+i*.13+random()*.1,()=>{const a=random()*TAU,r=hasard(9,23);this.frappe(x+cos(a)*r,z+sin(a)*r,hasard(8,12),.9,620*fu,{fort:.12})});
+    G_SON?.a(sonOu('dragon_boum','explo_grosse'),mix(x,c.x,.15),y+2,mix(z,c.z,.15),1.6,1,3);if(!SONS.dragon_boum)apres(.25,()=>G_SON?.a('explo_grosse',x,y,z,2.4,.6,3));G_SISMIQUE=1.7;J.secouer(1.25*(1-rampe(d,60,360)));if(d<170)G_SON?.etouffer(1-d/190);if(d<190)G_TEMPS.ralentir(.38,.28);
+    // Ce que ca fait : un cratere, un camp par terre, et le souffle qui couche ce qui tient encore debout
+    if(dedans(x,z)){const k=dp<28?.5:1;G_TERRAIN.creuser(x,z,14*k,3.6*k);for(let i=0;i<5;i++)G_TERRAIN.marques.poser(x+autour0(10),z+autour0(10),hasard(11,19),1,0,0,0,1)}
+    this.frappe(x,z,27,6.6,5200*fu,{muet:1,fort:0,trou:1.15});G_ESSAIM.zone(x,y,z,34,9000,{par:'colosse',geants:false});G_DEBRIS.souffler(x,y,z,38,34);G_CADAVRES.souffler(x,z,30,1);
+    if(d>=27&&d<92&&!J.mort&&!J.pilote){const k=1-(d-27)/65,h=d||1;J.v.x+=(J.p.x-x)/h*17*k;J.v.z+=(J.p.z-z)/h*17*k;J.v.y=max(J.v.y,7*k);if(k>.3)J.sol=false}
+    if(dp<42)apres(2.2,()=>{if(this.actif)G_HUD.alerte('equ_impact',90)})}
+}
+let G_COLERE=null;
 
 // ===== 79-forage.js
 // Le forage : la tige tourne, descend, et fait trembler le sol. C'est la duree de la mission, et la raison pour laquelle elles viennent.
@@ -3001,10 +4434,132 @@ class Forage{
 }
 let G_FORAGE=null;
 
+// ===== 79-gosiers.js
+// Les gosiers : soixante metres de corps sous le sable, quatre machoires en croix. Ils dorment le jour. La nuit, ils viennent au bruit.
+// On ne voit d'abord qu'un sillon. Puis le sol s'ouvre. Dehors, ils sont blindes partout, sauf dans la gueule, quand elle s'ouvre.
+const NVER=3,NANN=34,PAS_V=1.95,NBZ=44,VA=new V3(),VB=new V3(),VC=new V3(),VD=new V3(),VM=new T.Matrix4(),VX=new Float32Array((NBZ+1)*3),VS=new Float32Array(NBZ+1),
+  // Ce que vaut une bete, par chapitre : echelle, resistance, segments d'armure pris par coup, et le prix du premier coup de marteau de nuit
+  GOSIER=[{e:1.0,pv:1500,seg:1.9,prix:260},{e:1.15,pv:3600,seg:2.3,prix:620},{e:1.3,pv:7000,seg:2.6,prix:1300},{e:1.45,pv:11000,seg:2.9,prix:2200},{e:1.6,pv:16000,seg:3.2,prix:3400}],
+  paiePeche=(e,n)=>round(GOSIER[e].prix*(1+.45*(n-1))/10)*10,DUREE_AV=11;
+class Gosier{
+  constructor(i){this.i=i;this.vif=false;this.fige=0;this.nom='Le gosier';this.gosier=1;this.P=M.ver_tete?new Pose('ver_tete'):null;this.q=new T.Quaternion();this.p=new V3();this.C=[0,1,2,3].map(()=>new V3());this.D=[0,1,2,3].map(()=>new V3());this.W=[0,1,2,3].map(()=>new V3());this.T_=new V3(0,1,0);this.R=Array.from({length:NANN},()=>({p:new V3(),q:new T.Quaternion(),e:1}));this.vider()}
+  vider(){this.vif=false;this.la=0;this.et='';this.n=0;this.pv=this.pvm=1;this.moi=this.eux=0;this.dehors=0;this.ou=0;this.br=0;this.t=0;this.x=this.z=0;this.y=0;this.corps=0;this.fige=0;this.imp=0;this.bloc=null;this.mo_=this.tC=this.tA=this.tM=this.tb_=this.dit=this.nF=this.asp=0;this.vu_=this.proie=null;this.hx=undefined;this.hx_=this.hz_=this.gy=0;this.but_={x:0,z:0,lui:0};this.expo=0}
+  // mode : 'visite' au camp, 'peche' au marteau, 'orage' au milieu d'un contrat de nuit
+  venir(mode,x,z,ch,o={}){const G=GOSIER[ch],a=o.a??random()*TAU,d=o.d??165;this.vider();this.la=1;this.vif=true;this.mode=mode;this.fige=mode==='peche'?0:3;this.ch=ch;this.e=G.e*(o.e||1);this.seg=G.seg;this.pv=this.pvm=G.pv*(o.pv||1)*G_P.dif.k[0];this.x=x+cos(a)*d;this.z=z+sin(a)*d;this.a=a;this.cx=x;this.cz=z;this.et='vient';this.sorties=0;this.max=o.max??99;this.pas=0;this.sens=random()<.5?1:-1;this.g=random()*99;this.appat=mode==='peche'&&o.appat?1:0;this.ux=1;this.uz=0;this.vr=0}
+  // ---------- Ce qu'on peut toucher
+  centre(o){if(!this.vif)return o.set(0,-99,0);if(this.dehors<.3)return o.set(this.x,-60,this.z);return o.copy(this.C[3]).addScaledVector(this.T_,5.4*this.e)}
+  get ouvert(){return this.dehors>.3&&this.ou>.42}
+  ligne(a,d,L){if(!this.vif||this.dehors<.12)return -1;let m=-1;const S=(x,y,z,R,k)=>{const X=x-a.x,Y=y-a.y,Z=z-a.z,q=X*d.x+Y*d.y+Z*d.z,e=X*X+Y*Y+Z*Z-q*q;if(q>0&&e<R*R&&q-R<L){const t=max(0,q-sqrt(R*R-e));if(m<0||t<m){m=t;this.zt=k}}},e=this.e,c=this.C[3],T_=this.T_;S(c.x+T_.x*2*e,c.y+T_.y*2*e,c.z+T_.z*2*e,3.7*e,0);S(c.x+T_.x*5.6*e,c.y+T_.y*5.6*e,c.z+T_.z*5.6*e,(3+.9*this.ou)*e,1);for(let i=0;i<this.n;i+=2){const r=this.R[i].p;S(r.x,r.y,r.z,3.7*e,0)}
+    // Dans la gueule : il faut qu'elle soit ouverte, et tirer a peu pres de face
+    if(m>=0&&this.zt===1&&!(this.ouvert&&d.x*T_.x+d.y*T_.y+d.z*T_.z<-.30))this.zt=0;return m}
+  percer(x,y,z,d,r,ty){this.hx=x;this.hy=y;this.hz=z;this.ht=U.temps.value;if(this.zt===1||VA.copy(this.C[3]).sub(VB.set(x,y,z)).length()<9*this.e)G_IMPACTS.geant(this,'ver_tete',this.P,this.q,this.p,this.e,x,y,z,d,r*1.8,ty)}
+  zone(x,y,z,R,D,o={}){if(!this.vif||this.dehors<.12||o.par==='colosse')return 0;let m=1e9,k=0;const c=this.centre(VC);m=hypot(c.x-x,c.y-y,c.z-z);const g=m;for(let i=0;i<this.n;i+=3){const r=this.R[i].p,d=hypot(r.x-x,r.y-y,r.z-z);if(d<m)m=d}const e=this.e;if(m>R+3.4*e)return 0;this.zt=g<R*.6+2.6*e&&this.ouvert?1:0;return this.blesser(D*(1-.5*lim((m-3*e)/max(R,1),0,1)),{...o,genre:o.genre||'souffle'})}
+  blesser(d,o={}){if(!this.vif||this.dehors<.12)return 0;const g=o.genre,k=this.zt===1?1.35:g==='rail'||g==='precision'?.62:g==='souffle'||g==='feu'||g==='arc'?.50:.30;d*=k;if(!o.par||o.par==='poste')this.moi+=d;else this.eux+=d;this.pv-=d;this.expo=(this.expo||0)+d;if(!o.par)G_VERS.fache+=.05;G_HUD?.geant(this);
+    {const q=lim(d/this.pvm*9,.05,.9);if(q>.16||random()<.3){const h=this.hx!==undefined&&U.temps.value-this.ht<.05,c=h?VC.set(this.hx,this.hy,this.hz):this.centre(VC);G_SANG.gicler(c.x,c.y,c.z,o.dx||0,o.dy||0,o.dz||0,this.zt===1?min(1,q*1.6):q)}}
+    if(this.pv<=0){this.vif=false;this.mourir(o);return 1}if(this.expo>this.pvm*.24&&/^(dresse|aspire|arme|plante)$/.test(this.et)&&!this.tM){this.tM=1;this.aller('mal');G_SON?.a(sonOu('ver_mal','geant_appel'),this.C[3].x,this.C[3].y,this.C[3].z,1.6,1)}return 0}
+  maj(){}
+  aller(k){this.et=k;this.t=0}
+  // Un point donne en metres d'echelle : a devant le trou, h au-dessus du sol, l de cote
+  pt(o,a,h,l=0){const e=this.e;return o.set(this.hx_+(this.ux*a-this.uz*l)*e,this.gy+h*e,this.hz_+(this.uz*a+this.ux*l)*e)}
+  // ---------- Sous le sable : le bourrelet qui avance
+  glisser(dt,tx,tz,v){const d=hypot(tx-this.x,tz-this.z)||1,q=min(v*dt,d);this.x+=(tx-this.x)/d*q;this.z+=(tz-this.z)/d*q;this.y=sol(this.x,this.z);const J=G_J.p,dj=hypot(J.x-this.x,J.z-this.z),e=this.e;G_SISMIQUE=max(G_SISMIQUE,.95/(1+dj*.045));G_FX.sec=max(G_FX.sec,.5/(1+dj*.06));G_SON?.boucle(SONS.ver_gronde?'ver_gronde':'tremblement',1.5/(1+dj*.02),SONS.ver_gronde?.95:.62);
+    if((this.pas+=q)>1.1){this.pas=0;if(dedans(this.x,this.z)&&hypot(this.x,this.z)>11)G_TERRAIN.bourrelet(this.x,this.z,2.5*e,.85*e);for(let i=0;i<4;i++){const a=random()*TAU;G_FX.p(FUMEE,this.x+cos(a)*1.6*e,this.y+.3,this.z+sin(a)*1.6*e,cos(a)*hasard(2,7),hasard(1,3.8),sin(a)*hasard(2,7),hasard(1.4,2.8),.7*e,hasard(2.6,5)*e,.50,.39,.26,.45,1.1,0,0,1)}for(let i=0;i<4;i++)G_FX.p(DEBRIS,this.x+autour0(1.8*e),this.y+.3,this.z+autour0(1.8*e),autour0(4),hasard(2,7),autour0(4),1.1,hasard(.06,.22),.06,.36,.27,.17,1,.1,20,0,1)}return d}
+  // Qui fait du bruit ? Le chasseur s'il tire ou court, sinon l'appat, sinon les fourmis dans l'orage
+  cible(){const J=G_J;if(this.mode==='orage'&&this.proie){const f=this.proie;return {x:f.x,z:f.z,lui:0}}if(this.appat>0||this.mode==='peche'&&G_VERS.br<.16&&this.sorties%2===0)return {x:MARTEAU[0],z:MARTEAU[1],lui:0};return {x:J.p.x,z:J.p.z,lui:1}}
+  // Une place pour sortir : pas sous un batiment, pas dans la foreuse, pas dans une paroi
+  trou(tx,tz,R){let m=1e9,b=null;for(let q=0;q<16;q++){const a=this.a+q*.3927*(q%2?1:-1),x=tx+cos(a)*R,z=tz+sin(a)*R;if(!dedans(x,z)||max(abs(x),abs(z))>228)continue;const n=G_FORT.autour(x,z,4.6*this.e).length,s=abs(q)*.4+n*30+(hypot(x,z)<15?60:0)+abs(sol(x,z)-sol(tx,tz))*2+(normaleDe(H,x,z,VA,3).y<.8?25:0);if(s<m){m=s;b=[x,z]}}return m<24?b:null}
+  sortir(x,z,k){this.hx_=x;this.hz_=z;this.gy=sol(x,z);this.x=x;this.z=z;this.y=this.gy;const c=this.but_;let dx=c.x-x,dz=c.z-z;const h=hypot(dx,dz);if(h<.5){const a=random()*TAU;dx=sin(a);dz=cos(a)}else{dx/=h;dz/=h}this.ux=dx;this.uz=dz;this.poser_([0,-24],[0,-20],[0,-16],[0,-12]);for(let i=0;i<4;i++){this.C[i].copy(this.D[i]);this.W[i].set(0,0,0)}this.vr=autour0(1.4);this.expo=0;this.tM=0;this.sorties++;this.nF=0;this.aller(k);G_SON?.a('geant_sable',x,this.gy,z,1.4,.8)}
+  poser_(a,b,c,d){this.pt(this.D[0],...a);this.pt(this.D[1],...b);this.pt(this.D[2],...c);this.pt(this.D[3],...d)}
+  // La tete a tel endroit, tournee vers la cible
+  vers_(a,h,l,haut=.2,c1=[-1.5,6.5]){const D=this.D,q=this.but_;this.pt(D[0],0,-24);this.pt(D[1],...c1);this.pt(D[3],a,h,l);VA.set(q.x,(q.y??sol(q.x,q.z))+1,q.z).sub(D[3]).normalize();VA.y+=haut;VA.normalize();D[2].copy(D[3]).addScaledVector(VA,-7*this.e)}
+  suivre(){const c=this.but_.lui?{x:G_J.p.x,z:G_J.p.z,y:G_J.p.y,lui:1}:this.but_;this.but_=c;const dx=c.x-this.hx_,dz=c.z-this.hz_,h=hypot(dx,dz);if(h>1){const k=.06;this.ux+=(dx/h-this.ux)*k;this.uz+=(dz/h-this.uz)*k;const l=hypot(this.ux,this.uz)||1;this.ux/=l;this.uz/=l}}
+  gerbe(n,f){const e=this.e,x=this.hx_,z=this.hz_,y=this.gy;for(let i=0;i<n*G_FX.qual;i++){const a=random()*TAU,r=hasard(2,5)*e;G_FX.p(FUMEE,x+cos(a)*r,y+.5,z+sin(a)*r,cos(a)*hasard(2,10)*f,hasard(8,26)*f,sin(a)*hasard(2,10)*f,hasard(1.8,4),1.6*e,hasard(5,11)*e,.50,.39,.26,.55,.9,5)}for(let i=0;i<n*1.6;i++){const a=random()*TAU,v=hasard(3,15)*f;G_FX.p(DEBRIS,x+cos(a)*3*e,y+.5,z+sin(a)*3*e,cos(a)*v,hasard(8,27)*f,sin(a)*v,hasard(1.2,2.8),hasard(.08,.4),.06,.34,.26,.17,1,.12,23,0,1)}}
+  jaillir(){const x=this.hx_,z=this.hz_,e=this.e,d=hypot(x-G_J.p.x,z-G_J.p.z);this.gerbe(46,1);if(dedans(x,z)){G_TERRAIN.creuser(x,z,5.6*e,1.7*e);for(let i=0;i<7;i++){const a=i/7*TAU;G_TERRAIN.bourrelet(x+cos(a)*6.6*e,z+sin(a)*6.6*e,3*e,1.1*e)}}G_SON?.a(sonOu('ver_jaillit','jaillit'),x,this.gy+3,z,2.4,SONS.ver_jaillit?1:.6);G_FX.sec=max(G_FX.sec,1.3/(1+d*.03));G_SISMIQUE=1;G_J.secouer(1/(1+d*.05));G_ESSAIM.zone(x,this.gy,z,6*e,6000,{par:'colosse',geants:false,brule:false});this.mange=(this.mange||0)+1;G_FORT.zone(x,this.gy+1,z,4.5*e,520);G_COLERE.meurtrir(x,z,4.6*e,300)}
+  mordre(x,z,R,seg,p){const J=G_J,y=sol(x,z),d=hypot(x-J.p.x,z-J.p.z);G_FX.poussiere(x,y,z,9*this.e,34,2.4);if(dedans(x,z))G_TERRAIN.creuser(x,z,3.6*this.e,.9*this.e);G_SON?.a(sonOu('ver_mord','soldate_impact' in SONS?'soldate_impact':'mandibules'),x,y+1,z,2,SONS.ver_mord?1:.5);G_FX.sec=max(G_FX.sec,1.1/(1+d*.05));G_SISMIQUE=max(G_SISMIQUE,.8);G_ESSAIM.zone(x,y,z,R*1.1,5000,{par:'colosse',geants:false,brule:false});G_FORT.zone(x,y+1,z,R*.8,700);G_COLERE.meurtrir(x,z,R,420);
+    if(d<R&&J.p.y<y+7*this.e&&!J.mort)J.frapper(seg*(G_P.rang(G_P.cl)>2?.66:1)*(this.mode==='visite'?.8:1),x,z,p)}
+  // ---------- Une image
+  avancer(dt){
+    if(!this.la)return;const t=this.t+=dt,J=G_J,e=this.e,rage=this.vif&&this.pv<this.pvm*.35?1.35:1;let k=3.2,ou=.12,br=.12,trem=0;
+    if(this.et==='vient'){const c=this.cible();if(this.glisser(dt,c.x,c.z,27*rage)<25){this.aller('tourne');this.a=atan2(this.z-c.z,this.x-c.x);this.cx=c.x;this.cz=c.z;this.dT=this.mode==='visite'?DUREE_AV:hasard(1.6,3)/rage;if(this.mode==='visite'&&this.sorties===0)G_P.paroles(['nuit_bruit_2'],.2)}return}
+    if(this.et==='tourne'){
+      const c=this.cible();this.a+=dt*.85*rage*this.sens;const r=20*min(1.25,e)-3*sin(t*.7);this.cx+=(c.x-this.cx)*vers(c.lui?.5:2,dt);this.cz+=(c.z-this.cz)*vers(c.lui?.5:2,dt);this.glisser(dt,this.cx+cos(this.a)*r,this.cz+sin(this.a)*r,20*rage);
+      // Au camp, il ne sort que si on l'agace. A la peche et dans l'orage, il a faim
+      if(this.mode==='visite'){if(G_VERS.fache>1.1){G_VERS.fache=.2;this.attaquer(c)}else if(t>this.dT){this.partir();G_P.paroles(['nuit_calme'],2.4)}}else if(t>this.dT||c.lui&&G_VERS.br>.75&&t>1)this.attaquer(c);return}
+    if(this.et==='part'){if(this.glisser(dt,this.x+cos(this.pa)*60,this.z+sin(this.pa)*60,31)&&(hypot(this.x-J.p.x,this.z-J.p.z)>190||max(abs(this.x),abs(this.z))>236)){this.vider()}return}
+    // ---------- Le sol qui bombe, juste avant : une seconde pour partir
+    if(this.et==='bombe'){const D=(this.sous?1.15:.75)/rage,x=this.hx_,z=this.hz_;if(this.sous&&t<D*.38&&this.but_.lui){const vx=J.p.x+J.v.x*.45,vz=J.p.z+J.v.z*.45;this.hx_+=(vx-x)*vers(5,dt);this.hz_+=(vz-z)*vers(5,dt);this.gy=sol(this.hx_,this.hz_)}G_SISMIQUE=max(G_SISMIQUE,1);G_FX.sec=max(G_FX.sec,.55/(1+hypot(x-J.p.x,z-J.p.z)*.05));if((this.pas+=dt)>.05){this.pas=0;if(dedans(x,z)&&hypot(x,z)>11)G_TERRAIN.bourrelet(x+autour0(1.4*e),z+autour0(1.4*e),2.6*e,.35*e);for(let i=0;i<5;i++){const a=random()*TAU,r=sqrt(random())*4.6*e;G_FX.p(FUMEE,x+cos(a)*r,this.gy+.3,z+sin(a)*r,0,hasard(2,7),0,hasard(.8,1.8),.5,hasard(1.6,3.4)*e,.50,.39,.26,.5,1,1,0,1);G_FX.p(DEBRIS,x+cos(a)*r,this.gy+.4,z+sin(a)*r,autour0(2),hasard(3,9),autour0(2),.9,hasard(.05,.2),.05,.34,.26,.17,1,.1,20,0,1)}}
+      if(this.pas===0)G_FX.p(HALO,x,this.gy+.6,z,0,0,0,.12,4*e,5*e,.03,.26*t/D,.30*t/D,.7);if(t>D){if(this.sous&&(!dedans(this.hx_,this.hz_)||hypot(this.hx_,this.hz_)<13||G_FORT.autour(this.hx_,this.hz_,3.6*e).length)){this.x=this.hx_;this.z=this.hz_;this.aller('tourne');this.dT=hasard(1,2);this.sorties--;return}this.dehors=.01;this.jaillir();this.aller(this.sous?'gobe':'sort')}return}
+    const C=this.C,D=this.D,sw=sin(this.g+t*1.35)*2.1,sh=sin(this.g*2+t*1.9)*1.1;
+    if(this.et==='sort'){this.suivre();this.vers_(1.4,14.5,sw*.4,.45);k=5.2;ou=.25;br=.3;if(t>.95/rage){this.aller('dresse');G_SON?.a(sonOu('ver_cri','geant_appel'),C[3].x,C[3].y,C[3].z,1.8,hasard(.9,1.08));this.dD=hasard(1.5,2.6)/rage;if(this.but_.lui||this.mode!=='orage'){G_VERS.dire('equ_ver',240);apres(2.8,()=>{if(this.vif&&this.dehors>.3)G_VERS.dire('cal_ver',150)})}}}
+    else if(this.et==='dresse'){this.suivre();this.vers_(2+sh*.5,15.6+sh,sw);k=3.4;ou=.45+.40*sin(PI*lim(t/1.3,0,1))+.10*sin(t*7);br=.55;if(t>this.dD){const d=hypot(this.but_.x-this.hx_,this.but_.z-this.hz_)/e;if(this.but_.lui&&!this.asp&&random()<.45||d>21&&this.but_.lui)this.aller('aspire'),this.asp=1;else this.aller('arme')}}
+    // Il aspire tout ce qui traine : le sable, les fourmis, et toi
+    else if(this.et==='aspire'){this.suivre();this.vers_(3,12.6+sh*.4,sw*.4,0);k=4.5;ou=1;br=1;trem=.05;const g=this.centre(VB);G_SON?.boucle(SONS.ver_aspire?'ver_aspire':'vent_crete',1.7/(1+g.distanceTo(J.p)*.02),SONS.ver_aspire?1:.6);const dx=g.x-J.p.x,dy=g.y-J.p.y,dz=g.z-J.p.z,d=hypot(dx,dy,dz)||1;if(d<40*e&&!J.mort&&!J.pilote){const f=dt*64*(1-d/(42*e))*min(1,t*2);J.v.x+=dx/d*f;J.v.z+=dz/d*f;if(!J.sol)J.v.y+=dy/d*f*.6}
+      for(let i=0;i<5*G_FX.qual;i++){const a=random()*TAU,r=hasard(9,26)*e,x=g.x+cos(a)*r+this.ux*6,z=g.z+sin(a)*r+this.uz*6,y=sol(x,z)+hasard(.2,2),v=hasard(.45,.9);G_FX.p(random()<.6?FUMEE:DEBRIS,x,y,z,(g.x-x)/v,(g.y-y)/v,(g.z-z)/v,v,random()<.6?hasard(.8,1.8):.12,.3,.46,.36,.24,.45,0,0)}
+      this.tA=(this.tA||0)-dt;if(this.tA<0){this.tA=.12;const L=[];G_ESSAIM.autour(g.x+this.ux*7,g.z+this.uz*7,15*e,i=>L.push(i));for(const i of L.slice(0,14)){const x=g.x-fX[i],y=g.y-fY[i],z=g.z-fZ[i],h=hypot(x,y,z)||1;G_ESSAIM.blesser(i,h<8*e?9000:900,{par:'colosse',genre:'arc',dx:x/h,dy:y/h,dz:z/h,pousse:16,haut:9})}}if(t>2.3/rage)this.aller('arme')}
+    else if(this.et==='arme'){const F_=.66/rage;if(t<F_*.50){this.suivre();this.vu_={x:this.but_.x,z:this.but_.z}}this.vers_(-3.6,17.6,sw*.3,0,[-2.6,7.5]);k=8;ou=1;br=.9;trem=.04;if(!this.tC){this.tC=1;G_SON?.a(sonOu('ver_ouvre','mandibules'),C[3].x,C[3].y,C[3].z,1.8,1.2*rage)}if(t>F_){this.tC=0;this.aller('frappe');const c=this.vu_||this.but_,dx=c.x-this.hx_,dz=c.z-this.hz_,h=hypot(dx,dz)||1,r=lim(h,8.5*e,21*e);this.vu_=null;this.fx=this.hx_+dx/h*r;this.fz=this.hz_+dz/h*r;this.fy=sol(this.fx,this.fz);this.ux=dx/h;this.uz=dz/h}}
+    else if(this.et==='frappe'||this.et==='plante'){const pr=lim(hypot(this.fx-this.hx_,this.fz-this.hz_)/(21*e),.3,1);VA.set(this.ux*mix(.05,.5,pr),-.9,this.uz*mix(.05,.5,pr)).normalize();this.pt(D[0],0,-24);this.pt(D[1],mix(-7,1,pr),mix(17,14,pr));D[3].set(this.fx,this.fy,this.fz).addScaledVector(VA,-7.2*e);D[2].copy(D[3]).addScaledVector(VA,-mix(15,11,pr)*e);
+      if(this.et==='frappe'){k=17;ou=1;br=1;if(t>.27){this.aller('plante');this.mordre(this.fx,this.fz,3.9*e,this.seg,15)}}else{k=13;ou=.05;br=.35;trem=.07*(1-t);if(t>.95/rage){if(++this.nF<(this.pv<this.pvm*.5?3:2)&&random()<.62){this.aller('dresse');this.dD=hasard(.4,1)}else this.replonger()}}}
+    // Par-dessous : la gueule arrive avant le corps
+    else if(this.et==='gobe'){this.pt(D[0],0,-24);this.pt(D[1],0,-8);this.pt(D[2],0,2);this.pt(D[3],0,9.6);k=t<.5?11:2.6;ou=t<.36?1:.04;br=t<.36?1:.4;if(!this.mo_&&t>.30){this.mo_=1;const x=this.hx_,z=this.hz_,d=hypot(x-J.p.x,z-J.p.z);G_SON?.a(sonOu('ver_mord','mandibules'),x,this.gy+8,z,2.2,1);if(d<3.5*e&&J.p.y<this.gy+15*e&&!J.mort){J.frapper(this.seg*1.25*(G_P.rang(G_P.cl)>2?.66:1)*(this.mode==='visite'?.8:1),x,z,6);J.v.y=max(J.v.y,17);J.sol=false}}if(t>1.25){this.mo_=0;if(random()<.5){this.aller('dresse');this.dD=hasard(1,2)}else this.replonger()}}
+    else if(this.et==='mal'){this.vers_(-4+3*sin(t*13),14+2*sin(t*17),4*sin(t*11),.7);k=9;ou=.8+.2*sin(t*23);br=.8;if(t>1.05)this.replonger()}
+    else if(this.et==='plonge'){this.poser_([0,-26],[0,-21],[.4,-17],[.8,-13]);k=min(4.6,1.4+t*4);ou=.08;br=.12;if(random()<dt*16)this.gerbe(2,.5);if(t>1.5){this.dehors=0;this.n=0;if(dedans(this.hx_,this.hz_))G_TERRAIN.creuser(this.hx_,this.hz_,3.4*e,.8);if(this.appat>0)this.appat=0;if(this.sorties>=this.max||this.mode==='visite'&&G_VERS.fache<.5||this.mode==='orage'&&this.pv<this.pvm*.45)this.partir();else{this.aller('tourne');this.a=random()*TAU;this.sens*=-1;this.asp=0;const c=this.cible();this.cx=c.x;this.cz=c.z;this.dT=hasard(2.2,4.4)/rage*(this.mode==='visite'?3:1)}return}}
+    else if(this.et==='meurt'){const q=lim(t/1.15,0,1);this.pt(D[0],0,-24);this.pt(D[1],2.8,8.6-2*q);this.pt(D[2],10,mix(12,3.9,q*q));this.pt(D[3],16.4,mix(9,3.3,q*q),this.sens*2.4);k=mix(1.6,6.5,q);ou=.6;br=.5*(1-q);trem=.10*(1-q);if(q>=1&&!this.tb_){this.tb_=1;this.abattu()}if(t>5){this.et='mort';this.bloc=[];for(let i=0;i<this.n;i+=2){const r=this.R[i];if(r.p.y<this.gy+6*e&&hypot(r.p.x-this.hx_,r.p.z-this.hz_)>2)this.bloc.push({n:'gosier',x:r.p.x,y:sol(r.p.x,r.p.z),z:r.p.z,r:3.3*e,h:max(1.4,r.p.y+3.2*e-sol(r.p.x,r.p.z)),R:3.3*e})}const c=this.C[3];for(const a of [2,5.4])this.bloc.push({n:'gosier',x:c.x+this.T_.x*a*e,y:sol(c.x,c.z),z:c.z+this.T_.z*a*e,r:3.2*e,h:6*e,R:3.2*e})}}
+    else if(this.et==='mort'){this.br=0;if(t<16&&random()<dt*2.2){const r=this.R[floor(random()*min(this.n,9))].p,a=random()*TAU;G_SANG.gicler(r.x,r.y,r.z,cos(a),.2,sin(a),.4)}return}
+    // ---------- La chair suit : quatre points sur ressort, le corps glisse sur la courbe
+    for(let i=0;i<4;i++){const c=C[i],w=this.W[i],d=D[i],q=k*(i===0?1:i===3?1:.86);w.x+=((d.x-c.x)*q*q-2*q*.86*w.x)*dt;w.y+=((d.y-c.y)*q*q-2*q*.86*w.y)*dt;w.z+=((d.z-c.z)*q*q-2*q*.86*w.z)*dt;c.addScaledVector(w,dt);if(trem&&i>1){c.x+=autour0(trem*e);c.y+=autour0(trem*e);c.z+=autour0(trem*e)}}
+    this.ou+=(ou-this.ou)*vers(this.et==='plante'||this.et==='gobe'?26:9,dt);this.br+=(br-this.br)*vers(6,dt);this.vr*=exp(-dt*.7);const h=(C[3].y-this.gy)/(12*e);this.dehors=lim(h+.45,0,1);this.x=C[3].x;this.z=C[3].z;this.y=C[3].y;this.former();
+    // Le sable ruisselle, la bave tombe, la gorge eclaire la nuit
+    const m=this.centre(VB);if(this.dehors>.3){if(this.br>.3)G_FX.lumiere(m.x+this.T_.x*3,m.y+this.T_.y*3,m.z+this.T_.z*3,56*this.br*e*e,.12,.85,1,46*e,12);if(random()<dt*22*this.ou)G_FX.p(GOUTTE,m.x+autour0(2*e),m.y,m.z+autour0(2*e),autour0(1.2),-1,autour0(1.2),1.4,hasard(.08,.24),.05,.25,.34,.33,.8,.1,16,.03);if(/^(sort|gobe|dresse|plonge)$/.test(this.et)&&random()<dt*(this.et==='dresse'?9*max(0,1.6-t):42)){const r=this.R[floor(random()*max(1,min(this.n,9)))].p,a=random()*TAU;G_FX.p(FUMEE,r.x+cos(a)*3.4*e,r.y,r.z+sin(a)*3.4*e,cos(a)*1.5,-1,sin(a)*1.5,hasard(1.2,2.2),.8,hasard(2,4)*e,.50,.39,.26,.4,.5,9)}}
+    G_SISMIQUE=max(G_SISMIQUE,.30)}
+  attaquer(c){this.but_={...c,y:c.lui?G_J.p.y:undefined};const J=G_J,haut=c.lui&&(J.p.y-sol(J.p.x,J.p.z)>2.4||G_FORT.autour(J.p.x,J.p.z,3.4*this.e).length>0||hypot(J.p.x,J.p.z)<13);this.asp=0;this.pas=0;
+    if(c.lui&&!haut&&this.sorties>0&&random()<.5){this.sous=1;this.sortir(J.p.x+J.v.x*.4,J.p.z+J.v.z*.4,'bombe')}else{const q=this.trou(c.x,c.z,hasard(12.5,16.5)*this.e);if(!q){this.dT+=1.4;this.a+=.9;if(this.dT>40)this.partir();return}this.sous=0;this.sortir(q[0],q[1],'bombe')}}
+  replonger(){this.aller('plonge');const c=this.C[3];G_SON?.a(sonOu('ver_plonge','geant_sable'),c.x,this.gy+2,c.z,1.7,1);this.gerbe(18,.6)}
+  partir(){if(this.mode==='peche')G_VERS.fuite();this.aller('part');this.pa=random()*TAU;this.vif=this.mode==='peche'?false:this.vif}
+  mourir(o){this.aller('meurt');this.tb_=0;const c=this.C[3],P=G_P;G_SON?.a(sonOu('ver_mort','colosse_mort'),c.x,c.y,c.z,2.4,1);for(let i=0;i<4;i++)G_SANG.gicler(c.x,c.y,c.z,autour0(1),.4,autour0(1),1);G_TEMPS.ralentir(.5,.35);P.tue(1);P.compterPrises([25,70,160,280,420][this.ch]);G_VERS.fache=0;if(this.mode!=='peche'&&!P.atelier){const v=round(paiePeche(this.ch,1)*P.dif.mat);P.mat+=v;P.matG+=v;G_HUD.materiaux(v,1)}G_HUD.titreBataille('Il est mort','Le gosier');apres(2.6,()=>G_VERS.dire('peche_tue',20))}
+  abattu(){const c=this.C[3],e=this.e,d=hypot(c.x-G_J.p.x,c.z-G_J.p.z);for(let i=0;i<60*G_FX.qual;i++){const q=this.R[floor(random()*max(1,min(this.n,8)))].p,a=random()*TAU,v=hasard(6,20);G_FX.p(FUMEE,q.x,this.gy+.8,q.z,cos(a)*v,hasard(.5,4),sin(a)*v,hasard(1.8,3.8),1.8*e,hasard(6,12)*e,.48,.38,.26,.5,1.3,0,0,1)}G_SISMIQUE=1.2;G_FX.sec=max(G_FX.sec,1.2/(1+d*.04));G_SON?.a('chute_corps',c.x,c.y,c.z,3,.5);for(let i=0;i<min(this.n,9);i+=2){const r=this.R[i].p;G_SANG.vidanger(r.x,r.z,7*e,2)}G_SANG.vidanger(c.x+this.T_.x*6,c.z+this.T_.z*6,9*e,2);G_ESSAIM.zone(c.x,c.y,c.z,8*e,5000,{par:'colosse',geants:false,brule:false});if(d<6*e)G_J.frapper(1.5,c.x,c.z,12)}
+  // ---------- La courbe, puis chaque anneau a sa place dessus, a partir de la tete
+  former(){
+    const [a,b,c,d]=this.C,e=this.e,n=NBZ;for(let j=0;j<=n;j++){const t=1-j/n,u=1-t,A=u*u*u,B=3*u*u*t,G=3*u*t*t,E=t*t*t,o=j*3;VX[o]=a.x*A+b.x*B+c.x*G+d.x*E;VX[o+1]=a.y*A+b.y*B+c.y*G+d.y*E;VX[o+2]=a.z*A+b.z*B+c.z*G+d.z*E;VS[j]=j?VS[j-1]+hypot(VX[o]-VX[o-3],VX[o+1]-VX[o-2],VX[o+2]-VX[o-1]):0}
+    // Le flanc du corps reste perpendiculaire au plan ou il se dresse ; vr le vrille un peu en sortant
+    const X0=VD.set(this.uz,0,-this.ux),bas=this.gy-6.5*e,cadre=(T_,q,v)=>{VA.copy(X0).addScaledVector(T_,-X0.dot(T_));if(VA.lengthSq()<1e-6)VA.set(1,0,0);VA.normalize();VC.crossVectors(T_,VA);if(v){const s=sin(v),k=cos(v);VB.copy(VA).multiplyScalar(k).addScaledVector(VC,s);VC.multiplyScalar(k).addScaledVector(VA,-s);VA.copy(VB)}q.setFromRotationMatrix(VM.makeBasis(VA,VC,T_))};
+    const T_=this.T_.subVectors(d,c);if(T_.lengthSq()<1e-6)T_.set(0,1,0);T_.normalize();let j=0,k=0;for(;k<NANN;k++){const s=(k+.5)*PAS_V*e;while(j<n-1&&VS[j+1]<s)j++;if(VS[n]<s)break;const l=VS[j+1]-VS[j]||1,u=(s-VS[j])/l,o=j*3,r=this.R[k];r.p.set(mix(VX[o],VX[o+3],u),mix(VX[o+1],VX[o+4],u),mix(VX[o+2],VX[o+5],u));if(r.p.y<bas)break;const p=max(0,j-1)*3,f=min(n,j+2)*3;VB.set(VX[p]-VX[f],VX[p+1]-VX[f+1],VX[p+2]-VX[f+2]).normalize();const w=VA.copy(VB);cadre(w.clone(),r.q,this.vr*(1+k*.10));r.e=e*(1+.035*sin(k*.85-this.t*4.6))}this.n=k;
+    cadre(VB.copy(T_).clone(),this.q,this.vr);const P=this.P;if(!P)return;P.repos();const t=this.t,o=mix(-.34,.66,this.ou);P.tourne('seg2',.03*sin(t*2.3+this.g),.03*sin(t*1.7));P.tourne('crane',.05*sin(t*2.9+this.g),.05*sin(t*2.1));for(const [nom,x,y] of [['mach_1',1,1],['mach_2',-1,1],['mach_3',1,-1],['mach_4',-1,-1]])P.l[P.i(nom)].setFromAxisAngle(VA.set(-y*.7071,x*.7071,0),o+.05*sin(t*8.7+x*2+y)*this.ou);P.calcul().ecrire();this.p.copy(d).addScaledVector(T_,-1.75*e)}
+  dessiner(LT,LA,c){if(!this.la||!this.dehors&&this.et!=='mort'&&this.et!=='meurt'||!this.P)return;const d=hypot(this.C[3].x-c.x,this.C[3].y-c.y,this.C[3].z-c.z),q=d<70?0:d<170?1:d<420?2:3,mort=!this.vif;LT[min(LT.length-1,q)].ajoute(this.p.x,this.p.y,this.p.z,this.e,this.q,this.P.ligne,this.br*.82,lim(1.1*(1-this.pv/this.pvm),0,1),0,0,1,.16,this.imp||0);const l=LA[min(LA.length-1,d<60?0:d<150?1:2)];for(let k=0;k<this.n;k++){const r=this.R[k];l.ajoute(r.p.x,r.p.y,r.p.z,r.e,r.q.x,r.q.y,r.q.z,r.q.w,16777215,mort?.2:0,k*.37)}}
+}
+// ---------- Tous ensemble
+class Vers{
+  constructor(scene,ombres){this.L=Array.from({length:NVER},(_,i)=>new Gosier(i));for(const g of this.L)GEANTS.push(g);this.lt=M.ver_tete?[2,3,3,3].map((p,l)=>new LotActeur(scene,ombres,'ver_tete',l,p,'monstre',{casc:2})):null;this.la_=M.ver_anneau?[NANN*2,NANN*3,NANN*3].map((p,l)=>new LotPiece(scene,ombres,'ver_anneau',l,p,{casc:2})):null;this.vider()}
+    // Il s'est lasse : le coup de marteau n'est pas paye
+  fuite(){this.echappe=1}
+  vider(){for(const g of this.L)g.vider();this.echappe=0;this.fache=0;this.br=0;this.or=0;this.orN=0;this.orT=0}
+  // Une phrase, au camp comme en contrat, pas trop souvent
+  dire(id,ecart=60){const t=U.temps.value,V=this.dt_??={};if(V[id]!==undefined&&t-V[id]<ecart)return;V[id]=t;if(G_P.phase==='camp')G_P.paroles([id],0);else G_HUD.radio(id)}
+  // Quelque chose rode au camp
+  get on(){return this.L.some(g=>g.la&&g.mode==='visite'&&g.et!=='mort'&&g.et!=='meurt')}
+  get dehors(){return this.L.some(g=>g.vif&&g.dehors>.3)}
+  libre(){return this.L.find(g=>!g.la)||this.L.find(g=>g.et==='mort')}
+  // Du bruit, la nuit, au camp
+  venir(x,z){const g=this.libre();if(!g)return;this.fache=0;g.venir('visite',x,z,chapitre(G_P.front()),{pv:.8,max:3})}
+  // La peche : n betes au n-ieme coup de marteau
+  chasser(n,ch){const k=n<3?1:n<5?2:3;if(this.L.filter(g=>!g.la||g.et==='mort').length<k){G_CERVEAU.sc.unshift([G_CERVEAU.t+.25,'gosiers',n,ch]);return}for(let i=0;i<k;i++){const g=this.libre();if(!g)break;g.venir('peche',MARTEAU[0],MARTEAU[1],ch,{a:random()*TAU,d:hasard(140,175)+i*26,max:9,e:1+.06*min(6,n-1),pv:(1+.22*(n-1))*(k>1?.72:1),appat:i===0})}}
+  // Sous l'orage, la pluie couvre une partie du bruit. Pas tout
+  orage(dt,tir){const P=G_P;if(P.phase!=='vague'||P.vagueB||P.atelier||P.B.quand!=='nuit'||G_COLERE.ty)return;this.orT-=dt;if(tir)this.or+=dt*.040;this.or+=dt*.004;const mx=chapitre(P.g)>3?2:1;if(this.or>1&&this.orN<mx&&this.orT<=0){const g=this.libre();if(!g)return;this.or=0;this.orN++;this.orT=55;const f=this.festin();g.venir('orage',f?f.x:G_J.p.x,f?f.z:G_J.p.z,chapitre(P.g),{pv:.6,max:3});g.proie=f;G_HUD.alerte('ver_orage',60)}}
+  // Le plus gros paquet de fourmis a portee
+  festin(){let m=9,b=null;for(let q=0;q<14;q++){const i=floor(random()*G_ESSAIM.n);if(fEt[i]!==1)continue;const x=fX[i],z=fZ[i],d=hypot(x-G_J.p.x,z-G_J.p.z);if(d>85||d<16||hypot(x,z)<26)continue;let n=0;G_ESSAIM.autour(x,z,9,()=>n++);if(n>m){m=n;b={x,z}}}return b}
+  maj(dt){
+    const J=G_J,a=G_ARMES.a,tir=J.tir&&(a?.c>0||G_ARMES.deux?.some(s=>s?.c>0));this.br=lim(this.br+(tir?dt*.9:(J.runC||0)>.5?dt*.22:-dt*.30),0,1);if(!this.on)this.fache=max(0,this.fache-dt*.1);this.orage(dt,tir);
+    for(const g of this.L){if(g.mode==='orage'&&g.la&&g.et==='tourne'){const f=this.festin();g.proie=f&&!(this.br>.8&&random()<dt)?f:null}g.avancer(dt)}
+    if(this.L.some(g=>g.mode==='orage'&&g.et==='plante'&&!g.dit)){const g=this.L.find(g=>g.mode==='orage'&&g.et==='plante'&&!g.dit);g.dit=1;if(g.proie)G_HUD.alerte('ver_mange',90)}}
+  dessiner(cam){if(!this.lt)return;const c=cam.position;for(const l of this.lt)l.debut();for(const l of this.la_)l.debut();for(const g of this.L)g.dessiner(this.lt,this.la_,c);for(const l of this.lt)l.fin();for(const l of this.la_)l.fin()}
+}
+Cerveau.prototype.gosiers=function(n,ch){G_VERS.chasser(n,ch)};
+let G_VERS=null,G_SILLON=null;
+
 // ===== 80-heros.js
 // Le chasseur de primes : quatre classes, un seul squelette. Le Chasseur bondit, la Crecerelle vole, le Foreur porte une arme par bras, le Convoyeur fait venir le ciel.
 // Tous ont l'onde de choc, et presque tous la peur d'etre saisis.
-const PVS=54,GRAV=23; // points de vie par segment
+// PVS : points de vie par segment. DUR : ce que l'armure laisse passer, par classe. Rien ne se repare plus tout seul : elle doit donc tenir davantage
+const PVS=26,GRAV=23,DUR={c:.38,v:.52,f:.42,a:1};
 // Position de la poignee par rapport aux pieds, arme a la hanche puis a l'epaule. g : comment la main gauche tient l'arme, tw : combien le buste se tourne pour que cette main atteigne la poignee avant (mesure : travail/tenues.js)
 const TENUES={pistolet:{h:[-.44,1.66,.44],v:[-.38,1.76,.52],g:'deux',tw:.55},rotatif:{h:[-.43,1.27,.08],v:[-.41,1.34,.12],g:'haute',tw:1},
   fusil:{h:[-.46,1.6,.24],v:[-.42,1.74,.26],g:'poignee',tw:1.08},dispersion:{h:[-.46,1.58,.24],v:[-.42,1.72,.26],g:'poignee',tw:1.08},flamme:{h:[-.46,1.5,.24],v:[-.42,1.62,.26],g:'poignee',tw:1.08},roquette:{h:[-.46,1.84,.24],v:[-.42,1.88,.26],g:'poignee',tw:1.08},arc:{h:[-.46,1.56,.24],v:[-.42,1.68,.26],g:'poignee',tw:1.08},precision:{h:[-.46,1.61,.24],v:[-.42,1.74,.26],g:'poignee',tw:1.08},rail:{h:[-.46,1.61,.24],v:[-.42,1.74,.26],g:'poignee',tw:1.08},trou:{h:[-.46,1.54,.24],v:[-.42,1.66,.26],g:'poignee',tw:1.08},
@@ -3028,26 +4583,28 @@ class Heros{
   naitre(x,z,cl='c'){
     const K=this.K=habit(cl),C=this.corps[cl];this.cl=cl;this.ech=K.ech;this.vieM=K.vie;this.lots=C.lots;this.pose=C.pose;this.pts=C.pts;for(const k of CLE)if(k!==cl)for(const l of this.corps[k].lots){l.debut();l.fin()}this.reacteur(null);
     Object.assign(this,{tir2:false,bouc:null,pilote:null,enVol:0,volA:0,elanT:0,elanC:0,pouC:2,pouH:2,pouCT:0,pouHT:0,pousT:0,pousC:0,gestuelle:0,ailes:0,vitP:0});
-    Object.assign(this,{lacet:PI,tangage:.02,vie:K.vie,mort:0,saisi:null,immun:0,intouchable:0,sol:true,bonds:K.bonds,bondT:0,ph:0,pied:0,vit:0,an:0,airA:0,bas:0,kick:0,kz:0,zoom:0,camD:2.7,sprintT:0,charge:0,ondeT:0,onde:0,depuis:9,deg:0,sucs:0,suie:0,gaz:0,secoue:0,tir:false,vise:false,sonne:0,acideT:0,fov:62,rx:0,ry:0,suiv:[],lum:0,visiere:0,gren:0,cote:1,camM:0,chute:0,nMort:0,saut:0,sautT:9,rebord:null,visG:0,montee:null,monA:0,haut:0,pied_:null,lunette:0,air:0,bourreau:null,oy:undefined});
-    this.p.set(x,praticable(x,z),z);this.v.set(0,0,0);this.off.set(...TENUES.fusil.h);this.revetir(this.pose,cl,K.rg);
+    Object.assign(this,{kitT:0,kitH:0,lacet:PI,tangage:.02,vie:K.vie,mort:0,saisi:null,immun:0,intouchable:0,sol:true,bonds:K.bonds,bondT:0,ph:0,pied:0,vit:0,an:0,airA:0,bas:0,kick:0,kz:0,zoom:0,camD:2.7,sprintT:0,charge:0,ondeT:0,onde:0,depuis:9,deg:0,sucs:0,suie:0,gaz:0,secoue:0,tir:false,vise:false,sonne:0,acideT:0,fov:62,rx:0,ry:0,suiv:[],lum:0,visiere:0,gren:0,cote:1,camM:0,chute:0,nMort:0,saut:0,sautT:9,rebord:null,visG:0,montee:null,monA:0,haut:0,pied_:null,lunette:0,air:0,bourreau:null,oy:undefined});
+    this.poidsRaz();this.p.set(x,praticable(x,z),z);this.v.set(0,0,0);this.off.set(...TENUES.fusil.h);this.revetir(this.pose,cl,K.rg);
   }
   // Le sol ou les murs ont pu changer pendant qu'on batissait : il se retrouve dessus et dehors, jamais dedans
   degager(){const p=this.p;p.y=max(p.y,sol(p.x,p.z));for(let k=0;k<12;k++){const x=p.x,z=p.z,y=G_FORT.contact(p,.44,2.25,.55);if(hypot(p.x-x,p.z-z)<.002){if(p.y<y)p.y=y;break}p.y=max(p.y,sol(p.x,p.z))}this.v.set(0,0,0);this.oy=undefined}
   // Tuer repare : chaque mort de sa main rend un peu d'armure. Attaquer sauve, reculer non
-  nourrir(k){if(!this.mort&&!this.saisi)this.vie=min(this.vieM,this.vie+k*G_P.dif.v*(this.cl==='v'?1.7:1))}
+  nourrir(k){const q=this.vieM*QUART;if(!this.mort&&!this.saisi&&this.vie<q)this.vie=min(q,this.vie+k*G_P.dif.v*(this.cl==='v'?1.7:1))}
   // ---------- Coups recus
-  recul(r,lat=.5){this.kick=min(1.8,this.kick+r*.30);const v=this.vise?.72:1;this.ry+=r*.0105*v;this.rx+=autour0(r*.0060*v*lat)}
+  recul(r,lat=.5,f=null){this.kick=min(1.8,this.kick+r*.30);const v=(this.vise?.72:1)*(RES[f]?.v||1);this.ry+=r*.0128*v;this.rx+=autour0(r*.0070*v*lat);this.choc(f||G_ARMES.a?.f,r)}
   secouer(f){this.secoue=min(1.25,this.secoue+f)}
   // Usure continue : feu, acide, foudre
-  user(v,genre,vu=.4){if(this.pilote){this.pilote.blesser(v*70);return}if(this.mort||this.saisi||this.dieu||this.intouchable>0||G_P?.gagne||G_P&&G_P.phase!=='vague')return;this.vie-=v;this.depuis=0;this.deg=max(this.deg,vu);if(this.vie<=0)this.mourir(genre)}
+  user(v,genre,vu=.4){if(this.pilote){this.pilote.blesser(v*70);return}if(this.mort||this.saisi||this.dieu||this.intouchable>0||G_P?.gagne||G_P&&!G_P.expose)return;this.vie-=v*1.7*DUR[this.cl];this.depuis=0;this.deg=max(this.deg,vu);if(this.vie<=0)this.mourir(genre)}
   brulerAcide(dt){this.acideT-=dt;this.user(dt*.32,'acide',.45);this.visiere=max(this.visiere,.25);if(this.acideT<0){this.acideT=.55;G_SON?.j('acide_impact',.5,1.3);this.deg=.8}}
   blesser(d,x,z,pousse=0,genre='coup'){
     if(this.pilote){this.pilote.blesser(d*1.4);this.deg=max(this.deg,.18);this.secouer(.12);return}if(!this.mort&&!this.saisi&&!(this.grace>0)&&G_ARMES.parer(this,d,x,z,genre)){this.grace=.12;return}
-    if(this.mort||this.saisi||this.intouchable>0||this.grace>0||this.dieu||G_P?.gagne||G_P&&G_P.phase!=='vague')return;this.grace=.30;if(genre==='acide')d*=.8;if(this.cl==='v')d*=.78;const av=ceil(this.vie-1e-4);this.vie-=d/PVS;this.depuis=0;this.deg=min(1,this.deg+.35+d/60);this.secouer(.25+d/70);const a=atan2(x-this.p.x,z-this.p.z);G_HUD?.direction(a);if(this.cl==='f')pousse*=.35;if(pousse){this.v.x-=sin(a)*pousse;this.v.z-=cos(a)*pousse;if(pousse>12){this.v.y=5;this.sol=false}}
+    if(this.mort||this.saisi||this.intouchable>0||this.grace>0||this.dieu||G_P?.gagne||G_P&&!G_P.expose)return;this.grace=.30;if(genre==='acide')d*=.8;if(this.cl==='v')d*=.78;const av=ceil(this.vie-1e-4);this.vie-=d/PVS*DUR[this.cl];this.depuis=0;this.deg=min(1,this.deg+.35+d/60);this.secouer(.25+d/70);const a=atan2(x-this.p.x,z-this.p.z);G_HUD?.direction(a);if(this.cl==='f')pousse*=.35;if(pousse){this.v.x-=sin(a)*pousse;this.v.z-=cos(a)*pousse;if(pousse>12){this.v.y=5;this.sol=false}}
     this.rx+=autour0(.05);this.ry+=hasard(-.02,.05);G_SON?.j('coup',.8,hasard(.9,1.1));if(genre==='coup'){for(let i=0;i<9;i++)G_FX.p(ETINCELLE,this.p.x+sin(a)*.4,this.p.y+hasard(1,1.9),this.p.z+cos(a)*.4,sin(a)*hasard(1,6)+autour0(4),hasard(0,6),cos(a)*hasard(1,6)+autour0(4),.45,.04,.015,3,1.9,.7,1,1,16,.03)}
     if(this.vie<=0)this.mourir(genre);else if(ceil(this.vie-1e-4)<av){G_SON?.j('segment_perdu',1);this.flashSeg=1}
   }
-  souffle(x,y,z,R){const dx=this.p.x-x,dy=this.p.y+1-y,dz=this.p.z-z,d=hypot(dx,dy,dz);if(this.pilote)return;if(d<R*1.3&&!this.mort&&!this.saisi){const f=(1-d/(R*1.3))*(this.cl==='f'?.55:1),l=hypot(dx,dz)||1;this.v.x+=dx/l*15*f;this.v.z+=dz/l*15*f;this.v.y=max(this.v.y,8*f);this.sol=false;if(!this.dieu&&G_P?.phase==='vague')this.vie=max(.05,this.vie-.55*f*(d<R?1:.4));this.depuis=0;this.deg=max(this.deg,f);this.suie=min(1,this.suie+.35*f)}this.secouer(min(1,R*1.6/(6+d))*.9)}
+  // Un coup de geant, compte en segments d'armure. Rien ne l'arrete, sauf l'armure lourde du Foreur, un peu
+  frapper(seg,x,z,pousse=0){if(this.pilote){this.pilote.blesser(seg*420);return}if(this.mort||this.dieu||G_P.gagne||!G_P.expose||seg<=0)return;if(this.saisi)this.liberer(null);this.intouchable=0;this.grace=.35;this.vie-=seg*(this.cl==='f'?.8:1);this.depuis=0;this.deg=1;this.secouer(1);const a=atan2(x-this.p.x,z-this.p.z);G_HUD?.direction(a);this.v.x-=sin(a)*pousse;this.v.z-=cos(a)*pousse;this.v.y=max(this.v.y,8);this.sol=false;G_SON?.j('segment_perdu',1.2);G_SON?.etouffer?.(1);if(this.vie<=0){this.vie=0;this.mourir('ecrase')}}
+  souffle(x,y,z,R,D=0,ami=0){const dx=this.p.x-x,dy=this.p.y+1-y,dz=this.p.z-z,d=hypot(dx,dy,dz);if(this.pilote)return;if(d<R*1.3&&!this.mort&&!this.saisi){const f=(1-d/(R*1.3))*(this.cl==='f'?.55:1),l=hypot(dx,dz)||1;this.v.x+=dx/l*15*f;this.v.z+=dz/l*15*f;this.v.y=max(this.v.y,8*f);this.sol=false;if(!this.dieu&&G_P?.expose&&!(this.intouchable>0)&&!G_P.gagne){/* Sa propre grenade l'abime sans l'achever ; l'obus d'un allie, si */const v=(D?lim(D/130,.45,1.9):.55)*f*(d<R?1:.4)*DUR[this.cl];this.vie=ami?this.vie-v:max(min(this.vie,.05),this.vie-v);if(this.vie<=0){this.mourir('ami');return}}this.depuis=0;this.deg=max(this.deg,f);this.suie=min(1,this.suie+.35*f)}this.secouer(min(1,R*1.6/(6+d))*.9)}
   // ---------- Saisie : une fourmi le prend par la taille et le souleve
   saisir(i){
     if(this.mort||this.saisi||this.pilote||this.cl==='f'||this.enVol||this.immun>0||this.intouchable>0||this.dieu||fEsp[i]===2||!G_P?.peutSaisir())return false;
@@ -3103,15 +4660,16 @@ class Heros{
     const kr=vers(34,dr),rt=exp(-dr*7.5);this.recX=(this.recX||0)*rt+this.rx*kr;this.recY=(this.recY||0)*rt+this.ry*kr;this.rx-=this.rx*kr;this.ry-=this.ry*kr;
     if(this.mort)this.agonie(dt);else if(this.saisi)this.lutte(dt,actif);else if(this.pilote)this.piloter(dt,actif);else this.bouger(dt,actif,S);if(this.cl==='v')this.energie(dt);
     this.zoom+=((this.vise&&!this.sprint&&!this.saisi&&!this.mort?1:0)-this.zoom)*vers(14,dr);this.kick*=exp(-dt*12);this.deg=max(0,this.deg-dr*1.25);this.secoue=max(0,this.secoue-dr*1.9);this.bas*=exp(-dt*8);this.sucs=max(0,this.sucs-dt*.012);this.suie=max(0,this.suie-dt*.01);this.visiere=max(0,this.visiere-dr*.16);this.flashSeg=max(0,(this.flashSeg||0)-dr*2);this.gren=max(0,this.gren-dt/.5);
-    this.depuis+=dt;if(!this.mort&&this.depuis>2.8&&this.vie<this.vieM){const c=ceil(this.vie-1e-4);if(this.vie<c)this.vie=min(c,this.vie+.55*dt)}
-    this.camera(dr);this.animer(dt);
+    this.depuis+=dt;if(!this.mort&&this.depuis>3.5){const q=this.vieM*QUART;if(this.vie<q)this.vie=min(q,this.vie+.30*dt)}this.majTrousse(dt,actif);
+    this.majPoids(dt);this.camera(dr);this.animer(dt);
   }
   bouger(dt,actif,S){
+    if(G_NAVETTE.passager){this.sprint=false;this.vit*=.9;this.sol=true;return}
     const p=this.p,v=this.v,k=(...c)=>actif&&appuye(...c)?1:0;let av=k('KeyW','ArrowUp')-k('KeyS','ArrowDown'),la=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft');if(this.bot){av=this.bot.av||0;la=this.bot.la||0}const l=hypot(av,la);if(l>1){av/=l;la/=l}
     const fx=sin(this.lacet),fz=cos(this.lacet),dx=fx*av-fz*la,dz=fz*av+fx*la,K=this.K,cl=this.cl;this.sonne=max(0,this.sonne-dt);
     this.sprint=K.course>0&&(k('ShiftLeft','ShiftRight')||this.bot?.court)&&av>.3&&!this.vise&&!this.tir&&this.sonne<=0&&!(S?.lent&&this.tir);this.sprintT=this.sprint&&this.sol?min(.8,this.sprintT+dt):max(0,this.sprintT-dt*(this.tir?7:3));
-    let vm=(this.sprint?K.course:K.pas*(this.vise?.60:this.tir&&cl!=='f'?.82:1))*(S?.lent&&(this.tir||this.vise)?S.lent:1)*(this.sonne>0?.3:1);if(cl==='f'){vm*=this.bouc?this.bouc.lent:1;for(const s of G_ARMES.deux)if(s?.tirait&&s.s.lent)vm*=s.s.lent}if(this.enVol)vm=this.vise?8:13.2;const n=LISSE[icm(p.x,p.z)]?HAUT:normaleDe(HS,p.x,p.z,T1,.6),pe=l>.05?-(n.x*dx+n.z*dz)/max(n.y,.3)/max(l,.1):0;if(this.sol)vm*=pe>0?1/(1+pe*.65):1+min(.15,-pe*.15);
-    const e=this.elanT>0||this.pousT>0?vers(.6,dt):vers(this.sol?(l>.05?cl==='f'?2.6:8.5:cl==='f'?6:11):this.enVol?3.4:cl==='v'?1.2:1.7,dt);v.x+=(dx*vm-v.x)*e;v.z+=(dz*vm-v.z)*e;if(this.sol&&n.y<.62){v.x+=n.x*22*dt;v.z+=n.z*22*dt}
+    let vm=(this.kitT>0?.55:1)*(this.sprint?K.course:K.pas*(this.vise?.60:this.tir&&cl!=='f'?.82:1))*(S?.lent&&(this.tir||this.vise)?S.lent:1)*(this.sonne>0?.3:1);if(cl==='f'){vm*=this.bouc?this.bouc.lent:1;for(const s of G_ARMES.deux)if(s?.tirait&&s.s.lent)vm*=s.s.lent}if(this.enVol)vm=this.vise?8.5:16;else if(cl==='v'&&!this.sol&&!this.panne)vm=max(vm,this.vise?7.5:12.5);const n=LISSE[icm(p.x,p.z)]?HAUT:normaleDe(HS,p.x,p.z,T1,.6),pe=l>.05?-(n.x*dx+n.z*dz)/max(n.y,.3)/max(l,.1):0;if(this.sol)vm*=pe>0?1/(1+pe*.65):1+min(.15,-pe*.15);
+    const e=this.elanT>0||this.pousT>0?vers(.6,dt):vers(this.sol?(l>.05?cl==='f'?2.6:cl==='v'?13:8.5:cl==='f'?6:cl==='v'?14:11):this.enVol?5.4:cl==='v'?2.2:1.7,dt);v.x+=(dx*vm-v.x)*e;v.z+=(dz*vm-v.z)*e;if(this.sol&&n.y<.62){v.x+=n.x*22*dt;v.z+=n.z*22*dt}
     // Bond : deux reserves
     if(this.bonds<K.bonds){this.bondT+=dt;if(this.bondT>2.1){this.bondT=0;this.bonds++;G_SON?.j('ui_survol',.5,.7)}}
     const to=G_FORT.tourDe(p);this.haut=p.y>sol(p.x,p.z)+4.2&&(LISSE[icm(p.x,p.z)]||G_FORT.surTour(p))&&(this.sol||this.haut&&(this.air||0)<1.3)?1:0;if(cl==='v')this.voler(dt,actif,l,dx,dz);else if(cl==='f')this.propulser(dt,actif,l,dx,dz);if(this.montee&&!this.montee.T&&!to&&!(this.monA>0)&&hypot(p.x-this.montee.x,p.z-this.montee.z)<5)this.montee=null;this.pied_=to&&!this.haut?to:null;
@@ -3136,13 +4694,14 @@ class Heros{
     if(this.onde){const o=this.onde;this.onde+=dt;if(o<.20&&this.onde>=.20){this.ondeT=K.onde;const R=11;G_ESSAIM.zone(p.x,p.y+.6,p.z,R,46,{pousse:30,haut:11,brule:false,sonne:1.6,genre:'souffle'});for(let i=0;i<34;i++){const a=i/34*TAU;G_FX.p(FUMEE,p.x+cos(a)*1.4,p.y+.4,p.z+sin(a)*1.4,cos(a)*hasard(15,24),hasard(.4,2),sin(a)*hasard(15,24),hasard(.7,1.3),.5,3.2,.40,.35,.29,.6,2.4,0,0,1)}for(const q of [1,.8])G_FX.p(ONDE,p.x,p.y+.2,p.z,0,0,0,.42*q,.6,R*1.5*q,.7,1.3,2.4,1);G_FX.p(ECLAT,p.x,p.y+.5,p.z,0,0,0,.14,2,6,.5,1.1,2.4,1);G_FX.lumiere(p.x,p.y+3.2,p.z,210,.55,.8,1,34,7);G_FX.sec=max(G_FX.sec,.8);this.secouer(.8);if(!lisseSous(p))G_TERRAIN.creuser(p.x,p.z,2.6,.35);G_CADAVRES.souffler(p.x,p.z,R*.8,.8);G_DEBRIS.souffler(p.x,p.y,p.z,R*.8,8)}if(this.onde>.62)this.onde=0}
   }
   // Premier obstacle plus haut que la taille, dont on peut atteindre le dessus
-  chercherRebord(ax,az){const p=this.p,h=hypot(ax,az)||1;ax/=h;az/=h;for(let q=.35;q<1.35;q+=.12){const x=p.x+ax*q,z=p.z+az*q,k=icm(x,z);if(!LISSE[k])continue;const y=HS[k]-HC[k],d=y-p.y;if(d<.75)continue;if(d>2.75)return;const k2=icm(x+ax*.45,z+az*.45);if(HS[k2]-HC[k2]>y+.6)continue;let L=.34,yl=y;for(let s=.45;s<1.8;s+=.15){const c=icm(x+ax*s,z+az*s),g=HS[c]-HC[c];if(!LISSE[c])break;if(g<y-.5&&g>y-1.9){L=s+.42;yl=g;break}}
+  chercherRebord(ax,az){const p=this.p,h=hypot(ax,az)||1;ax/=h;az/=h;for(let q=.35;q<1.35;q+=.12){const x=p.x+ax*q,z=p.z+az*q,k=icm(x,z),ep=G_SOLIDES?.dessus(x,z)??-1e9;if(!LISSE[k]&&ep<p.y+.75)continue;const y=max(ep,LISSE[k]?HS[k]-HC[k]:-1e9),d=y-p.y;if(d<.75)continue;if(d>2.75)return;if(G_FORT.E.some(e=>e.stand&&hypot(e.x-x,e.z-z)<e.R&&G_FORT.ecart(e,x,z)<.3))return;if(ep>=y-.01){if(G_SOLIDES.dessus(x+ax*.45,z+az*.45)>y+.6)continue;this.rebord={x,z,y,L:.45,yl:y,ax,az,t:0,d:.34+.10*d,x0:p.x,y0:p.y,z0:p.z,s:0};this.v.set(0,0,0);this.montee=null;G_SON?.j(SONS.rebord?'rebord':'pas_beton',1);this.secouer(.12);return}const k2=icm(x+ax*.45,z+az*.45);if(HS[k2]-HC[k2]>y+.6)continue;let L=.34,yl=y;for(let s=.45;s<1.8;s+=.15){const c=icm(x+ax*s,z+az*s),g=HS[c]-HC[c];if(!LISSE[c])break;if(g<y-.5&&g>y-1.9){L=s+.42;yl=g;break}}
     // Derriere un parapet, il passe les jambes par-dessus et retombe sur la plate-forme
     this.rebord={x,z,y,L,yl,ax,az,t:0,d:.34+.10*d+(L>.5?.16:0),x0:p.x,y0:p.y,z0:p.z,s:0};this.v.set(0,0,0);this.montee=null;this.gaz=min(this.gaz,.25);G_SON?.j(SONS.rebord?'rebord':'pas_beton',1);this.secouer(.12);G_FX.p(FUMEE,x,y,z,autour0(1),1,autour0(1),.6,.2,.9,.5,.47,.42,.4,1.5);return}}
   // Les deux mains sur l'arete, les bras tirent, un genou passe, il se releve
   hisser(dt){const r=this.rebord,p=this.p;r.t+=dt/r.d;const u=min(1,r.t),h=doux(min(1,u/.62)),a=doux(max(0,(u-.34)/.58)),X=r.x-r.ax*.52,Z=r.z-r.az*.52;p.y=mix(r.y0,r.y+.03,h);if(r.yl<r.y&&a>.55)p.y=mix(r.y+.03,r.yl,doux((a-.55)/.45));p.x=mix(mix(r.x0,X,min(1,u/.2)),r.x+r.ax*r.L,a);p.z=mix(mix(r.z0,Z,min(1,u/.2)),r.z+r.az*r.L,a);if(u>.3&&!r.s){r.s=1;G_SON?.j(SONS.hisse?'hisse':'armure',.9)}this.sol=false;this.air=0;if(u>=1){this.rebord=null;p.y=max(G_FORT.contact(p,.2,1.2,.5),r.yl);this.sol=true;this.v.set(r.ax*2.4,0,r.az*2.4);this.bonds=min(this.K.bonds,max(1,this.bonds));G_SON?.j('pas_beton',.8)}}
   // Une patte de geant s'abat : tout ce qui est dessous disparait
-  ecraser(x,z){const y=sol(x,z),d=hypot(x-this.p.x,z-this.p.z);G_FX.sec=1.4;G_SISMIQUE=1;this.secouer(1.2);G_FX.poussiere(x,y,z,24,90,5);if(dedans(x,z)){G_TERRAIN.creuser(x,z,9,2.4);G_FORT.zone(x,y+2,z,9,900);G_ESSAIM.zone(x,y+1,z,15,4000,{brule:false,pousse:40,haut:12})}G_SON?.a('chute_corps',x,y,z,3,.6);if(d<11&&!this.mort&&!this.dieu&&!G_P?.gagne){if(this.pilote)this.descendre(true);this.pilote=null;this.intouchable=0;this.vie=0;this.p.y=y;this.mourir('ecrase');for(const n of ['bras1_g','bras2_g','main_g','cuisse_d','tibia_d','pied_d'])this.pose.e[this.pose.i(n)]=0;this.debris(30);if(G_P)G_P.ecrase=1;apres(1.6,()=>G_HUD?.radio('ecrase'))}}
+  // Au centre, il n'en reste rien. A cote, l'armure prend tout ce qu'elle peut
+  ecraser(x,z){const y=sol(x,z),d=hypot(x-this.p.x,z-this.p.z);G_FX.sec=1.4;G_SISMIQUE=1;this.secouer(1.2);G_FX.poussiere(x,y,z,24,90,5);if(dedans(x,z)){G_TERRAIN.creuser(x,z,9,2.4);G_COLERE.frappe(x,z,13,0,1500,{muet:1})}G_SON?.a('chute_corps',x,y,z,3,.6);if(this.mort||this.dieu||G_P?.gagne)return;if(d<5.6){if(this.pilote)this.descendre(true);this.pilote=null;this.intouchable=0;this.vie=0;this.p.y=y;this.mourir('ecrase');for(const n of ['bras1_g','bras2_g','main_g','cuisse_d','tibia_d','pied_d'])this.pose.e[this.pose.i(n)]=0;this.debris(30);if(G_P)G_P.ecrase=1;apres(1.6,()=>{if(!G_COLERE.ty)G_HUD?.radio('ecrase')})}else if(d<13)this.frapper(3.6*(1.2-d/16)*(G_P.rang(this.cl)>2?.62:1),x,z,22)}
   ecraserSol(w){const p=this.p;G_ESSAIM.zone(p.x,p.y+.4,p.z,min(5.5,1.5+w*.17),w*2.6,{pousse:16,haut:6,brule:false,sonne:.7});G_FX.p(ONDE,p.x,p.y+.2,p.z,0,0,0,.3,.5,w*.35,.9,.8,.6,.6)}
   // ---------- La vue : tout pres de l'epaule ; elle tremble avec le monde
   camera(dt){
@@ -3154,17 +4713,17 @@ class Heros{
     }else if(this.mort){const u=doux(this.mort/2),o=T2.copy(p);o.y+=1.1;c.position.lerp(T3.copy(o).addScaledVector(d.setY(0).normalize(),-3.6-u).add(T4.set(0,1.2+u,0)),vers(3,dt));c.position.y=max(c.position.y,sol(c.position.x,c.position.z)+.4);this.camPos.copy(c.position);this.trembler(c,dt);c.lookAt(o)}
     else{
       const run=this.sprintT>.2?1:0;this.runC=(this.runC||0)+(run-(this.runC||0))*vers(5,dt);const o=T2.copy(p);o.y+=1.86*EC-.22*this.bas-.10*this.runC;this.oy=this.oy===undefined||abs(this.oy-o.y)>1.5?o.y:this.oy+(o.y-this.oy)*vers(this.sol?16:40,dt);o.y=this.oy;
-      const b=T3.copy(o).addScaledVector(r,mix(CAMR.d,CAMR.dv,z)*KC[0]).addScaledVector(d,-mix(CAMR.r+.55*this.runC,CAMR.rv,z)*KC[1]);b.y+=mix(CAMR.h,CAMR.hv,z)*KC[2];const e=T4.copy(b).sub(o),L=e.length();e.divideScalar(L);const q=min(L,G_FORT.rayon(o,e,L+.35)-.28,rayonSol(o,e,L+1)-.3);this.camD+=(q-this.camD)*(q<this.camD?1:vers(6,dt));c.position.copy(o).addScaledVector(e,max(.25,this.camD));const g=sol(c.position.x,c.position.z)+.25;if(c.position.y<g)c.position.y=g;if(this.lunette>0){T4.copy(o).addScaledVector(r,.16);T4.y+=.06;c.position.lerp(T4,this.lunette)}this.camPos.copy(c.position);this.cache=this.camD<.7||this.lunette>.5;
+      const ab=this.abri=(this.abri||0)+((G_FORT.E.some(e=>e.stand&&hypot(e.x-this.p.x,e.z-this.p.z)<e.R&&G_FORT.ecart(e,this.p.x,this.p.z)<=0&&this.p.y<e.y+1)?1:0)-(this.abri||0))*vers(6,dt);const b=T3.copy(o).addScaledVector(r,mix(CAMR.d,CAMR.dv,z)*KC[0]*mix(1,.62,ab)).addScaledVector(d,-mix(CAMR.r+.55*this.runC,CAMR.rv,z)*KC[1]*mix(1,.50,ab));b.y+=mix(CAMR.h,CAMR.hv,z)*KC[2]*mix(1,-.5,ab);const e=T4.copy(b).sub(o),L=e.length();e.divideScalar(L);const q=min(L,G_FORT.rayon(o,e,L+.35)-.28,rayonSol(o,e,L+1)-.3);this.camD+=(q-this.camD)*(q<this.camD?1:vers(6,dt));c.position.copy(o).addScaledVector(e,max(.25,this.camD));const g=sol(c.position.x,c.position.z)+.25;if(c.position.y<g)c.position.y=g;if(this.lunette>0){T4.copy(o).addScaledVector(r,.16);T4.y+=.06;c.position.lerp(T4,this.lunette)}this.camPos.copy(c.position);this.cache=this.camD<.7||this.lunette>.5;
       // Pas lourds : la vue s'enfonce a chaque appui
-      const bo=this.vit*mix(.018,.055,this.runC)*(1-z*.7);c.position.y-=abs(sin(this.ph*TAU))*bo;c.position.addScaledVector(r,sin(this.ph*TAU)*bo*.7);this.trembler(c,dt);c.lookAt(T5.copy(c.position).add(d));
+      const bo=this.vit*mix(.018,.055,this.runC)*(1-z*.7);c.position.y-=abs(sin(this.ph*TAU))*bo;c.position.addScaledVector(r,sin(this.ph*TAU)*bo*.7);c.position.addScaledVector(d,-this.re.z[0]*.85*(1-this.lunette));this.trembler(c,dt);c.lookAt(T5.copy(c.position).add(d));
       this.viserPoint(d);
     }
     this.camDirA=(this.camDirA||new V3()).copy(d);if(abs(this.fov-cible)>.01)this.fov+=(cible-this.fov)*vers(13,dt);const fo=this.fov+this.kick*1.3;if(abs(c.fov-fo)>.01){c.fov=fo;c.updateProjectionMatrix()}c.updateMatrixWorld();
     // Lampe d'epaule, la nuit
     const nu=U.nuit.value,L=this.lampe;L.intensity=nu>.25&&!this.mort?21*nu:0;const h=T6.copy(p).addScaledVector(r,.35).setY(p.y+2.05);L.position.copy(h).addScaledVector(d,.35);L.target.position.copy(this.camPos).addScaledVector(d,40);L.target.updateMatrixWorld();const V=G_R.vo.u;V.phP.value.set(L.position.x,L.position.y,L.position.z,L.intensity>0?.75*nu:0);T7.copy(L.target.position).sub(L.position).normalize();V.phD.value.set(T7.x,T7.y,T7.z,.955);V.phC.value.setRGB(1,.92,.80);
   }
-  trembler(c,dt){const s=max(this.secoue,min(1.2,G_FX.sec)),k=s*s,n=this.tr=(this.tr||0)+dt*(22+8*s),f=G_P?.reg.secousse??1;c.position.x+=gn(n,1.5)*k*.22*f;c.position.y+=gn(n,7.5)*k*.22*f;c.position.z+=gn(n,13.5)*k*.22*f;const b=G_SISMIQUE*.028*f;c.position.y+=gn(n*1.7,21)*b;c.position.x+=gn(n*1.6,31)*b;c.up.set(gn(n,19.5)*k*.11*f+(this.recX||0)*.6,1,gn(n,25.5)*k*.05*f)}
-  viserPoint(d){const D=this.camD+.5,o=T6.copy(this.camPos).addScaledVector(d,D);const mx=this.lunette>0?1500:900;let L=min(rayonSol(o,d,mx),G_FORT.rayon(o,d,mx));const h=G_ESSAIM.ligne(o,d,min(L,mx),.06,1);if(h.length)L=min(L,h[0][0]);this.portee=L;this.vif=h.length&&h[0][0]<=L+.01;this.point.copy(o).addScaledVector(d,max(L,1.2))}
+  trembler(c,dt){const s=max(this.secoue,min(1.2,G_FX.sec)),k=s*s,n=this.tr=(this.tr||0)+dt*(22+8*s),f=G_P?.reg.secousse??1;c.position.x+=gn(n,1.5)*k*.22*f;c.position.y+=gn(n,7.5)*k*.22*f;c.position.z+=gn(n,13.5)*k*.22*f;const b=G_SISMIQUE*.028*f;c.position.y+=gn(n*1.7,21)*b;c.position.x+=gn(n*1.6,31)*b;c.up.set(gn(n,19.5)*k*.11*f+(this.recX||0)*.6+this.re.r[0]*.16*f,1,gn(n,25.5)*k*.05*f)}
+  viserPoint(d){const D=this.camD+.5,o=T6.copy(this.camPos).addScaledVector(d,D);const mx=this.lunette>0?1500:900;let L=min(rayonSol(o,d,mx),G_FORT.rayon(o,d,mx));const h=G_ESSAIM.ligne(o,d,min(L,mx),.06,1);if(h.length)L=min(L,h[0][0]);{/* Un des siens dans le viseur : le reticule le dit */const a=TirAmi.siens(o,d,min(L,300));this.ami=!!a&&a[0]<L;if(this.ami)L=a[0]}this.portee=L;this.vif=!this.ami&&h.length&&h[0][0]<=L+.01;this.point.copy(o).addScaledVector(d,max(L,1.2))}
   // ---------- Le corps
   animer(dt){
     const P=this.pose.repos(),o=P.o,p=this.p,v=this.v,a=G_ARMES.a,f=a?.f||'fusil',EC=this.ech,DB=this.cl==='f'?1:0,SY=(1-DB)*(1-.8*(this.solo||0)),D=!DB&&f==='rotatif',z=this.zoom,t=this.tangage,TP=U.temps.value;
@@ -3176,35 +4735,36 @@ class Heros{
     // En vol, la Crecerelle tient son arme d'une main : le buste reste droit et les ailes s'ouvrent de part et d'autre
     const SO=this.solo=(this.solo||0)+((this.cl==='v'&&!this.sol&&!this.panne&&!(g>0)?1:0)-(this.solo||0))*vers(7,dt);
     const tw=this.tw=(this.tw||0)+((DB?0:(tenue(f).tw??.8)*(1-.92*SO))*(a&&a.r>0&&(D||f==='roquette'||f==='flamme')?.25:1)-(this.tw||0))*vers(9,dt);const bob=-.045-.05*run*w-.032*w*cos(ph*TAU*2)-.03*z-.30*this.bas-.34*frappe-.35*so,yaw=lim(this.an,-1.0,1.0)*w,roul=sin(ph*TAU)*.055*w;
-    const rb=this.rebord,ru=rb?min(1,rb.t):0,rk=rb?sin(PI*min(1,ru*1.15)):0,sT=this.sautT,s2=this.saut===2,B=(a,b,c,d)=>doux((sT-a)/b)*(1-doux((sT-c)/d)),pous=A*(s2?B(.13,.12,.42,.35):B(0,.05,.14,.16)),grp=A*(s2?B(0,.07,.13,.12):B(.20,.18,.44,.30)),chu=A*(v.y<-2?doux(-v.y/9):0),av_=lim(lz*.07,-1,1),co_=lim(lx*.07,-1,1);
-    P.d[0].set(sin(ph*TAU)*.02*w,bob-.10*grp+.05*pous,-.03*run*w-.10*rk);const VA=this.volA=(this.volA||0)+((this.cl==='v'&&!this.sol&&!this.panne?this.enVol?1:.45:0)-(this.volA||0))*vers(5,dt),PV=VA*lim(lz*.045,-.35,.62),RV=VA*lim(lx*.035,-.45,.45);P.tourne('bassin',PV+.12*run*w*re+.16*ch+(.10+lim(lz*.02,-.2,.35))*A*(1-VA)+.35*frappe+(s2?.62:.16)*pous*av_-.34*grp-.12*chu+.42*rk,yaw-.10*(1-w)*SY-.22*tw,roul-RV-lim(lx*.02,-.25,.25)*A*(1-VA)-(s2?.55:.12)*pous*co_-(s2?.30:0)*grp*(co_||.4));P.tourne('taille',-t*.20-PV*.4+.08*run*w+.06+.18*frappe-(s2?.30:.10)*pous*av_+.42*grp+.10*rk,-yaw*.5-.06*SY-.20*tw,-roul*.8);P.tourne('torse',-t*.28-PV*.35+.05+.14*ch+.24*frappe+.2*so-(s2?.26:.06)*pous*av_+.22*grp-.10*rk+sin(TP*1.7)*.012,-yaw*.5-.26*SY-.30*tw+.06*z+.42*ch*SY-.5*sin(PI*g),-roul*.5);
-    P.tourne('tete',-t*.44-PV*.3-.22*run*w*.5-.12*ch-.3*frappe,.34*SY+.68*tw-.06*z-.40*ch*SY,-.06*z+.015*sin(TP*1.1));P.tourne('epaule_g',0,0,-.10*z);P.tourne('epaule_d',0,0,.10*z);const vb=this.gaz*.04*sin(TP*80),nx=lim(lz*.04,-.5,.6)*A-.5*this.gaz;{const AO=this.ailes=(this.ailes||0)+((this.cl==='v'?this.panne?.05:this.enVol?.84:this.sol?.10:.66:.12*A)-(this.ailes||0))*vers(this.panne?3:9,dt);P.tourne('nacelle_g',nx*(1-VA)+vb+.30*VA-PV*.3,0,AO);P.tourne('nacelle_d',nx*(1-VA)-vb+.30*VA-PV*.3,0,-AO)}P.calcul();
+    const rb=this.rebord,ru=rb?min(1,rb.t):0,rk=rb?sin(PI*min(1,ru*1.15)):0,sT=this.sautT,s2=this.saut===2,B=(a,b,c,d)=>doux((sT-a)/b)*(1-doux((sT-c)/d)),VO=this.cl==='v'&&!this.panne,pous=A*(s2?B(.13,.12,.42,.35):B(0,.05,.14,.16))*(VO?.55:1),grp=A*(s2?B(0,.07,.13,.12):B(.20,.18,.44,.30))*(VO?0:1),chu=A*(v.y<-2?doux(-v.y/9):0),av_=lim(lz*.07,-1,1),co_=lim(lx*.07,-1,1);
+    P.d[0].set(sin(ph*TAU)*.02*w,bob-.10*grp+.05*pous,-.03*run*w-.10*rk);/* En l'air, la Crecerelle se couche dans sa vitesse : tout le corps suit, les jambes trainent derriere, la tete regarde devant */const VA=this.volA=(this.volA||0)+((this.cl==='v'&&!this.sol&&!this.panne?1:0)-(this.volA||0))*vers(this.sol?11:8,dt),EA=VA*doux(min(1,(this.elanA||0)*1.6)),vh_=max(1,hypot(lx,lz)),PVc=lim(lz*.056+(this.plan_?.16:0)-(v.y>4?.10:0),-.42,.86)+.30*EA*lz/vh_,RVc=lim(lx*.045,-.62,.62)+.42*EA*lx/vh_;this.pvL=(this.pvL||0)+(PVc-(this.pvL||0))*vers(EA>.3?16:7,dt);this.rvL=(this.rvL||0)+(RVc-(this.rvL||0))*vers(EA>.3?16:7,dt);const PV=VA*this.pvL,RV=VA*this.rvL,flot=VA*sin(TP*2.3)*.035;P.d[0].y+=flot;P.tourne('bassin',PV+.12*run*w*re+.16*ch+(.10+lim(lz*.02,-.2,.35))*A*(1-VA)+.35*frappe+(s2?.62:.16)*pous*av_-.34*grp-.12*chu+.42*rk,yaw-.10*(1-w)*SY-.22*tw,roul-RV-lim(lx*.02,-.25,.25)*A*(1-VA)-(s2?.55:.12)*pous*co_-(s2?.30:0)*grp*(co_||.4));P.tourne('taille',-this.re.c[0]*.42-t*.20*(1-VA*.5)-PV*.10+.08*run*w+.06+.18*frappe-(s2?.30:.10)*pous*av_+.42*grp+.10*rk,-yaw*.5-.06*SY-.20*tw,-roul*.8);P.tourne('torse',-this.re.c[0]*.75-t*.28*(1-VA*.4)-PV*.16+.05+.14*ch+.24*frappe+.2*so-(s2?.26:.06)*pous*av_+.22*grp-.10*rk+sin(TP*1.7)*.012,-yaw*.5-.26*SY-.30*tw+.06*z+.42*ch*SY-.5*sin(PI*g),-roul*.5);
+    P.tourne('tete',this.re.c[0]*.80-t*.44-PV*.66-.22*run*w*.5-.12*ch-.3*frappe,.34*SY+.68*tw-.06*z-.40*ch*SY,-.06*z+.015*sin(TP*1.1));P.tourne('epaule_g',0,0,-.10*z);P.tourne('epaule_d',0,0,.10*z);const vb=this.gaz*.04*sin(TP*80),nx=lim(lz*.04,-.5,.6)*A-.5*this.gaz;{const bt=doux(min(1,(this.batA||0)*1.25)),AO=this.ailes=(this.ailes||0)+((this.cl==='v'?this.panne?.05:this.sol?.10:this.plan_?1.02:this.enVol?.84-.22*EA:.70-.62*bt:.12*A)-(this.ailes||0))*vers(this.panne?3:bt>.05?20:9,dt);P.tourne('nacelle_g',nx*(1-VA)+vb+.30*VA-PV*.3,0,AO);P.tourne('nacelle_d',nx*(1-VA)-vb+.30*VA-PV*.3,0,-AO)}P.calcul();
     // Jambes : chaque pied se pose sur ce qu'il y a vraiment dessous
     for(const [h,q,de] of [['_g',1,0],['_d',-1,.5]]){
       const ip=o.i['pied'+h],R=o.p[ip];let u=(ph+de)%1;if(u<0)u+=1;let zz,hh,le;if(u<app){zz=mix(amp,-amp,u/app)/EC;hh=0;le=0}else{const k=(u-app)/(1-app),e=k*k*(3-2*k);zz=mix(-amp,amp,e)/EC;hh=sin(PI*k)*(.12+.34*run);le=sin(PI*k)}zz*=w;hh*=w;le*=w;
-      const lat=q*(.17+.05*(1-w)+.10*frappe),re0=(q>0?.17:-.15)*(1-w)*(1+.6*frappe)+q*.03;let x=lat+sin(yaw)*zz,Z=cos(yaw)*zz+re0;const X=p.x+(x*c+Z*s)*EC,Y=p.z+(Z*c-x*s)*EC;let y=R.y+hh;if(this.sol){const g=(praticable(X,Y)-p.y)/EC;y+=(abs(g)<.62?g:0)*(1-le*.4)}
+      let an_=0;const lat=q*(.17+.05*(1-w)+.10*frappe),re0=(q>0?.17:-.15)*(1-w)*(1+.6*frappe)+q*.03;let x=lat+sin(yaw)*zz,Z=cos(yaw)*zz+re0;const X=p.x+(x*c+Z*s)*EC,Y=p.z+(Z*c-x*s)*EC;let y=R.y+hh;if(this.sol){const g=(praticable(X,Y)-p.y)/EC;y+=(abs(g)<.62?g:0)*(1-le*.4)}
       if(A>.02){// Groupe : genoux a la poitrine. Poussee : jambes tendues derriere, l'une plus que l'autre. Chute : les pieds cherchent le sol
-        const xa=q*(.17+.05*grp),ya=(q>0?.44:.26)+(q>0?.42:.34)*grp-(q>0?.22:.16)*pous-(q>0?.26:.10)*chu,za=(q>0?.20:-.24)+(q>0?.22:.34)*grp-(q>0?.62:.40)*pous*(av_>=-.2?1:-.7)+(q>0?-.04:.22)*chu;x=mix(x,xa-co_*.22*pous,A);Z=mix(Z,za,A);y=mix(y,ya,A);if(VA>.01){x=mix(x,q*.15,VA);Z=mix(Z,(q>0?-.10:-.30)-.42*lim(lz*.08,-.6,1)*VA,VA);y=mix(y,(q>0?.26:.16)+.14*lim(lz*.08,0,1)+.03*sin(TP*2.1+q),VA)}}
+        const xa=q*(.17+.05*grp),ya=(q>0?.44:.26)+(q>0?.42:.34)*grp-(q>0?.22:.16)*pous-(q>0?.26:.10)*chu,za=(q>0?.20:-.24)+(q>0?.22:.34)*grp-(q>0?.62:.40)*pous*(av_>=-.2?1:-.7)+(q>0?-.04:.22)*chu;x=mix(x,xa-co_*.22*pous,A);Z=mix(Z,za,A);y=mix(y,ya,A);if(VA>.01){/* La jambe part de la hanche, dans l'axe du corps couche ; l'une un peu pliee, l'autre tendue, et elles battent doucement */const ba=doux(min(1,(this.batA||0)*1.3)),sv=min(1,abs(PV)*1.3),Hp=P.p[o.i['cuisse'+h]],lo=(o.p[o.i['cuisse'+h]].y-R.y)*min(.985,(q>0?mix(.84,.90,sv):mix(.93,.98,sv))+.06*ba);an_=PV*1.12+(q>0?-.26:.10)*(1-.55*min(1,abs(PV)*1.4))+.075*sin(TP*(2.2+3*min(1,vit/14))+(q>0?0:2.3))+(v.y<-5?-.22:0);x=mix(x,Hp.x+q*.02-RV*.55*lo,VA);Z=mix(Z,Hp.z-sin(an_)*lo,VA);y=mix(y,Hp.y-cos(an_)*lo*cos(RV*.8),VA)}}
       if(rb){const g=doux((ru-(q>0?.28:.56))/.30),arc=sin(PI*g);x=q*(.17+.05*arc);y=R.y-.12*(1-g)*rk+arc*(q>0?.52:.26);Z=mix(-.20,.12,g)+arc*(q>0?.34:.12)}
-      P.ik('cuisse'+h,'tibia'+h,R,T2.set(x,y,Z).clone(),T3.set(sin(yaw)*.6+q*.16,.1,cos(yaw)).clone());
-      P.suit('pied'+h,QA.setFromEuler(EUL.set(le*.6*(u>app&&u<app+.3?1:-.3)+A*(.30+.75*pous-.45*grp-.25*chu)+(rb?.5*rk:0),yaw+q*.14,0,'YXZ')));
+      P.ik('cuisse'+h,'tibia'+h,R,T2.set(x,y,Z).clone(),T3.set(sin(yaw)*.6+q*.16,mix(.1,-sin(an_),VA*A),mix(cos(yaw),max(.12,cos(an_)),VA*A)).clone());
+      P.suit('pied'+h,QA.setFromEuler(EUL.set(le*.6*(u>app&&u<app+.3?1:-.3)+A*(.30+.75*pous-.45*grp-.25*chu)*(1-VA)+VA*(PV+.62)+(rb?.5*rk:0),yaw+q*.14,0,'YXZ')));
     }
     // L'arme : hanche ou epaule, balancement, recul, rechargement
     const main=(h,pt,qh,po)=>{const i=o.i['main'+h],poi=T5.copy(this.pts['poing'+h]).sub(o.p[i]).applyQuaternion(qh);return P.ik('bras1'+h,'bras2'+h,o.p[i],T6.copy(pt).sub(poi).clone(),po||T7.set(h==='_g'?.62:-.18,-1,h==='_g'?-.05:-.42).clone())};
     if(DB){this.deuxBras(dt,P,o,main,bob,ph,w,A,frappe,so);this.q.setFromAxisAngle(HAUT,this.lacet);this.reacteurs(dt,P,o);return}
-    const te=tenue(f),of=this.off.lerp(T1.set(mix(te.h[0],te.v[0],z)-.03*SO,mix(te.h[1],te.v[1],z)-.10*SO,mix(te.h[2],te.v[2],z)+.08*SO),vers(15,dt)),G=T4.copy(of),ra=a&&a.r>0?1-a.r/a.rT:0,rc=ra>0?sin(PI*lim(ra,0,1))**.5*(1-SO):0,chg=G_ARMES.ch>0?sin(PI*min(1,G_ARMES.ch/.42)):0,kk=this.kick;
+    const te=tenue(f),of=this.off.lerp(T1.set(mix(te.h[0],te.v[0],z)-.03*SO,mix(te.h[1],te.v[1],z)-.10*SO,mix(te.h[2],te.v[2],z)+.08*SO),vers(15,dt)),G=T4.copy(of).add(T7.set(.10*RV,-.16*abs(PV),.42*sin(PV))),ra=a&&a.r>0?1-a.r/a.rT:0,rc=ra>0?sin(PI*lim(ra,0,1))**.5*(1-SO):0,chg=G_ARMES.ch>0?sin(PI*min(1,G_ARMES.ch/.42)):0,re_=this.re;this.respi=sin(TP*1.55)*(1-.5*z)*(1-w);
     // Lance-roquettes, lance-flammes et canon rotatif se rechargent devant le torse, culasse tournee vers la main gauche
     const RT={rotatif:[.95,1.28],roquette:[1.15,1.34],flamme:[.8,1.42],essaim:[.7,1.40]}[f],rp=ra>0&&RT?doux(min(1,ra/.15,(1-ra)/.15)):0,yr=RT?-rp*RT[0]:0;
-    const cour=min(1,this.sprintT*4)*(1-z),ql=QC.setFromEuler(EUL.set(-t*.94+.55*cour*(D?.3:1)+chg*1.0+rc*.10-kk*.045*(D?.4:1)+.9*frappe+.4*so-.25*sin(PI*g),(D?.1:.62)*cour-sin(ph*TAU)*.03*w+.10*rc*(1-rp)+yr,-.12*cour+rc*.52*(1-rp)+sin(ph*TAU)*.02*w,'YXZ')).clone();
-    G.sub(PIV).applyQuaternion(QB.setFromEuler(EUL.set(-t*.55,0,0))).add(PIV);G.y+=bob*.85-sin(ph*TAU*2)*.014*w-.05*rc-.22*cour*(D?.2:.6)-chg*.18-.42*frappe;G.x+=sin(ph*TAU)*.016*w+.10*cour*(D?0:1)-.10*frappe;G.z-=kk*.085*(D?.35:1)+.06*cour;if(rp>0)G.lerp(T1.set(-.20,RT[1],.30),rp);
+    const cour=min(1,this.sprintT*4)*(1-z),ql=QC.setFromEuler(EUL.set(-t*.94+.55*cour*(D?.3:1)+chg*1.0+rc*.10-re_.p[0]+re_.sy[0]+.9*frappe+.4*so-.25*sin(PI*g),(D?.1:.62)*cour-sin(ph*TAU)*.03*w+.10*rc*(1-rp)+yr+re_.y[0]+re_.sx[0],-.12*cour+rc*.52*(1-rp)+sin(ph*TAU)*.02*w+re_.r[0]-re_.sx[0]*.35,'YXZ')).clone();
+    G.sub(PIV).applyQuaternion(QB.setFromEuler(EUL.set(-t*.55,0,0))).add(PIV);G.y+=bob*.85-sin(ph*TAU*2)*.014*w-.05*rc-.22*cour*(D?.2:.6)-chg*.18-.42*frappe;G.x+=sin(ph*TAU)*.016*w+.10*cour*(D?0:1)-.10*frappe;G.z-=re_.z[0]+.06*cour;G.y+=re_.z[0]*.12-.012*this.respi;if(rp>0)G.lerp(T1.set(-.20,RT[1],.30),rp);
     const pg=M[modA(f)].points,qd=QMD;
-    const qhd=ql.clone().multiply(qd);main('_d',G,qhd);P.suit('main_d',qhd);
-    let qg=te.g==='libre'?new T.Quaternion().setFromEuler(EUL.set(-.2,.1,.12)):ql.clone().multiply(te.g==='haute'?QMH:te.g==='poignee'?QMD:te.g==='deux'?QM2:QMG),gp=te.g==='libre'?T3.set(.50,1.05+.02*sin(TP*1.7)+.03*w*sin(ph*TAU*2),.16+.22*w*sin(ph*TAU)):T3.copy(pg.main_g||T1.set(0,.03,.4)).applyQuaternion(ql).add(G);if(te.g==='libre'&&this.gestuelle>0){this.gestuelle-=dt;const u=sin(PI*min(1,this.gestuelle/.9));gp.lerp(T1.set(.34,2.28,.62),u)}
-    if(SO>.01){gp=gp.clone().lerp(T1.set(.62,1.16+.03*sin(TP*2.3),-.16-.30*max(0,PV)),SO);qg=qg.clone().slerp(QD.setFromEuler(EUL.set(.30,.15,.60)),SO)}
+    const qhd=ql.clone().multiply(qd),ge=a&&this.cl==='c'?gestes(a):null;main('_d',ge&&(ge.dm||ge.l)?G.clone().add(T7.copy(ge.md).applyQuaternion(ql)):G,qhd);P.suit('main_d',qhd);
+    let qg=te.g==='libre'?new T.Quaternion().setFromEuler(EUL.set(-.2,.1,.12)):ql.clone().multiply(te.g==='haute'?QMH:te.g==='poignee'?QMD:te.g==='deux'?QM2:QMG),gp=te.g==='libre'?T3.set(.50,1.05+.02*sin(TP*1.7)+.03*w*sin(ph*TAU*2),.16+.22*w*sin(ph*TAU)):T3.copy(pg.main_g||T1.set(0,.03,.4)).add(ge?ge.mg:T1.set(0,0,0)).applyQuaternion(ql).add(G);if(te.g==='libre'&&this.gestuelle>0){this.gestuelle-=dt;const u=sin(PI*min(1,this.gestuelle/.9));gp.lerp(T1.set(.34,2.28,.62),u)}
+    if(SO>.01){/* Le bras libre s'ecarte pour l'equilibre, puis file le long du corps avec la vitesse ; il s'abat avec les ailes */const bb=doux(min(1,(this.batA||0)*1.25)),sp=min(1,abs(PV)*1.3);gp=gp.clone().lerp(T1.set(mix(.74,.44,sp)-.10*bb-.3*RV,mix(1.34,1.02,sp)-.34*bb+.03*sin(TP*2.3),mix(.06,-.40,sp)-.08*bb),SO);qg=qg.clone().slerp(QD.setFromEuler(EUL.set(.30,.15,.60)),SO)}
     if(rc>.02&&!g&&te.g!=='libre'){ // la main va au chargeur, descend a la ceinture, remonte
       const c0=T1.copy(pg.chargeur||gp).applyQuaternion(ql).add(G),ce=T2.set(.30,1.12,.10),k=ra;gp=gp.clone();const m1=doux(k/.18),m2=doux((k-.24)/.2),m3=doux((k-.48)/.2),m4=doux((k-.82)/.16);gp.lerp(c0,m1).lerp(ce,m2).lerp(c0,m3).lerp(T7.copy(pg.main_g||c0).applyQuaternion(ql).add(G),m4)}
     if(g>0){const u=1-g,b=u<.35?doux(u/.35):1,l=u>.35?doux((u-.35)/.25):0,A1=T1.set(.62,2.05,-.38),A2=T2.set(.30,1.95,.85);gp=gp.clone().lerp(A1,b).lerp(A2,l).lerp(T7.copy(pg.main_g||A2).applyQuaternion(ql).add(G),doux((u-.72)/.28));qg=ql.clone()}
     if(frappe>.01||on>.3&&this.onde<.2){const h=this.onde<.12?doux(this.onde/.12):1-doux((this.onde-.12)/.08);gp=gp.clone().lerp(T1.set(.34,mix(.62,2.35,h),.52),max(frappe,doux(this.onde/.1)*(1-doux((this.onde-.4)/.2))))}
+    if(this.kitT>0&&!g){const k=doux(min(1,(KIT_T-this.kitT)/.16))*doux(min(1,this.kitT/.22)),b=.05*sin(TP*31)*k;gp=gp.clone().lerp(T1.set(.06,1.50+b,.36),k)}
     if(ch>.1&&!g){gp=gp.clone().lerp(T1.set(.12,1.62,.48),.9*ch)}
     // Sur un rebord, les deux mains sont a plat sur l'arete ; l'arme suit la droite
     if(rb){const m=doux(ru/.12)*(1-doux((ru-.50)/.24)),c1=cos(this.lacet),s1=sin(this.lacet),X=rb.x-p.x,Z=rb.z-p.z,fx=X*c1-Z*s1,fz=X*s1+Z*c1,ex=rb.ax*c1-rb.az*s1,ez=rb.ax*s1+rb.az*c1,y=rb.y-p.y+.10,mg=T1.set(fx+ez*.30+ex*.06,y,fz-ex*.30+ez*.06);gp=gp.clone().lerp(mg,m);qg=qg.clone().slerp(QD.setFromEuler(EUL.set(-.15,atan2(ex,ez),0,'YXZ')),m);const md=T2.set(fx-ez*.32,y+.10,fz+ex*.32);G.lerp(md,m*.85);main('_d',G,qhd);P.suit('main_d',qhd)}
@@ -3252,16 +4812,18 @@ Object.assign(Heros.prototype,{
   // La jauge remonte seule, plus vite au sol. En panne, elle remonte plus vite encore, mais plus rien ne marche avant qu'elle soit pleine
   energie(dt){this.enT=max(0,this.enT-dt);if(this.mort)return;const R=this.RE;if(this.panne){this.en+=36*R.panne*R.rec*dt;if(random()<dt*12)G_FX.p(ETINCELLE,this.p.x+autour0(.4),this.p.y+hasard(1,2),this.p.z+autour0(.4),autour0(3),hasard(0,3),autour0(3),.4,.03,.01,2.6,1.2,.5,1,1,12,.03);if(this.en>=this.enM){this.en=this.enM;this.panne=0;G_SON?.j(sonOu('panne_fin','grenade_prete'),1)}return}if(this.enT<=0&&!this.enVol)this.en=min(this.enM,this.en+(this.sol?25:11)*R.rec*dt)},
   voler(dt,actif,l,dx,dz){
-    const p=this.p,v=this.v,b=this.bot,R=this.RE,plane=this.K.plane,veut=(actif&&appuye('Space')||b?.vole)&&this.sonne<=0&&!plane,tenu=(actif&&appuye('Space')||b?.vole)&&plane,ap=actif&&appuyeA('Space')||b?.saute;this.elanC=max(0,this.elanC-dt);this.elanT=max(0,this.elanT-dt);
+    const p=this.p,v=this.v,b=this.bot,R=this.RE,plane=this.K.plane,veut=(actif&&appuye('Space')||b?.vole)&&this.sonne<=0&&!plane,tenu=(actif&&appuye('Space')||b?.vole)&&plane,ap=actif&&appuyeA('Space')||b?.saute,file=(w,k=1)=>{if(l>.1){const q=max(hypot(v.x,v.z),w);v.x=mix(v.x,dx/l*q,k);v.z=mix(v.z,dz/l*q,k)}};if(this.sol)this.batt=plane?2:0;this.batA=max(0,(this.batA||0)-dt*2.6);this.elanA=max(0,(this.elanA||0)-dt*1.9);this.plan_=0;this.elanC=max(0,this.elanC-dt);this.elanT=max(0,this.elanT-dt);
     // Premier appui : elle decolle d'un coup
-    if(ap&&this.sol&&!this.panne&&this.sonne<=0){v.y=plane?13.5:8.2;this.sol=false;this.air=.01;this.sautT=0;this.saut=1;this.gaz=1.1;G_SON?.j(sonOu('envol','reacteur'),.9,hasard(.95,1.05));G_FX.poussiere(p.x,p.y,p.z,2.6,10);this.depenser(1.5)}
+    if(ap&&this.sol&&!this.panne&&this.sonne<=0){v.y=plane?13.8:9.4;file(plane?12.5:11);this.sol=false;this.air=.01;this.sautT=0;this.saut=1;this.gaz=1.1;this.batA=1;G_SON?.j(sonOu('envol','reacteur'),.9,hasard(.95,1.05));G_FX.poussiere(p.x,p.y,p.z,2.6,10);this.depenser(1.5)}
+    // Ailes de toile : deux battements en l'air, qui relancent et changent de direction
+    else if(ap&&plane&&!this.sol&&this.batt>0&&!this.panne&&this.sonne<=0&&this.depenser(8)){this.batt--;v.y=max(v.y,0)*.35+10.2;file(14,.9);this.sautT=0;this.saut=1;this.gaz=.9;this.batA=1;G_SON?.j(sonOu('envol','reacteur'),.8,hasard(1.10,1.22));for(let i=0;i<10;i++){const a=i/10*TAU;G_FX.p(FUMEE,p.x+cos(a)*.5,p.y+.7,p.z+sin(a)*.5,cos(a)*6+v.x*.2,-5,sin(a)*6+v.z*.2,hasard(.3,.6),.2,1.3,.58,.55,.50,.34,2.6)}}
     const h=p.y-sol(p.x,p.z);this.enVol=veut&&!this.sol&&!this.panne&&this.depenser(24*R.vol*dt)?1:0;
-    if(this.enVol){const k=lim((PLAF_VOL-h)/8,0,1);v.y+=(GRAV*.62+(v.y<8.6*k?26:0))*dt;if(k<=0)v.y=min(v.y,0);this.gaz=1;G_SON?.boucle(sonOu('vol','reacteur_b'),.5)}
+    if(this.enVol){const k=lim((PLAF_VOL-h)/8,0,1);v.y+=(GRAV*.62+(v.y<10.4*k?34:0))*dt;if(k<=0)v.y=min(v.y,0);this.gaz=1;G_SON?.boucle(sonOu('vol','reacteur_b'),.5)}
     // Panne en l'air : elle plane un peu, les ailes repliees, puis tombe
-    if(this.panne&&!this.sol&&v.y<-15)v.y=-15;else if(tenu&&!this.sol&&v.y<-2.4){/* Ailes de toile : elle plane tant qu'on tient */v.y+=(-2.4-v.y)*vers(7,dt);if(l>.1){v.x+=(dx/l*12.5-v.x)*vers(1.6,dt);v.z+=(dz/l*12.5-v.z)*vers(1.6,dt)}}
+    if(this.panne&&!this.sol&&v.y<-15)v.y=-15;else if(tenu&&!this.sol&&v.y<-1){/* Ailes de toile : elle plane tant qu'on tient, et file dans la direction voulue */this.plan_=1;v.y+=(-2.2-v.y)*vers(8,dt);if(l>.1){v.x+=(dx/l*17-v.x)*vers(2.8,dt);v.z+=(dz/l*17-v.z)*vers(2.8,dt)}}
     else if(!this.panne&&!this.sol&&!this.enVol&&v.y<-9.5)v.y+=(-9.5-v.y)*vers(4,dt);
     // Elan : droit devant, ou dans la direction demandee
-    if((actif&&(appuyeA('ShiftLeft')||appuyeA('ShiftRight'))||b?.elan)&&this.elanC<=0&&this.sonne<=0&&this.K.rg>1){if(this.depenser(11*R.vol)){const n=l>.1?1/l:0,x=n?dx*n:sin(this.lacet),z=n?dz*n:cos(this.lacet);v.x=x*24;v.z=z*24;v.y=max(v.y,this.sol?3.6:2.2);this.sol=false;this.air=.01;this.elanT=.20;this.elanC=.34;this.gaz=1.3;this.saut=2;this.sautT=0;G_SON?.j(sonOu('elan','bond2'),1,hasard(.95,1.08));this.secouer(.16);G_FX.p(ONDE,p.x,p.y+1.2,p.z,0,0,0,.22,.4,2.6,.6,1.1,2.2,.8);for(let i=0;i<12;i++)G_FX.p(FUMEE,p.x+autour0(.5),p.y+hasard(.6,1.7),p.z+autour0(.5),-x*hasard(4,13)+autour0(2),autour0(1.5),-z*hasard(4,13)+autour0(2),hasard(.3,.7),.16,1.2,.55,.57,.62,.4,3)}else G_SON?.j('ui_refus',.6)}
+    if((actif&&(appuyeA('ShiftLeft')||appuyeA('ShiftRight'))||b?.elan)&&this.elanC<=0&&this.sonne<=0){const pt=plane||this.K.rg<2;if(this.depenser(pt?13:11*R.vol)){const n=l>.1?1/l:0,x=n?dx*n:sin(this.lacet),z=n?dz*n:cos(this.lacet);v.x=x*(pt?22:26);v.z=z*(pt?22:26);v.y=max(v.y,this.sol?3.6:2.2);this.sol=false;this.air=.01;this.elanT=.20;this.elanC=pt?.55:.30;this.elanA=1;this.gaz=1.3;this.saut=2;this.sautT=0;G_SON?.j(sonOu('elan','bond2'),1,hasard(.95,1.08));this.secouer(.16);G_FX.p(ONDE,p.x,p.y+1.2,p.z,0,0,0,.22,.4,2.6,.6,1.1,2.2,.8);for(let i=0;i<12;i++)G_FX.p(FUMEE,p.x+autour0(.5),p.y+hasard(.6,1.7),p.z+autour0(.5),-x*hasard(4,13)+autour0(2),autour0(1.5),-z*hasard(4,13)+autour0(2),hasard(.3,.7),.16,1.2,.55,.57,.62,.4,3)}else G_SON?.j('ui_refus',.6)}
     if(this.elanT>0&&this.sol===false&&this.elanT<=dt){v.x*=.62;v.z*=.62}
     if(this.sol||this.enVol||this.elanT>0)return;if(!this.panne&&v.y<-2)this.gaz=max(this.gaz,.28);
   },
@@ -3358,34 +4920,34 @@ const CAR={
 // Les quatre classes. vie : segments d'armure. pas, course : metres par seconde. emp : emplacements. corps : modele. ech : taille
 const CLASSES={
   c:{nom:'Chasseur',txt:'Polyvalent. Deux bonds, un sprint, trois armes. Il fait tout, et rien ne le surprend.',corps:'rempart',vie:7,pas:6.6,course:11.6,bonds:2,emp:3,noms:['Arme','Arme','Arme'],ech:1,cam:[1,1,1],grenades:3,onde:11,dep:['k1'],trait:['Armure moyenne','Course et deux bonds','Trois armes']},
-  v:{nom:'Crécerelle',txt:'Elle vole. Voler et tirer puisent dans la même jauge : à zéro, c’est la panne, et elle tombe.',corps:'crecerelle',vie:5,pas:4.9,course:0,bonds:0,emp:3,noms:['Arme','Arme','Réacteur'],ech:.96,cam:[1.12,1.05,1.05],grenades:0,onde:14,dep:['VL1','VR1','VN1'],trait:['Armure faible','Vol et élans','Deux armes et un réacteur']},
+  v:{nom:'Crécerelle',txt:'Elle vole. Voler et tirer puisent dans la même jauge : à zéro, c’est la panne, et elle tombe.',corps:'crecerelle',vie:5,pas:6.2,course:0,bonds:0,emp:3,noms:['Arme','Arme','Réacteur'],ech:.96,cam:[1.12,1.05,1.05],grenades:0,onde:14,dep:['VL1','VR1','VN1'],trait:['Armure faible','Vol et élans','Deux armes et un réacteur']},
   f:{nom:'Foreur',txt:'Un bras, une arme : clic gauche, clic droit. Deux paires. Lourd, lent, sauf quand ses propulseurs le lancent.',corps:'foreur',vie:8,pas:4.0,course:0,bonds:0,emp:4,noms:['Bras gauche','Bras droit','Bras gauche, 2e paire','Bras droit, 2e paire'],ech:1.12,cam:[1.18,1.25,1.2],grenades:0,onde:12,dep:['FC1','FP1','FB1'],trait:['Armure énorme','Propulseurs','Quatre armes, deux à la fois']},
   a:{nom:'Convoyeur',txt:'Il fait venir le ciel : artillerie, bombardiers, satellite, marcheur. Chaque mort, d’où qu’elle vienne, paie le prochain appel.',corps:'convoyeur',vie:5,pas:6.0,course:9.6,bonds:1,emp:4,noms:['Appel','Appel','Appel','Véhicule'],ech:1,cam:[1.05,1.05,1.05],grenades:0,onde:12,dep:['AV1','AA1','AT1'],trait:['Armure légère','Un bond','Trois appels et un véhicule']},
 },CLE=Object.keys(CLASSES);
 // Une classe est une armure. Elle arrive avec la campagne (des : missions tenues), puis se monte etat par etat, chez l'armurier.
 // Au premier etat, aucun propulseur : on court, on saute, et c'est tout. cote, haut : poussees du Foreur. vol : part de la jauge de la Crecerelle
 const ARMURES={
-  c:{nom:'Chasseur',des:0,r:[{nom:'Combinaison de mine',txt:'Du tissu, trois plaques, une gourde. Tu cours, tu sautes, tu pries.',vie:5,bonds:0,grenades:0},{nom:'Un propulseur',txt:'Un seul bond, et ça tousse. L’onde de choc est branchée.',prix:80,des:3,vie:6,bonds:1,grenades:0},{nom:'Deux propulseurs et une ceinture',txt:'Deux bonds. Trois grenades à la ceinture.',prix:240,des:5,vie:7,bonds:2,grenades:3},{nom:'Armure de prime',txt:'Trois bonds, un blindage neuf. On te voit venir de loin.',prix:640,des:9,vie:8,bonds:3,grenades:4}]},
-  f:{nom:'Foreur',des:3,r:[{nom:'Carcasse de foreuse',txt:'Une armure de chantier sans moteur. Énorme, lente, solide.',vie:7,cote:0,haut:0},{nom:'Vérins de côté',txt:'Les armes de mêlée te lancent sur le côté.',prix:110,des:4,vie:8,cote:1,haut:0},{nom:'Vérins complets',txt:'De côté et vers le haut, selon les armes.',prix:280,des:6,vie:8,cote:1,haut:1},{nom:'Foreur lourd',txt:'Une poussée de plus de chaque sorte, un segment de plus.',prix:700,des:10,vie:9,cote:2,haut:2}]},
-  a:{nom:'Convoyeur',des:5,r:[{nom:'Gilet et radio',txt:'Une antenne et du courage. Tu cours, le ciel fait le reste.',vie:4,bonds:0},{nom:'Un propulseur',txt:'De quoi se sortir d’un mauvais pas.',prix:110,des:5,vie:5,bonds:1},{nom:'Deux propulseurs',txt:'Deux bonds.',prix:280,des:7,vie:5,bonds:2},{nom:'Armure de convoi',txt:'Deux bonds et un blindage.',prix:650,des:10,vie:7,bonds:2}]},
-  v:{nom:'Crécerelle',des:6,r:[{nom:'Ailes de toile',txt:'Elle ne vole pas. Elle saute haut, et elle plane.',vie:5,cap:.55,course:8.8,plane:1},{nom:'Petit réacteur',txt:'Un vol bref. La jauge est courte.',prix:180,des:6,vie:5,cap:.75,course:8.8},{nom:'Réacteur complet',txt:'Le vol, les élans, la jauge entière.',prix:360,des:8,vie:6,cap:1.1},{nom:'Grandes ailes',txt:'Une jauge bien plus longue, deux segments de plus.',prix:700,des:11,vie:8,cap:1.4}]},
+  c:{nom:'Chasseur',des:0,r:[{nom:'Combinaison de mine',txt:'Du tissu, trois plaques, une gourde. Tu cours, tu sautes, tu pries.',vie:5,bonds:0,grenades:0},{nom:'Un propulseur',txt:'Un seul bond, et ça tousse. L’onde de choc est branchée.',prix:800,des:3,vie:6,bonds:1,grenades:0},{nom:'Deux propulseurs et une ceinture',txt:'Deux bonds. Trois grenades à la ceinture.',prix:2400,des:5,vie:7,bonds:2,grenades:3},{nom:'Armure de prime',txt:'Trois bonds, un blindage neuf. On te voit venir de loin.',prix:6400,des:9,vie:8,bonds:3,grenades:4}]},
+  f:{nom:'Foreur',des:3,r:[{nom:'Carcasse de foreuse',txt:'Une armure de chantier sans moteur. Énorme, lente, solide.',vie:7,cote:0,haut:0},{nom:'Vérins de côté',txt:'Les armes de mêlée te lancent sur le côté.',prix:1100,des:4,vie:8,cote:1,haut:0},{nom:'Vérins complets',txt:'De côté et vers le haut, selon les armes.',prix:2800,des:6,vie:8,cote:1,haut:1},{nom:'Foreur lourd',txt:'Une poussée de plus de chaque sorte, un segment de plus.',prix:7000,des:10,vie:9,cote:2,haut:2}]},
+  a:{nom:'Convoyeur',des:5,r:[{nom:'Gilet et radio',txt:'Une antenne et du courage. Tu cours, le ciel fait le reste.',vie:4,bonds:0},{nom:'Un propulseur',txt:'De quoi se sortir d’un mauvais pas.',prix:1100,des:5,vie:5,bonds:1},{nom:'Deux propulseurs',txt:'Deux bonds.',prix:2800,des:7,vie:5,bonds:2},{nom:'Armure de convoi',txt:'Deux bonds et un blindage.',prix:6500,des:10,vie:7,bonds:2}]},
+  v:{nom:'Crécerelle',des:6,r:[{nom:'Ailes de toile',txt:'Elle ne vole pas encore. Elle bondit, bat deux fois des ailes, plane vite et s’élance.',vie:5,cap:.55,course:10.6,plane:1},{nom:'Petit réacteur',txt:'Un vol bref, le même élan. La jauge est courte.',prix:1800,des:6,vie:5,cap:.75,course:10.6},{nom:'Réacteur complet',txt:'Le vol, des élans plus vifs, la jauge entière.',prix:3600,des:8,vie:6,cap:1.1},{nom:'Grandes ailes',txt:'Une jauge bien plus longue, deux segments de plus.',prix:7000,des:11,vie:8,cap:1.4}]},
 };
 // La classe telle qu'on la porte vraiment, dans son etat du moment
 const HABITS={},habit=cl=>{const g=lim(G_P?.rang?.(cl)??3,0,3),k=cl+g;return HABITS[k]??={...CLASSES[cl],...ARMURES[cl].r[g],nom:CLASSES[cl].nom,txt:CLASSES[cl].txt,etat:ARMURES[cl].r[g].nom,rg:g}};
 const FAM={
   // ----- Ce qu'on a sous la main
-  pistolet:{cl:'c',nom:'Pistolet',ef:'Six à huit balles par fourmi au début, et tu les sens passer',car:['deg','cad','charg','rech','disp'],deg:11.5,cad:5.4,charg:14,rech:1.05,port:92,perce:1,disp:.010,dispV:.0026,recul:.85,loupe:42,trait:[2.6,1.6,.6],pousse:5.5},
-  carabine:{cl:'c',nom:'Carabine',ef:'Une balle, trois corps, de loin',car:['deg','cad','charg','rech','perce'],deg:138,cad:1.7,charg:8,rech:2.1,port:250,perce:3,disp:.0042,dispV:.0006,recul:1.9,loupe:27,trait:[2.5,1.7,.8],pousse:17},
-  chasse:{cl:'c',nom:'Fusil de chasse',ef:'Deux coups, puis tu cours',car:['deg','plomb','rech','disp'],deg:54,cad:3.6,charg:2,rech:1.4,port:46,perce:3,plomb:13,disp:.088,dispV:.056,recul:2.9,loupe:48,trait:[2.6,1.3,.35],pousse:20},
-  riveteuse:{cl:'c',nom:'Riveteuse',ef:'Cloue sur place',car:['deg','cad','charg','rech','disp'],deg:46,cad:5.6,charg:26,rech:1.9,port:95,perce:2,disp:.016,dispV:.009,recul:.55,loupe:44,trait:[1.2,1.9,2.6],pousse:4,cloue:.55},
-  pm:{cl:'c',nom:'Mitraillette',ef:'Arrose, de près',car:['deg','cad','charg','rech','disp'],deg:28,cad:11.5,charg:30,rech:1.45,port:88,perce:2,disp:.022,dispV:.012,recul:.42,loupe:47,trait:[2.6,1.5,.5],pousse:5},
+  pistolet:{cl:'c',nom:'Pistolet',ef:'Six cartouches grosses comme le pouce. Trois par fourmi, au début',car:['deg','cad','charg','rech','disp'],deg:34,cad:2.0,charg:6,rech:1.65,port:110,perce:1,disp:.009,dispV:.0022,recul:1.7,loupe:42,trait:[2.6,1.6,.6],pousse:10},
+  carabine:{cl:'c',nom:'Carabine',ef:'Une balle, cinq corps, de loin',car:['deg','cad','charg','rech','perce'],deg:168,cad:1.35,charg:8,rech:2.1,port:250,perce:5,disp:.0042,dispV:.0006,recul:2.3,loupe:27,trait:[2.5,1.7,.8],pousse:17},
+  chasse:{cl:'c',nom:'Fusil de chasse',ef:'Deux coups, puis tu cours',car:['deg','plomb','rech','disp'],deg:54,cad:3.6,charg:2,rech:1.4,port:46,perce:5,plomb:13,disp:.088,dispV:.056,recul:2.9,loupe:48,trait:[2.6,1.3,.35],pousse:20},
+  riveteuse:{cl:'c',nom:'Riveteuse',ef:'Cloue sur place',car:['deg','cad','charg','rech','disp'],deg:58,cad:4.5,charg:24,rech:1.9,port:95,perce:3,disp:.016,dispV:.009,recul:.55,loupe:44,trait:[1.2,1.9,2.6],pousse:4,cloue:.55},
+  pm:{cl:'c',nom:'Mitraillette',ef:'Arrose, de près',car:['deg','cad','charg','rech','disp'],deg:46,cad:7.6,charg:24,rech:1.6,port:95,perce:3,disp:.024,dispV:.013,recul:.95,loupe:47,trait:[2.6,1.5,.5],pousse:7},
   // ----- De vraies armes
-  fusil:{cl:'c',nom:'Fusil d’assaut',ef:'Tout, à toute distance',car:['deg','cad','charg','rech','disp','perce'],deg:34,cad:8.5,charg:40,rech:1.65,port:240,perce:3,disp:.012,dispV:.0034,recul:.62,loupe:36,trait:[2.6,1.5,.45],pousse:7},
-  precision:{cl:'c',nom:'Fusil de précision',ef:'Colosses, à un kilomètre',car:['deg','cad','charg','rech','perce'],deg:760,cad:1.25,charg:6,rech:2.3,port:1500,perce:9,disp:.0010,dispV:.00005,recul:3.4,loupe:8.5,trait:[2.4,2.0,1.4],pousse:26,lunette:1},
-  dispersion:{cl:'c',nom:'Double canon',ef:'Au contact',car:['deg','plomb','cad','charg','rech','disp'],deg:72,cad:1.7,charg:10,rech:1.9,port:62,perce:4,plomb:18,disp:.072,dispV:.044,recul:2.7,loupe:46,trait:[2.6,1.3,.35],pousse:18},
+  fusil:{cl:'c',nom:'Fusil d’assaut',ef:'Tout, à toute distance',car:['deg','cad','charg','rech','disp','perce'],deg:49,cad:6.2,charg:32,rech:1.9,port:240,perce:5,disp:.012,dispV:.0034,recul:1.0,loupe:36,trait:[2.6,1.5,.45],pousse:9},
+  precision:{cl:'c',nom:'Fusil de précision',ef:'Colosses, à un kilomètre',car:['deg','cad','charg','rech','perce'],deg:760,cad:1.25,charg:6,rech:2.3,port:1500,perce:14,disp:.0010,dispV:.00005,recul:3.4,loupe:8.5,trait:[2.4,2.0,1.4],pousse:26,lunette:1},
+  dispersion:{cl:'c',nom:'Double canon',ef:'Au contact',car:['deg','plomb','cad','charg','rech','disp'],deg:72,cad:1.7,charg:10,rech:1.9,port:62,perce:7,plomb:18,disp:.072,dispV:.044,recul:2.7,loupe:46,trait:[2.6,1.3,.35],pousse:18},
   // ----- L'arsenal lourd
-  flamme:{cl:'c',nom:'Lance-flammes',ef:'Barrer un passage',car:['deg','port','charg','rech'],deg:92,cad:18,charg:216,rech:2.6,port:25,cone:.24,recul:.05,loupe:50,lent:.85},
-  roquette:{cl:'c',nom:'Lance-roquettes',ef:'Paquets serrés, dans le défilé',car:['deg','zone','cad','charg','rech'],deg:360,cad:1.15,charg:6,rech:2.5,port:700,zone:8.5,vit:110,recul:2.6,loupe:36},
+  flamme:{cl:'c',nom:'Lance-flammes',ef:'Barrer un passage',car:['deg','port','charg','rech'],deg:92,cad:18,charg:216,rech:2.6,port:28,cone:.27,recul:.05,loupe:50,lent:.85},
+  roquette:{cl:'c',nom:'Lance-roquettes',ef:'Paquets serrés, dans le défilé',car:['deg','zone','cad','charg','rech'],deg:360,cad:1.15,charg:6,rech:2.5,port:700,zone:9.4,vit:110,recul:2.6,loupe:36},
   // ----- Ce qui ne devrait pas exister
   rail:{cl:'c',nom:'Canon à rail',ef:'Files, soldates, colosses',car:['deg','large','cad','charg','rech'],deg:1200,cad:1.1,charg:6,rech:2.6,port:900,recul:3.6,loupe:20,large:1.5,charge:.34},
   trou:{cl:'c',nom:'Singularité',ef:'Tout un quartier, une fois',car:['deg','zone','charg','rech'],deg:1150,cad:.5,charg:2,rech:4.8,port:140,zone:17,vit:52,recul:2.6,loupe:42},
@@ -3418,52 +4980,52 @@ const FAM={
 };
 // id, famille, niveau, prises pour la debloquer, nom, ce qu'elle a de particulier, valeurs changees (x… : multiplie la base)
 const ARMES=[
-  ['k1','pistolet',1,0,'Pistolet de service','Quatorze balles. Il en faut six ou sept par ouvrière, au début : la carapace s’enfonce, puis elle lâche.',{}],
+  ['k1','pistolet',1,0,'Pistolet de service','Un revolver rafistolé, six cartouches énormes. Trois par ouvrière, et ton poignet s’en souvient.',{}],
   ['c1','carabine',2,12,'Carabine de convoi','Un levier, huit balles. Deux cent cinquante mètres, si tu prends le temps de viser.',{}],
   ['h1','chasse',3,80,'Fusil de chasse','Deux canons sciés. Tout ce qui est devant recule ou tombe. Ensuite, il faut recharger.',{}],
   ['v1','riveteuse',4,170,'Riveteuse','L’outil des Baudets. Chaque rivet cloue sa cible une demi-seconde.',{}],
-  ['m1','pm',5,330,'Mitraillette de fortune','Un tube, un ressort, trente balles qui partent toutes seules.',{}],
-  ['c2','carabine',7,520,'Carabine longue','Dix balles, une lunette récupérée, cinq corps d’affilée.',{xdeg:1.12,charg:10,perce:5,port:420,loupe:19}],
-  ['f1','fusil',8,760,'Fusil d’assaut','La première vraie arme de guerre. Quarante balles qui traversent.',{}],
+  ['m1','pm',5,330,'Mitraillette de fortune','Un tube, deux vérins, un bout de pneu contre l’épaule. Vingt-quatre balles qui partent toutes seules, et elle grimpe.',{}],
+  ['c2','carabine',7,520,'Carabine longue','Dix balles, une lunette récupérée, huit corps d’affilée.',{xdeg:1.12,charg:10,perce:8,port:420,loupe:19}],
+  ['f1','fusil',8,760,'Fusil d’assaut','La première vraie arme de guerre. Un tambour de trente-deux balles qui traversent.',{}],
   ['p1','precision',9,1050,'Fusil de précision','Une balle, une plaque. Porte à plus d’un kilomètre.',{}],
   ['d1','dispersion',10,1400,'Double canon','Dix-huit plombs, dix cartouches. Ouvre la première ligne et la projette.',{}],
-  ['l1','flamme',11,1850,'Lance-flammes','Un mur de feu de vingt-cinq mètres. L’Essaim le contourne.',{}],
+  ['l1','flamme',11,1850,'Lance-flammes','Un mur de feu de vingt-huit mètres. L’Essaim le contourne.',{}],
   ['h2','chasse',12,2300,'Quatre canons','Quatre coups au lieu de deux, sans relever les yeux.',{charg:4,rech:2.2,xdeg:1.05}],
-  ['r1','roquette',12,2750,'Lance-roquettes','Un cratère par tir. Vise le défilé.',{zone:8.4,xdeg:1.1}],
+  ['r1','roquette',12,2750,'Lance-roquettes','Un cratère par tir. Vise le défilé.',{zone:9.4,xdeg:1.1}],
   ['v2','riveteuse',13,3300,'Riveteuse à chaud','Les rivets sortent rouges. Ce qu’ils clouent brûle.',{xdeg:.95,feuB:4}],
-  ['f2','fusil',15,4600,'Fusil à rafales','Cinq balles serrées par pression, presque au même endroit.',{xdeg:1.35,rafale:5,cad:15,charg:45}],
+  ['f2','fusil',15,4600,'Fusil à rafales','Cinq balles serrées par pression, presque au même endroit.',{xdeg:1.0,rafale:5,cad:12,charg:40}],
   ['p2','precision',17,6200,'Casse-dalle','Balle à noyau lourd : double dégât sur les armures.',{brise:2.2,xdeg:.95}],
   ['t1','rail',18,7100,'Canon à rail','Une charge, un silence, une tranchée.',{}],
   ['r2','roquette',19,8100,'Salve','Quatre petites roquettes d’un coup, en éventail.',{xdeg:.5,salve:4,zone:5.4,cad:.8,charg:4}],
   ['s1','trou',20,9300,'Singularité','Aspire la masse en un point, puis la referme.',{}],
-  ['h3','chasse',21,10500,'Slugs','Deux blocs d’acier au lieu des plombs. Ouvre une soldate de face.',{xdeg:7.5,plomb:2,disp:.018,dispV:.008,perce:6,port:110,brise:1.6,bloc:1,car:['deg','cad','rech','disp','perce']}],
-  ['m2','pm',22,11700,'Double chargeur','Soixante balles, et presque le temps de les compter.',{charg:60,xdeg:1.08}],
+  ['h3','chasse',21,10500,'Slugs','Deux blocs d’acier au lieu des plombs. Ouvre une soldate de face.',{xdeg:7.5,plomb:2,disp:.018,dispV:.008,perce:9,port:110,brise:1.6,bloc:1,car:['deg','cad','rech','disp','perce']}],
+  ['m2','pm',22,11700,'Double chargeur','Cinquante balles, et presque le temps de les compter.',{charg:50,xdeg:1.08}],
   ['l2','flamme',22,12900,'Napalm','Ce qui coule au sol brûle trois fois plus longtemps.',{xdeg:.9,nap:3}],
-  ['f3','fusil',24,15500,'Perce-rang','Plus lent, plus lourd : traverse huit corps d’affilée.',{xdeg:1.7,cad:6,perce:8,charg:36,xrecul:1.4}],
+  ['f3','fusil',24,15500,'Perce-rang','Plus lent, plus lourd : traverse douze corps d’affilée.',{xdeg:1.65,cad:4.6,perce:12,charg:28,xrecul:1.4}],
   ['d2','dispersion',25,16900,'Balayeur','Trente plombs, gerbe très large. À bout de souffle, il fait le vide.',{xdeg:.74,plomb:30,xdisp:1.55,xdispV:1.6}],
-  ['k2','pistolet',27,19900,'Longue portée','Canon long, seize balles qui traversent.',{xdeg:6.5,charg:16,perce:3,port:320,disp:.006}],
+  ['k2','pistolet',27,19900,'Longue portée','Canon long, huit balles qui traversent.',{xdeg:5.0,charg:8,cad:2.8,perce:5,port:320,disp:.006}],
   ['r3','roquette',28,21500,'Roquette lourde','Lente à charger. Un trou de vingt-six mètres dans la masse.',{xdeg:1.8,zone:13,cad:.7,charg:2,rech:3.5,vit:85,xrecul:1.4}],
   ['t2','rail',28,23100,'Rail large','Une tranchée de cinq mètres.',{large:2.6,xdeg:.85}],
-  ['c3','carabine',29,24800,'Carabine à noyau','Chaque balle traverse douze corps, sans dévier.',{xdeg:1.2,perce:12,brise:1.4}],
+  ['c3','carabine',29,24800,'Carabine à noyau','Chaque balle traverse dix-huit corps, sans dévier.',{xdeg:1.2,perce:18,brise:1.4}],
   ['p3','precision',30,26600,'Semi-automatique','Dix coups presque sans pause. Moins fort, plus vite.',{xdeg:.6,cad:2.6,charg:10,xrecul:.6}],
-  ['v3','riveteuse',30,28400,'Riveteuse lourde','Plus lente. Chaque rivet cloue trois corps ensemble.',{xdeg:2.1,cad:3.6,perce:3,cloue:1.1,charg:20}],
+  ['v3','riveteuse',30,28400,'Riveteuse lourde','Plus lente. Chaque rivet cloue cinq corps ensemble.',{xdeg:2.1,cad:2.9,perce:5,cloue:1.1,charg:18}],
   ['l3','flamme',31,30300,'Lance longue','Un jet étroit qui porte à quarante-deux mètres.',{port:42,cone:.13,xdeg:1.15}],
   ['d3','dispersion',32,32200,'Souffle de dragon','Les plombs brûlent, et ce qu’ils touchent aussi.',{xdeg:.95,feuB:5}],
   ['r4','roquette',32,34200,'Grappe','Se divise en sept charges avant de toucher.',{xdeg:.55,grappe:7,zone:6,charg:4}],
-  ['f4','fusil',33,36300,'Fusil incendiaire','Chaque balle met le feu. Une file touchée brûle entière.',{xdeg:.95,feuB:4,cad:9}],
-  ['m3','pm',33,38400,'Mitraillette à ricochets','Les balles qui tuent repartent vers la suivante.',{xdeg:1.0,rico:1,charg:45}],
+  ['f4','fusil',33,36300,'Fusil incendiaire','Chaque balle met le feu. Une file touchée brûle entière.',{xdeg:.95,feuB:4,cad:6.8}],
+  ['m3','pm',33,38400,'Mitraillette à ricochets','Les balles qui tuent repartent vers la suivante.',{xdeg:1.0,rico:1,charg:38}],
   ['s2','trou',34,42900,'Puits jumeaux','Quatre charges plus petites.',{charg:4,zone:14,xdeg:.8,cad:.9}],
   ['t3','rail',36,47800,'Rail double','Huit coups, deux fois plus vite.',{xdeg:.72,cad:1.9,charg:8,charge:.16}],
-  ['k3','pistolet',37,50400,'Main lourde','Six balles, six explosions.',{xdeg:8.3,charg:6,cad:2.6,eclat:3.2,xrecul:2.6}],
+  ['k3','pistolet',37,50400,'Main lourde','Six balles, six explosions.',{xdeg:3.6,cad:2.2,eclat:3.4,xrecul:1.7}],
   ['h4','chasse',38,53100,'Tonnerre','Deux coups qui soufflent tout sur douze mètres.',{xdeg:1.5,plomb:20,eclat:1.6,xrecul:1.3}],
   ['p4','precision',39,55900,'Obus long','La balle explose au bout de sa course.',{xdeg:.85,eclat:7,eclatD:.6}],
-  ['f5','fusil',40,58800,'Fusil à éclats','Chaque balle éclate à l’impact et fauche deux mètres.',{xdeg:1.0,eclat:2.4,cad:8,charg:44}],
+  ['f5','fusil',40,58800,'Fusil à éclats','Chaque balle éclate à l’impact et fauche deux mètres.',{xdeg:1.0,eclat:2.4,cad:5.9,charg:35}],
   ['l4','flamme',41,61800,'Flamme bleue','Courte, blanche au cœur, et presque deux fois plus chaude.',{xdeg:1.85,port:22,charg:150}],
-  ['c4','carabine',42,65000,'Dernière prière','Six balles. Chacune ouvre une rangée entière, et le colosse au bout.',{xdeg:2.2,charg:6,perce:30,brise:1.9,cad:1.2,xrecul:1.5}],
+  ['c4','carabine',42,65000,'Dernière prière','Six balles. Chacune ouvre une rangée entière, et le colosse au bout.',{xdeg:2.2,charg:6,perce:30,brise:1.9,cad:.95,xrecul:1.5}],
   ['r5','roquette',42,68300,'Perce-blindage','Rapide, droite. Faite pour les colosses.',{xdeg:2.1,zone:5.5,vit:230,brise:2.6,charg:5}],
-  ['v4','riveteuse',43,71700,'Clouteuse','Dix rivets par seconde. Rien ne bouge plus.',{xdeg:1.05,cad:10,charg:60,cloue:.8}],
+  ['v4','riveteuse',43,71700,'Clouteuse','Dix rivets par seconde. Rien ne bouge plus.',{xdeg:1.0,cad:8.4,charg:54,cloue:.8}],
   ['d4','dispersion',44,75300,'Automatique','Vingt-quatre cartouches, sans relever le doigt.',{xdeg:.78,cad:3.4,charg:24,xrecul:.6}],
-  ['f6','fusil',46,82900,'Dernier rempart','Les balles qui tuent repartent vers la suivante, deux fois.',{xdeg:1.15,rico:2,cad:11,charg:60,perce:5}],
+  ['f6','fusil',46,82900,'Dernier rempart','Les balles qui tuent repartent vers la suivante, deux fois.',{xdeg:1.15,rico:2,cad:8,charg:48,perce:8}],
   ['p5','precision',47,91100,'Traverse-montagne','Traverse une armée entière, et le colosse derrière.',{xdeg:1.7,cad:.6,charg:3,perce:60,brise:1.4,xrecul:1.5}],
   ['l5','flamme',47,95400,'Fournaise','Un éventail de trente-deux mètres.',{port:32,cone:.40,xdeg:1.6,nap:1.6}],
   ['t4','rail',48,99900,'Sillon','La tranchée prend feu derrière le tir.',{xdeg:1.35,large:1.9,sillon:1,brise:1.5}],
@@ -3561,7 +5123,7 @@ const PAR_ID=Object.fromEntries(ARMES.map(a=>[a.id,a])),PAR_PRISES=[...ARMES].so
 function valeurs(a,e={},plafond=null){
   const F=FAM[a.f],S={...F,...a.d,nom:a.nom,ef:F.ef,id:a.id};for(const k in a.d)if(k[0]==='x'){const q=k.slice(1);S[q]=(a.d[q]??F[q])*a.d[k];delete S[k]}if(a.d.disp&&!a.d.dispV)S.dispV=a.d.disp*.4;
   for(const k of a.car){const C=CAR[k],n=(e[k]||0)/EMAX,v=S[k],f=C.m?mix(1,C.m,n):1;S[k]=C.a?v+round(C.a*n):C.ent?floor(v*f+.001):v*f;if(k==='disp')S.dispV*=f}
-  S.niv=a.n;S.pw=puis(a.n);S.deg*=plafond?S.pw/puis(plafond):S.pw;S.rel=plafond?S.pw/puis(plafond):1;return S;
+  S.tro=TROUS[a.f];S.niv=a.n;S.pw=puis(a.n);S.deg*=plafond?S.pw/puis(plafond):S.pw;S.rel=plafond?S.pw/puis(plafond):1;return S;
 }
 const etoiles=e=>Object.values(e||{}).reduce((s,v)=>s+v,0),etMax=a=>a.car.length*EMAX;
 // ---------- Niveau conseille d'une mission (d : difficulte, g : numero de 0 a 14). L'Essaim est regle pour lui
@@ -3577,7 +5139,23 @@ function recevoir(prof,{id,e}){
 // Gain promis : si le jet n'apporte rien, la caracteristique la plus faible prend une etoile
 function assurer(prof,r){const o=prof.armes[r.id],F=PAR_ID[r.id].car.filter(k=>(o.e[k]||0)<EMAX).sort((x,y)=>(o.e[x]||0)-(o.e[y]||0));if(r.gain||!F.length)return r;o.s=0;o.e[F[0]]=(o.e[F[0]]||0)+1;return {...r,ap:{...o.e},gain:1,secours:F[0],reste:0}}
 // Le defi : on choisit tout, sur sa propre base, sans rien gagner ni perdre
-const DEFI0={n:1500,V:['S'],s:3,a:1,col:3,h:1.2,sous:0,reine:0},CAMP0=()=>({mat:0,soute:0,etat:0,base:[],acquis:{},fouille:{c:0,m:0}}),PROFIL0=()=>({v:4,cl:'c',arm:{c:0,v:0,f:0,a:0},armes:Object.fromEntries(ARMES.filter(a=>!a.pr).map(a=>[a.id,{e:{},n:1}])),prises:{c:0,v:0,f:0,a:0},fait:{},eq:Object.fromEntries(CLE.map(k=>[k,CLASSES[k].dep.slice()])),der:[0,0],tues:0,colosses:0,parties:0,temps:0,camp:[CAMP0(),CAMP0(),CAMP0()],soldat:{nom:'',coul:0,emb:0},plans:[null,null,null],atelier:{mat:0,base:[],sol:[],acquis:{},etat:4,defi:{...DEFI0}}});
+// ---------- L'argent. Un seul, en credits : armes, armures, foreuse, base, soins
+// PAIE : ce que vaut un contrat la premiere fois. Quatre dixiemes en minerai pendant le combat, deux dans la soute du Comptoir, le reste de la main de Mado
+const PAIE=[600,800,1400,1100,1400,2600,2000,2500,4600,3400,4100,7600,5400,6900,11000],REPRISE=.34,PART_MINERAI=.4,PART_SOUTE=.2,
+// La foreuse : ce que coute chaque etat, et ce qu'il rapporte a chaque contrat, puis a chaque nuit
+FOREUSE=[0,1800,4500,9500,18000],RENTE=[0,220,520,1000,1800],
+// A partir de ce niveau, personne ici ne sait la fabriquer : la corporation la livre
+CORPO=13;
+const prixArme=a=>a.n<2?0:round((70+62*a.n**1.42)/5)*5,deLaCorpo=a=>a.n>=CORPO,
+// L'atelier : une etoile de plus, de plus en plus chere a mesure que l'arme en a
+coutEtoile=(a,e)=>max(30,round(max(300,prixArme(a))*.11*(1+.2*etoiles(e))/5)*5);
+// Ce que vaut vraiment une arme, en un chiffre : degats tenus dans la duree, fois ce qu'un tir touche. Une vieille arme bien montee peut depasser une neuve
+function puissance(a,e={}){
+  const S=valeurs(a,e),F=FAM[a.f],q=1+.6*etoiles(e)/etMax(a);if(F.passif||F.vehicule||a.f==='bouclier'||a.f==='soin')return round(12*Math.log2(1+S.pw*34*q/14));
+  const m=(S.plomb||1)*(S.salve||1)*(S.obus||1)*(S.lames||1),t=F.appel?m*S.deg/(S.tps||(S.cr||80)*.12):S.charge&&S.tient?S.deg*m/(1/S.cad+S.charge*.6):S.charg>1?S.deg*m*S.charg/(S.charg/S.cad+S.rech):S.deg*m*S.cad,
+  c=(S.plomb>2?.45:1)*(1+.20*min((S.perce||1)-1,14)**.8+.32*(S.zone||S.eclat||0)**1.05+.32*(S.sauts||0)**.8+.3*(S.large||0)+(S.feuB||S.nap?.25:0)+.3*(S.rico||0)+(S.grappe?.5:0)+(S.cone?.6:0)+(S.brise?.2:0)),p=S.port?lim(S.port/140,.30,1)**.3:1;
+  return round(12*Math.log2(1+(a.f==='poste'?S.pw*46*(S.obus||1)*q:t*c)*p/14))}
+const DEFI0={n:1500,V:['S'],s:3,a:1,col:3,h:1.2,sous:0,reine:0},CAMP0=()=>({soute:0,/* mun : caisses de munitions au depot */mun:4,/* stands agrandis */stands:{},etat:0,base:[],acquis:{},fouille:{c:0,m:0}}),PROFIL0=()=>({v:5,cr:0,jour:1,hr:7.2,morts:0,intro:0,/* droits : plans connus. nouv : a presenter. stand : payees, a prendre sur l'etabli. cmd : commandees a la corporation */droits:{},nouv:[],stand:[],cmd:[],appels:0,recu:0,/* dp : contrats remplis au dernier reveil */dp:0,/* vie : part de l'armure, gardee d'un menu a l'autre. kits : trousses en poche */vie:1,kits:1,cl:'c',arm:{c:0,v:0,f:0,a:0},armes:Object.fromEntries(ARMES.filter(a=>!a.pr).map(a=>[a.id,{e:{},n:1}])),prises:{c:0,v:0,f:0,a:0},fait:{},eq:Object.fromEntries(CLE.map(k=>[k,CLASSES[k].dep.slice()])),der:[0,0],tues:0,colosses:0,parties:0,temps:0,camp:[CAMP0(),CAMP0(),CAMP0()],soldat:{nom:'',coul:0,emb:0},plans:[null,null,null],atelier:{mat:0,base:[],sol:[],acquis:{},etat:4,defi:{...DEFI0}}})
 
 // ===== 85-armes.js
 // L'arsenal : tirer, toucher, exploser. Les armes elles-memes sont dans le catalogue ; ici, S porte leurs valeurs et leurs effets.
@@ -3596,7 +5174,7 @@ class Arsenal{
   get a(){return this.paires?this.deux[1]||this.deux[0]:this.slots[this.i]}
   choisir(i){if(i===this.i||!this.slots[i]||G_J.saisi||G_J.mort)return;this.i=i;this.ch=.42;for(const s of this.slots){s.ra=0;s.spin=0;s.ap=0;s.deb=null;s.app=true}G_SON?.j('change',.9)}
   // Une arme rangee continue de se recharger : passer a l'autre fait gagner ce temps
-  recharger(){if(this.paires){for(const s of this.deux)if(s)this.recharge(s,G_J);return}const a=this.a;if(!a||a.r>0||a.m>=a.s.charg||G_J.saisi)return;if(G_J.cl!=='c'){this.recharge(a,G_J);return}a.r=a.rT=a.s.rech;a.son=0;a.jet=0;const c=a.f==='chasse';G_SON?.j(c&&SONS.chasse_ouvre?'chasse_ouvre':a.f==='riveteuse'&&SONS.riveteuse_tambour?'riveteuse_tambour':'chargeur_sort',.9)}
+  recharger(){if(this.paires){for(const s of this.deux)if(s)this.recharge(s,G_J);return}const a=this.a;if(!a||a.r>0||a.m>=a.s.charg||G_J.saisi)return;if(G_J.cl!=='c'){this.recharge(a,G_J);return}a.r=a.rT=a.s.rech;a.son=0;a.jet=0;const c=a.f==='chasse';G_SON?.j(c&&SONS.chasse_ouvre?'chasse_ouvre':a.f==='pistolet'&&SONS.barillet_ouvre?'barillet_ouvre':a.f==='riveteuse'&&SONS.riveteuse_tambour?'riveteuse_tambour':'chargeur_sort',.9)}
   // ---------- Morts comptees : la Foudre se charge, les grandes series ralentissent le temps
   compter(){}
   // Toute mort compte, quelle qu'en soit la cause
@@ -3604,11 +5182,11 @@ class Arsenal{
   maj(dt,J,actif){
     const cl=J.cl,GM=J.K.grenades;if(this.grenades<GM){this.grT+=dt;if(this.grT>=GRENADE_T){this.grT=0;this.grenades++;G_SON?.j(SONS.grenade_prete?'grenade_prete':'ui_survol',.8)}}else this.grT=0;
     this.serieT-=dt;this.ch=max(0,this.ch-dt);const a=this.a,bot=J.bot;if(actif&&!bot){if(this.paires){for(let i=0;i<2;i++)if(appuyeA('Digit'+(i+1)))this.paire(i);if(souris.molette){souris.molette=0;this.paire(1-this.ip)}}else for(let i=0;i<4;i++)if(appuyeA('Digit'+(i+1)))this.choisir(i);if(souris.molette&&J.lunette>.4){J.gros=souris.molette<0?2.2:1;souris.molette=0;G_SON?.j('ui_survol',.7)}if(souris.molette){let i=this.i,n=this.slots.length;i=(i+(souris.molette>0?1:-1)+n)%n;souris.molette=0;this.choisir(i)}if(appuyeA('KeyR'))this.recharger();if(GM)this.armer(J);if(appuyeA('KeyX')&&G_P.phase!=='camp')this.appelFoudre(J);if(cl==='a'&&appuyeA('KeyE')&&G_P.phase==='vague'&&!J.saisi&&!J.mort)this.monter(J)}else if(!bot)souris.molette=0;
-    for(const s of this.slots){s.rf=max(0,(s.rf||0)-dt);s.c=max(-.05,s.c-dt);s.chaud=max(0,s.chaud-dt*(s===a?.22:.35));s.cul=max(0,s.cul-dt*11);if(s.r>0&&!(s.s.acc&&J.panne)){s.r-=dt*(J.haut?2:1);const u=1-s.r/s.rT;if(s===a||s===this.deux[0]){if(s.f==='chasse'&&u>.16&&!s.jet){s.jet=1;for(let k=0;k<2;k++)this.ejecter(s,J)}if(u>.52&&s.son<1){s.son=1;G_SON?.j(s.f==='chasse'&&SONS.chasse_cartouches?'chasse_cartouches':'chargeur_met',1)}if(u>.84&&s.son<2){s.son=2;G_SON?.j(s.f==='chasse'&&SONS.chasse_ferme?'chasse_ferme':s.f==='carabine'&&SONS.carabine_levier?'carabine_levier':'culasse',.9)}}if(s.r<=0){s.r=0;s.m=s.s.charg}}}
+    for(const s of this.slots){s.rf=max(0,(s.rf||0)-dt);s.c=max(-.05,s.c-dt);s.chaud=max(0,s.chaud-dt*(s===a?.22:.35));s.cul=max(0,s.cul-dt*11);if(s.r>0&&!(s.s.acc&&J.panne)){s.r-=dt*(J.haut?2:1);const u=1-s.r/s.rT;if(s===a||s===this.deux[0]){if((s.f==='chasse'||s.f==='pistolet')&&u>.17&&!s.jet){s.jet=1;for(let k=0;k<(s.f==='chasse'?2:min(6,s.s.charg));k++)this.ejecter(s,J)}if(u>.52&&s.son<1){s.son=1;G_SON?.j(s.f==='chasse'&&SONS.chasse_cartouches?'chasse_cartouches':'chargeur_met',s.f==='pistolet'?.55:1)}if(u>.84&&s.son<2){s.son=2;G_SON?.j(s.f==='chasse'&&SONS.chasse_ferme?'chasse_ferme':s.f==='pistolet'&&SONS.barillet_ferme?'barillet_ferme':s.f==='carabine'&&SONS.carabine_levier?'carabine_levier':'culasse',.9)}}if(s.r<=0){s.r=0;s.m=s.s.charg}}}
     if(this.laser&&!this.slots.some(s=>s.lance_))this.laser=null;
-    if(cl!=='c'){const ok=!J.pilote&&!J.mort&&this.ch<=0&&J.sonne<=0&&!J.rebord&&(G_P.phase==='vague'||G_P.gagne);if(this.paires){for(let k=0;k<2;k++){const s=this.deux[k];if(!s)continue;if(!ok)this.couper(s);s.cote=k;J.main_(k);this.gerer(s,ok&&(k?J.tir2:J.tir),dt,J)}J.main_(this.deux[1]?1:0)}else if(a){if(!ok)this.couper(a);this.gerer(a,ok&&J.tir&&!J.sprint,dt,J)}this.salves(dt,J);
+    if(cl!=='c'){const ok=!(J.kitT>0)&&!J.pilote&&!J.mort&&this.ch<=0&&J.sonne<=0&&!J.rebord&&G_P.etat==='jeu';if(this.paires){for(let k=0;k<2;k++){const s=this.deux[k];if(!s)continue;if(!ok)this.couper(s);s.cote=k;J.main_(k);this.gerer(s,ok&&(k?J.tir2:J.tir),dt,J)}J.main_(this.deux[1]?1:0)}else if(a){if(!ok)this.couper(a);this.gerer(a,ok&&J.tir&&!J.sprint,dt,J)}this.salves(dt,J);
       for(const s of this.slots)if(s.s.tps&&s.m<=0&&s!==a){s.ct-=dt;if(s.ct<=0)this.pret(s)}}
-    else if(a){const S=a.s,tir=J.tir&&!J.mort&&this.ch<=0&&J.sonne<=0&&!J.sprint&&J.gren<=.4&&!(J.visG>.1)&&!J.rebord;
+    else if(a){const S=a.s,tir=J.tir&&!(J.kitT>0)&&!J.mort&&this.ch<=0&&J.sonne<=0&&!J.sprint&&J.gren<=.4&&!(J.visG>.1)&&!J.rebord;
       if(a.f==='rotatif'){a.spin=lim(a.spin+dt*((tir||J.vise)&&a.r<=0?2.4:-1.3),0,1);a.ang+=a.spin*dt*31;if(a.spin>.02)G_SON?.boucle('rotatif_moteur',.55*a.spin,.55+.5*a.spin)}
       if(tir&&a.r<=0){
         if(a.m<=0){if(!a.vide){a.vide=1;G_SON?.j('vide',.8)}this.recharger()}
@@ -3627,7 +5205,7 @@ class Arsenal{
   tirer(a,J){const u=this.auteur;this.auteur=a.id;try{this.tirer_(a,J)}finally{this.auteur=u}}
   tirer_(a,J){
     const S=a.s,f=a.f,b=J.bouche,d=J.camDir,o=T7.copy(J.camPos).addScaledVector(d,J.camD+.45).clone();a.cul=1;a.chaud=min(1,a.chaud+({rotatif:.0042,fusil:.020,pm:.016,riveteuse:.022,pistolet:.05,carabine:.09,chasse:.10,dispersion:.10,flamme:.006}[f]??.14));
-    if(S.charge&&!S.tient){a.m--}const CL=J.cl!=='c';if(!CL||f==='rotatif'||f==='bruleur')J.recul(S.recul);if(S.recul>.3&&!CL)J.secouer(min(.55,S.recul*.11));if(!CL&&f!=='flamme'&&f!=='arc'||f==='rotatif')this.flamme(a,J);
+    if(S.charge&&!S.tient){a.m--}const CL=J.cl!=='c';if(!CL||f==='rotatif'||f==='bruleur')J.recul(S.recul,.5,f);if(S.recul>.3&&!CL)J.secouer(min(.62,S.recul*.135));if(!CL&&S.recul>1.6&&J.sol){/* Le souffle balaie la poussiere devant les pieds */const s=sin(J.lacet),c=cos(J.lacet);for(let i=0;i<S.recul*4;i++){const q=autour0(1.4),x=J.p.x+s*hasard(.8,2.6)+c*q,z=J.p.z+c*hasard(.8,2.6)-s*q;G_FX.p(FUMEE,x,sol(x,z)+.1,z,s*hasard(2,7)+c*q*2,hasard(.3,1.4),c*hasard(2,7)-s*q*2,hasard(.5,1.2),.2,hasard(1,2),.50,.40,.28,.26,2.2,0,0,1)}}if(!CL&&f!=='flamme'&&f!=='arc'||f==='rotatif')this.flamme(a,J);
     if(J.saisi){const c=J.point,g={rayon:4,bruleur:4,essaim:60,ventouse:45,pistolet:26,fusil:15,pm:11,riveteuse:18,carabine:55,chasse:70,rotatif:5,flamme:4,arc:22,dispersion:60}[f]??100;J.saisi.pv-=g;G_FX.sucs(c.x,c.y,c.z,autour0(.7),.4,autour0(.7),.8,.8);J.sucs=min(1,J.sucs+.05);J.visiere=min(1,J.visiere+.06);if(f==='arc')G_SON?.j('arc',.8);else this.bruit(f,S);G_SON?.j('impact_chair',.7);return}
     if(CL&&this.tirerClasse(a,J,o,d))return;
     if(f==='precision'){J.v.addScaledVector(d,-2.2);G_SON?.j('queue_lourde',.8);apres(.42,()=>{if(this.a===a&&!J.mort){G_SON?.j('precision_verrou',.9);this.ejecter(a,J)}})}if(f==='flamme')return this.jet(a,J);if(f==='arc')return this.eclair(a,J);if(f==='rail')return this.rail(a,J,o,d);
@@ -3636,45 +5214,49 @@ class Arsenal{
     for(let k=0;k<n;k++){const e=disp*sqrt(random()),q=random()*TAU,D=T1.copy(d);T2.set(-cos(J.lacet),0,sin(J.lacet));T3.crossVectors(T2,D);D.addScaledVector(T2,cos(q)*e).addScaledVector(T3,sin(q)*e).normalize();const r=this.balle(o,D.clone(),S,f==='precision'?'precision':PLB?S.bloc?'balle':'plomb':'balle',b,k<5||n===1?S.trait:null,f==='rotatif'?random()<.55:n===1||k%2===0);tues+=r[0];touche+=r[1]}
     this.compter(tues);if(touche)G_HUD?.touche(tues>0);
     if(f==='rotatif'){G_SON?.boucle(a.cote===0?sonOu('rotatif_tir2','rotatif_tir'):'rotatif_tir',1.0);if(random()<.12)G_SON?.j('impact_terre',.2)}else this.bruit(f,S);
-    const nb=f==='rotatif'?(random()<.5?1:0):f==='dispersion'?2:f==='precision'||f==='chasse'||f==='riveteuse'||f==='carabine'?0:1;for(let k=0;k<nb;k++)this.ejecter(a,J);if(f==='carabine')apres(.24/S.cad*1.55,()=>{if(this.a===a&&!J.mort){G_SON?.j(SONS.carabine_levier?'carabine_levier':'culasse',.8);this.ejecter(a,J)}});
+    const nb=f==='rotatif'?(random()<.5?1:0):f==='dispersion'?0:f==='precision'||f==='chasse'||f==='riveteuse'||f==='carabine'||f==='pistolet'?0:1;for(let k=0;k<nb;k++)this.ejecter(a,J);if(f==='carabine')apres(.26/S.cad,()=>{if(this.a===a&&!J.mort){G_SON?.j(SONS.carabine_levier?'carabine_levier':'culasse',.9);this.ejecter(a,J)}});if(f==='dispersion')apres(.24/S.cad,()=>{if(this.a===a&&!J.mort){G_SON?.j(sonOu('pompe',sonOu('chasse_ferme','culasse')),.95,hasard(.94,1.04));this.ejecter(a,J)}});
   }
   // Le coup : la prise, son grave, son echo dehors. Tout passe par le bus des armes, que rien n'ecrase
   coup(n,k=1,h=1){const B=BRUITS[n];G_SON?.tir(n,k===1?B:{...B,g:B.g*k},h*hasard(.97,1.03))}
-  bruit(f,S){const B=BRUITS[f];if(!B)return;const n=S.eclat&&f==='pistolet'?'pistolet_lourd':f;G_SON?.tir(n,B,hasard(.97,1.035)*(S.niv>30?.95:1))}
-  flamme(a,J){const zo=1-.5*J.zoom,b=J.bouche,d=J.dirTir,f=a.f,g={dispersion:2.1,chasse:2.4,precision:2.6,rail:1.8,roquette:1.6,rotatif:1.15,carabine:1.6,fusil:1.15,pm:.85,riveteuse:.42}[f]??1.05,c=f==='rail'?[.5,1.3,2.8]:f==='trou'?[1.3,.5,2.6]:f==='riveteuse'?[1.1,1.7,2.4]:[2.8,1.35,.38];if(f==='riveteuse')for(let i=0;i<4;i++)G_FX.p(FUMEE,b.x,b.y,b.z,d.x*hasard(4,12)+autour0(1.6),autour0(1.2),d.z*hasard(4,12)+autour0(1.6),hasard(.18,.4),.05,.5,.80,.80,.78,.30,3);
+  bruit(f,S){const B=BRUITS[f];if(!B)return;const n=f==='pistolet'?'pistolet_lourd':f;G_SON?.tir(n,B,hasard(.97,1.035)*(S.niv>30?.95:1))}
+  flamme(a,J){const zo=1-.5*J.zoom,b=J.bouche,d=J.dirTir,f=a.f,g={pistolet:1.75,dispersion:2.4,chasse:2.7,precision:3.0,rail:1.9,roquette:1.7,rotatif:1.15,carabine:2.0,fusil:1.55,pm:1.35,riveteuse:.42}[f]??1.05,c=f==='rail'?[.5,1.3,2.8]:f==='trou'?[1.3,.5,2.6]:f==='riveteuse'?[1.1,1.7,2.4]:[2.8,1.35,.38],c0=c;if(f==='riveteuse')for(let i=0;i<4;i++)G_FX.p(FUMEE,b.x,b.y,b.z,d.x*hasard(4,12)+autour0(1.6),autour0(1.2),d.z*hasard(4,12)+autour0(1.6),hasard(.18,.4),.05,.5,.80,.80,.78,.30,3);
     G_FX.p(ECLAT,b.x+d.x*.12,b.y+d.y*.12,b.z+d.z*.12,J.v.x,J.v.y,J.v.z,.04,.22*g*zo,.44*g*zo,...c,.9-.25*J.zoom);for(let i=0;i<2;i++)G_FX.p(FEU,b.x+d.x*.2,b.y+d.y*.2,b.z+d.z*.2,d.x*hasard(6,15)+J.v.x,d.y*hasard(6,15)+J.v.y,d.z*hasard(6,15)+J.v.z,.075,.09*g*zo,.26*g*zo,...c,.9,2);
+    // Le frein de bouche souffle sur les cotes
+    if(/^(pistolet|carabine|pm|fusil|precision|dispersion)$/.test(f)&&J.zoom<.95){const s=sin(J.lacet),k_=cos(J.lacet);for(const q of [-1,1])for(let i=0;i<1+g;i++){const v=hasard(5,12)*g**.5;G_FX.p(i?FUMEE:FEU,b.x-d.x*.06,b.y,b.z-d.z*.06,k_*q*v+d.x*v*.35+J.v.x,hasard(.2,1.8),-s*q*v+d.z*v*.35+J.v.z,i?hasard(.16,.38):.055,.06*g,i?.42*g:.20*g,...(i?[.56,.53,.49]:c0),i?.30:.8,3.2)}}
     if(random()<(f==='rotatif'?.3:.75))G_FX.p(FUMEE,b.x+d.x*.4,b.y+d.y*.4,b.z+d.z*.4,d.x*hasard(2,6)+autour0(.5),d.y*4+.5,d.z*hasard(2,6)+autour0(.5),hasard(.5,1.2),.09*g,.75*g,.48,.46,.44,.26*min(1.6,g),2.4);if(g>1.5)for(let i=0;i<14;i++)G_FX.p(ETINCELLE,b.x,b.y,b.z,d.x*hasard(10,34)+autour0(6),d.y*20+autour0(6),d.z*hasard(10,34)+autour0(6),hasard(.12,.35),.03,.01,...c,1,3,10,.03);
     G_FX.lumiere(b.x+d.x*.6,b.y+.1,b.z+d.z*.6,f==='rotatif'?30:f==='fusil'||f==='pm'?38:f==='riveteuse'?14:78*g*.7,...(f==='rail'?[.45,.75,1]:f==='trou'?[.75,.4,1]:[1,.60,.28]),f==='fusil'||f==='rotatif'||f==='pm'||f==='riveteuse'?16:26,26)}
   // Une balle, de l'oeil jusqu'a ce qui l'arrete. Renvoie [tues, touches]
   balle(o,d,S,genre,bouche,trait,voir=true,par=null){
     // Tirer sur un geant se remarque, meme de loin
-    if(!S.par&&!par&&!(this.tGe>U.temps.value)&&G_GEANTS?.ligne&&G_GEANTS.ligne(o,d,2600)>=0&&rayonSol(o,d,900)>=900){this.tGe=U.temps.value+.6;G_GEANTS.offenser?.();G_HUD?.radio(G_GEANTS.humeur==='vient'?'geant_tir_2':'geant_tir_1')}
-    let L=rayonSol(o,d,S.port);const F=G_FORT.rayon(o,d,L),mur=F<L?G_FORT.vise:null;L=min(L,F);const P=S.perce||1,h=G_ESSAIM.ligne(o,d,L,genre==='precision'?.12:.05,P),lo=G_MAREE.ligne(o,d,L,genre==='precision'?.5:.1,P);if(lo.length){for(const [t,i] of lo)h.push([t,-1000-i]);h.sort((u,v)=>u[0]-v[0]);if(h.length>P)h.length=P}let k=0,dg=S.deg*G_P.puissance,fin=L,n=h.length,arret=0;
+    if(!S.par&&!par&&!(this.tGe>U.temps.value)&&!G_COLERE.ty){const k=G_GEANTS?.vise?.(o,d,max(S.port,900));if(k&&rayonSol(o,d,900)>=900){this.tGe=U.temps.value+.5;G_COLERE.toucher(k)}}
+    let L=rayonSol(o,d,S.port);const F=G_FORT.rayon(o,d,L),mur=F<L?G_FORT.vise:null;L=min(L,F);const ami=S.par?null:TirAmi.siens(o,d,L),moi=S.par?TirAmi.joueur(o,d,L):-1;if(ami)L=ami[0];if(moi>0)L=moi;else if(S.par)TirAmi.siffle(o,d,L);const P=S.perce||1,h=G_ESSAIM.ligne(o,d,L,genre==='precision'?.12:.05,P),lo=G_MAREE.ligne(o,d,L,genre==='precision'?.5:.1,P);if(lo.length){for(const [t,i] of lo)h.push([t,-1000-i]);h.sort((u,v)=>u[0]-v[0]);if(h.length>P)h.length=P}let k=0,dg=S.deg*G_P.puissance,fin=L,n=h.length,arret=0;
     for(let q=0;q<h.length;q++){const [t,i]=h[q],x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t,dl=genre==='plomb'?dg*(1-.72*rampe(t,15,52)):dg;if(i<=-1000){k+=G_MAREE.blesser(-1000-i,dl,S.par);dg*=.9;if(S.eclat){k+=this.eclat(x,y,z,S);if(P<=3){fin=t;arret=1;break}}continue}
-      if(t<260||i<0)this.impact(x,y,z,d,genre);const m=G_ESSAIM.blesser(i,dl,{genre,par:S.par,brise:S.brise,dx:d.x,dy:d.y,dz:d.z,pousse:(S.pousse||6)*(genre==='plomb'?1-.6*rampe(t,8,40):1),sonne:S.cloue,haut:genre==='plomb'||genre==='precision'?6:undefined,...(S.feuB?{feu:S.feuB,feuD:13*S.rel}:null)});k+=m;
+      const tr=S.tro||TROUS_0;if(t<260||i<0)this.impact(x,y,z,d,genre,tr[0]);if(i>=0&&t<95)G_IMPACTS.fourmi(i,x,y,z,d,tr[0]*hasard(.82,1.2),tr[1]||0);else if(i<=-10&&t<420)GEANTS[-10-i]?.percer?.(x,y,z,d,tr[0],tr[1]||0);const m=G_ESSAIM.blesser(i,dl,{genre,par:S.par,brise:S.brise,dx:d.x,dy:d.y,dz:d.z,pousse:(S.pousse||6)*(genre==='plomb'?1-.6*rampe(t,8,40):1),sonne:S.cloue,haut:genre==='plomb'||genre==='precision'?6:undefined,...(S.feuB?{feu:S.feuB,feuD:13*S.rel}:null)});k+=m;
       if(S.eclat)k+=this.eclat(x,y,z,S);if(m&&S.rico&&i>=0)k+=this.ricoche(i,x,y,z,S,S.rico);dg*=genre==='precision'?.94:.8;
       // Un colosse arrete tout, sauf ce qui est fait pour le traverser
       if(i<=-10&&P<50){fin=t;arret=1;n=P;break}if(S.eclat&&q>=0&&P<=3){fin=t;arret=1;n=P;break}}
-    if(arret)n=P;else     if(n>=P)fin=h[n-1][0];if(n<P&&L<S.port-1){if(S.eclat)k+=this.eclat(o.x+d.x*L,o.y+d.y*L,o.z+d.z*L,S);const x=o.x+d.x*L,y=o.y+d.y*L,z=o.z+d.z*L;if(mur){const [e,c]=mur,ac=e.K?.acier||e.acier;for(let i=0;i<3;i++)G_FX.p(ac?ETINCELLE:FUMEE,x,y,z,-d.x*hasard(1,6)+autour0(3),hasard(0,5),-d.z*hasard(1,6)+autour0(3),ac?.35:hasard(.4,1),ac?.04:.12,ac?.015:.7,...(ac?[3,2,.8]:[.5,.47,.43]),ac?1:.4,ac?1:2.5,ac?14:0,ac?.03:0);if(random()<.5)G_SON?.a(ac?'impact_metal':'impact_beton',x,y,z,.55);if(e.decor){if(S.par!=='tour')G_DECOR.percer(e.decor,dg,x,y,z,d)}else if(e.K)G_FORT.blesserCellule(e,c,dg*.05,d.x*3,0,d.z*3);else if(e.pv<1e8){e.pv-=dg;if(e.pv<=0)G_FORT.sauter(e)}}
+    if(arret)n=P;else     if(n>=P)fin=h[n-1][0];if(n<P&&ami){const x=o.x+d.x*L,y=o.y+d.y*L,z=o.z+d.z*L;for(let i=0;i<6;i++)G_FX.p(ETINCELLE,x,y,z,-d.x*hasard(1,7)+autour0(4),hasard(0,6),-d.z*hasard(1,7)+autour0(4),.4,.045,.012,3,2,.8,1,1,14,.03);TirAmi.blesser(ami,genre==='plomb'?dg*(1-.72*rampe(L,15,52)):dg,x,z);if(S.eclat)k+=this.eclat(x,y,z,S)}else if(n<P&&moi>0)G_J.prendre(dg,o.x,o.z);else if(n<P&&L<S.port-1){if(S.eclat)k+=this.eclat(o.x+d.x*L,o.y+d.y*L,o.z+d.z*L,S);const x=o.x+d.x*L,y=o.y+d.y*L,z=o.z+d.z*L;if(mur){const [e,c]=mur,ac=e.K?.acier||e.acier;for(let i=0;i<3;i++)G_FX.p(ac?ETINCELLE:FUMEE,x,y,z,-d.x*hasard(1,6)+autour0(3),hasard(0,5),-d.z*hasard(1,6)+autour0(3),ac?.35:hasard(.4,1),ac?.04:.12,ac?.015:.7,...(ac?[3,2,.8]:[.5,.47,.43]),ac?1:.4,ac?1:2.5,ac?14:0,ac?.03:0);if(random()<.5)G_SON?.a(ac?'impact_metal':'impact_beton',x,y,z,.55);if(e.decor){if(S.par!=='tour')G_DECOR.percer(e.decor,dg,x,y,z,d)}else if(e.K)G_FORT.blesserCellule(e,c,S.par?dg*.05:dg,d.x*3,0,d.z*3);else if(e.pv<1e8){e.pv-=dg;if(e.pv<=0)G_FORT.sauter(e)}}
       else{for(let i=0;i<3;i++)G_FX.p(FUMEE,x,y+.1,z,autour0(1.2),hasard(1.5,6),autour0(1.2),hasard(.45,1),.10,.7,.33,.27,.20,.6,2,3);G_FX.p(DEBRIS,x,y+.1,z,autour0(4),hasard(3,8),autour0(4),.8,.05,.05,.16,.13,.10,1,.2,20,0,1);if(random()<.35)G_TERRAIN.marques.poser(x,z,.3,.35);if(random()<.4)G_SON?.a('impact_terre',x,y,z,.45)}}
-    if(genre==='precision'){const e=T5.copy(o).addScaledVector(d,fin).clone();G_FX.trait(bouche,e,.05,.55,1.6,1.5,1.3);G_FX.balle(bouche,e,trait,.09,1400,60)}else if(trait&&voir)G_FX.balle(bouche,T5.copy(o).addScaledVector(d,fin),trait,genre==='plomb'?.022:.034,520,genre==='plomb'?6:11);return [k,min(n,h.length)];
+    if(!par&&!S.par)G_RAMASSAGE.tir(o,d,fin);if(genre==='precision'){const e=T5.copy(o).addScaledVector(d,fin).clone();G_FX.trait(bouche,e,.05,.55,1.6,1.5,1.3);G_FX.balle(bouche,e,trait,.09,1400,60)}else if(trait&&voir)G_FX.balle(bouche,T5.copy(o).addScaledVector(d,fin),trait,genre==='plomb'?.022:.034,520,genre==='plomb'?6:11);return [k,min(n,h.length)];
   }
   // Petite explosion au bout d'une balle : peu d'effets, beaucoup de degats autour
   eclat(x,y,z,S){const R=S.eclat,g=R>4;let k=G_ESSAIM.zone(x,y,z,R,S.deg*(S.eclatD||.55),{par:S.par,pousse:g?22:9,haut:g?9:4,brule:false})+G_MAREE.zone(x,y,z,R,S.deg*.55,{par:S.par});if(g||random()<.6){G_FX.p(ECLAT,x,y,z,0,0,0,.06,.3*R,.9*R,2.8,1.4,.5,.8);G_FX.p(FUMEE,x,y,z,autour0(1),hasard(.5,2),autour0(1),hasard(.6,1.2),.3*R,1.1*R,.22,.20,.18,.5,1.5);for(let q=0;q<(g?14:3);q++)G_FX.p(ETINCELLE,x,y,z,autour0(9),hasard(0,9),autour0(9),.4,.05,.01,3,1.7,.6,1,1,14,.03)}if(g){G_SON?.a('explo_moyenne',x,y,z,1);if(dedans(x,z)&&y<sol(x,z)+2)G_TERRAIN.creuser(x,z,R*.45,R*.13)}else if(random()<.35)G_SON?.a('explo_petite',x,y,z,.5,1.4);return k}
   // La balle qui tue repart vers la bete la plus proche
   ricoche(i,x,y,z,S,n){let k=0,p=new V3(x,y,z),vu=i;for(let q=0;q<n;q++){const j=G_ESSAIM.plusProche(p.x,p.y,p.z,11,b=>b!==vu);if(j<0)break;const c=G_ESSAIM.centre(j,new V3());G_FX.balle(p,c,[2.8,1.9,.7],.03,300,6);const D=T2.copy(c).sub(p).normalize();const m=G_ESSAIM.blesser(j,S.deg,{genre:'balle',dx:D.x,dy:D.y,dz:D.z,pousse:6});k+=m;if(random()<.3)G_SON?.a('ricochet',c.x,c.y,c.z,.4);p=c;vu=j;if(!m)break}return k}
-  impact(x,y,z,d,genre){
-    for(let i=0;i<4;i++)G_FX.p(GOUTTE,x,y,z,d.x*hasard(-4,9)+autour0(3),hasard(.5,6),d.z*hasard(-4,9)+autour0(3),hasard(.4,.9),hasard(.03,.09),.02,.30,.34,.045,1,.4,20,.03);G_FX.p(FUMEE,x,y,z,-d.x*2+autour0(1),1,-d.z*2+autour0(1),hasard(.2,.45),.10,.65,.26,.29,.06,.55,2.5);
-    G_FX.p(ECLAT,x-d.x*.1,y-d.y*.1,z-d.z*.1,0,0,0,.05,.16,.42,1.6,1.4,.5,.5);if(random()<.5)G_FX.p(DEBRIS,x,y,z,-d.x*4+autour0(4),hasard(2,7),-d.z*4+autour0(4),.8,.07,.04,.04,.035,.03,1,.2,20);G_SON?.a(random()<.55?'impact_chitine':'impact_chair',x,y,z,.7);
+  impact(x,y,z,d,genre,cal=.07){
+    // Petit trou devant, gerbe derriere : plus la balle est grosse, plus il en sort
+    const g=lim(cal/.075,.6,2.6);for(let i=0;i<round(3+3*g);i++){const s=i%3?1:-.6;G_FX.p(GOUTTE,x,y,z,d.x*hasard(2,9)*s*g**.5+autour0(2.4+g),hasard(.5,5)+d.y*4*s,d.z*hasard(2,9)*s*g**.5+autour0(2.4+g),hasard(.4,.9),hasard(.03,.085)*g**.7,.02,.30,.34,.045,1,.4,20,.03)}G_FX.p(FUMEE,x,y,z,-d.x*2+autour0(1),1,-d.z*2+autour0(1),hasard(.2,.45),.10*g,.65*g,.26,.29,.06,.55,2.5);if(g>1.2)for(let i=0;i<g*3;i++)G_FX.p(DEBRIS,x,y,z,-d.x*hasard(2,7)+autour0(4),hasard(2,8),-d.z*hasard(2,7)+autour0(4),.9,hasard(.04,.11),.04,.05,.042,.03,1,.2,20);
+    G_FX.p(ECLAT,x-d.x*.1,y-d.y*.1,z-d.z*.1,0,0,0,.05,.16,.42,1.6,1.4,.5,.5);if(random()<.5)G_FX.p(DEBRIS,x,y,z,-d.x*4+autour0(4),hasard(2,7),-d.z*4+autour0(4),.8,.07,.04,.04,.035,.03,1,.2,20);G_SON?.a(g>1.15&&SONS.impact_gros&&random()<.75?'impact_gros':random()<.55?'impact_chitine':'impact_chair',x,y,z,.7+.15*(g>1.15));
   }
-  ejecter(a,J){const p=T1.copy(M[modA(a.f)].points.ejection||T2.set(-.06,.13,.06)).multiplyScalar(J.ech).applyQuaternion(J.qArme).add(J.pArme),r=T2.set(-1,.35,-.12).applyQuaternion(J.q);this.douilles.ajoute(p.x,p.y,p.z,J.v.x+r.x*hasard(2.4,4.4),J.v.y+hasard(1.6,3.4),J.v.z+r.z*hasard(2.4,4.4),a.f==='canon'?3.4:a.f==='dispersion'||a.f==='chasse'?2.1:a.f==='rotatif'?1.35:a.f==='carabine'?1.2:1)}
+  ejecter(a,J){const p=T1.copy(M[modA(a.f)].points.ejection||T2.set(-.06,.13,.06)).multiplyScalar(J.ech).applyQuaternion(J.qArme).add(J.pArme),r=T2.set(-1,.35,-.12).applyQuaternion(J.q);this.douilles.ajoute(p.x,p.y,p.z,J.v.x+r.x*hasard(2.4,4.4),J.v.y+hasard(1.6,3.4),J.v.z+r.z*hasard(2.4,4.4),({canon:3.4,precision:2.9,dispersion:2.3,chasse:2.3,carabine:2.0,pistolet:1.9,fusil:1.75,pm:1.6,rotatif:1.35})[a.f]||1)}
   // ---------- Feu
   jet(a,J){
     const S=a.s,b=J.bouche,d=J.dirTir;if(!a.allume){a.allume=1;G_SON?.j('flamme_allume',1)}G_SON?.boucle('flamme',1.0);
     for(let i=0;i<4;i++){const v=hasard(22,36),e=.10;G_FX.p(FEU,b.x+d.x*.2,b.y+d.y*.2,b.z+d.z*.2,d.x*v+autour0(v*e)+J.v.x,d.y*v+autour0(v*e*.7)+.6,d.z*v+autour0(v*e)+J.v.z,hasard(.55,.95),.14,hasard(1.7,3.0),2.7,1.02,.20,.95,.75,-2.4,0,1)}if(random()<.35)G_FX.p(FUMEE,b.x+d.x*hasard(6,18),b.y+d.y*12+1,b.z+d.z*hasard(6,18),d.x*6,hasard(2,5),d.z*6,hasard(1.4,3),.8,3.6,.07,.065,.06,.5,1,-1.2);
     G_FX.lumiere(b.x+d.x*8,b.y+d.y*8+1.4,b.z+d.z*8,105,1,.50,.17,34,9);const L=min(S.port,G_FORT.rayon(b,d,S.port)),mx=b.x+d.x*L*.5,mz=b.z+d.z*L*.5,dt=1/S.cad;let k=0,n=0;
-    const li=[];G_ESSAIM.autour(mx,mz,L*.5+3,i=>li.push(i));for(const i of li){const c=G_ESSAIM.centre(i,T1).sub(b),t=c.dot(d);if(t<0||t>L+1.5)continue;const r=sqrt(max(0,c.lengthSq()-t*t))-ESP[fEsp[i]].ra*.8;if(r>.35+t*S.cone)continue;n++;k+=G_ESSAIM.blesser(i,S.deg*dt*G_P.puissance*(random()<.5?2:0),{genre:'feu',feu:5,feuD:12*S.rel,dx:d.x,dz:d.z,pousse:.4})}
+    G_RAMASSAGE.tir(b,d,L);const li=[];G_ESSAIM.autour(mx,mz,L*.5+3,i=>li.push(i));for(const i of li){const c=G_ESSAIM.centre(i,T1).sub(b),t=c.dot(d);if(t<0||t>L+1.5)continue;const r=sqrt(max(0,c.lengthSq()-t*t))-ESP[fEsp[i]].ra*.8;if(r>.35+t*S.cone)continue;n++;k+=G_ESSAIM.blesser(i,S.deg*dt*G_P.puissance*(random()<.5?2:0),{genre:'feu',feu:5,feuD:12*S.rel,dx:d.x,dz:d.z,pousse:.4})}
     for(let q=0;q<GEANTS.length;q++){const g=GEANTS[q];if(g.vif){const t=g.ligne(b,d,L,1.2);if(t>=0)g.blesser(S.deg*dt*1.5,{genre:'feu'})}}
+    {const a=TirAmi.siens(b,d,min(L,S.port));if(a)TirAmi.blesser(a,S.deg*dt,b.x+d.x*a[0],b.z+d.z*a[0])}
     this.compter(k);if(n&&random()<.3)G_HUD?.touche(k>0);const s=hasard(.35,1)*L,x=b.x+d.x*s,z=b.z+d.z*s;if(b.y+d.y*s<praticable(x,z)+2.4)this.enflammer(x+autour0(s*.14),z+autour0(s*.14),hasard(1.3,2.3)*(S.nap>2?1.35:1),hasard(2.5,4.5)*(S.nap||1),S.rel);
   }
   enflammer(x,z,r,t,rel=1,par=null){if(!dedans(x,z))return;for(const f of this.feux)if(hypot(f.x-x,f.z-z)<f.r*.7){f.t=min(16,max(f.t,t));f.rel=max(f.rel||1,rel);f.r=min(3.4,f.r+.1);return}if(this.feux.length>=70)this.feux.shift();this.feux.push({x,z,y:praticable(x,z),r,t,e:0,rel,par,id:par&&par!=='poste'?null:this.auteur||this.a?.id});G_TERRAIN.marques.poser(x,z,r*1.3,.95,0,0,0,.9)}
@@ -3696,8 +5278,9 @@ class Arsenal{
   rail(a,J,o,d){
     const S=a.s,b=J.bouche,L=min(rayonSol(o,d,S.port),S.port),h=G_ESSAIM.ligne(o,d,L,S.large,600),vus=new Set(h.map(e=>e[1]));const loin=new Set();let k=0;for(const [,i] of G_MAREE.ligne(o,d,L,S.large,400)){loin.add(i);k+=G_MAREE.blesser(i,S.deg)}
     // Tir rasant : le rayon ne s'arrete pas au sol, il le laboure
-    let L2=0,o2=null,d2=null;if(L<S.port-2){const p=new V3().copy(o).addScaledVector(d,L),n=normaleDe(H,p.x,p.z,new V3(),1.5),g=-d.dot(n);{const ras=g>0&&g<.62,yp=p.y;/* Une levee de terre trop raide pour ricocher : il la creve, a plat, sur quatorze metres */if(ras){d2=d.clone().addScaledVector(n,g+.015).normalize();o2=p.addScaledVector(n,.9);L2=min(S.port-L,g<.30?18+42*(1-g/.30):18*(1-(g-.30)/.36))}else{d2=d.clone().setY(0).normalize();o2=p.setY(yp+1.2);L2=min(S.port-L,14)}/* Il suit le terrain : ce qui se terre dans un cratere, juste derriere le bord, y passe aussi */{const w=hypot(d.x,d.z)||1,ux=d.x/w,uz=d.z/w,F=min(L2,24);for(let t=1;t<F;t+=1.6){const x=o2.x+ux*t,z=o2.z+uz*t,y=sol(x,z);if(y-yp>2.4)break;G_ESSAIM.autour(x,z,S.large+.4,i=>{if(!vus.has(i)&&fEt[i]===1&&abs(fY[i]-y)<2.5){vus.add(i);h.push([L+t,i])}})}}L2=min(L2,rayonSol(o2,d2,L2));for(const e of G_ESSAIM.ligne(o2,d2,L2,S.large,400))if(!vus.has(e[1])){vus.add(e[1]);h.push(e)}for(const [,i] of G_MAREE.ligne(o2,d2,L2,S.large,300))if(!loin.has(i))k+=G_MAREE.blesser(i,S.deg)}}this.coup('rail');G_SON?.j('queue_lourde',1);J.v.addScaledVector(d,-5);J.secouer(.6);const q=T5.copy(o).addScaledVector(d,L).clone();
+    G_RAMASSAGE.tir(o,d,L);let L2=0,o2=null,d2=null;if(L<S.port-2){const p=new V3().copy(o).addScaledVector(d,L),n=normaleDe(H,p.x,p.z,new V3(),1.5),g=-d.dot(n);{const ras=g>0&&g<.62,yp=p.y;/* Une levee de terre trop raide pour ricocher : il la creve, a plat, sur quatorze metres */if(ras){d2=d.clone().addScaledVector(n,g+.015).normalize();o2=p.addScaledVector(n,.9);L2=min(S.port-L,g<.30?18+42*(1-g/.30):18*(1-(g-.30)/.36))}else{d2=d.clone().setY(0).normalize();o2=p.setY(yp+1.2);L2=min(S.port-L,14)}/* Il suit le terrain : ce qui se terre dans un cratere, juste derriere le bord, y passe aussi */{const w=hypot(d.x,d.z)||1,ux=d.x/w,uz=d.z/w,F=min(L2,24);for(let t=1;t<F;t+=1.6){const x=o2.x+ux*t,z=o2.z+uz*t,y=sol(x,z);if(y-yp>2.4)break;G_ESSAIM.autour(x,z,S.large+.4,i=>{if(!vus.has(i)&&fEt[i]===1&&abs(fY[i]-y)<2.5){vus.add(i);h.push([L+t,i])}})}}L2=min(L2,rayonSol(o2,d2,L2));for(const e of G_ESSAIM.ligne(o2,d2,L2,S.large,400))if(!vus.has(e[1])){vus.add(e[1]);h.push(e)}for(const [,i] of G_MAREE.ligne(o2,d2,L2,S.large,300))if(!loin.has(i))k+=G_MAREE.blesser(i,S.deg)}}this.coup('rail');G_SON?.j('queue_lourde',1);J.v.addScaledVector(d,-5);J.secouer(.6);const q=T5.copy(o).addScaledVector(d,L).clone();
     G_FX.trait(b,q,.26*S.large,.42,.5,1.3,2.9);G_FX.trait(b,q,.83*S.large,.22,.10,.30,.75);if(L2>1){const f=o2.clone().addScaledVector(d2,L2);G_FX.trait(o2,f,.26*S.large,.42,.5,1.3,2.9);G_FX.trait(o2,f,.83*S.large,.22,.10,.30,.75)}for(let t=1;t<min(L,170);t+=2.1){const x=b.x+d.x*t,y=b.y+d.y*t,z=b.z+d.z*t,w=random()*TAU,e=.35;G_FX.p(FUMEE,x+cos(w)*e,y+sin(w)*e,z,cos(w)*1.4,sin(w)*1.4,autour0(1),hasard(.5,1.4),.14,.9,.55,.70,.85,.35,1.6);if(random()<.4)G_FX.p(ETINCELLE,x,y,z,autour0(7),autour0(6)+2,autour0(7),.45,.045,.01,.7,1.6,3,1,1,9,.03)}
+    {const vu=new Set(),p=new V3().copy(o);let r=0;for(let n=0;n<4;n++){const a=TirAmi.siens(p,d,L-r);if(!a)break;if(!vu.has(a[1])){vu.add(a[1]);TirAmi.blesser(a,S.deg,p.x,p.z)}r+=a[0]+3.2;p.copy(o).addScaledVector(d,r)}}
     G_FORT.zone(q.x,q.y,q.z,2.6,420);for(const [t,i] of h)k+=G_ESSAIM.blesser(i,S.deg*G_P.puissance,{genre:'rail',brise:S.brise,dx:d.x+autour0(.4),dy:d.y,dz:d.z+autour0(.4),pousse:20,haut:7});for(const [O,D,N,t0] of [[o,d,L,2],[o2,d2,L2,.5]])for(let t=t0;t<N;t+=1.6){const x=O.x+D.x*t,z=O.z+D.z*t,g=sol(x,z);if(O.y+D.y*t<g+2.4){G_TERRAIN.marques.poser(x,z,1.2,.9,0,0,0,1);if(random()<.45)G_TERRAIN.creuser(x,z,1.3,.35);if(random()<.5)G_FX.poussiere(x,g,z,2.2,3);if(S.sillon&&random()<.5&&t<150)this.enflammer(x,z,2,6,S.rel)}}
     if(L<S.port-2){G_FX.explosion(q.x,q.y,q.z,3.4,'plasma',J.p.distanceTo(q));G_TERRAIN.creuser(q.x,q.z,2.2,.7);G_SON?.a('explo_petite',q.x,q.y,q.z,1)}this.compter(k);G_HUD?.touche(k>0);if(k>=14)G_TEMPS.ralentir(.35,.28);
   }
@@ -3709,7 +5292,7 @@ class Arsenal{
   lancer(J){if(this.grenades<=0||J.gren>0||J.mort||J.saisi)return;this.grenades--;J.gren=1;const a=this.a;if(a)a.r=0;G_SON?.j('grenade_lance',.9);apres(.15,()=>{if(J.mort||J.saisi)return;const [p,v]=this.depart(J);this.pr.push({ty:'grenade',p,v,t:0,q:new T.Quaternion(),w:T3.set(autour0(9),autour0(9),autour0(9)).clone(),reb:0})})}
   projectiles(dt,J){
     for(let k=this.pr.length-1;k>=0;k--){const o=this.pr[k];o.t+=dt;const p=o.p,av=PRO_A.copy(p).clone();if(o.ty==='grenade'||o.ty==='obus')o.v.y-=(o.ty==='obus'?15:21)*dt;p.addScaledVector(o.v,dt);const d=PRO_D.copy(p).sub(av).clone(),L=d.length()||1e-6;d.divideScalar(L);let fin=o.t>(o.ty==='grenade'?1.55:o.ty==='trou'?2.6:9),t=1e9,bete=false;if(o.S?.grappe&&o.t>.18&&!o.gr){const g=T4.copy(p).addScaledVector(d,44);if(rayonSol(p,d,46)<44||G_ESSAIM.ligne(p,d,40,1.5,1).length||o.t>4.5){o.gr=1;fin=true}}
-      {const bo=o.ty==='bolide',h=bo?VIDE:G_ESSAIM.ligne(av,d,L,.25,1),lo=!h.length&&max(abs(p.x),abs(p.z))>G_MAREE.bord&&G_MAREE.viv?G_MAREE.proche(p.x,p.y,p.z,2.2):0;if(bo&&!G_J.mort&&p.distanceTo(T4.copy(G_J.p).setY(G_J.p.y+1.2))<2.2)fin=true;if(lo)fin=true;const tb=h.length?h[0][0]:1e9,td=min(G_FORT.rayon(av,d,L+.05),rayonSol(av,d,L+.05));bete=tb<=td;t=min(tb,td)}
+      {const bo=o.ty==='bolide',h=bo?VIDE:G_ESSAIM.ligne(av,d,L,.25,1),lo=!h.length&&max(abs(p.x),abs(p.z))>G_MAREE.bord&&G_MAREE.viv?G_MAREE.proche(p.x,p.y,p.z,2.2):0;if(bo&&!G_J.mort&&p.distanceTo(T4.copy(G_J.p).setY(G_J.p.y+1.2))<2.2)fin=true;if(lo)fin=true;const tb=h.length?h[0][0]:1e9,td=min(G_FORT.rayon(av,d,L+.05),rayonSol(av,d,L+.05));bete=tb<=td;t=min(tb,td);if(!bo&&o.ty!=='obus'&&o.ty!=='missile')G_RAMASSAGE.tir(av,d,min(L,t));if(!bo&&o.ty!=='obus'&&o.ty!=='missile'&&o.t>.05){const a=TirAmi.siens(av,d,L+.05);if(a&&a[0]<t){t=a[0];bete=o.ty!=='grenade'}}}
       if(t<=L){if(o.ty==='grenade'&&!bete){const n=normaleDe(HS,p.x,p.z,T3,.5);p.copy(av);const y=praticable(p.x,p.z);if(p.y<y+.1)p.y=y+.1;const vn=o.v.dot(n);if(vn<0)o.v.addScaledVector(n,-1.45*vn);else o.v.multiplyScalar(-.3);o.v.multiplyScalar(.62);o.reb++;if(o.reb<4)G_SON?.a('grenade_rebond',p.x,p.y,p.z,.7);if(o.reb===1)o.t=max(o.t,1.0)}else{p.copy(av).addScaledVector(d,t);fin=true}}
       if(o.ty==='roquette'){this.jA=(this.jA||0)+dt*60;for(let q=0;q<2;q++){const u=random()*L;G_FX.p(FUMEE,p.x-d.x*u,p.y-d.y*u,p.z-d.z*u,autour0(.8),autour0(.8),autour0(.8),hasard(.9,2),.14,1.3,.50,.48,.46,.55,1)}G_FX.p(FEU,p.x-d.x*.4,p.y-d.y*.4,p.z-d.z*.4,o.v.x*.7,o.v.y*.7,o.v.z*.7,.12,.22,.10,2.8,1.3,.4,1);G_FX.p(HALO,p.x,p.y,p.z,o.v.x,o.v.y,o.v.z,.05,1.2,1,.9,.4,.12,1);if(!o.son||o.t>o.son){o.son=o.t+.25;G_FX.lumiere(p.x,p.y,p.z,60,1,.6,.25,20,7)}}
       else if(o.ty==='missile'){o.v.y-=4*dt;for(let q=0;q<2;q++){const u=random()*L;G_FX.p(FUMEE,p.x-d.x*u,p.y-d.y*u,p.z-d.z*u,autour0(.6),autour0(.6),autour0(.6),hasard(.7,1.3),.10,.8,.5,.48,.46,.45,1)}G_FX.p(HALO,p.x,p.y,p.z,o.v.x,o.v.y,o.v.z,.05,.8,.7,1.2,.6,.2,1)}
@@ -3722,11 +5305,11 @@ class Arsenal{
   // Sept charges qui s'ecartent en tombant
   grapper(p,d,o){const S=o.S;for(let q=0;q<S.grappe;q++){const a=q/S.grappe*TAU+random(),e=q?hasard(5,13):0;this.pr.push({ty:'roquette',p:p.clone(),v:d.clone().multiplyScalar(S.vit*.5).add(T2.set(cos(a)*e*1.5,-8+autour0(4),sin(a)*e*1.5)),t:0,id:o.id,S:{...S,grappe:0}})}G_FX.p(ECLAT,p.x,p.y,p.z,0,0,0,.06,.6,1.6,2.8,1.4,.5,1);G_SON?.a('explo_petite',p.x,p.y,p.z,1,1.3)}
   // Ce que tirent les colosses : cela blesse le joueur, les robots et les murs
-  bolide(p,o){const J=G_J,x=p.x,y=p.y,z=p.z,R=o.R,d=hypot(x-J.p.x,y-J.p.y-1,z-J.p.z);G_FX.explosion(x,y+.2,z,R,'feu',d);G_SON?.a('colosse_impact',x,y,z,1.6);if(d<R+1)J.blesser(o.D*(1.15-.6*d/(R+1)),x,z,14,'souffle');J.secouer(min(.8,7/(6+d)));G_FORT.zone(x,y,z,R*.8,[150,215,250][G_P?.d||0]);if(dedans(x,z)){G_TERRAIN.creuser(x,z,R*.5,R*.16);G_TERRAIN.marques.poser(x,z,R*1.1,1,0,0,0,1);this.enflammer(x,z,1.6,3)}G_ESSAIM.zone(x,y,z,R*.7,90*G_ESSAIM.force,{par:'colosse',geants:false});for(const r of G_ROBOTS.L)if(r.a&&r.pv>0&&hypot(r.p.x-x,r.p.z-z)<R+1.6&&y>r.p.y-R&&y<r.p.y+7+R)r.blesser(260);G_TOURS.L.forEach((t,i)=>{if(t.pv>0&&hypot(t.x-x,max(0,abs(t.y+1-y)-1),t.z-z)<R)G_TOURS.blesser(i,260,x,z)});G_DECOR?.zone(x,y,z,R,200)}
+  bolide(p,o){const J=G_J,x=p.x,y=p.y,z=p.z,R=o.R,d=hypot(x-J.p.x,y-J.p.y-1,z-J.p.z);G_FX.explosion(x,y+.2,z,R,'feu',d);G_SON?.a('colosse_impact',x,y,z,1.6);if(o.col){G_COLERE.frappe(x,z,R,2.4,700*G_COLERE.fureur,{y,muet:1})}else if(d<R+1)J.blesser(o.D*(1.15-.6*d/(R+1)),x,z,14,'souffle');J.secouer(min(.8,7/(6+d)));if(!o.col)G_FORT.zone(x,y,z,R*.8,[150,215,250][G_P?.d||0]);if(dedans(x,z)){G_TERRAIN.creuser(x,z,R*.5,R*.16);G_TERRAIN.marques.poser(x,z,R*1.1,1,0,0,0,1);this.enflammer(x,z,1.6,3)}G_ESSAIM.zone(x,y,z,R*.7,90*G_ESSAIM.force,{par:'colosse',geants:false});for(const r of G_ROBOTS.L)if(r.a&&r.pv>0&&hypot(r.p.x-x,r.p.z-z)<R+1.6&&y>r.p.y-R&&y<r.p.y+7+R)r.blesser(260);G_TOURS.L.forEach((t,i)=>{if(t.pv>0&&hypot(t.x-x,max(0,abs(t.y+1-y)-1),t.z-z)<R)G_TOURS.blesser(i,260,x,z)});G_DECOR?.zone(x,y,z,R,950)}
   // Une explosion change le monde : terrain, murs, morts, debris, arbres, et celui qui est trop pres
   explosion(x,y,z,R,D,o={}){
-    const J=G_J,d=hypot(x-J.p.x,y-J.p.y-1,z-J.p.z),g=praticable(x,z),h=sol(x,z);G_FX.explosion(x,y,z,R,o.ty||'feu',d);let k=G_ESSAIM.zone(x,y,z,R,D*G_P.puissance,{...(o.zone||{}),brise:o.brise,par:o.tour?'tour':undefined});k+=G_MAREE.zone(x,y,z,R,D,{par:o.tour?'tour':undefined});const pres_=dedans(x,z);if(!o.sansFort)G_FORT.zone(x,y,z,R*.72,D*(o.fort??.42));
-    if(pres_&&y<h+R*.6){G_TERRAIN.creuser(x,z,R*.50,R*.17);G_TERRAIN.marques.poser(x,z,R*1.15,1,0,0,0,1)}G_CADAVRES.souffler(x,z,R*.95,1);G_DEBRIS.souffler(x,y,z,R*1.2,R*1.9);this.douilles.souffler(x,y,z,R);G_DECOR?.zone(x,y,z,R,D);J.souffle(x,y,z,R*(o.tour?.6:1));if(!o.muet){G_SON?.a(R>11?'explo_grosse':R>6.5?'explo_moyenne':'explo_petite',x,y,z,1.2);if(d>60)G_SON?.a('explo_loin',x,y,z,1);if(d<70)G_SON?.a('gravats',x,y,z,.7);if(d<R*2.2)G_SON?.etouffer(min(1,1.3-d/(R*2.2)))}
+    const J=G_J,d=hypot(x-J.p.x,y-J.p.y-1,z-J.p.z),g=praticable(x,z),h=sol(x,z);G_FX.explosion(x,y,z,R,o.ty||'feu',d);let k=G_ESSAIM.zone(x,y,z,R,D*G_P.puissance,{...(o.zone||{}),brise:o.brise,par:o.tour?'tour':undefined});k+=G_MAREE.zone(x,y,z,R,D,{par:o.tour?'tour':undefined});const pres_=dedans(x,z);if(!o.sansFort)G_FORT.zone(x,y,z,R*.72,D*(o.tour?.42:o.fort!==undefined?min(1,o.fort*5):1));if(!o.tour)TirAmi.zone(x,y,z,R,D*(o.fort!==undefined?.5:1));
+    if(pres_&&y<h+R*.6){G_TERRAIN.creuser(x,z,R*.50,R*.17);G_TERRAIN.marques.poser(x,z,R*1.15,1,0,0,0,1)}G_CADAVRES.souffler(x,z,R*.95,1);G_DEBRIS.souffler(x,y,z,R*1.2,R*1.9);this.douilles.souffler(x,y,z,R);G_DECOR?.zone(x,y,z,R,D);J.souffle(x,y,z,R,D,o.tour);if(!o.muet){G_SON?.a(R>11?'explo_grosse':R>6.5?'explo_moyenne':'explo_petite',x,y,z,1.2);if(d>60)G_SON?.a('explo_loin',x,y,z,1);if(d<70)G_SON?.a('gravats',x,y,z,.7);if(d<R*2.2)G_SON?.etouffer(min(1,1.3-d/(R*2.2)))}
     if(random()<.5)this.enflammer(x+autour0(R*.3),z+autour0(R*.3),hasard(1,1.9),hasard(1.5,3.5),1,o.tour?'tour':null);this.compter(k);if(!o.tour&&k)G_HUD?.touche(true);if(k>=22&&!o.tour)G_TEMPS.ralentir(.42,.22);return k;
   }
   // ---------- Singularite
@@ -3754,14 +5337,13 @@ class Arsenal{
     if(F.c<0){F.c=.06;if(dedans(p.x,p.z))G_TERRAIN.creuser(p.x,p.z,3.9,.34);G_TERRAIN.marques.poser(p.x,p.z,6.4,1,0,0,0,1)}this.auteur=null;if(F.t>D+.25){this.foudre=null;for(const m of this.fms)m.visible=false;G_SON?.j('foudre_fin',1);G_HUD?.dire(nb(F.k)+' d’un seul coup',2.2);if(random()<2)for(let i=0;i<6;i++)this.enflammer(p.x+autour0(6),p.z+autour0(6),2.2,6)}
   }
   dessiner(){
-    for(const f in this.lots)this.lots[f].debut();const a=this.a,J=G_J,vu=!J.cache&&!J.pilote&&!(J.mort>1.4);if(vu&&this.paires){for(let k=0;k<2;k++){const s=this.deux[k];if(s)this.dessinerArme(s,J.mains[k].pArme,J.mains[k].qArme,k,J)}}else if(vu&&a&&J.cl!=='c')this.dessinerArme(a,J.pArme,J.qArme,0,J);else if(a&&vu){const L=this.lots[modA(a.f)],P=this.poses[modA(a.f)][0].repos(),o=P.o.i,S=a.s,ra=a.r>0?1-a.r/a.rT:0;if(o.culasse!==undefined){if(a.f==='precision'){ // Verrou : le levier se leve, la culasse recule puis revient, le levier se rabat
-        const v=a.r>0?rampe(ra,.76,.80)*(1-rampe(ra,.93,.97)):a.c>0?(u=>rampe(u,.36,.46)*(1-rampe(u,.80,.90)))(1-a.c*S.cad):0,l=a.r>0?rampe(ra,.70,.76)*(1-rampe(ra,.96,1)):a.c>0?(u=>rampe(u,.26,.36)*(1-rampe(u,.90,.99)))(1-a.c*S.cad):0;P.d[o.culasse].set(0,0,-.135*v);if(o.levier!==undefined)P.tourne('levier',0,0,-1.05*l)}else if(a.f==='carabine'){const u=a.r>0?lim((ra-.80)/.18,0,1):a.c>0?1-a.c*S.cad:1,l=rampe(u,.12,.40)*(1-rampe(u,.58,.92));P.tourne('levier',-.96*l);P.d[o.culasse].set(0,0,-.09*l)}/* Les chiens s'abattent au tir, et se rearment canons refermes */else if(a.f==='chasse')P.tourne('culasse',.84*(a.r>0?1-rampe(ra,.88,.97):a.m<=0?1:min(1,a.cul*1.5)));else P.d[o.culasse].set(0,0,-.085*(a.cul>0?sin(PI*min(1,a.cul)):0)-(ra>.8&&ra<.95?.09:0))}if(o.canons!==undefined)a.f==='rotatif'?P.tourne('canons',0,0,a.ang):a.f==='chasse'?P.tourne('canons',ra>0?.80*rampe(ra,.03,.14)*(1-rampe(ra,.78,.88)):0):P.d[o.canons].set(0,0,-.05*a.cul);if(a.f==='riveteuse'&&o.chargeur!==undefined){a.tb=(a.tb||0)+(((a.nt||0)*PI/6)-(a.tb||0))*.35;P.tourne('chargeur',0,0,a.tb)}if(o.chargeur!==undefined&&ra>0){const u=ra<.5?doux((ra-.12)/.16):1-doux((ra-.46)/.10);P.d[o.chargeur].set(a.f==='pm'?.50*u:0,a.f==='pm'?-.10*u:a.f==='chasse'?0:-.55*u,(a.f==='chasse'?-.11:-.05)*u);P.e[o.chargeur]=u>.98?0:1}else if(o.chargeur!==undefined)P.e[o.chargeur]=1;if(o.levier!==undefined&&a.f!=='precision'&&a.f!=='carabine')P.tourne('levier',ra>.82&&ra<.98?-.5*sin(PI*(ra-.82)/.16):0);
+    for(const f in this.lots)this.lots[f].debut();const a=this.a,J=G_J,vu=!J.cache&&!J.pilote&&!(J.mort>1.4);if(vu&&this.paires){for(let k=0;k<2;k++){const s=this.deux[k];if(s)this.dessinerArme(s,J.mains[k].pArme,J.mains[k].qArme,k,J)}}else if(vu&&a&&J.cl!=='c')this.dessinerArme(a,J.pArme,J.qArme,0,J);else if(a&&vu){const L=this.lots[modA(a.f)],P=this.poses[modA(a.f)][0].repos(),o=P.o.i,S=a.s,ra=a.r>0?1-a.r/a.rT:0;if(!animerArme(a,P)){if(o.culasse!==undefined)P.d[o.culasse].set(0,0,-.085*(a.cul>0?sin(PI*min(1,a.cul)):0));if(o.canons!==undefined)P.d[o.canons].set(0,0,-.05*a.cul);if(o.chargeur!==undefined&&ra>0){const u=ra<.5?doux((ra-.12)/.16):1-doux((ra-.46)/.10);P.d[o.chargeur].set(0,-.55*u,-.05*u);P.e[o.chargeur]=u>.98?0:1}else if(o.chargeur!==undefined)P.e[o.chargeur]=1;if(o.levier!==undefined)P.tourne('levier',ra>.82&&ra<.98?-.5*sin(PI*(ra-.82)/.16):0)}
       P.calcul().ecrire();const lu=a.f==='precision'?.5:a.f==='rail'?max(.25,a.ap/(S.charge||1)):a.f==='trou'?1:a.f==='arc'?.6+.4*random():a.f==='flamme'?.8:.5;L.ajoute(J.pArme.x,J.pArme.y,J.pArme.z,1,J.qArme,P.ligne,a.r>0?0:a.m/S.charg,a.chaud**1.4,lu,...(a.f==='trou'?[1.2,.45,2.6]:a.f==='flamme'?[2.2,.8,.2]:[.4,1.2,2.6]),0)}
     for(const f in this.lots)this.lots[f].fin();for(const k in this.lp)this.lp[k].debut();if(this.lp.grenade)for(const o of this.pr)if(o.ty==='grenade')this.lp.grenade.ajoute(o.p.x,o.p.y,o.p.z,1.15,o.q.x,o.q.y,o.q.z,o.q.w,16777215,0,.5,-1,0,0,0,2);for(const k in this.lp)this.lp[k].fin();this.dessinerClasse();this.douilles.dessiner();
   }
 }
 // Pour chaque famille : force du coup, grave ajoute (nul : les prises de la 6.0 ont deja leur coup de poing), echo et sa force, combien le reste du monde s'efface
-const BRUITS={pistolet:{g:1,q:'queue_legere',qv:.45,b:.72},carabine:{g:1.05,q:'queue_lourde',qv:.55,b:.60},chasse:{g:1.1,q:'queue_lourde',qv:.75,b:.45},riveteuse:{g:.95,b:.80},pm:{g:.9,q:'queue_legere',qv:.16,b:.80},fusil:{g:1,q:'queue_legere',qv:.26,b:.74},precision:{g:1.1,q:'queue_lourde',qv:.8,b:.42},dispersion:{g:1.1,q:'queue_lourde',qv:.6,b:.45},canon:{g:1.5,q:'queue_lourde',qv:.8,b:.38},roquette:{g:1,q:'queue_lourde',qv:.6,b:.42},rail:{g:1.1,q:'queue_lourde',qv:.9,b:.38},lance:{g:1,b:.62},essaim:{g:1.6,q:'queue_legere',qv:.2,b:.68},plasma:{g:1,q:'queue_legere',qv:.35,b:.55},pieu:{g:1.4,q:'queue_legere',qv:.4,b:.45},masse:{g:1.5,q:'queue_lourde',qv:.7,b:.38}};
+const BRUITS={pistolet:{g:1.35,q:'queue_lourde',qv:.50,b:.60},carabine:{g:1.3,q:'queue_lourde',qv:.70,b:.52},chasse:{g:1.1,q:'queue_lourde',qv:.75,b:.45},riveteuse:{g:.95,b:.80},pm:{g:1.15,q:'queue_legere',qv:.26,b:.72},fusil:{g:1.25,q:'queue_legere',qv:.34,b:.68},precision:{g:1.1,q:'queue_lourde',qv:.8,b:.42},dispersion:{g:1.1,q:'queue_lourde',qv:.6,b:.45},canon:{g:1.5,q:'queue_lourde',qv:.8,b:.38},roquette:{g:1,q:'queue_lourde',qv:.6,b:.42},rail:{g:1.1,q:'queue_lourde',qv:.9,b:.38},lance:{g:1,b:.62},essaim:{g:1.6,q:'queue_legere',qv:.2,b:.68},plasma:{g:1,q:'queue_legere',qv:.35,b:.55},pieu:{g:1.4,q:'queue_legere',qv:.4,b:.45},masse:{g:1.5,q:'queue_lourde',qv:.7,b:.38}};
 // ---------- Douilles : du laiton qui saute, rebondit, et tapisse le sol
 const NDO=1600;
 class Douilles{
@@ -3817,9 +5399,9 @@ Object.assign(Arsenal.prototype,{
   // ---------- Un tir des trois classes. Renvoie vrai s'il est traite ici
   tirerClasse(a,J,o,d){const f=a.f,m={lance:'lance_',rayon:'rayon_',essaim:'essaim_',plasma:'plasma_',pieu:'pieu_',masse:'masse_',canon:'canon_',mortier:'mortier_',missiles:'missiles_',ventouse:'ventouse_'}[f];if(m){this[m](a,J,o,d);return true}if(f==='bruleur'){this.jet(a,J);return true}return false},
   lance_(a,J,o,d0){const S=a.s,u=a.u??1,b=J.bouche.clone(),n=S.lames||1;let tu=0,to=0;for(let q=0;q<n;q++){const d=d0.clone();if(n>1){const w=(q-(n-1)/2)*.06,x=d.x,z=d.z;d.x=x*cos(w)-z*sin(w);d.z=x*sin(w)+z*cos(w)}const L=min(rayonSol(o,d,S.port),G_FORT.rayon(o,d,S.port)),h=G_ESSAIM.ligne(o,d,L,.55,S.perce);let dg=S.deg*u**1.4*G_P.puissance,fin=L;
-      for(const [t,i] of h){const k=1-(1-(S.fin||.2))*rampe(t,8,S.port),x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;this.impact(x,y,z,d,'precision');tu+=G_ESSAIM.blesser(i,dg*k,{genre:'rail',brise:S.brise,dx:d.x,dy:d.y,dz:d.z,pousse:S.pousse*k,haut:6});to++;dg*=.92;if(i<=-10&&S.perce<12){fin=t;break}}if(h.length>=S.perce)fin=min(fin,h[h.length-1][0]);const e=P2A.copy(o).addScaledVector(d,fin);G_FX.trait(b,e,.15*(.6+u*.6),.20,...VIOLET);G_FX.trait(b,e,.55*(.5+u*.5),.13,.40,.16,.95);G_FX.lier(2);for(let t=1.5;t<fin;t+=2.2)G_FX.p(ETINCELLE,b.x+(e.x-b.x)*t/fin,b.y+(e.y-b.y)*t/fin,b.z+(e.z-b.z)*t/fin,autour0(5),autour0(4)+1,autour0(5),.35,.04,.01,1.7,.9,3.2,1,1,8,.03);if(fin<S.port-1&&!h.length)for(let k=0;k<6;k++)G_FX.p(ETINCELLE,e.x,e.y,e.z,autour0(7),hasard(1,7),autour0(7),.4,.05,.01,1.7,.9,3.2,1,1,14,.03)}
+      for(const [t,i] of h){const k=1-(1-(S.fin||.2))*rampe(t,8,S.port),x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;this.impact(x,y,z,d,'precision');tu+=G_ESSAIM.blesser(i,dg*k,{genre:'rail',brise:S.brise,dx:d.x,dy:d.y,dz:d.z,pousse:S.pousse*k,haut:6});to++;dg*=.92;if(i<=-10&&S.perce<12){fin=t;break}}if(h.length>=S.perce)fin=min(fin,h[h.length-1][0]);G_RAMASSAGE.tir(o,d,fin);const e=P2A.copy(o).addScaledVector(d,fin);G_FX.trait(b,e,.15*(.6+u*.6),.20,...VIOLET);G_FX.trait(b,e,.55*(.5+u*.5),.13,.40,.16,.95);G_FX.lier(2);for(let t=1.5;t<fin;t+=2.2)G_FX.p(ETINCELLE,b.x+(e.x-b.x)*t/fin,b.y+(e.y-b.y)*t/fin,b.z+(e.z-b.z)*t/fin,autour0(5),autour0(4)+1,autour0(5),.35,.04,.01,1.7,.9,3.2,1,1,8,.03);if(fin<S.port-1&&!h.length)for(let k=0;k<6;k++)G_FX.p(ETINCELLE,e.x,e.y,e.z,autour0(7),hasard(1,7),autour0(7),.4,.05,.01,1.7,.9,3.2,1,1,14,.03)}
     G_FX.lumiere(b.x+d0.x*3,b.y+d0.y*3,b.z+d0.z*3,150*u,.6,.35,1,22,14);this.coup('lance',.75+.25*u);J.v.addScaledVector(d0,-2.4*u);J.recul(S.recul*u);J.secouer(.22*u);if(to)G_HUD?.touche(tu>0)},
-  rayon_(a,J,o,d){const S=a.s,b=J.bouche,L=min(rayonSol(o,d,S.port),G_FORT.rayon(o,d,S.port)),h=G_ESSAIM.ligne(o,d,L,.12,S.perce);let fin=L,tu=0;for(const [t,i] of h){const k=1-(1-(S.fin||.5))*rampe(t,30,S.port);tu+=G_ESSAIM.blesser(i,S.deg*k*G_P.puissance,{genre:'feu',feu:1.2,feuD:6*S.rel,dx:d.x,dz:d.z,pousse:.5});if(random()<.4)G_FX.p(FUMEE,o.x+d.x*t,o.y+d.y*t,o.z+d.z*t,autour0(1),2,autour0(1),.5,.1,.7,.25,.22,.2,.4,2)}if(h.length>=S.perce)fin=h[h.length-1][0];const e=P2A.copy(o).addScaledVector(d,fin);G_FX.trait(b,e,.055,.07,...CYAN);G_FX.trait(b,e,.19,.06,.16,.40,.85);G_FX.lier(2);if(random()<.5){G_FX.p(ETINCELLE,e.x,e.y,e.z,autour0(5),hasard(0,5),autour0(5),.3,.03,.01,1,2.2,3.4,1,1,12,.03);if(dedans(e.x,e.z)&&fin===L)G_TERRAIN.marques.poser(e.x,e.z,.35,.7,0,0,0,.7)}if(random()<.3)G_FX.lumiere(e.x,e.y+.3,e.z,34,.4,.75,1,10,16);G_SON?.boucle(sonOu('rayon','foudre'),SONS.rayon?2:.35,SONS.rayon?1:2);J.kick=max(J.kick,.12);if(h.length)G_HUD?.touche(tu>0)},
+  rayon_(a,J,o,d){const S=a.s,b=J.bouche,L=min(rayonSol(o,d,S.port),G_FORT.rayon(o,d,S.port)),h=G_ESSAIM.ligne(o,d,L,.12,S.perce);let fin=L,tu=0;for(const [t,i] of h){const k=1-(1-(S.fin||.5))*rampe(t,30,S.port);tu+=G_ESSAIM.blesser(i,S.deg*k*G_P.puissance,{genre:'feu',feu:1.2,feuD:6*S.rel,dx:d.x,dz:d.z,pousse:.5});if(random()<.4)G_FX.p(FUMEE,o.x+d.x*t,o.y+d.y*t,o.z+d.z*t,autour0(1),2,autour0(1),.5,.1,.7,.25,.22,.2,.4,2)}if(h.length>=S.perce)fin=h[h.length-1][0];G_RAMASSAGE.tir(o,d,fin);const e=P2A.copy(o).addScaledVector(d,fin);G_FX.trait(b,e,.055,.07,...CYAN);G_FX.trait(b,e,.19,.06,.16,.40,.85);G_FX.lier(2);if(random()<.5){G_FX.p(ETINCELLE,e.x,e.y,e.z,autour0(5),hasard(0,5),autour0(5),.3,.03,.01,1,2.2,3.4,1,1,12,.03);if(dedans(e.x,e.z)&&fin===L)G_TERRAIN.marques.poser(e.x,e.z,.35,.7,0,0,0,.7)}if(random()<.3)G_FX.lumiere(e.x,e.y+.3,e.z,34,.4,.75,1,10,16);G_SON?.boucle(sonOu('rayon','foudre'),SONS.rayon?2:.35,SONS.rayon?1:2);J.kick=max(J.kick,.12);if(h.length)G_HUD?.touche(tu>0)},
   // Les cibles devant soi, de la plus centrale a la plus ecartee
   viser_(J,n,port,an=.46){const L=[],o=J.camPos,d=J.camDir;G_ESSAIM.autour(J.p.x+d.x*port*.5,J.p.z+d.z*port*.5,port*.62,i=>{const c=G_ESSAIM.centre(i,P2B).sub(o),l=c.length(),k=Math.acos(lim(c.dot(d)/l,-1,1));if(k<an&&l<port)L.push([k*60+l*.25+(fEsp[i]===1?-12:0),i,fGen[i]])});for(let q=0;q<GEANTS.length;q++){const g=GEANTS[q];if(!g.vif||g.fige)continue;const c=g.centre(P2B).clone().sub(o),l=c.length();if(Math.acos(lim(c.dot(d)/l,-1,1))<an&&l<port*2)L.push([-20,-10-q,undefined])}L.sort((a,b)=>a[0]-b[0]);return L.slice(0,n)},
   essaim_(a,J){const S=a.s,C=this.viser_(J,S.verrou,S.port),b=J.bouche,d=J.camDir,n=S.verrou;for(let q=0;q<n;q++){const c=C.length?C[q%C.length]:null,w=q/n*TAU,e=.35+.25*random();this.pr2.push({ty:'trait',p:b.clone(),v:d.clone().multiplyScalar(30).add(P2C.set(-cos(J.lacet)*cos(w)*14*e,sin(w)*12*e+5,sin(J.lacet)*cos(w)*14*e)),t:-q*.012,cib:c?c[1]:-1,g:c?.[2],S,id:a.id,D:S.deg})}this.coup('essaim');G_FX.lumiere(b.x,b.y,b.z,70,.6,.4,1,14,12);J.recul(S.recul)},
@@ -3848,7 +5430,7 @@ Object.assign(Arsenal.prototype,{
       const av=P2A.copy(p).clone();if(o.gr)o.v.y-=o.gr*dt;
       if(o.ty==='trait'||o.ty==='missile2'){ // Ils se tournent vers leur cible, et en changent si elle meurt
         let c=null;if(o.cib!==-1&&G_ESSAIM.vivante(o.cib,o.g))c=G_ESSAIM.centre(o.cib,P2B);else{const i=G_ESSAIM.plusProche(p.x+o.v.x*.3,p.y,p.z+o.v.z*.3,26);if(i>=0){o.cib=i;o.g=fGen[i];c=G_ESSAIM.centre(i,P2B)}else o.cib=-1}const vm=o.ty==='trait'?62:74,w=min(1,o.t*3);if(c){const e=P2C.copy(c).sub(p).normalize().multiplyScalar(vm);o.v.lerp(e,vers(3+9*w,dt))}else if(o.ty==='missile2')o.v.y-=6*dt;const l=o.v.length()||1;o.v.multiplyScalar(mix(l,vm,vers(3,dt))/l)}
-      p.addScaledVector(o.v,dt);const d=PRO_D.copy(p).sub(av).clone(),L=d.length()||1e-6;d.divideScalar(L);let fin=o.t>(o.ty==='trait'?3.2:o.ty==='missile2'?6:9),t=1e9,bete=-1;const h=G_ESSAIM.ligne(av,d,L,o.ty==='plasma'?.7*(o.u||1):.3,1);if(h.length){t=h[0][0];bete=h[0][1]}const td=min(G_FORT.rayon(av,d,L+.05),rayonSol(av,d,L+.05));if(td<t){t=td;bete=-1}if(max(abs(p.x),abs(p.z))>G_MAREE.bord&&G_MAREE.viv&&bete===-1&&t>L&&G_MAREE.proche(p.x,p.y,p.z,2.2))fin=true;
+      p.addScaledVector(o.v,dt);const d=PRO_D.copy(p).sub(av).clone(),L=d.length()||1e-6;d.divideScalar(L);let fin=o.t>(o.ty==='trait'?3.2:o.ty==='missile2'?6:9),t=1e9,bete=-1;const h=G_ESSAIM.ligne(av,d,L,o.ty==='plasma'?.7*(o.u||1):.3,1);if(h.length){t=h[0][0];bete=h[0][1]}const td=min(G_FORT.rayon(av,d,L+.05),rayonSol(av,d,L+.05));if(td<t){t=td;bete=-1}G_RAMASSAGE.tir(av,d,min(L,t));if(max(abs(p.x),abs(p.z))>G_MAREE.bord&&G_MAREE.viv&&bete===-1&&t>L&&G_MAREE.proche(p.x,p.y,p.z,2.2))fin=true;
       // Trainees
       if(o.ty==='trait'){G_FX.trait(av,p,.05,.22,...VIOLET);G_FX.p(HALO,p.x,p.y,p.z,0,0,0,.05,.5,.4,...VIOLET,1)}else if(o.ty==='plasma'){const u=o.u||1;for(let q=0;q<2;q++)G_FX.p(HALO,p.x,p.y,p.z,o.v.x,o.v.y,o.v.z,.05,.9+1.4*u,.7+u,1.1,.5,2.7,1);G_FX.p(ETINCELLE,p.x+autour0(.6*u),p.y+autour0(.6*u),p.z+autour0(.6*u),-o.v.x*.1,0,-o.v.z*.1,.4,.05,.01,1.6,.8,3,1,1,0,.04);if(random()<dt*20)G_FX.lumiere(p.x,p.y,p.z,80,.6,.35,1,16,10)}
       else if(o.ty==='missile2'){for(let q=0;q<2;q++){const u=random()*L;G_FX.p(FUMEE,p.x-d.x*u,p.y-d.y*u,p.z-d.z*u,autour0(.5),autour0(.5),autour0(.5),hasard(.6,1.2),.10,.75,.52,.50,.47,.42,1)}G_FX.p(HALO,p.x,p.y,p.z,0,0,0,.05,.7,.6,2.0,.9,.25,1)}
@@ -3908,14 +5490,66 @@ Object.assign(Arsenal.prototype,{
 });
 const S_=a=>a.s;
 
+// ===== 87-recul.js
+// Le poids des armes. Un tir est un coup dans l'epaule : l'arme recule sur un ressort, la bouche se leve, le buste encaisse, la vue suit, et tout revient en depassant un peu.
+// z : recul en metres. p : la bouche qui monte. l : la part de travers. k : raideur, a : frein. c : ce que prend le buste. m : lourdeur, l'arme traine derriere le regard. v : ce que prend la vue. g : la visee qui grimpe et qu'il faut tenir
+const RES={
+  pistolet:{z:.070,p:.40,l:.30,k:185,a:16,c:.55,m:.30,v:1.35},carabine:{z:.095,p:.21,l:.25,k:165,a:16,c:.9,m:.65,v:1.15},chasse:{z:.125,p:.30,l:.22,k:135,a:14,c:1.15,m:.65,v:1.1},
+  riveteuse:{z:.040,p:.075,l:.5,k:250,a:19,c:.5,m:1,v:1,g:.8},pm:{z:.046,p:.10,l:.6,k:290,a:18,c:.5,m:.5,v:1.05,g:1.5},fusil:{z:.052,p:.085,l:.5,k:270,a:19,c:.6,m:.85,v:1.05,g:1.2},
+  precision:{z:.165,p:.24,l:.15,k:115,a:13,c:1.35,m:1.2,v:1.15},dispersion:{z:.135,p:.26,l:.2,k:130,a:14,c:1.15,m:.9,v:1.1},flamme:{z:.012,p:.012,l:.8,k:200,a:16,c:.15,m:1.1,v:.6},
+  roquette:{z:.110,p:.15,l:.2,k:105,a:12,c:1.25,m:1.4,v:1.05},rail:{z:.200,p:.18,l:.12,k:100,a:12,c:1.5,m:1.3,v:1.2},trou:{z:.140,p:.16,l:.2,k:105,a:12,c:1.2,m:1.2,v:1},
+  rotatif:{z:.020,p:.02,l:.8,k:300,a:20,c:.25,m:1.4,v:1,g:.4},_:{z:.060,p:.10,l:.4,k:200,a:17,c:.6,m:.8,v:1}};
+// Un ressort amorti, par petits pas : jamais instable, meme a vingt images par seconde
+const ressort=(s,k,a,dt)=>{const n=max(1,ceil(dt/.012)),h=dt/n;for(let i=0;i<n;i++){s[1]+=(-k*s[0]-a*s[1])*h;s[0]+=s[1]*h}};
+Object.assign(Heros.prototype,{
+  poidsRaz(){this.re={z:[0,0],p:[0,0],y:[0,0],r:[0,0],c:[0,0],sx:[0,0],sy:[0,0]};this.lP=this.lacet;this.tP=this.tangage;this.fuT=0},
+  // Un coup part. r : la force du recul de l'arme
+  choc(f,r){
+    const R=RES[f]||RES._,F=FAM[f],q=lim(r/(F?.recul||r||1),.5,2.4)*(this.vise?.74:1)*(this.sol?1:1.25)*(this.cl==='f'?.5:1),w=sqrt(R.k)*1.9,s=random()<.5?-1:1,E=this.re;
+    E.z[1]+=R.z*q*w;E.p[1]+=R.p*q*w*hasard(.88,1.12);E.y[1]+=R.p*R.l*q*w*s*hasard(.3,1);E.r[1]+=R.p*.55*q*w*-s*hasard(.3,1);E.c[1]+=R.c*.085*q*w;
+    if(R.g){const g=R.g*q*(this.vise?.7:1);this.tangage=min(1.2,this.tangage+.0021*g);this.lacet=angle(this.lacet+autour0(.0026*g))}this.fuT=1.6;this.fuF=f},
+  majPoids(dt){
+    if(!this.re)this.poidsRaz();const f=G_ARMES.a?.f,R=RES[f]||RES._,E=this.re;for(const k of ['z','p','y','r'])ressort(E[k],R.k,R.a,dt);ressort(E.c,95,13,dt);
+    // Une arme lourde ne suit pas le regard : elle arrive apres, et le depasse
+    const dl=angle(this.lacet-this.lP),dt_=this.tangage-this.tP;this.lP=this.lacet;this.tP=this.tangage;const m=R.m*(1-.45*this.zoom);E.sx[0]=lim(E.sx[0]-dl*m*.62,-.30,.30);E.sy[0]=lim(E.sy[0]+dt_*m*.52,-.24,.24);ressort(E.sx,130/(.6+R.m),13,dt);ressort(E.sy,130/(.6+R.m),13,dt);
+    // Le canon fume apres une longue serie
+    if(this.fuT>0&&!this.mort){this.fuT-=dt;const a=G_ARMES.a,c=a?.chaud||0;if(c>.12&&!this.tir&&a.f===this.fuF&&random()<dt*46*min(1,c*1.6)){const b=this.bouche;G_FX.p(FUMEE,b.x,b.y,b.z,U.vent.value.x*.25+autour0(.12),hasard(.5,1.1),U.vent.value.y*.25+autour0(.12),hasard(.8,1.7),.035,hasard(.22,.42),.62,.60,.57,.26*min(1,c*1.8),.8,-.5)}}}
+});
+// ---------- Les gestes : ou en est le mecanisme, pour l'arme et pour les mains. 0 a 1
+// l : levier ou poignee de culasse. v : culasse en arriere. p : pompe. o : arme ouverte. md, mg : ce que les mains font en plus, dans le repere de l'arme
+const GE={l:0,v:0,p:0,o:0,md:new V3(),mg:new V3(),dm:0},gestes=a=>{
+  const G=GE,S=a.s,ra=a.r>0?1-a.r/a.rT:0,u=a.c>0?1-min(1,a.c*S.cad):1;G.l=G.v=G.p=G.o=G.dm=0;G.md.set(0,0,0);G.mg.set(0,0,0);
+  if(a.f==='precision'){const k=ra>0?lim((ra-.70)/.28,0,1):a.c>0?lim((u-.20)/.72,0,1):0;if(k>0&&k<1){G.l=rampe(k,.10,.26)*(1-rampe(k,.80,.94));G.v=rampe(k,.24,.44)*(1-rampe(k,.56,.80));G.dm=rampe(k,0,.12)*(1-rampe(k,.90,1));G.md.set(-.085-.02*G.l,.135+.05*G.l,.105-.155*G.v).multiplyScalar(G.dm)}}
+  else if(a.f==='carabine'){const k=ra>0?lim((ra-.80)/.18,0,1):a.c>0?u:1;G.l=rampe(k,.14,.40)*(1-rampe(k,.56,.88));G.md.set(0,-.070*G.l,.075*G.l)}
+  else if(a.f==='dispersion'){const k=ra>0?lim((ra-.80)/.18,0,1):a.c>0?u:1;G.p=rampe(k,.16,.42)*(1-rampe(k,.52,.84));G.mg.set(0,0,-.115*G.p)}
+  else if(a.f==='chasse')G.o=ra>0?rampe(ra,.03,.15)*(1-rampe(ra,.80,.90)):0;
+  else if(a.f==='pistolet')G.o=ra>0?rampe(ra,.05,.16)*(1-rampe(ra,.80,.88)):0;return G};
+// Les pieces mobiles des armes du Chasseur
+function animerArme(a,P){
+  const o=P.o.i,S=a.s,f=a.f,G=gestes(a),ra=a.r>0?1-a.r/a.rT:0,c=max(0,a.cul),dt=dtG,tr=(n,x,y,z)=>{if(o[n]!==undefined)P.d[o[n]].set(x,y,z)},ro=(n,x,y=0,z=0)=>{if(o[n]!==undefined)P.tourne(n,x,y,z)},vu=(n,v)=>{if(o[n]!==undefined)P.e[o[n]]=v};
+  // Le chargeur s'en va, un autre revient
+  const ch=(x,y,z)=>{const w=ra>0?ra<.5?doux((ra-.10)/.15):1-doux((ra-.46)/.12):0;tr('chargeur',x*w,y*w,z*w);vu('chargeur',w>.97?0:1)};
+  if(f==='pistolet'){a.tb=(a.tb||0)+((a.nt||0)*TAU/6-(a.tb||0))*min(1,dt*24);const s=ra>.80?(1-rampe(ra,.80,.98))*9:0;tr('chargeur',.062*G.o,-.012*G.o,0);ro('chargeur',0,0,a.tb+s);const u=a.c>0?1-min(1,a.c*S.cad):1;ro('levier',a.m>0&&!(ra>0)?-.62*rampe(u,.22,.62):-.15)}
+  else if(f==='carabine'){ro('levier',-.98*G.l);ro('culasse',-.62*(a.c>0?rampe(1-min(1,a.c*S.cad),.30,.55):a.m>0?1:0))}
+  else if(f==='chasse'){ro('canons',.86*G.o);ro('culasse',-.55*(a.m>0||ra>.88?1-min(1,c*1.4):0))}
+  else if(f==='precision'){tr('culasse',0,0,-.150*G.v);tr('levier',0,0,-.150*G.v);ro('levier',0,0,-1.05*G.l);ch(0,-.42,-.03)}
+  else if(f==='dispersion'){tr('canons',0,0,-.115*G.p);ch(0,.40,-.06)}
+  else if(f==='fusil'){tr('canons',0,0,-.058*c*c);tr('culasse',0,0,-.075*sin(PI*min(1,c)));ch(.03,-.52,-.04)}
+  else if(f==='pm'){tr('canons',0,0,-.030*c*c);tr('culasse',0,0,-.070*sin(PI*min(1,c)));ch(.02,-.50,.03);if(ra>0&&ra<.5)ro('chargeur',.5*doux((ra-.08)/.2))}
+  else if(f==='riveteuse'){a.tb=(a.tb||0)+((a.nt||0)*TAU/12-(a.tb||0))*min(1,dt*22);ro('chargeur',0,0,a.tb);ro('levier',-.40*(1-min(1,c*1.3)));tr('culasse',0,0,.035*c);if(ra>0){const w=ra<.5?doux((ra-.12)/.16):1-doux((ra-.46)/.12);tr('chargeur',.02*w,-.50*w,0);vu('chargeur',w>.97?0:1)}else vu('chargeur',1)}
+  else if(f==='flamme')ch(.05,-.50,.02);
+  else if(f==='roquette')vu('ogive',a.m>0&&!(ra>0&&ra<.62)?1:0);
+  else if(f==='rail')ch(.02,-.48,-.05);
+  else return false;return true}
+
 // ===== 90-partie.js
 // La partie : une mission choisie, trois armes au plus, une caravane a garder. Tuer debloque les armes ; proteger le forage paie la base.
 const REG0={sens:1,inv:false,secousse:1,vol:.85,mus:.7,ech:1},lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},garder=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 // m : effectif. d : morsures. v : armure rendue par mort. k : resistance de l'Essaim, de la premiere a la derniere mission, face a une arme sans etoile au plafond. mat : materiaux livres
 const DIF=[
   {n:'Contrat simple',c:'Simple',t:'Réglé pour des armes de niveau 1 à 20.',m:1,d:.55,v:1/35,k:[1,.26],mat:1},
-  {n:'Contrat lourd',c:'Lourd',t:'Réglé pour des armes de niveau 22 à 40.',m:1.05,d:.70,v:1/48,k:[1.10,.64],mat:1.15},
-  {n:'Sans retour',c:'Sans retour',t:'Réglé pour des armes de niveau 41 à 50, bien révisées.',m:1.12,d:.76,v:1/52,k:[1.26,.62],mat:1.3},
+  {n:'Contrat lourd',c:'Lourd',t:'Réglé pour des armes de niveau 22 à 40.',m:1.05,d:.70,v:1/48,k:[1.10,.64],mat:2.2},
+  {n:'Sans retour',c:'Sans retour',t:'Réglé pour des armes de niveau 41 à 50, bien révisées.',m:1.12,d:.76,v:1/52,k:[1.26,.62],mat:3.8},
 ];
 // Au titre et dans les menus, le desert vit, mais personne ne tire de projectile que nul ne suivrait
 const enBataille=()=>G_P?.etat==='jeu'&&G_P.phase!=='camp'||G_P?.etat==='mort';
@@ -3923,40 +5557,61 @@ const enBataille=()=>G_P?.etat==='jeu'&&G_P.phase!=='camp'||G_P?.etat==='mort';
 const MAT=[52,70,120,96,124,220,170,210,380,280,340,620,440,560,900],REJOUE=.34,POIDS=[1,6,3],P_COLOSSE=30,P_REINE=600,ENCORE_MAX=3,TOMBE=.5,PARTAGE=.4;
 // Un profil lu ou colle est entierement verifie avant d'etre accepte : armes connues, etoiles entre 0 et 5, trois armes au plus
 function nettoyerProfil(p){
-  const ob=x=>x&&typeof x==='object'&&!Array.isArray(x),en=(v,a,b)=>Number.isFinite(+v)?lim(floor(+v),a,b):a;if(!ob(p)||p.v!==4||!ob(p.armes))return null;const q=PROFIL0();
+  const ob=x=>x&&typeof x==='object'&&!Array.isArray(x),en=(v,a,b)=>Number.isFinite(+v)?lim(floor(+v),a,b):a;if(!ob(p)||p.v!==5||!ob(p.armes))return null;const q=PROFIL0();
   for(const id of Object.keys(p.armes)){const a=Object.hasOwn(PAR_ID,id)?PAR_ID[id]:null,o=p.armes[id];if(!a||!ob(o))continue;const e={};for(const k of a.car)e[k]=en(ob(o.e)?o.e[k]:0,0,EMAX);q.armes[id]={e,n:en(o.n,1,1e6),s:en(o.s,0,SECOURS-1),u:en(o.u,0,1e9)}}
   if(ob(p.fait))for(let d=0;d<3;d++)for(let g=0;g<NG;g++){const n=en(p.fait[d+'-'+g],0,1e6);if(n)q.fait[d+'-'+g]=n}
-  if(Array.isArray(p.camp))for(let d=0;d<3;d++){const c=p.camp[d];if(!ob(c))continue;q.camp[d]={mat:en(c.mat,0,1e6),soute:en(c.soute,0,1e6),etat:en(c.etat,0,4),base:nettoyerBase(c.base),sol:nettoyerSol(c.sol),acquis:{},fouille:ob(c.fouille)?{c:en(c.fouille.c,0,4),m:en(c.fouille.m,0,2**30)}:{c:0,m:0},lus:en(c.lus,0,1e6)};if(ob(c.acquis))for(let g=0;g<NG;g++){const v=en(c.acquis[g],0,1e5);if(v)q.camp[d].acquis[g]=v}}
+  if(Array.isArray(p.camp))for(let d=0;d<3;d++){const c=p.camp[d];if(!ob(c))continue;Object.assign(q.camp[d],{soute:en(c.soute,0,1e6),mun:en(c.mun??4,0,MUN_MAX),stands:ob(c.stands)?Object.fromEntries(Object.keys(STANDS).filter(k=>c.stands[k]).map(k=>[k,1])):{},etat:en(c.etat,0,4),base:nettoyerBase(c.base),sol:nettoyerSol(c.sol),acquis:{},fouille:ob(c.fouille)?{c:en(c.fouille.c,0,4),m:en(c.fouille.m,0,2**30)}:{c:0,m:0},lus:en(c.lus,0,1e6)});if(ob(c.acquis))for(let g=0;g<NG;g++){const v=en(c.acquis[g],0,1e5);if(v)q.camp[d].acquis[g]=v}}
   if(ob(p.atelier)){const a=p.atelier,d=ob(a.defi)?a.defi:{};q.atelier.base=nettoyerBase(a.base).map(({m,...o})=>o);q.atelier.sol=nettoyerSol(a.sol);q.atelier.etat=en(a.etat??4,0,4);const V=Array.isArray(d.V)?NV.filter(v=>d.V.includes(v)):[];q.atelier.defi={n:en(d.n??1500,50,6000),V:V.length?V:['S'],s:en(d.s,0,40),a:en(d.a,0,20),col:en(d.col,0,8),h:Number.isFinite(d.h)?lim(d.h,.4,15):1.2,sous:d.sous?1:0,reine:d.reine?1:0}}
   if(ob(p.soldat))q.soldat={nom:typeof p.soldat.nom==='string'?p.soldat.nom.replace(/[^\p{L}\p{N} .'’-]/gu,'').slice(0,14):'',coul:en(p.soldat.coul,0,7),emb:en(p.soldat.emb,0,7)};if(Array.isArray(p.plans))q.plans=[0,1,2].map(i=>ob(p.plans[i])?{nom:String(p.plans[i].nom||'').slice(0,24),base:nettoyerBase(p.plans[i].base),sol:nettoyerSol(p.plans[i].sol),etat:en(p.plans[i].etat??4,0,4)}:null);
   if(CLE.includes(p.cl))q.cl=p.cl;{/* Un profil d'avant les armures recoit celles que sa campagne lui aurait values */let n=0;for(const k of Object.keys(q.fait)){const [d,g]=k.split('-').map(Number);n=max(n,g+1+d*NG)}q.arm={};for(const k of CLE)q.arm[k]=ob(p.arm)?en(p.arm[k],0,3):ARMURES[k].r.filter((r,i)=>i&&r.des<=n).length;if(ARMURES[q.cl].des>n)q.cl='c'}if(ob(p.prises))for(const k of CLE)q.prises[k]=en(p.prises[k],0,1e12);if(ob(p.eq))for(const k of CLE)if(Array.isArray(p.eq[k]))q.eq[k]=Array.from({length:CLASSES[k].emp},(_,i)=>{const id=p.eq[k][i];return typeof id==='string'&&Object.hasOwn(PAR_ID,id)&&vaDans(id,k,i)?id:null});if(Array.isArray(p.der))q.der=[en(p.der[0],0,2),en(p.der[1],0,NG-1)];for(const k of ['tues','colosses','parties','temps'])q[k]=en(p[k],0,1e12);
   // Toute arme dont le nombre de prises est atteint est la, l'equipement de depart compris
-  for(const a of ARMES)if(a.pr<=q.prises[a.cl])q.armes[a.id]??={e:{},n:1};for(const k of CLE)q.eq[k]=q.eq[k].map(id=>id&&q.armes[id]?id:null);return q}
+  for(const a of ARMES)if(!a.pr)q.armes[a.id]??={e:{},n:1};const con=L=>Array.isArray(L)?[...new Set(L.filter(id=>typeof id==='string'&&Object.hasOwn(PAR_ID,id)))]:[];q.cr=Number.isFinite(p.cr)?lim(p.cr,0,1e9):0;q.jour=en(p.jour,1,1e6);q.hr=Number.isFinite(p.hr)?((p.hr%24)+24)%24:7.2;q.intro=p.intro?1:0;q.vie=Number.isFinite(p.vie)?lim(p.vie,.02,1):1;q.kits=en(p.kits??1,0,KITS);if(ob(p.dits))q.dits=Object.fromEntries(['marcheur','ronde'].filter(k=>p.dits[k]).map(k=>[k,1]));q.ram=en(p.ram,0,1e6);q.drJ=en(p.drJ,0,1e6+3);q.peches=en(p.peches,0,1e9);for(const k of ['morts','appels','recu','dp'])q[k]=en(p[k],0,1e9);for(const a of ARMES)if(a.pr&&(a.pr<=q.prises[a.cl]||p.droits?.[a.id]))q.droits[a.id]=1;q.nouv=con(p.nouv).filter(id=>q.droits[id]&&!q.armes[id]);q.stand=con(p.stand).filter(id=>q.armes[id]);q.cmd=con(p.cmd).filter(id=>!q.armes[id]);for(const k of CLE)q.eq[k]=q.eq[k].map(id=>id&&q.armes[id]?id:null);return q}
 // Quelle arme va dans quel emplacement : le reacteur et le vehicule ont le leur
 function vaDans(id,cl,i){const a=PAR_ID[id];if(!a||a.cl!==cl)return false;const F=FAM[a.f];return cl==='v'?(i===2)===!!F.passif:cl==='a'?(i===3)===!!F.vehicule:true}
 // Une arme qui se suffit : elle blesse, et n'attend pas des morts pour etre prete. Sans elle, un Convoyeur pourrait partir les mains vides
 const offensive=id=>{if(!id)return false;const f=PAR_ID[id].f,F=FAM[f];return !F.passif&&!F.vehicule&&f!=='bouclier'&&f!=='soin'&&!(F.cr&&!F.tps)};
 // Un plan de base : pieces connues, positions finies, deux cent vingt ouvrages au plus
 const OUV_MAX=220;
-function nettoyerBase(L){if(!Array.isArray(L))return [];const R=[];for(const o of L){if(R.length>=OUV_MAX)break;if(!o||typeof o!=='object'||typeof o.k!=='string'||!Object.hasOwn(DEFENSES,o.k)||![o.x,o.s,o.a].every(Number.isFinite)||abs(o.x)>130||abs(o.s)>130)continue;const q={k:o.k,x:o.x,s:o.s,a:angle(o.a)};if(Number.isFinite(o.h)&&o.h>.3&&o.h<20)q.h=o.h;if(o.m)q.m=1;if(o.g)q.g=o.m?1:2;R.push(q)}return R}
+function nettoyerBase(L){if(!Array.isArray(L))return [];const R=[];for(const o of L){if(R.length>=OUV_MAX)break;if(!o||typeof o!=='object'||typeof o.k!=='string'||!Object.hasOwn(DEFENSES,o.k)||![o.x,o.s,o.a].every(Number.isFinite)||abs(o.x)>130||abs(o.s)>130)continue;const q={k:o.k,x:o.x,s:o.s,a:angle(o.a)};if(Number.isFinite(o.h)&&o.h>.3&&o.h<20)q.h=o.h;if(Number.isFinite(o.mu)&&o.mu<1)q.mu=+max(0,o.mu).toFixed(3);if(o.m)q.m=1;if(o.g)q.g=o.m?1:2;
+    // Le poste suffit aux anciennes sauvegardes. Les détours dépendent du bâti actuel.
+    if(DEFENSES[o.k].allie){if(o.v)q.v=1;
+      if(o.t==='tour')q.t='tour';
+      else if(o.t==='tracee'&&Array.isArray(o.r)&&o.r.length>0&&o.r.length<=12){
+        const r=[];let x=q.x,s=q.s,d=0;
+        for(const p of o.r){
+          if(!Array.isArray(p)||p.length!==2||!p.every(v=>Number.isFinite(v)&&abs(v)<=130)){d=Infinity;break}
+          const [X,S]=p.map(v=>round(v*100)/100);d+=hypot(X-x,S-s);
+          if(x!==X||s!==S||!r.length)r.push([X,S]);x=X;s=S}
+        if(r.length>=3){const l=distRonde(r[0],r[r.length-1]);if(l<=2.5)d+=l}
+        if(d>0&&d<=160&&r.length){q.t='tracee';q.r=r}
+      }
+    }
+    R.push(q)}return R}
 const nettoyerSol=L=>Array.isArray(L)?L.filter(o=>o&&Object.hasOwn(TERRE,o.t)&&[o.x,o.s].every(Number.isFinite)&&abs(o.x)<140&&abs(o.s)<140).slice(0,240).map(o=>({t:o.t,x:o.x,s:o.s,R:4.5})):[];
 // Au demarrage : un profil illisible ou incomplet est mis de cote, jamais efface
-const lireProfil=()=>{let t=null,o=null,p=null;try{t=localStorage.getItem('tlc8-profil')}catch{}if(!t)return null;try{o=JSON.parse(t);p=nettoyerProfil(o)}catch{}if(!p||!profilEntier(o))try{localStorage.setItem('tlc8-profil-abime',t)}catch{}return p};
+const lireProfil=()=>{let t=null,o=null,p=null;try{t=localStorage.getItem('tlc9-profil')}catch{}if(!t)return null;try{o=JSON.parse(t);p=nettoyerProfil(o)}catch{}if(!p||!profilEntier(o))try{localStorage.setItem('tlc9-profil-abime',t)}catch{}return p};
 // Un texte colle doit etre un profil entier : a moitie vide, il effacerait des heures de jeu
-const profilEntier=p=>{const ob=x=>!!x&&typeof x==='object'&&!Array.isArray(x),su=id=>typeof id==='string'&&Object.hasOwn(PAR_ID,id);if(!ob(p)||p.v!==4||!ob(p.armes)||!ob(p.fait)||!ob(p.eq)||!CLE.every(k=>Array.isArray(p.eq[k]))||!ob(p.prises)||!CLE.every(k=>Number.isFinite(p.prises[k]))||!Array.isArray(p.der)||p.der.length!==2||!p.der.every(Number.isFinite)||!Number.isFinite(p.parties)||!Number.isFinite(p.tues)||!Array.isArray(p.camp)||p.camp.length!==3||!p.camp.every(c=>ob(c)&&Array.isArray(c.base)&&Number.isFinite(c.mat)&&Number.isFinite(c.etat)&&ob(c.acquis))||!ob(p.atelier)||!ob(p.atelier.defi)||!Array.isArray(p.atelier.base)||!Array.isArray(p.atelier.sol)||!Array.isArray(p.plans)||!ob(p.soldat))return false;const L=Object.keys(p.armes).filter(su);return L.length>0&&L.every(id=>ob(p.armes[id])&&ob(p.armes[id].e))&&CLE.some(k=>p.eq[k].some(id=>su(id)&&L.includes(id)))};
+const profilEntier=p=>{const ob=x=>!!x&&typeof x==='object'&&!Array.isArray(x),su=id=>typeof id==='string'&&Object.hasOwn(PAR_ID,id);if(!ob(p)||p.v!==5||!Number.isFinite(p.cr)||!ob(p.armes)||!ob(p.fait)||!ob(p.eq)||!CLE.every(k=>Array.isArray(p.eq[k]))||!ob(p.prises)||!CLE.every(k=>Number.isFinite(p.prises[k]))||!Array.isArray(p.der)||p.der.length!==2||!p.der.every(Number.isFinite)||!Number.isFinite(p.parties)||!Number.isFinite(p.tues)||!Array.isArray(p.camp)||p.camp.length!==3||!p.camp.every(c=>ob(c)&&Array.isArray(c.base)&&Number.isFinite(c.etat)&&ob(c.acquis))||!ob(p.atelier)||!ob(p.atelier.defi)||!Array.isArray(p.atelier.base)||!Array.isArray(p.atelier.sol)||!Array.isArray(p.plans)||!ob(p.soldat))return false;const L=Object.keys(p.armes).filter(su);return L.length>0&&L.every(id=>ob(p.armes[id])&&ob(p.armes[id].e))&&CLE.some(k=>p.eq[k].some(id=>su(id)&&L.includes(id)))};
 // Trois assauts tires des reglages du defi
 function defiB(o){const V=o.V.length?o.V:['S'],x=[lim(1-(o.s+o.a)/100,.4,1),o.s/100,o.a/100],sc=[[0,'cor']],T=[0,72,146],P=[.32,.30,.38];let cu=0,pr=0;T.forEach((t,k)=>{if(k)sc.push([t-2,'assaut',k+1],[t,'cor']);V.forEach((v,i)=>{cu+=P[k]/V.length;const q=round(o.n*cu)-pr;pr+=q;if(q>0)sc.push([t+i*5,'maree',v,q,18,x,{avance:.6}])})});for(let i=0;i<o.col;i++)sc.push([(i%3)*70+8,'colosses',V[i%V.length],1,.5]);if(o.sous)for(const t of [30,60,105,160])sc.push([t,'sape','joueur',0,24,4]);if(o.reine)sc.push([150,'reine']);return {ty:'assaut',nom:'Défi',txt:'Ta base, tes règles.',h:[o.h,o.h+.6],colosses:o.col,jetons:4,cad:.8,deg:.92,reine:o.reine,sc:sc.sort((a,b)=>a[0]-b[0])}}
 class Partie{
-  constructor(){this.reg={...REG0,...lire('tlc6-reglages',{}),...lire('tlc7-reglages',{}),...lire('tlc8-reglages',{})};this.ko=false;this.atelier=false;this.prof=lireProfil()||PROFIL0();[this.d,this.g]=this.prof.der;if(!this.ouverte(this.d,this.g)){this.d=0;this.g=0;this.prof.der=[0,0]}else this.avancer();this.part=0;this.etat='charge';this.phase='vague';this.puissance=1;this.zero()}
-  zero(){Object.assign(this,{mat:0,matG:0,pr:0,avec:{},tues:0,moi:0,saisies:0,t:0,duree:0,temps:0,h:0,hc:0,gagne:false,arr:0,tuesV:0,encore:0,colo:0,plaques:0,assautN:1,choixT:0,seuilB:SEUIL,libre:false,eauT:0,bonusM:0,enSoute:0,ravit:0,coeur:1,bacs:0,mord:{}});this.finPropre()}
+  // Ce que la corporation donne pour les corps, par tranche de vingt
+  recyclage(v){if(this.atelier||this.phase!=='camp'||v<=0)return;const q=v*(4+2*this.front());this.mat+=q;this.prof.recu+=q;G_HUD.materiaux(q,1);this.sauver()}
+  annonceRamassage(){const n=this.prof.ram=(this.prof.ram||0)+1;this.paroles(n===1?['ram_1','ram_3']:n===2?['ram_2']:n%4===0?[choix(['ram_1','ram_2'])]:[],.3)}
+  constructor(){this.reg={...REG0,...lire('tlc6-reglages',{}),...lire('tlc7-reglages',{}),...lire('tlc8-reglages',{}),...lire('tlc9-reglages',{})};this.ko=false;this.atelier=false;this.prof=lireProfil()||PROFIL0();[this.d,this.g]=this.prof.der;if(!this.ouverte(this.d,this.g)){this.d=0;this.g=0;this.prof.der=[0,0]}else this.avancer();this.part=0;this.etat='charge';this.phase='vague';this.puissance=1;this.zero()}
+  zero(){Object.assign(this,{matG:0,hD:0,pr:0,avec:{},tues:0,moi:0,saisies:0,t:0,duree:0,temps:0,h:this.h||0,hc:this.hc||0,gagne:false,arr:0,tuesV:0,encore:0,colo:0,plaques:0,assautN:1,choixT:0,urg:0,seuilB:SEUIL,libre:false,eauT:0,bonusM:0,enSoute:0,ravit:0,coeur:1,bacs:0,mord:{}});this.finPropre()}
   // Tout ce qui ne doit jamais survivre a une nouvelle mission
-  finPropre(){Object.assign(this,{gagne:false,perdue:0,finT:0,dep:0,alC:0,vuMort:0,saisV:0,tm:0});RAPPELS.length=0}
+  finPropre(){Object.assign(this,{annihile:0,gagne:false,perdue:0,finT:0,dep:0,alC:0,vuMort:0,saisV:0,tm:0});RAPPELS.length=0}
   get(k){return this.reg[k]}
-  sauver(){this.ko=!garder('tlc8-profil',this.prof);G_HUD?.alerter(true)}
+  // La bourse : une seule, partout. En defi, tout est gratuit
+  get mat(){return this.atelier?0:this.prof.cr}
+  set mat(v){if(!this.atelier)this.prof.cr=max(0,v)}
+  // Pendant un contrat, rien ne s'ecrit : fermer la page le fait recommencer, sans gain ni perte
+  sauver(){if(!this.atelier&&(this.etat==='mort'||this.phase==='vague'&&this.etat!=='titre'))return;this.ko=!garder('tlc9-profil',this.prof);G_HUD?.alerter(true)}
   get dif(){return DIF[this.d]}
   // Plus la base est grande, moins chaque machine compte : c'est ton arme qui doit faire la difference
   get fd(){return [.60,.42,.30,.22,.18][G_BASE.etat_]*[1,1.7,2.1][this.d]}
-  get B(){if(!this.atelier)return BATAILLES[this.g];if(this.etat==='jeu'&&this.dB)return this.dB;return this.dB=defiB(this.prof.atelier.defi)}
+  get B(){if(this.vagueB)return this.vagueB;if(!this.atelier)return BATAILLES[this.g];if(this.etat==='jeu'&&this.dB)return this.dB;return this.dB=defiB(this.prof.atelier.defi)}
   // Etape de la campagne et etat du puits : ils ne reculent jamais, meme quand on rejoue une vieille mission
   get ch(){return this.atelier?4:chapitre(this.front())}
   get ep(){return this.atelier?this.prof.atelier.etat:this.camp.etat}
@@ -3964,9 +5619,13 @@ class Partie{
   // Une sortie refaite affaiblit l'assaut du chapitre : huit pour cent par nid referme de plus, trois fois au plus
   get rejeux(){if(this.atelier||sortie(this.g))return 0;const c=chapitre(this.g)*3;return min(3,max(0,this.faite(this.d,c)-1)+max(0,this.faite(this.d,c+1)-1))}
   get affaibli(){return this.atelier?1/this.dif.m:1-.08*this.rejeux}
+  // La ou l'on peut perdre de l'armure : en mission, et au camp si l'on va chercher les ennuis
+  get expose(){return this.etat==='jeu'&&(this.phase==='vague'||this.phase==='camp')}
   get auCamp(){return this.phase==='camp'&&this.etat==='jeu'}
-  get chantier(){return !this.atelier&&this.camp.etat<chapitre(this.front())}
-  monter(){if(!this.chantier)return false;if(G_PLAN)G_PLAN.pile.length=0;this.camp.etat++;this.sauver();return true}
+  // La foreuse s'ameliore quand on veut, un etat d'avance sur le chapitre au plus
+  get suiteForeuse(){if(this.atelier)return null;const n=this.camp.etat+1;return n>4?null:{n,prix:FOREUSE[n],rente:RENTE[n],etat:n>chapitre(this.front())+1?'ferme':this.mat>=FOREUSE[n]?'libre':'cher'}}
+  get chantier(){return false}
+  monter(){const s=this.suiteForeuse;if(!s||s.etat!=='libre')return false;if(G_PLAN)G_PLAN.pile.length=0;this.mat-=s.prix;this.camp.etat++;this.sauver();return true}
   get atelierOuvert(){return [0,1,2].some(d=>this.faite(d,NG-1))}
   get cap(){return plafond(this.d,this.g)}
   // Le defi se joue a la derniere mission de la plus haute difficulte terminee
@@ -3982,8 +5641,8 @@ class Partie{
   // L'armure : son etat, si elle est arrivee, et ce que coute l'etat suivant
   rang(k){return this.atelier?3:this.prof.arm?.[k]??0}
   armureLa(k){return this.atelier||this.avancee()>=ARMURES[k].des}
-  suite(k){const g=this.rang(k),r=ARMURES[k].r[g+1];if(!r||this.atelier)return null;const n=this.avancee();return {r,etat:n<r.des?'ferme':this.camp.mat>=r.prix?'libre':'cher'}}
-  monterArmure(k){const s=this.suite(k);if(!s||s.etat!=='libre'||!this.armureLa(k))return false;this.camp.mat-=s.r.prix;this.mat=this.camp.mat;if(G_PLAN)G_PLAN.pile.length=0;this.prof.arm[k]++;this.sauver();return true}
+  suite(k){const g=this.rang(k),r=ARMURES[k].r[g+1];if(!r||this.atelier)return null;const n=this.avancee();return {r,etat:n<r.des?'ferme':this.mat>=r.prix?'libre':'cher'}}
+  monterArmure(k){const s=this.suite(k);if(!s||s.etat!=='libre'||!this.armureLa(k))return false;this.mat-=s.r.prix;if(G_PLAN)G_PLAN.pile.length=0;this.prof.arm[k]++;this.sauver();return true}
   permise(id){return !!this.prof.armes[id]&&PAR_ID[id].cl===this.prof.cl}
   // Un tableau par emplacement, avec des trous. Jamais vide : au pire, l'equipement de depart
   equipement(){const k=this.prof.cl,n=this.K.emp,E=Array.from({length:n},(_,i)=>{const id=this.prof.eq[k]?.[i];return id&&this.permise(id)&&vaDans(id,k,i)?id:null});if(!E.some(offensive)){this.K.dep.forEach((id,i)=>{E[i]??=id});if(!E.some(offensive))E[0]=this.K.dep[0]}return E}
@@ -3993,7 +5652,7 @@ class Partie{
   classe(k){if(!CLASSES[k]||k===this.prof.cl||!this.armureLa(k))return false;this.prof.cl=k;this.sauver();return true}
   get niveau(){return max(1,...this.equipement().filter(Boolean).map(id=>PAR_ID[id].n))}
   // Au camp : il change de corps et d'armes sur place
-  rhabiller(){const J=G_J,x=J.p.x,z=J.p.z,l=J.lacet;J.naitre(x,z,this.cl);J.lacet=l;G_ARMES.armer_(this.equipement().map(id=>id&&[id,{}]),null)}
+  rhabiller(){const J=G_J,x=J.p.x,z=J.p.z,l=J.lacet;J.naitre(x,z,this.cl);J.lacet=l;this.rendreVie();G_ARMES.armer_(this.equipement().map(id=>id&&[id,{}]),null)}
   avancee(){let n=0;for(let d=0;d<3;d++)for(let g=0;g<NG;g++)if(this.faite(d,g))n=max(n,g+1+d*NG);return n}
   get camp(){return this.atelier?this.prof.atelier:this.prof.camp[this.d]}
   // Mission la plus avancee qui soit ouverte, dans cette difficulte
@@ -4002,70 +5661,66 @@ class Partie{
   avancer(){if(!this.atelier&&this.faite(this.d,this.g))this.g=this.front();if(!this.atelier)this.prof.der=[this.d,this.g];return this.g}
   // ---------- Entre deux missions
   // Le camp au repos : les Baudets travaillent, et l'Essaim attend deja au loin
-  rebatir(){const po=G_NAVETTE.posee&&this.camp.soute>0;G_BASE.regler(this.ch,this.ep);this.nettoyer();if(po)G_NAVETTE.reposer();terrasser(this.camp.sol);G_FORT.sale(0,0,120);G_BASE.poser(this.camp.base);this.zero();const B=this.B;this.heure(B.h[0],true);G_ESSAIM.force=this.force();G_CERVEAU.mult=this.dif.m*this.affaibli;
-    if(B.ty==='sortie'){for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}G_CERVEAU.preparer(B)}
-    G_FORAGE.g=this.g;G_BAUDETS.poster();G_J.naitre(3.6,10.4,this.cl);G_J.lacet=PI+.15;G_ARMES.armer_(this.equipement().map(id=>id&&[id,{}]),null);G_GEANTS?.vider()}
+  rebatir(doux=0){const po=G_NAVETTE.posee&&(this.camp.soute>0||this.prof.cmd.length>0);G_BASE.regler(doux?G_BASE.ch:this.ch,this.ep);this.nettoyer(doux);if(doux){G_BASE.poser(this.camp.base);return}if(po)G_NAVETTE.reposer();terrasser(this.camp.sol);G_FORT.sale(0,0,120);G_BASE.poser(this.camp.base);this.zero();this.heure(this.atelier?this.B.h[0]:cielA(this.prof.hr),true);G_ESSAIM.force=this.force();G_CERVEAU.mult=this.dif.m*this.affaibli;
+    G_PATROUILLES.installer();G_PROJ?.poser();G_FORAGE.g=this.front();G_BAUDETS.poster();const [x,z,l]=this.ou||[3.6,10.4,PI+.15];this.ou=null;G_J.naitre(x,z,this.cl);G_J.lacet=l;G_ARMES.armer_(this.equipement().map(id=>id&&[id,{}]),null);G_GEANTS?.vider()}
   // ---------- Le camp : on y marche, on consulte, et l'on demarre la foreuse soi-meme
-  surPied(o={}){this.etat='jeu';this.phase='camp';this.libre=false;this.mat=this.atelier?0:this.camp.mat||0;if(abs(this.h-this.B.h[0])>.01)this.heure(this.B.h[0],true);this.hc=this.h;this.tE=0;this.lache=1;this.pres=null;const J=G_J;if(o.arme!==false)G_ARMES.armer_(this.equipement().map(id=>id&&[id,this.prof.armes[id]?.e||{}]),this.cap);J.vie=J.vieM;J.degager();G_HUD.ecran('jeu');capturer();this.vaisseauVient()}
-  async entrerCamp(o){if(this.occ)return;this.occ=1;try{G_PLAN?.quitter();G_SON.ouvrir();G_SON.revivre();G_SON.aube=0;this.part=1;await G_HUD.noir(1,260);this.part=0;this.etat='titre';this.rebatir();if(o){G_HUD.o=o;G_HUD.ecran('base');G_HUD.noir(0,500);this.vaisseauVient();return}this.surPied();this.accueillir();this.vaisseauVient();await pause(120);G_HUD.noir(0,700)}finally{this.occ=0}}
+  surPied(o={}){this.etat='jeu';this.phase='camp';this.libre=false;const t=this.atelier?this.B.h[0]:cielA(this.prof.hr);if(abs(this.h-t)>.05)this.heure(t,true);this.tE=0;this.lache=1;this.pres=null;const J=G_J;if(o.arme!==false)G_ARMES.armer_(this.equipement().map(id=>id&&[id,this.prof.armes[id]?.e||{}]),this.cap);this.rendreVie();J.degager();G_HUD.ecran('jeu');capturer();this.tVa=this.tVa>0?this.tVa:10}
+  async entrerCamp(o){if(this.occ)return;this.occ=1;try{G_PLAN?.quitter();G_SON.ouvrir();G_SON.revivre();G_SON.aube=0;this.part=1;await G_HUD.noir(1,260);this.part=0;this.etat='titre';this.appel=this.depart=this.vagueB=null;const neuf=!this.prof.intro&&!this.atelier;this.rebatir();this.tVa=16;if(o){G_HUD.o=o;G_HUD.ecran('base');G_HUD.noir(0,500);return}this.surPied();if(neuf)this.introduire();else this.accueillir();await pause(120);G_HUD.noir(0,neuf?1600:700)}finally{this.occ=0}}
   // Une phrase a l'arrivee, jamais deux fois la meme dans la journee
-  accueillir(){const V=this.vus_??={},p=this.prof,B=this.B;if(!p.parties&&!V.a){V.a=1;G_NAVETTE.venir('part',34,47);apres(1.2,()=>G_HUD.radio('accueil'));apres(11.5,()=>{if(this.auCamp)G_HUD.radio('m1_brief')});return}const k=B.brief;if(k&&!V[k]&&!this.faite(this.d,this.g)){V[k]=1;apres(1.6,()=>{if(this.auCamp)G_HUD.radio(k)})}else if(!V.g1&&this.g>0){V.g1=1;apres(2.5,()=>{if(this.auCamp)G_HUD.radio('geant_1')})}else if(!V.g2&&this.g>3){V.g2=1;apres(2.5,()=>{if(this.auCamp)G_HUD.radio('geant_2')})}else if(!V.c&&this.g>6){V.c=1;apres(2.5,()=>{if(this.auCamp)G_HUD.radio('colere')})}}
   // Le Comptoir achete ce qu'il y a en soute. Il se pose au bord du camp, attend, paie, et repart
-  vaisseauVient(){const c=this.camp;if(this.atelier||!(c.soute>0)||G_NAVETTE.la)return;G_NAVETTE.venir('pose',QUAI[0],QUAI[1]);const V=this.vus_??={};if(!V.v){V.v=1;apres(5,()=>{if(this.auCamp&&this.camp.soute>0)G_HUD.radio('vaisseau_pose')})}}
-  vendreSoute(auto){const c=this.camp,v=c.soute||0;if(this.atelier||!v)return 0;c.soute=0;c.mat+=v;this.mat=c.mat;if(G_PLAN)G_PLAN.pile.length=0;this.sauver();G_HUD.materiaux(v,1);if(auto)return v;G_SON?.j(SONS.caisse_vendue?'caisse_vendue':'ui_vend',.9);G_HUD.dire('Vendu au Comptoir : +'+nb(v)+' matériaux',3);G_HUD.comptoir();apres(4.5,()=>G_NAVETTE.partir());return v}
-  consulter(o){if(!this.auCamp||this.occ)return;this.der_=o;if(o==='batir')G_PLAN.ouvrir();const J=G_J;J.tir=J.tir2=J.vise=false;J.v.set(0,0,0);this.etat='titre';G_HUD.o=o;G_SON.j(SONS.ui_ouvre?'ui_ouvre':'ui_clic');G_HUD.ecran('base')}
+  vaisseauVient(){const c=this.camp,p=this.prof;if(this.atelier||!(c.soute>0||p.cmd.length)||G_NAVETTE.la)return;G_NAVETTE.venir('pose',QUAI[0],QUAI[1]);const V=this.vus_??={},k=p.cmd.length?'com_colis':'vaisseau_pose';if(!V[k]){V[k]=1;apres(k==='com_colis'?17:11,()=>{if(this.auCamp&&G_NAVETTE.la)G_HUD.radio(k)})}}
+  vendreSoute(auto){const c=this.camp,v=c.soute||0;if(this.atelier||!v)return 0;c.soute=0;this.mat+=v;this.prof.recu+=v;if(G_PLAN)G_PLAN.pile.length=0;this.sauver();G_HUD.materiaux(v,1);if(auto)return v;G_SON?.j(SONS.caisse_vendue?'caisse_vendue':'ui_vend',.9);G_HUD.dire('Vendu au Comptoir : +'+nb(v)+' crédits',3);G_HUD.comptoir();if(!this.prof.cmd.length)apres(4.5,()=>G_NAVETTE.partir());return v}
+  consulter(o){if(!this.auCamp||this.occ||this.depart)return;this.garderVie();this.der_=o;if(o==='batir')G_PLAN.ouvrir();const J=G_J;J.tir=J.tir2=J.vise=false;J.v.set(0,0,0);this.etat='titre';G_HUD.o=o;G_SON.j(SONS.ui_ouvre?'ui_ouvre':'ui_clic');G_HUD.ecran('base')}
   revenir(){if(this.etat==='plan'){this.fermerPlan();return}if(this.etat!=='titre'||this.occ||this.part)return;G_PLAN?.quitter();if(this.atelier){const J=G_J,p=[J.p.x,J.p.z,J.lacet];this.rebatir();J.p.set(p[0],sol(p[0],p[1]),p[1]);J.lacet=p[2]}this.surPied()}
   // ---------- Construire, T : la base vue de haut. En mission, le combat s'arrete le temps de poser
   demanderPlan(){this.veutPlan=1}
-  ouvrirPlan(){this.veutPlan=0;if(this.occ)return;if(this.auCamp){this.consulter('batir');return}const J=G_J;if(this.etat!=='jeu'||J.mort||J.saisi)return;if(this.phase!=='vague'||this.gagne){G_SON?.j('ui_refus');return}if(J.pilote){G_SON?.j('ui_refus');G_HUD.dire('Descends du marcheur pour construire',2);return}if(!G_TOURS.liste().length){G_SON?.j('ui_refus');G_HUD.dire('Rien à bâtir pour l’instant. Équerre aura des plans après la première mission',3.4);return}J.tir=J.tir2=J.vise=false;J.visG=0;for(const s of G_ARMES.slots){G_ARMES.couper(s);s.app=true}this.etat='plan';G_PLAN.ouvrir(J.p.x*.6,J.p.z*.6,54);G_HUD.o='batir';G_SON.j(SONS.ui_ouvre?'ui_ouvre':'ui_clic');G_HUD.ecran('base')}
+  ouvrirPlan(){this.veutPlan=0;if(this.occ)return;if(this.auCamp){this.consulter('batir');return}const J=G_J;if(this.etat!=='jeu'||J.mort||J.saisi)return;if(this.phase!=='vague'||this.gagne){G_SON?.j('ui_refus');return}if(J.pilote){G_SON?.j('ui_refus');G_HUD.dire('Descends du marcheur pour construire',2);return}if(!G_TOURS.liste().length){G_SON?.j('ui_refus');G_HUD.dire('Rien à bâtir pour l’instant. Équerre aura des plans après ton premier contrat',3.4);return}J.tir=J.tir2=J.vise=false;J.visG=0;for(const s of G_ARMES.slots){G_ARMES.couper(s);s.app=true}this.etat='plan';G_PLAN.ouvrir(J.p.x*.6,J.p.z*.6,54);G_HUD.o='batir';G_SON.j(SONS.ui_ouvre?'ui_ouvre':'ui_clic');G_HUD.ecran('base')}
   fermerPlan(){if(this.etat!=='plan')return;G_PLAN.quitter();this.etat='jeu';G_J.degager();G_SON.j('ui_ferme');G_HUD.ecran('jeu');capturer()}
   // La foreuse demarre : la mission choisie commence la ou l'on est, sans ecran noir
-  lancerIci(vu){if(!this.auCamp||this.occ)return;const B=this.B,h=this.h;this.vuPar=vu||'';if(this.camp.soute>0){const v=this.vendreSoute(1);if(v)G_HUD.dire('Cargaison vendue à distance : +'+nb(v),3)}G_NAVETTE.partir();if(G_PLAN)G_PLAN.pile.length=0;this.prof.der=[this.d,this.g];this.zero();this.etat='jeu';this.mat=this.atelier?0:this.camp.mat||0;this.h=h;this.hc=B.h[1];this.deja=this.atelier||this.faite(this.d,this.g)>0;if(B.ty!=='sortie'){G_MAREE.vider();G_COLOSSES.vider()}for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}G_J.vie=G_J.vieM;this.lancer(B);G_HUD.V.cx=null;G_HUD.prA=this.total;G_HUD.al={};G_SON.j(SONS.foreuse_demarre?'foreuse_demarre':'foreuse',.9);G_HUD.titreBataille(B.nom,this.atelier?'Sur ta base':(vu?vu+'. ':'')+'Mission '+(this.g+1)+' sur '+NG);this.sauver()}
+  // La foreuse a demarre : le contrat commence la ou l'on est, sans ecran noir
+  lancerIci(){if(!this.auCamp||this.occ)return;this.depart=null;const B=this.B;G_NAVETTE.partir();this.garnirTout();if(G_PLAN)G_PLAN.pile.length=0;this.prof.der=[this.d,this.g];this.zero();this.etat='jeu';this.deja=this.atelier||this.faite(this.d,this.g)>0;if(B.ty!=='sortie'){G_MAREE.vider();G_COLOSSES.vider()}for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}this.lancer(B);G_HUD.prA=this.total;G_HUD.al={};G_SON.j(SONS.foreuse_demarre?'foreuse_demarre':'foreuse',.9);G_HUD.titreBataille(B.nom,this.atelier?'Sur ta base':'Contrat '+(this.g+1)+' sur '+NG)}
   // Chaque image, au camp : ce qui est a portee de main
-  majCamp(dt){
-    const J=G_J,bot=J.bot,R0=(x,z)=>hypot(x-J.p.x,z-J.p.z),E=!bot&&appuye('KeyE'),Ea=!bot&&appuyeA('KeyE')&&!this.lache;let m=null,b=3.9;/* Le batiment des pompes a des murs : on demarre aussi du dehors */if(hypot(J.p.x,J.p.z)<(this.ep>1?10.5:6.2))m={k:this.chantier?'monter':'foreuse',tenir:1};
-    for(const c of COMPTOIRS){const d=R0(c.x,c.z);if(d<b){b=d;m=c}}if(!m)for(const k of CLE)if(k!==this.cl&&this.armureLa(k)&&R0(...PORTANTS[k])<1.9)m={k:'armure',cl:k,nom:ARMURES[k].nom};
-    const ep=G_EPAVES.pres;if(!m&&ep)m={k:'epave',ep,tenir:1};if(!m&&G_NAVETTE.posee&&this.camp.soute>0&&R0(G_NAVETTE.p.x,G_NAVETTE.p.z)<23)m={k:'vente'};this.pres=m;this.viseE(m?m.k+(m.ep?.fo??''):'');
-    // Les gestes qui engagent se maintiennent, et il faut avoir relache E avant
-    if(m?.tenir&&E&&!this.lache){this.tE+=dt/(m.k==='epave'?1.1:.8);if(this.tE>1){this.tE=0;this.lache=1;if(m.k==='foreuse')this.lancerIci();else if(m.k==='monter')this.monterIci();else G_EPAVES.fouiller(m.ep)}}else this.tE=max(0,this.tE-dt*3);if(!E)this.lache=0;
-    if(this.auCamp&&!this.occ){if(Ea&&m?.k==='vente'){this.lache=1;this.vendreSoute()}else if(Ea&&m?.k==='armure'){this.lache=1;this.enfiler(m.cl)}else if(Ea&&m&&!m.tenir){this.lache=1;this.consulter(m.k)}else if(!bot&&appuyeA('Tab'))this.consulter(this.der_&&this.der_!=='batir'?this.der_:'mission')}J.vie=min(J.vieM,J.vie+dt*2)}
   // Le puits monte d'un etat, sur place : les pieces arrivent sous les yeux, et la foreuse est prete
-  async monterIci(){if(this.occ||!this.chantier)return;this.occ=1;const J=G_J,p=[J.p.x,J.p.z,J.lacet];try{this.etat='titre';this.part=1;await G_HUD.noir(1,220);this.part=0;this.monter();this.rebatir();const r=hypot(p[0],p[1])||1,R=max(r,this.ep>1?15:8.5);J.p.set(p[0]/r*R,0,p[1]/r*R);J.p.y=sol(J.p.x,J.p.z);J.lacet=atan2(-J.p.x,-J.p.z);this.surPied();G_HUD.noir(0,300);G_HUD.elever(ETATS[this.camp.etat-1]);G_HUD.dire(ETATS[this.camp.etat].nom+' : c’est monté',3.2)}finally{this.occ=0}}
+  // La foreuse monte d'un etat, sur place : les pieces arrivent sous les yeux
+  async monterIci(){if(this.occ)return false;this.garderVie();const E0=ETATS[this.camp.etat];if(!this.monter())return false;const J=G_J,r=hypot(J.p.x,J.p.z)||1;this.rebatir(1);G_TERRAIN.cours=G_BASE.dalles();G_TERRAIN.dallage(G_TERRAIN.cours);const R=max(r,this.ep>1?13.5:8.5);J.p.set(J.p.x/r*R,0,J.p.z/r*R);J.p.y=sol(J.p.x,J.p.z);this.surPied();G_BAUDETS.poster();G_HUD.elever(E0);G_HUD.dire(ETATS[this.camp.etat].nom+' : +'+nb(RENTE[this.camp.etat])+' crédits par contrat et par nuit',4);apres(2.4,()=>G_HUD.radio('foreuse_ok'));return true}
   viseE(q){if(this.tQ===q)return;this.tQ=q;if(this.tE>0){this.tE=0;this.lache=1}}
   // On quitte une armure pour une autre, devant son portant
-  enfiler(k){if(!this.classe(k))return false;const J=G_J;this.rhabiller();G_ARMES.armer_(this.equipement().map(id=>id&&[id,this.prof.armes[id]?.e||{}]),this.cap);G_SON.j(SONS.armure_montee?'armure_montee':'armure',1);G_FX.poussiere(J.p.x,J.p.y,J.p.z,2,6);G_HUD.classeHud();G_HUD.plaque();G_HUD.dire(ARMURES[k].nom+' : '+J.K.etat,2.4);return true}
+  enfiler(k){this.garderVie();if(!this.classe(k))return false;const J=G_J;this.rhabiller();G_ARMES.armer_(this.equipement().map(id=>id&&[id,this.prof.armes[id]?.e||{}]),this.cap);G_SON.j(SONS.armure_montee?'armure_montee':'armure',1);G_FX.poussiere(J.p.x,J.p.y,J.p.z,2,6);G_HUD.classeHud();G_HUD.plaque();G_HUD.dire(ARMURES[k].nom+' : '+J.K.etat,2.4);return true}
   // Une ponte de moins : cassee a temps, ou eclose
   ponteTombe(N){if(this.etat!=='jeu'||this.phase!=='vague')return;if(N.ec0){G_HUD.dire('Une ponte a éclos',2)}else{if(!this.atelier&&N.par!=='tour')this.compterPrises(12+4*this.g);G_HUD.dire('Ponte détruite',2)}if(!G_CERVEAU.nids.some(q=>!q.mort)&&!G_CERVEAU.pon?.la&&!G_CERVEAU.eclot)G_HUD.radio('oeufs_finis')}
   pondeuseMorte(){if(this.etat!=='jeu')return;if(!this.atelier)this.compterPrises(400);this.colo++;G_HUD.dire('La pondeuse est morte',3);apres(2,()=>G_HUD.radio('pondeuse_morte'))}
   // A l'ecran titre, il se tient entre le trepied et le camion, face a la montagne
   titre(){this.etat='titre';this.rebatir();G_J.p.set(10.4,sol(10.4,11.0),11.0);G_J.lacet=PI+.30;this.tt=0;G_HUD.ecran('titre')}
-  nettoyer(){this.finPropre();G_GEANTS?.vider?.();G_BASE.neufs.length=0;G_ESSAIM.vider();G_MAREE.vider();G_COLOSSES.vider();G_ROBOTS.vider();G_BAUDETS.vider();G_FORAGE.vider();G_NAVETTE.vider();G_CERVEAU.vider();G_CADAVRES.vider();G_MORCEAUX.vider();G_DEBRIS.vider();G_ARMES.vider();G_TOURS.vider();G_FX.vider();for(const g of GEANTS){g.vif=false;g.mo=0;g.et='';g.tomb=0}G_TERRAIN.reinit();G_DECOR?.casseNeuf?.();G_FORT.reinit();G_DECOR?.reinit?.();G_ARMES.douilles.a.fill(0);G_BASE.eau=!this.atelier&&this.faite(this.d,8)?1:0;U.eau.value=G_BASE.eau;for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}G_TEMPS.c=G_TEMPS.v=1;G_TEMPS.t=0;G_SISMIQUE=0;G_SON?.revivre()}
+  nettoyer(doux){G_EVACUATION?.finir();G_BASE.finirStands?.();if(doux){G_BASE.neufs.length=0;for(const o of [...G_BASE.terres])G_BASE.oterTerre(o);G_ROBOTS.vider();G_TOURS.vider();G_FORT.reinit();G_FORT.rasteriser(-120,120,-128,128);for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}return}G_RAMASSAGE?.vider();this.finPropre();this.vagueB=null;G_GEANTS?.vider?.();G_BASE.neufs.length=0;G_ESSAIM.vider();G_MAREE.vider();G_COLOSSES.vider();G_ROBOTS.vider();G_BAUDETS.vider();G_FORAGE.vider();G_NAVETTE.vider();G_PATROUILLES.vider();G_MARTEAU?.vider();G_SILLON?.vider();G_CERVEAU.vider();G_COLERE?.vider();G_CAPSULES?.vider();G_IMPACTS.vider();G_SANG.vider();G_CADAVRES.vider();G_MORCEAUX.vider();G_DEBRIS.vider();G_ARMES.vider();G_TOURS.vider();G_FX.vider();for(const g of GEANTS){g.vif=false;g.mo=0;g.et='';g.tomb=0}G_TERRAIN.reinit();G_DECOR?.casseNeuf?.();G_FORT.reinit();G_DECOR?.reinit?.();G_ARMES.douilles.a.fill(0);G_BASE.eau=!this.atelier&&this.faite(this.d,8)?1:0;U.eau.value=G_BASE.eau;for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}G_TEMPS.c=G_TEMPS.v=1;G_TEMPS.t=0;G_SISMIQUE=0;G_SON?.revivre()}
   heure(t,net=false){this.h=this.hc=t;G_CIEL.regler(t);if(net)G_R.fait=false}
-  force(plus=0){const k=this.dif.k;return mix(k[0],k[1],this.g/(NG-1))*(1+.12*plus)*(this.atelier?1:this.B.pv||1)}
+  force(plus=0){const k=this.dif.k;return mix(k[0],k[1],this.g/(NG-1))*(1+.12*plus)*(this.atelier?1:(this.B.pv||1)*/* Sans vie qui remonte, les trois grands assauts se perdaient a quelques betes de la fin */(this.B.ty==='assaut'?.86:1))}
   // ---------- Une mission
   // Une seule bascule a la fois : un clic pendant un fondu ne peut pas vider une mission qui commence
   async commencer(d=this.d,g=this.g){if(this.occ)return;this.occ=1;try{await this.commencer_(d,g)}finally{this.occ=0}}
   async commencer_(d,g){
     if(this.atelier){d=this.sommet;g=NG-1}if(G_PLAN)G_PLAN.pile.length=0;
-    this.d=d;this.g=g;this.prof.der=[d,g];if(!this.atelier)this.camp.etat=max(this.camp.etat,chapitre(g));this.sauver();this.part=1;G_SON.ouvrir();await G_HUD.noir(1,350);this.part=0;if(G_PLAN)G_PLAN.pile.length=0;G_BASE.regler(this.ch,this.ep);this.nettoyer();terrasser(this.camp.sol);if(this.camp.sol?.length)G_FORT.rasteriser(-120,120,-128,128);this.zero();G_BASE.poser(this.camp.base);G_FORT.maj(0);for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}this.deja=this.atelier||this.faite(d,g)>0;const B=this.B;this.etat='jeu';this.mat=this.camp.mat||0;this.heure(B.h[0],true);this.hc=B.h[1];
-    const p0=B.sc.find(s=>['terrier','maree','colosses'].includes(s[1])),v0=p0?p0[1]==='terrier'?p0[2]:VOIES[p0[2]].cap:0;G_BAUDETS.poster();G_J.naitre(sin(v0*PI/180)*9,-cos(v0*PI/180)*9,this.cl);G_ARMES.armer_(this.equipement().map(id=>id&&[id,this.prof.armes[id].e]),this.cap);G_J.lacet=angle(PI-v0*PI/180);G_J.tangage=.0;this.lancer(B);G_HUD.ecran('jeu');G_HUD.al={};capturer();G_HUD.titreBataille(B.nom,this.atelier?'Sur ta base':'Mission '+(g+1)+', de '+(g?PROF[g-1]:0)+' à '+PROF[g]+' mètres');await pause(180);G_HUD.noir(0,900);
+    this.d=d;this.g=g;this.prof.der=[d,g];this.sauver();this.part=1;G_SON.ouvrir();await G_HUD.noir(1,350);this.part=0;if(G_PLAN)G_PLAN.pile.length=0;G_BASE.regler(this.ch,this.ep);this.nettoyer();terrasser(this.camp.sol);if(this.camp.sol?.length)G_FORT.rasteriser(-120,120,-128,128);this.zero();G_BASE.poser(this.camp.base);G_FORT.maj(0);for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}this.deja=this.atelier||this.faite(d,g)>0;const B=this.B;this.etat='jeu';this.heure(this.atelier||B.quand?B.h[0]:cielA(this.prof.hr),true);this.hc=B.h[1];
+    const p0=B.sc.find(s=>['terrier','maree','colosses'].includes(s[1])),v0=p0?p0[1]==='terrier'?p0[2]:VOIES[p0[2]].cap:0;G_BAUDETS.poster();G_J.naitre(sin(v0*PI/180)*9,-cos(v0*PI/180)*9,this.cl);G_ARMES.armer_(this.equipement().map(id=>id&&[id,this.prof.armes[id].e]),this.cap);G_J.lacet=angle(PI-v0*PI/180);G_J.tangage=.0;this.lancer(B);G_HUD.ecran('jeu');G_HUD.al={};capturer();G_HUD.titreBataille(B.nom,this.atelier?'Sur ta base':'Contrat '+(g+1)+' sur '+NG);await pause(180);G_HUD.noir(0,900);
   }
-  lancer(B,plus=0){this.phase='vague';this.duree=0;this.tuesV=0;this.saisV=0;G_CERVEAU.lancer(B,{force:this.force(plus),dif:this.d,plus,mult:this.affaibli});this.prevu=G_CERVEAU.effectif;const T_=B.ty==='sortie'&&!plus?100:B.sc[B.sc.length-1][0]+13;plus?G_FORAGE.prolonger(T_):G_FORAGE.debuter(this.g,T_);const part=this.atelier?0:MAT[this.g]*this.dif.mat*(this.deja?REJOUE:1)*(plus?.25:1);this.matT=part;this.bacN=max(3,round(T_/12.5*max(1,G_BASE.N.baudets-(G_BASE.N.baudets>4?2:1))));this.bacV=part*.6/this.bacN;this.bacs=0;this.livre0=0;this.finM=part*.4;G_SON.jouerPonct('mus_montee')}
+  lancer(B,plus=0){G_BASE.finirStands();G_RAMASSAGE.partir();G_EVACUATION.finir();this.phase='vague';this.duree=0;this.tuesV=0;this.saisV=0;G_CERVEAU.lancer(B,{force:this.force(plus),dif:this.d,plus,mult:this.affaibli});this.prevu=G_CERVEAU.effectif;G_SON.jouerPonct('mus_montee');if(B.appel){this.matT=0;this.bacN=0;return}const T_=B.ty==='sortie'&&!plus?100:B.sc[B.sc.length-1][0]+13;G_FORAGE.debuter(this.g,T_);const part=this.matT=this.atelier?0:PAIE[this.g]*this.dif.mat*(this.deja?REPRISE:1);this.bacN=max(3,round(T_/16.5*max(1,G_BASE.N.baudets-(G_BASE.N.baudets>4?2:1))));this.bacV=part*PART_MINERAI/this.bacN;this.bacs=0}
   // ---------- Ce que rapportent les Baudets : un bac pose, des materiaux tout de suite
-  livrer(x,y,z){if(this.etat!=='jeu'||this.phase!=='vague')return;G_BAUDETS.livres++;if(this.atelier)return;this.bacs++;if(this.bacs>this.bacN)return;const v=this.bacV;this.mat+=v;this.matG+=v;this.livre0+=v;G_HUD.materiaux(v);G_SON?.a(SONS.livraison?'livraison':'gravats',x,y,z,.7)}
+  livrer(x,y,z){if(this.etat!=='jeu'||this.phase!=='vague')return;G_BAUDETS.livres++;if(this.atelier)return;this.bacs++;if(this.bacs>this.bacN)return;const v=this.bacV;this.mat+=v;this.matG+=v;this.prof.recu+=v;G_HUD.materiaux(v);G_SON?.a(SONS.livraison?'livraison':'gravats',x,y,z,.7)}
   // La navette depose le reste, selon ce qui tient encore debout. Jamais moins de la moitie de ce qui etait promis
-  solde(){const c=lim((G_FORT.coeur-SEUIL)/(1-SEUIL),0,1);return max(this.finM*(.35+.65*c),this.matT*.5-this.livre0)}
+  get tenu(){return lim((G_FORT.coeur-SEUIL)/(1-SEUIL),0,1)}
+  solde(){return this.matT*PART_SOUTE*(.4+.6*this.tenu)}
+  // Ce que Mado verse de sa main : entier si le camp a tenu, la moitie s'il n'en reste presque rien
+  get prime(){return round(this.matT*(1-PART_MINERAI-PART_SOUTE)*(.5+.5*this.tenu)*(standN('mission')?1.1:1))}
   // Minerai et carcasses vont en soute : c'est le vaisseau du Comptoir qui les paie, au camp
   ravitaille(){if(this.atelier||this.ravit)return;this.ravit=1;const v=round(this.solde());this.bonusM+=v;this.enSoute=(this.enSoute||0)+v}
   // ---------- Les prises : seules comptent celles faites de ta main
   // Les tourelles et les allies du camp n'en font pas gagner. Un poste appele par le Convoyeur, si : c'est son arme. En revanche, toute mort paie ses appels
   gain(e,par){const p=POIDS[e]||1;G_ARMES.crediter(p*(par==='colosse'?.5:1));if(this.atelier||par&&par!=='poste')return;this.compterPrises(p)}
-  compterPrises(n){this.pr+=n;const id=G_ARMES.auteur||G_ARMES.a?.id,t=this.total;if(id)this.avec[id]=(this.avec[id]||0)+n;const s=PRISES_CL[this.cl].find(a=>!this.prof.armes[a.id]&&a.pr>t-n&&a.pr<=t);if(s)G_HUD.contrat(s)}
+  compterPrises(n){const p=this.prof;if(this.phase==='camp'&&!this.atelier){this.verser(n);this.debloquer();clearTimeout(this.svT);this.svT=setTimeout(()=>this.sauver(),900);return}this.pr+=n;const id=G_ARMES.auteur||G_ARMES.a?.id,t=this.total;if(id)this.avec[id]=(this.avec[id]||0)+n;const s=PRISES_CL[this.cl].find(a=>!p.armes[a.id]&&!p.droits[a.id]&&a.pr>t-n&&a.pr<=t);if(s)G_HUD.contrat(s)}
   // Prises comptees, celles de la mission comprises, et prochaine arme encore hors de portee
   get total(){return this.prof.prises[this.prof.cl]+(this.etat==='titre'?0:this.pr)}
-  get suivante(){const t=this.total;return PRISES_CL[this.cl].find(a=>!this.prof.armes[a.id]&&a.pr>t)||null}
+  get suivante(){const t=this.total;return PRISES_CL[this.cl].find(a=>!this.prof.armes[a.id]&&!this.prof.droits[a.id]&&a.pr>t)||null}
   // Armes gagnees dans cette mission, si on en revient
-  get promises(){const t=this.total;return PRISES_CL[this.cl].filter(a=>!this.prof.armes[a.id]&&a.pr<=t)}
+  get promises(){const t=this.total,p=this.prof;return PRISES_CL[this.cl].filter(a=>!p.armes[a.id]&&!p.droits[a.id]&&a.pr<=t)}
   assaut(n,t){this.assautN=n;G_HUD.dire('Vague '+n+' sur '+t,2.4);G_SON.jouerPonct('mus_montee');G_HUD.radio(n===t?'vague_3':'vague_2')}
   // Entamer la reserve qui attend au loin compte dans les morts
   tueReserve(){this.tues++}
@@ -4073,57 +5728,53 @@ class Partie{
   plaque(){this.plaques++}
   bonus(n){this.compterPrises(n)}
   // Sa prime suit ta part du travail : entiere des la moitie des degats
-  colosseMort(c,o){if(this.gagne||this.etat!=='jeu'||this.phase==='camp')return;this.colo++;this.prof.colosses++;const n=round(P_COLOSSE*min(1,2*c.moi/max(1,c.moi+c.eux)));if(!this.atelier&&n)this.compterPrises(n);G_HUD.dire('Colosse abattu',2)}
+  colosseMort(c,o){if(this.gagne||this.etat!=='jeu'||this.phase==='camp')return;this.colo++;this.prof.colosses++;const n=c.colere?0:round(P_COLOSSE*min(1,2*c.moi/max(1,c.moi+c.eux)));if(!this.atelier&&n)this.compterPrises(n);G_HUD.dire('Colosse abattu',2)}
   // Le camp est mordu : on dit quoi, une fois de temps en temps
   mordu(e){if(this.phase!=='vague'||this.etat!=='jeu')return;const k=e.nom.startsWith('puits')?'puits':e.nom==='roulotte'?'roulotte':e.nom==='camion_9'?'camion':'citerne',t=this.temps;if(t-(this.mord[k]??-99)>26){this.mord[k]=t;G_HUD.alerte(k==='puits'?'mordu_puits':'mordu_camp')}}
   arrache(par){this.arr++;G_HUD.dire(par==='poignard'?'Libéré au couteau':'Libéré',1.6)}
   peutSaisir(){return this.etat==='jeu'&&!this.gagne&&this.phase==='vague'&&(this.saisV||0)<2&&this.saisies<4&&this.g>1&&this.duree>22&&random()<.20}
-  perdu(){if(this.etat!=='jeu'||this.gagne)return;this.etat='mort';this.tm=0;this.compter()}
+  perdu(){if(this.etat!=='jeu'||this.gagne)return;this.etat='mort';this.tm=0;this.mort_()}
   // Tomber : la moitie des prises et des materiaux livres, aucune revision
-  compter(){const p=this.prof;this.sauve=[0,0];this.debl=[];if(this.etat==='mort'&&!this.atelier){const c=this.camp,k=round(this.matG*TOMBE),q=floor(this.pr*TOMBE);c.mat+=k;if(this.enSoute>0)c.soute=(c.soute||0)+round(this.enSoute*TOMBE);this.verser(q);this.sauve=[k,q];this.debl=this.debloquer()}p.tues+=this.tues;p.parties++;p.temps+=round(this.temps);this.sauver()}
+  // Tomber, ou perdre le camp : tout ce qui s'est passe depuis le dernier reveil est perdu
+  mort_(){this.depart=null;this.sauve=[0,0];this.debl=[]}
+  compter(){const p=this.prof;p.tues+=this.tues;p.parties++;p.temps+=round(this.temps);this.sauver()}
   // Toute arme dont le nombre de prises est atteint entre dans le profil
-  debloquer(){const p=this.prof,L=[];for(const a of PAR_PRISES)if(a.pr<=p.prises[a.cl]&&!p.armes[a.id]){L.push({...recevoir(p,{id:a.id,e:jet(a,max(a.n,this.cap),.05)}),prem:1});const E=p.eq[a.cl],i=Array.from({length:CLASSES[a.cl].emp},(_,q)=>q).find(q=>!E[q]&&vaDans(a.id,a.cl,q));if(i!==undefined)E[i]=a.id}return L.sort((a,b)=>(PAR_ID[a.id].cl===p.cl?0:1)-(PAR_ID[b.id].cl===p.cl?0:1))}
+  // Assez de prises : on a le droit d'acheter, et Calibre veut montrer ce qu'il a fait. Renvoie les plans nouveaux de la classe en cours
+  debloquer(){const p=this.prof,L=[];for(const a of PAR_PRISES)if(a.pr&&a.pr<=p.prises[a.cl]&&!p.droits[a.id]){p.droits[a.id]=1;if(!p.armes[a.id]){p.nouv.push(a.id);L.push({id:a.id,prem:1})}}return L.filter(r=>PAR_ID[r.id].cl===p.cl)}
   // Les prises vont en entier a la classe jouee, et pour quatre dixiemes aux trois autres
   verser(q){const p=this.prof;for(const k of CLE)p.prises[k]+=round(k===p.cl?q:q*PARTAGE)}
   reineMorte(){if(this.etat!=='jeu'||this.gagne||G_FORT.coeur<this.seuilB)return;if(!this.atelier)this.compterPrises(P_REINE);this.gagne=true;this.finT=0;this.hc=10.8;G_CERVEAU.sc.length=0;G_CERVEAU.file.length=0;G_CERVEAU.sapes.length=0;if(G_J.saisi)G_J.liberer('tir');for(const c of G_COLOSSES.L)if(c.vif)apres(hasard(.8,3.4),()=>c.mourir())}
   // ---------- La mission est tenue : remonter, ou forer encore
-  tenue(){if(this.phase==='vague'&&G_FORT.coeur<this.seuilB)return;if(this.atelier){this.victoire();return}this.phase='choix';this.apaiser();$('annonce').style.opacity=0;this.choixT=0;this.tE=0;this.lache=1;this.ravit=0;if(this.B.laisser&&!G_CERVEAU.nids.length){const D=G_COLOSSES.L.find(c=>c.vif&&c.fige===2);if(D&&!this.deja){this.compterPrises(40);apres(2.5,()=>G_HUD.radio('m5_fin'));G_HUD.dire('Il dort toujours : +40 prises',3)}}G_SON.jouerPonct('mus_tenue');G_SON.j('vague_tenue');G_J.vie=min(G_J.vieM,ceil(G_J.vie-1e-4)+1);G_ARMES.remplir();if(sortie(this.g)){if(!this.B.laisser||this.deja)G_HUD.radio(this.g===0&&!this.deja?'m1_fin':'nettoye')}else G_HUD.radio(this.encore?'tenue_2':'tenue_1')}
+  tenue(){if(this.phase==='vague'&&G_FORT.coeur<this.seuilB)return;if(this.atelier){this.victoire();return}if(this.vagueB){this.vagueFinie();return}this.contratRempli()}
   // L'eau jaillit : plus rien ne presse, on regarde
   source(){if(G_FORT.coeur<this.seuilB)return;this.phase='eau';this.eauT=0;this.apaiser();G_FORAGE.jaillir(11);G_HUD.radio('m9_eau');G_SON.jouerPonct('mus_aube');for(const c of G_COLOSSES.L)if(c.vif)apres(hasard(.5,3),()=>c.mourir());apres(7.5,()=>{if(this.etat==='jeu')G_HUD.radio('m9_fin')})}
   // Les dernieres se replient, les projectiles s'eteignent : personne ne meurt en choisissant
-  apaiser(){const E=G_ESSAIM;for(let i=0;i<E.n;i++)if(fEt[i]===1||fEt[i]===2){if(random()<.5)G_FX.poussiere(fX[i],fY[i],fZ[i],2,5);fEt[i]=0;fPor[i]=0;E.libres.push(i)}E.crachats.length=E.flaques.length=E.jetons.length=0;G_CERVEAU.porteuses.length=0;for(let k=G_ARMES.pr.length-1;k>=0;k--)if(G_ARMES.pr[k].ty==='bolide')G_ARMES.pr.splice(k,1)}
-  tenirEncore(){if(this.phase!=='choix'||sortie(this.g)&&!this.atelier||this.encore>=ENCORE_MAX)return;if(!this.ravit)this.ravitaille();this.seuilB=max(.05,min(SEUIL,G_FORT.coeur-.10));this.encore++;this.lancer({...this.B,sc:encoreSc(this.g,this.encore)},this.encore);G_HUD.titreBataille('Encore une armée','Par le même côté')}
-  partir(){if(this.phase!=='choix')return;this.victoire()}
-  victoire(){if(!this.atelier&&!this.ravit)this.ravitaille();this.etat='butin';this.compter();if(this.atelier){this.recu=[];this.bilanB=null;G_BASE.neufs.length=0;this.sauver();G_HUD.ecran('butin');return}const p=this.prof,k=this.d+'-'+this.g,ch0=chapitre(this.front());p.fait[k]=(p.fait[k]||0)+1;this.encaisser();this.verser(this.pr);this.ch0=ch0;const L=this.debloquer(),neufs=new Set(L.map(r=>r.id));
-    // L'armurier revise les armes dont tu t'es servi : au moins un dixieme des prises avec elle. La plus utilisee passe deux fois, puis trois, dans les grandes missions
-    const E=[...new Set(this.equipement())].filter(id=>id&&!neufs.has(id)),T_=max(1,Object.values(this.avec).reduce((a,b)=>a+b,0)),S=E.filter(id=>(this.avec[id]||0)>=T_*.10||FAM[PAR_ID[id].f].passif||(G_ARMES.usage[id]||0)>(PAR_ID[id].f==='bouclier'?5:0)).sort((a,b)=>(this.avec[b]||0)-(this.avec[a]||0));S.forEach((id,i)=>{p.armes[id].u=(p.armes[id].u||0)+round(this.avec[id]||0);const n=1+(i?0:(this.g>5?1:0)+(this.g>11?1:0));for(let q=0;q<n;q++)L.push(recevoir(p,{id,e:jet(PAR_ID[id],this.cap,.06*this.encore)}))});
-    // Chaque prolongation ameliore a coup sur l'arme principale
-    for(let q=0;q<this.encore;q++){const id=S.find(id=>etoiles(p.armes[id].e)<etMax(PAR_ID[id]));if(id)L.push({...assurer(p,recevoir(p,{id,e:jet(PAR_ID[id],this.cap,.2)})),sur:1})}
-    this.recu=L;this.sauver();G_HUD.ecran('butin')}
+  apaiser(){const E=G_ESSAIM,f=COHORTES.findIndex(c=>c?.mode==='fuite'),k=f>=0?f:G_CERVEAU.coh({mode:'fuite',hors:1,vue:0});for(let i=0;i<E.n;i++)if((fEt[i]===1||fEt[i]===2)&&!COHORTES[fCoh[i]]?.hors){fCoh[i]=k;fMode[i]=0;fAtt[i]=0;fPor[i]=0}E.crachats.length=E.flaques.length=E.jetons.length=0;G_CERVEAU.porteuses.length=0;for(let k=G_ARMES.pr.length-1;k>=0;k--)if(G_ARMES.pr[k].ty==='bolide')G_ARMES.pr.splice(k,1)}
+  // Le defi tenu : un releve, rien d'autre
+  victoire(){this.etat='butin';this.compter();this.recu=[];this.bilanB=null;G_BASE.neufs.length=0;this.sauver();G_HUD.ecran('butin')}
   // Les comptes : ce qui a ete livre, et l'etat de la base
   encaisser(){const c=this.camp,g=this.g;for(const o of G_BASE.neufs)c.base.push(o);while(c.base.length>OUV_MAX){const i=c.base.findIndex(o=>o.m);c.base.splice(i<0?0:i,1)}
-    G_BASE.neufs.length=0;const b=G_BASE.bilan(c.base);for(const o of G_BASE.orphelins(c.base)){o.m=1;b.tient--;b.tombe++}c.mat=max(0,round(this.mat));c.soute=(c.soute||0)+(this.enSoute||0);this.bilanB={gagne:round(this.matG),soute:this.enSoute||0,tient:b.tient,tombe:b.tombe,baudets:G_BAUDETS.total-G_BAUDETS.debout}}
+    G_BASE.neufs.length=0;const b=G_BASE.bilan(c.base);for(const o of G_BASE.orphelins(c.base)){o.m=1;b.tient--;b.tombe++}c.soute=(c.soute||0)+(this.enSoute||0);this.bilanB={gagne:round(this.matG),soute:this.enSoute||0,tient:b.tient,tombe:b.tombe,baudets:G_BAUDETS.total-G_BAUDETS.debout}}
   // Relever un ouvrage a terre, a moitie prix ; vendre, a sept dixiemes
-  relever(o){const v=ceil(DEFENSES[o.k].prix/2);if(!o.m||this.camp.mat<v||!this.atelier&&!this.place(o.k,this.camp.base))return false;this.camp.mat-=v;delete o.m;if(o.g)o.g=2;if(G_BASE.orphelins(this.camp.base).includes(o)){o.m=1;this.camp.mat+=v;return false}this.sauver();return true}
+  relever(o){const v=this.prixRelever(o);if(!o.m||!this.atelier&&this.mat<v||!this.atelier&&!this.place(o.k,this.camp.base))return false;this.mat-=v;delete o.m;if(o.g)o.g=2;if(G_BASE.orphelins(this.camp.base).includes(o)){o.m=1;this.mat+=v;return false}this.sauver();return true}
   // Ce que rapporte un ouvrage : moins cher s'il vient d'un plan repris, puisqu'on ne l'a paye qu'a moitie
   valeur(o){return round(DEFENSES[o.k].prix*(o.m?o.g?0:.1:o.g?.35:.7))}
-  vendre(o){const c=this.camp,i=c.base.indexOf(o);if(i<0)return false;c.base.splice(i,1);if(!this.atelier)c.mat+=this.valeur(o);this.sauver();return true}
+  vendre(o){const c=this.camp,i=c.base.indexOf(o);if(i<0)return false;c.base.splice(i,1);this.mat+=this.valeur(o);this.sauver();return true}
   // ---------- Construire en pleine mission
   offre(k,L=null,mat=this.mat){const D=DEFENSES[k];if(this.atelier){const n=L?L.length:this.camp.base.length+G_BASE.neufs.length;return {etat:n>=OUV_MAX||D.allie&&(L?L.filter(o=>DEFENSES[o.k].allie).length:G_ROBOTS.compte())>=NROB||D.feu&&(L?L.filter(o=>DEFENSES[o.k].feu).length:G_TOURS.feux)>=22?'plein':'libre',prix:0,des:0}}const n=this.avancee(),N=G_BASE.N,q=L?0:G_TOURS.compte(k),feu=L?0:G_TOURS.feux,al=L?0:G_ROBOTS.compte();return {etat:n<D.des||D.allie&&!N.allies?'ferme':L&&!this.place(k,L)||(L?L.filter(o=>!o.m).length:this.camp.base.length+G_BASE.neufs.length)>=OUV_MAX||D.max&&q+(D.lot||1)>D.max||D.feu&&feu>=N.feu||D.allie&&al>=N.allies?'plein':mat>=D.prix?'libre':'cher',prix:D.prix,des:D.des}}
   // ---------- Chaque image
   maj(dt,dr){
-    if(this.etat==='titre'){this.tt+=dr;return}if(this.etat!=='jeu'&&this.etat!=='mort')return;if(this.phase==='camp'){if(this.etat==='jeu')this.majCamp(dt);else{this.tm+=dr;if(this.tm>5.2&&!this.vuMort){this.vuMort=1;G_HUD.ecran('mort')}}return}this.temps+=dt;const J=G_J;
+    if(this.etat==='titre'){this.tt+=dr;return}if(this.etat!=='jeu'&&this.etat!=='mort')return;if(this.phase==='camp'){if(this.etat==='jeu')this.majCamp(dt);else{this.tm+=dr;if(this.tm>5.2&&!this.vuMort){this.vuMort=1;G_HUD.ecran('mort')}}this.horloge(dt);return}this.temps+=dt;const J=G_J;
     // En mission aussi, une epave se fouille
-    if(this.phase==='vague'&&this.etat==='jeu'&&!J.bot){const ep=G_EPAVES.pres;if(ep&&appuye('KeyE')&&!J.saisi&&!J.mort){this.tE=(this.tE||0)+dt/1.1;if(this.tE>1){this.tE=0;G_EPAVES.fouiller(ep)}}else this.tE=max(0,(this.tE||0)-dt*3)}
-    if(this.gagne){this.finT+=dt;for(let k=0;k<ceil(G_ESSAIM.n*dt/5);k++){const i=floor(random()*G_ESSAIM.n);if(fEt[i]===1)G_ESSAIM.mourir(i,{genre:'arc',pousse:1})}for(let k=0;k<ceil(G_MAREE.n*dt/4);k++){const i=floor(random()*G_MAREE.n);if(G_MAREE.B[i*4+3]>.5)G_MAREE.oter(i)}if(this.finT>4.5&&!this.dep){this.dep=1;G_NAVETTE.venir('livre',-27,17);G_SON.jouerPonct('mus_aube');G_SON.aube=1;G_HUD.radio('reine_morte');apres(6,()=>{if(this.etat==='jeu')G_HUD.radio('victoire')})}if(this.finT>15&&this.etat==='jeu')this.victoire()}
+    if(this.phase==='vague'&&this.etat==='jeu'&&!J.bot){const ep=G_EPAVES.pres,tu=this.tuP=ep?null:G_TOURS.aCharger(J);if((ep||tu)&&appuye('KeyE')&&!J.saisi&&!J.mort){this.tE=(this.tE||0)+dt/1.1;if(this.tE>1){this.tE=0;if(ep)G_EPAVES.fouiller(ep);else G_TOURS.garnir(tu)}}else this.tE=max(0,(this.tE||0)-dt*3)}
+    if(this.gagne){this.finT+=dt;for(let k=0;k<ceil(G_ESSAIM.n*dt/5);k++){const i=floor(random()*G_ESSAIM.n);if(fEt[i]===1)G_ESSAIM.mourir(i,{genre:'arc',pousse:1})}for(let k=0;k<ceil(G_MAREE.n*dt/4);k++){const i=floor(random()*G_MAREE.n);if(G_MAREE.B[i*4+3]>.5)G_MAREE.oter(i)}if(this.finT>4.5&&!this.dep){this.dep=1;G_NAVETTE.venir('livre',-27,17);G_SON.jouerPonct('mus_aube');G_SON.aube=1;G_HUD.radio('reine_morte');apres(6,()=>{if(this.etat==='jeu')G_HUD.radio('victoire')})}if(this.finT>15&&this.etat==='jeu'){this.gagne=false;this.atelier?this.victoire():this.contratRempli()}}
     // La mission finit quand le forage est au bout et que plus rien ne bouge
-    else if(this.phase==='vague'){this.duree+=dt;if(G_CERVEAU.fini&&this.etat==='jeu'&&!J.saisi&&(this.B.ty==='sortie'||G_FORAGE.p>=1||this.duree>G_FORAGE.T*3)){if(this.B.eau&&!this.deja&&!this.encore&&!this.eauT)this.source();else this.tenue()}}
+    else if(this.phase==='vague'){this.duree+=dt;if(G_CERVEAU.fini&&!G_COLERE.actif&&this.etat==='jeu'&&!J.saisi&&(this.B.ty==='sortie'||G_FORAGE.p>=1||this.duree>G_FORAGE.T*3)){if(this.B.eau&&!this.deja&&!this.encore&&!this.eauT)this.source();else this.tenue()}}
     else if(this.phase==='eau'&&this.etat==='jeu'){this.eauT+=dt;U.eau.value=min(1,U.eau.value+dt*.12);if(this.eauT>12)this.tenue()}
-    else if(this.phase==='choix'&&this.etat==='jeu'){this.choixT+=dt;J.vie=max(J.vie,1);const E=!J.bot&&appuye('KeyE'),ep=G_EPAVES.pres;this.viseE(ep?'e'+ep.fo:'r');if(!J.bot&&(appuyeA('Enter')||appuyeA('NumpadEnter')))this.tenirEncore();else if(E&&!this.lache){this.tE+=dt/(ep?1.1:.7);if(this.tE>1){this.tE=0;this.lache=1;ep?G_EPAVES.fouiller(ep):this.partir()}}else this.tE=max(0,this.tE-dt*3);if(!E)this.lache=0}
     if(this.etat==='mort'){this.tm+=dr;if(this.tm>5.2&&!this.vuMort){this.vuMort=1;G_HUD.ecran('mort')}}else this.vuMort=0;
     // Le puits et la caravane : sous le seuil, il n'y a plus rien a garder
-    if(this.etat==='jeu'&&!this.gagne&&this.phase==='vague'){this.pc=(this.pc||0)-dt;if(this.pc<0){this.pc=.35;const c=this.coeur=G_FORT.coeur,u=(c-this.seuilB)/(1-this.seuilB);if(c<this.seuilB){this.etat='mort';this.tm=0;this.perdue=1;this.compter();G_SON.mourir();G_HUD.dire('Le camp est perdu',4);G_HUD.radio('camp_perdu')}else if(u<.45&&!this.alC){this.alC=1;G_HUD.radio('camp_bas')}}}else if(this.phase!=='vague')this.coeur=G_FORT.coeur;
-    this.th=(this.th||0)-dt;if(this.th<0&&abs(this.hc-this.h)>.004){this.th=.9;const p=lim((this.hc-this.h)*.03,-.12,.03);this.h+=abs(this.hc-this.h)<.02?this.hc-this.h:max(p,.004);G_CIEL.douce(this.h)}
+    if(this.etat==='jeu'&&!this.gagne&&this.phase==='vague'){this.pc=(this.pc||0)-dt;if(this.pc<0){this.pc=.35;const c=this.coeur=G_FORT.coeur,u=(c-this.seuilB)/(1-this.seuilB);if(c<this.seuilB){this.etat='mort';this.tm=0;this.perdue=1;this.mort_();G_SON.mourir();G_HUD.dire('Le camp est perdu',4);if(G_COLERE.actif){G_COLERE.apo=1;G_COLERE.apocalypse();if(!J.mort){J.v.y=9;J.sol=false;J.dieu||J.mourir('ecrase')}}else G_HUD.radio('camp_perdu')}else if(u<.45&&!this.alC){this.alC=1;G_HUD.radio('camp_bas')}}}else if(this.phase!=='vague')this.coeur=G_FORT.coeur;
+    this.horloge(dt)
   }
   pauser(){if(this.etat!=='jeu')return;this.etat='pause';G_J.visG=0;G_J.tir=G_J.tir2=false;for(const s of G_ARMES.slots){G_ARMES.couper(s);s.app=true}G_HUD.ecran('pause')}
   relancer(){this.etat='jeu';G_HUD.ecran('jeu');capturer()}
@@ -4132,10 +5783,10 @@ class Partie{
   exporter(){return btoa(unescape(encodeURIComponent(JSON.stringify(this.prof))))}
   // Ce que contient un texte colle, avant de rien remplacer
   examiner(t){try{const p=JSON.parse(decodeURIComponent(escape(atob(t.trim()))));return profilEntier(p)?nettoyerProfil(p):null}catch{return null}}
-  bilan(p=this.prof){const a=Object.keys(p.armes);const q=(n,x)=>n+' '+x.split(' ').map(m=>m+(n>1?'s':'')).join(' ');return q(a.length,'arme')+', '+q(a.reduce((s,id)=>s+etoiles(p.armes[id].e),0),'étoile')+', '+q(Object.keys(p.fait).length,'mission gagnée')}
+  bilan(p=this.prof){const a=Object.keys(p.armes);const q=(n,x)=>n+' '+x.split(' ').map(m=>m+(n>1?'s':'')).join(' ');return q(a.length,'arme')+', '+q(a.reduce((s,id)=>s+etoiles(p.armes[id].e),0),'étoile')+', '+q(Object.keys(p.fait).length,'contrat rempli')}
   importer(t){return this.remplacer(this.examiner(t))}
-  get avant(){return nettoyerProfil(lire('tlc8-profil-avant',null))}
-  remplacer(p){G_PLAN?.quitter();if(this.etat!=='titre'||this.occ||!p)return false;let a=null;try{a=localStorage.getItem('tlc8-profil-avant')}catch{}if(!garder('tlc8-profil-avant',this.prof))return false;if(!garder('tlc8-profil',p)){/* Refuse : les deux anciennes sauvegardes reviennent */try{a===null?localStorage.removeItem('tlc8-profil-avant'):localStorage.setItem('tlc8-profil-avant',a)}catch{}garder('tlc8-profil',this.prof);return false}if(G_PLAN)G_PLAN.pile.length=0;this.prof=p;[this.d,this.g]=p.der;this.atelier=false;if(!this.ouverte(this.d,this.g))this.d=this.g=0;this.prof.der=[this.d,this.g];this.sauver();this.rebatir();return true}
+  get avant(){return nettoyerProfil(lire('tlc9-profil-avant',null))}
+  remplacer(p){G_PLAN?.quitter();if(this.etat!=='titre'||this.occ||!p)return false;let a=null;try{a=localStorage.getItem('tlc9-profil-avant')}catch{}if(!garder('tlc9-profil-avant',this.prof))return false;if(!garder('tlc9-profil',p)){/* Refuse : les deux anciennes sauvegardes reviennent */try{a===null?localStorage.removeItem('tlc9-profil-avant'):localStorage.setItem('tlc9-profil-avant',a)}catch{}garder('tlc9-profil',this.prof);return false}if(G_PLAN)G_PLAN.pile.length=0;this.prof=p;[this.d,this.g]=p.der;this.atelier=false;if(!this.ouverte(this.d,this.g))this.d=this.g=0;this.prof.der=[this.d,this.g];this.sauver();this.rebatir();return true}
 }
 // Apres Echap, le navigateur refuse la souris pendant une seconde. Un refus peut arriver par promesse, par evenement ou en silence :
 // on ne se fie donc qu'au resultat, et on redemande quelques fois avant de l'expliquer au joueur
@@ -4143,31 +5794,316 @@ let refus=0,attenteP=0;
 const demander=async o=>{await $('vue').requestPointerLock?.(o)},capturer=(k=0)=>{if(DEV.ROBOT)return;$('vue').focus();demander({unadjustedMovement:true}).catch(()=>demander()).catch(()=>{});clearTimeout(attenteP);attenteP=setTimeout(()=>{if(capture||G_P?.etat!=='jeu')return;refus++;if(k<4)capturer(k+1)},500)},liberer_=()=>document.exitPointerLock?.();
 document.addEventListener('pointerlockchange',()=>{capture=document.pointerLockElement===$('vue');if(capture){refus=0;clearTimeout(attenteP)}souris.dx=souris.dy=0;if(!capture){souris.g=souris.d=false;touches.clear();if(G_P?.etat==='jeu'&&!DEV.ROBOT)G_P.pauser()}});
 
+// ===== 91-concession.js
+// La concession : ce qui relie un contrat au suivant. On signe devant Mado, les ouvriers lancent la foreuse, on revient paye, on achete, on dort. Rien n'est coupe par un ecran noir, sauf le sommeil.
+// LIT : la porte de la roulotte. MARTEAU : l'engin qui appelle les vagues a volonte, au bord du camp
+const LIT=[-9.4,2.1],MARTEAU=[25.5,1.5],dureeVoix=id=>SONS['voix_'+id]?.duree||1.8+(VOIX[id]||'').length*.062;
+// Le dessus de l'etabli de Calibre : les armes payees y attendent
+const etabliP=(o=new V3(),i=0)=>{const c=COMPTOIRS.find(q=>q.k==='armes'),g=standN('armes'),lx=g?-.9+i*.75:-.45+i*.75,lz=g?-2.62:.72,s=sin(c.a),k=cos(c.a);return o.set(c.x+k*lx+s*lz,sol(c.x,c.z)+(g?.95:1.06),c.z-s*lx+k*lz)};
+Object.defineProperties(Partie.prototype,Object.getOwnPropertyDescriptors({
+  // Des phrases a la suite, sans se couper la parole. Renvoie le temps qu'elles prennent
+  paroles(L,d=.4){let t=d;for(const id of L){if(!Object.hasOwn(VOIX,id))continue;apres(t,()=>{if(this.etat==='jeu')G_HUD.radio(id)});t+=dureeVoix(id)+.45}return t},
+  // ---------- L'heure : douce au camp, plus vive en contrat. Un contrat d'orage impose son ciel
+  horloge(dt){
+    if(this.atelier){this.th=(this.th||0)-dt;if(this.th<0&&abs(this.hc-this.h)>.004){this.th=.9;const p=lim((this.hc-this.h)*.03,-.12,.03);this.h+=abs(this.hc-this.h)<.02?this.hc-this.h:max(p,.004);G_CIEL.douce(this.h)}return}
+    const p=this.prof,v=this.phase==='camp'?.0018:this.vagueB?.0045:.0085;if(this.phase==='camp'||(this.hD||0)<3){p.hr=(p.hr+v*dt)%24;if(this.phase!=='camp')this.hD=(this.hD||0)+v*dt}
+    this.th=(this.th||0)-dt;if(this.th>0)return;this.th=.9;const B=this.B,t=this.phase!=='camp'&&!this.vagueB&&B.quand==='nuit'?mix(B.h[0],B.h[1],lim(this.duree/220,0,1)):cielA(p.hr),e=t-this.h;if(abs(e)>.004){this.h=this.hc=abs(e)>5?t:this.h+lim(e,-.12,.12);G_CIEL.douce(this.h)}
+  },
+  get nuit(){const h=this.prof.hr;return !this.atelier&&(h>=20.6||h<5.4)},
+  // Le bon moment pour ce contrat ? Vide : oui. Sinon l'heure ou il faudrait etre
+  attente(g=this.g){const q=BATAILLES[g].quand,h=this.prof.hr;if(this.atelier)return null;if(q==='nuit')return h>=21||h<3?null:{h:21.5,mot:'quand_nuit',txt:'la nuit'};if(q==='soir')return h>=17.8&&h<21.5?null:{h:18.4,mot:'quand_soir',txt:'le soir'};return this.nuit?{h:6.4,mot:'soir_1',txt:'le matin',lit:1}:null},
+  // ---------- Devant la tele : on signe, elle appelle les ouvriers
+  signer(k='mission',g=this.front()){
+    if(this.occ||this.depart||this.appel||this.atelier&&k==='appel')return false;
+    if(k==='appel'){const nu=this.nuit;if(nu&&!this.peche)return false;this.appel={n:0,pot:0,e:chapitre(this.front()),coup:0,peche:nu?1:0};this.prof.appels++;this.revenir();if(nu){const p=this.prof;p.peches=(p.peches||0)+1;this.paroles(p.peches<3?['peche_offre','peche_1']:['peche_1'])}else this.paroles(this.prof.appels<3?['appel_1','appel_2']:[choix(['appel_1','appel_2'])]);return true}
+    if(!this.atelier){if(!this.ouverte(this.d,g)||this.attente(g))return false;this.g=g;this.prof.der=[this.d,g]}
+    const B=this.B,deja=this.faite(this.d,this.g);this.sauver();this.revenir();this.depart={t:0,n:0};if(B.ty==='sortie'&&!this.atelier){for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}G_CERVEAU.preparer(B)}
+    this.motB=B.brief&&!deja?B.brief:null;return true},
+  // Les gars tirent trois fois sur le lanceur ; la quatrieme est la bonne
+  majDepart(dt){const D=this.depart;D.t+=dt;const f=()=>{const v=D.n*.12+.8;G_SON?.a('generateur',-2,Y0+1.6,1.4,1.1,v*.72,.55);G_SISMIQUE=max(G_SISMIQUE,.10);for(let i=0;i<9;i++)G_FX.p(FUMEE,-2+autour0(.2),Y0+2.2,1.5+autour0(.2),autour0(.8),hasard(1.6,3.4),autour0(.8),hasard(1.2,2.6),.18,1.5,.10,.09,.08,.5,.9,-.4)},S=[[.15,()=>this.paroles([this.motB||choix(['signe_1','signe_2','signe_3'])],0)],[2.4,f],[3.8,f],[5.0,f],[6.0,()=>this.lancerIci()]];while(this.depart===D&&D.n<S.length&&D.t>=S[D.n][0])S[D.n++][1]()},
+  // ---------- Contrat rempli : l'argent arrive, le camp continue, le champ de bataille reste comme il est
+  contratRempli(){
+    const p=this.prof,g=this.g,B=this.B,k=this.d+'-'+g,deja=this.faite(this.d,g)>0,ch0=chapitre(this.front());
+    if(B.laisser&&!deja&&G_COLOSSES.L.some(c=>c.vif&&c.fige===2&&!(c.moi>0)))this.compterPrises(40);
+    // Une sortie finie vite ne coute rien : la foreuse finit son trou, et ce qu'elle devait encore arrive d'un coup
+    if(B.ty==='sortie'){const v=max(0,this.bacN-this.bacs)*this.bacV;this.bacs=this.bacN;this.mat+=v;this.matG+=v;p.recu+=v}
+    const prime=this.prime,rente=RENTE[this.camp.etat],mi=round(this.matG);if(!this.ravit)this.ravitaille();const so=round(this.enSoute||0);
+    this.apaiser();p.fait[k]=(p.fait[k]||0)+1;p.tues+=this.tues;p.parties++;p.temps+=round(this.temps);this.encaisser();this.mat+=prime+rente;p.recu+=prime+rente;this.verser(this.pr);const L=this.debloquer(),chap=chapitre(this.front())>ch0,
+    R={nom:B.nom,g,deja,tues:this.tues,pr:round(this.pr),colo:this.colo,mi,prime,rente,so,tombe:this.bilanB.tombe,armes:L.map(r=>r.id),chap,fini:g===NG-1&&!deja};this.derR=R;this.enchainer();
+    G_SON.jouerPonct('mus_tenue');G_SON.j('vague_tenue');G_HUD.recap(G_HUD.recapContrat(R));G_HUD.materiaux(prime+rente,1);
+    const V=[];if(R.fini)V.push('victoire');else if(deja)V.push('refait');else if(g===0)V.push('m1_fin','geant_1','geant_3');else if(g===4)V.push('m5_fin','paye_3');else V.push(B.ty==='assaut'?choix(['paye_4','paye_2']):choix(['paye_1','paye_2','paye_3']));if(g===3&&!deja)V.push('geant_2');if(L.length&&g)V.push('nouveau_plan');if(this.nuit)V.push('soir_1');this.paroles(V,1.1)},
+  // Fin d'un contrat ou d'une vague : on redevient un camp, sur place
+  enchainer(){const J=G_J;this.phase='camp';this.etat='jeu';G_COLERE.apaiser();if(G_GEANTS.PL){G_GEANTS.PL.expl.length=0;G_GEANTS.PL.fonte=null}G_CERVEAU.calme();G_FORAGE.vider();this.zero();this.vagueB=null;if(!this.atelier)this.avancer();G_FORAGE.g=this.front();if(!J.mort)J.intouchable=max(J.intouchable,4);this.garderVie();G_ARMES.remplir();this.tVa=12;this.tE=0;this.lache=1;this.pres=null;this.th=0;this.sauver();G_RAMASSAGE.prevoir();G_EVACUATION.rentrer()},
+  // ---------- Le marteau : un coup, une vague. Le pot grossit, et il n'est a nous qu'une fois de retour devant Mado
+  frapper(){const A=this.appel;if(!A||A.coup||this.phase!=='camp')return false;A.coup=1;G_MARTEAU.coup(()=>{A.coup=0;if(this.appel!==A||!this.auCamp)return;A.n++;this.lancerVague(A)});return true},
+  // De nuit, le meme marteau appelle autre chose. Il faut deux contrats derriere soi pour que Mado en parle
+  get peche(){return !this.atelier&&this.front()>=2},
+  prixCoup(A,n){return (A.peche?paiePeche(A.e,n):paieVague(A.e,n))*this.dif.mat},
+  lancerVague(A){const e=A.e;this.zero();if(A.peche){this.vagueB={ty:'sortie',appel:1,peche:1,nom:'La pêche',txt:'',ouie:1,h:[0,0],jetons:2,cad:1,deg:1,repli:10,pv:1,fr:['N'],sc:[[0,'radio','peche_vient'],[.3,'gosiers',A.n,e]]};this.deja=false;G_NAVETTE.partir();for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}this.lancer(this.vagueB);G_HUD.prA=this.total;G_HUD.al={};G_HUD.titreBataille('Coup '+A.n,A.pot?'Dans le pot : '+nb(A.pot)+' crédits':'Ne bouge plus');return}this.vagueB={ty:'sortie',appel:1,nom:'Vague '+A.n,txt:'',ouie:1,h:[0,0],jetons:2+min(2,e),cad:1.15-.08*e,deg:[1.25,1.1,.8,.64,.62][e],repli:10,pv:[1.7,1.15,1,1,1][e],fr:BATAILLES[e*3+2].fr,sc:vagueSc(e,A.n)};this.deja=false;G_NAVETTE.partir();for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}this.lancer(this.vagueB);G_HUD.prA=this.total;G_HUD.al={};G_HUD.titreBataille('Vague '+A.n,A.pot?'Dans le pot : '+nb(A.pot)+' crédits':'Le premier coup')},
+  vagueFinie(){const A=this.appel,p=this.prof;if(!A){this.enchainer();return}if(A.peche&&G_VERS.echappe){G_VERS.echappe=0;this.apaiser();this.encaisser();this.verser(this.pr);this.enchainer();G_HUD.dire('Il est reparti : rien de plus dans le pot',3.4);A.n--;this.paroles(['peche_fuit'],1);return}const v=this.prixCoup(A,A.n);A.pot+=round(v);this.apaiser();p.tues+=this.tues;p.temps+=round(this.temps);this.encaisser();this.verser(this.pr);const L=this.debloquer();this.enchainer();G_SON.j('vague_tenue');G_HUD.dire((A.peche?'Coup ':'Vague ')+A.n+(A.peche?' payé':' tenue')+' : +'+nb(v)+' dans le pot',3.4);const V=[];if(A.peche)V.push('peche_encore');else if(A.n===1||A.n%3===0)V.push(A.n<3?'appel_3':choix(['appel_3','appel_4']));if(L.length)V.push('nouveau_plan');this.paroles(V,1)},
+  // Devant la tele : on prend le pot, et le marteau se tait
+  encaisserPot(){const A=this.appel;if(!A)return 0;this.appel=null;const v=A.pot;this.mat+=v;this.prof.recu+=v;this.sauver();G_SON?.j(SONS.caisse_vendue?'caisse_vendue':'ui_vend',.9);G_HUD.materiaux(v,1);return v},
+  // ---------- Acheter : le droit vient des prises, le reste est une affaire d'argent
+  offreArme(id){const a=PAR_ID[id],p=this.prof,o=p.armes[id],prix=prixArme(a);return {a,prix,etat:this.atelier?'a_toi':o?p.stand.includes(id)?'etabli':'a_toi':p.cmd.includes(id)?'commandee':a.pr&&!p.droits[id]?'ferme':this.mat>=prix?'libre':'cher'}},
+  acheter(id){const o=this.offreArme(id),p=this.prof;if(o.etat!=='libre')return false;this.mat-=o.prix;p.nouv=p.nouv.filter(x=>x!==id);if(deLaCorpo(o.a)){p.cmd.push(id);this.tVa=5}else{{const e=jet(o.a,max(o.a.n,this.cap),.05),L=o.a.car.filter(c=>(e[c]||0)<EMAX);if(standN('armes')&&L.length){const c=choix(L);e[c]=(e[c]||0)+1}p.armes[id]={e,n:1}}p.stand.push(id)}this.sauver();return true},
+  // On prend l'arme en main : elle va dans une place libre, sinon a la place de celle qu'on tenait
+  prendre(id=this.prof.stand[0]){const p=this.prof,a=PAR_ID[id];if(!a)return false;p.stand=p.stand.filter(x=>x!==id);p.armes[id]??={e:jet(a,max(a.n,this.cap),.05),n:1};const ici=a.cl===p.cl,E=ici?this.equipement():p.eq[a.cl].slice(),n=CLASSES[a.cl].emp;let i=Array.from({length:n},(_,q)=>q).find(q=>!E[q]&&vaDans(id,a.cl,q));if(i===undefined&&ici)i=[G_ARMES.i??0,...Array.from({length:n},(_,q)=>q)].find(q=>vaDans(id,a.cl,q));if(i!==undefined){E[i]=id;p.eq[a.cl]=E}if(ici){G_ARMES.armer_(E.map(x=>x&&[x,p.armes[x]?.e||{}]),this.cap);const q=G_ARMES.slots.findIndex(s=>s.id===id);if(q>=0&&a.cl!=='f')G_ARMES.i=q;G_ARMES.ch=.42}this.sauver();G_SON?.j(SONS.armure_montee?'armure_montee':'change',.9);G_HUD.classeHud();G_HUD.enMain(id);return true},
+  // Une etoile de plus sur une caracteristique, chez Calibre
+  etoiler(id,k){const o=this.prof.armes[id],a=PAR_ID[id];if(!o||!a.car.includes(k)||(o.e[k]||0)>=EMAX||this.atelier)return false;const v=this.coutEt(a,o.e);if(this.mat<v)return false;this.mat-=v;o.e[k]=(o.e[k]||0)+1;this.sauver();return true},
+  // La barge a depose la commande : on ouvre la caisse au pied de la rampe
+  ouvrirColis(){const p=this.prof,id=p.cmd.shift();if(!id)return false;G_SON?.j('ui_debloque' in SONS?'ui_debloque':'ui_achat',.9);this.prendre(id);if(!p.cmd.length&&!(this.camp.soute>0))apres(4.5,()=>G_NAVETTE.partir());return true},
+  // ---------- Dormir : le seul ecran noir du jeu, et la seule sauvegarde
+  photo(){this.prof.dp=this.prof.parties;garder('tlc9-reveil',this.prof)},
+  get peutDormir(){if(this.atelier)return 'Pas en défi';if(this.appel)return 'Encaisse d’abord le pot devant Mado';if(this.depart||this.phase!=='camp')return 'Pas maintenant';for(let i=0;i<G_ESSAIM.n;i++)if((fEt[i]===1||fEt[i]===2)&&hypot(fX[i]-G_J.p.x,fZ[i]-G_J.p.z)<70)return 'Pas avec elles si près';if(G_SILLON?.on)return 'Quelque chose rôde';return ''},
+  async dormir(){
+    if(this.occ||!this.auCamp||this.peutDormir)return false;this.occ=1;const p=this.prof,ch0=G_BASE.ch;try{
+      G_J.tir=G_J.vise=false;G_SON.j(SONS.porte?'porte':'ui_ferme',.8);this.part=1;await G_HUD.noir(1,1100);const r=RENTE[this.camp.etat],tard=p.hr>=5.4&&p.hr<11;p.jour+=1;p.hr=6.4;this.mat+=r;p.recu+=r;
+      this.ou=[LIT[0]+1.2,LIT[1]-.3,PI/2];this.etat='titre';this.phase='camp';p.vie=1;this.rebatir();this.sauver();this.photo();this.vus_={};G_HUD.reveil('Jour '+p.jour,heureDite(p.hr),[...(r?['La foreuse a tourné toute la nuit : +'+nb(r)+' crédits']:[]),...(this.ch>ch0?[CHAPITRES[this.ch].nom+'. '+CHAPITRES[this.ch].txt]:[]),'Partie enregistrée']);
+      await pause(2600);this.part=0;this.surPied();this.tVa=20;G_HUD.reveil();await G_HUD.noir(0,1500);const V=[this.ch>ch0?'matin_chapitre':choix(['matin_1','matin_2','matin_3'])];this.paroles(V,.8);return true}finally{this.occ=0;this.part=0}},
+  // Laisser passer le temps, assis devant la tele : rien n'est enregistre
+  async attendre(h){if(this.occ||!this.auCamp&&this.etat!=='titre'||this.appel)return;this.occ=1;const p=this.prof;try{this.part=1;await G_HUD.noir(1,700);G_HUD.reveil(heureDite(h),'Le temps passe',[]);if(h<p.hr)p.jour++;p.hr=h;this.heure(cielA(h),true);await pause(1300);this.part=0;G_HUD.reveil();await G_HUD.noir(0,900)}finally{this.occ=0;this.part=0}if(this.etat==='titre'&&G_HUD.vue==='base')G_HUD.onglet(G_HUD.o)},
+  // Mort, ou camp detruit : on se reveille le matin ou l'on a dormi pour la derniere fois
+  lireReveil(){let p=null;try{p=nettoyerProfil(JSON.parse(localStorage.getItem('tlc9-reveil')))}catch{}return p||null},
+  async retourReveil(){if(this.occ)return;const m=(this.prof.morts||0)+1,t=this.prof.tues,p=this.lireReveil();if(p){p.morts=m;p.intro=1;this.prof=p;[this.d,this.g]=p.der;if(!this.ouverte(this.d,this.g))this.d=this.g=0;this.etat='titre';this.phase='camp';this.sauver();this.photo()}else{this.etat='titre';this.phase='camp'}this.ou=[LIT[0]+1.2,LIT[1]-.3,PI/2];this.vus_={};await this.entrerCamp();this.paroles(['mort_reveil'],1.2)},
+  // ---------- La premiere arrivee : la barge nous depose, et Mado nous fait la lecon
+  introduire(){const p=this.prof;p.intro=1;this.sauver();this.photo();const N=G_NAVETTE;N.venir('amener',QUAI[0],QUAI[1]);N.t=T_APP-4.2;N.passager=1;N.placer(0);N.asseoir();G_J.lacet=N.cap;G_J.tangage=-.06;this.tVa=0;this.paroles(['intro_1','intro_2','intro_3','intro_4'],1.2)},
+  // En revenant au jeu : l'heure qu'il est, et un mot si Mado n'a rien dit depuis longtemps
+  accueillir(){const p=this.prof,V=this.vus_??={};if(this.atelier)return;G_HUD.titreBataille('Jour '+p.jour,heureDite(p.hr));if(!V.a&&p.parties>0&&random()<.6){V.a=1;this.paroles([this.nuit?'nuit_1':'tele_2'],3)}},
+  // ---------- Au camp, a chaque image : ce qui est a portee de main
+  majCamp(dt){
+    // Le Comptoir ne coupe la parole a personne : il attend le silence, puis il se montre
+    if(this.tVa>0&&this.auCamp&&!this.depart&&!this.appel&&U.temps.value>(G_HUD.frJ||0)+1&&(this.tVa-=dt)<=0)this.vaisseauVient();
+    const J=G_J,p=this.prof,bot=J.bot,R0=(x,z)=>hypot(x-J.p.x,z-J.p.z),E=!bot&&appuye('KeyE'),Ea=!bot&&appuyeA('KeyE')&&!this.lache,N=G_NAVETTE;let m=null,b=3.9;
+    if(N.passager){this.pres=null;return}if(N.mode==='amener'&&N.t>=T_OUV&&!N.part&&N.p.distanceTo(J.p)>20)N.partir();
+    if(this.depart){this.pres=null;this.majDepart(dt);return}this.bruit(dt);
+    // On ne touche a la foreuse que pour l'agrandir
+    if(hypot(J.p.x,J.p.z)<(this.ep>1?10.5:6.2)&&!this.atelier)m={k:'foreuse'};
+    for(const c of COMPTOIRS){const d=R0(c.x,c.z);if(d<b){b=d;m=c}}
+    if(p.stand.length&&!this.atelier){const o=etabliP(T4);if(R0(o.x,o.z)<(standN('armes')?4.1:2.5))m={k:'prise',id:p.stand[0]}}
+    if(R0(...LIT)<2.7&&!this.atelier)m={k:'lit',tenir:!this.peutDormir,non:this.peutDormir};
+    if(!m||m.k==='foreuse')for(const k of CLE)if(k!==this.cl&&this.armureLa(k)&&R0(...PORTANTS[k])<1.9)m={k:'armure',cl:k,nom:ARMURES[k].nom};
+    if(this.appel&&!this.appel.coup&&R0(...MARTEAU)<3.8)m={k:'marteau',tenir:1};
+    if(!this.atelier){const [x,z]=depotP();if(R0(x,z)<2.0)m={k:'mun'};if(!m||m.k==='foreuse'){const t=G_TOURS.aCharger(J);if(t)m={k:'garnir',t,tenir:1}}}
+    const ep=G_EPAVES.pres;if(!m&&ep)m={k:'epave',ep,tenir:1};if(!m&&N.aPortee(J.p)){if(p.cmd.length)m={k:'colis'};else if(this.camp.soute>0)m={k:'vente'}}this.pres=m;this.viseE(m?m.k+(m.ep?.fo??''):'');
+    // Les gestes qui engagent se maintiennent, et il faut avoir relache E avant
+    if(m?.tenir&&E&&!this.lache){this.tE+=dt/(m.k==='epave'?1.1:m.k==='lit'?1.2:.8);if(this.tE>1){this.tE=0;this.lache=1;if(m.k==='lit')this.dormir();else if(m.k==='marteau')this.frapper();else if(m.k==='garnir')G_TOURS.garnir(m.t);else G_EPAVES.fouiller(m.ep)}}else this.tE=max(0,this.tE-dt*3);if(!E)this.lache=0;
+    if(this.auCamp&&!this.occ){if(Ea&&m&&!m.tenir){this.lache=1;if(m.k==='vente')this.vendreSoute();else if(m.k==='mun'){if(this.acheterMun())G_SON?.j('ui_achat',.8);else{G_SON?.j('ui_refus');G_HUD.dire((this.camp.mun||0)>=MUN_MAX?'Le dépôt est plein':'Il manque '+nb(ceil(this.prixMun-this.mat))+' crédits',2)}}else if(m.k==='colis')this.ouvrirColis();else if(m.k==='prise'){this.prendre(m.id);G_HUD.parole('armes','cal_prise')}else if(m.k==='armure')this.enfiler(m.cl);else if(m.k==='lit'){G_SON?.j('ui_refus');G_HUD.dire(m.non,2)}else this.consulter(m.k)}else if(!bot&&appuyeA('Tab'))this.consulter(this.der_&&this.der_!=='batir'?this.der_:'mission')}},
+  // La nuit, le bruit s'entend d'en dessous
+  bruit(dt){if(!this.nuit||this.appel){this.br_=0;return}const a=G_ARMES.a,t=G_J.tir&&(a?.c>0||G_ARMES.deux?.some(s=>s?.c>0));this.br_=max(0,(this.br_||0)+(t?dt*.42:-dt*.035));if(this.br_>1&&!G_SILLON.on){this.br_=.4;G_SILLON.venir(G_J.p.x,G_J.p.z);this.paroles(['nuit_bruit_1'],.6)}if(t&&G_SILLON.on)G_SILLON.fache+=dt},
+}));
+
+// ===== 92-mado.js
+// Mado : loin d'ici, dans son fauteuil. On la voit sur la vieille tele posee sur le bureau des contrats, et dans un medaillon en haut a droite quand elle appelle.
+// Son buste est rendu une seule fois, dans une petite image a vingt-cinq images par seconde ; la tele et le medaillon ne font que la montrer.
+const GLSL_TELE=`uniform sampler2D tMado,br;uniform float temps,al,neige,muet;uniform vec2 cad;
+float hz(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+// u : de 0 a 1 dans l'ecran. L'image saute par bandes, bave en rouge et en bleu, et un voile de neige monte quand la liaison est mauvaise
+vec3 tele(vec2 u,float asp){vec2 q=u*2.-1.;q*=1.+.045*dot(q.yx,q.yx);float bord=smoothstep(1.02,.94,max(abs(q.x),abs(q.y)));u=q*.5+.5;float t=floor(temps*24.),b=floor(u.y*46.),s=hz(vec2(b,t));
+  float ne=clamp(neige,0.,1.),sa=step(1.-.05-.55*ne,s)*(hz(vec2(b*3.1,t+2.))-.5)*(.03+.24*ne);u.x+=sa+sin(u.y*9.+temps*2.1)*.0016;float ro=fract(temps*.083);u.y+=ne*ne*.12*sin(temps*3.7);vec2 w=vec2(u.x,cad.x*(u.y-.5)+cad.y);
+  float d=.0045+.012*ne;vec3 c=vec3(texture(tMado,w+vec2(d,0.)).r,texture(tMado,w).g,texture(tMado,w-vec2(d,0.)).b);c=max(c,0.);c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);
+  float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l)*vec3(.88,1.04,.96),c*vec3(.98,1.,.92),.62);c=c*1.16+vec3(.012,.022,.020);
+  float n=hz(u*vec2(311.,173.)+t*.37);c=mix(c,vec3(n*.62)*vec3(.88,1.02,1.),clamp(ne*.95+.055,0.,1.));
+  // Lignes du tube, barre qui descend, coins sombres
+  c*=.80+.20*sin(u.y*asp*760.);c*=1.+.10*smoothstep(.10,.0,abs(fract(u.y+ro)-.5));c*=1.-.42*dot(q,q)*.5;
+  // A l'allumage, un trait, puis l'image s'ouvre
+  float ou=smoothstep(.0,.55,al);float tr=smoothstep(.10+ou*1.2,.06+ou*1.2,abs(q.y));vec3 fl=vec3(.8,1.,.95)*exp(-abs(q.y)*60.)*(1.-ou)*step(.01,al)*2.;return (c*tr*smoothstep(.12,.7,al)+fl)*bord;}`;
+class Mado{
+  constructor(scene,ombres){
+    this.al=0;this.am=0;this.ne=.3;this.v=0;this.bo=0;this.hu={t:0,x:0,y:0,z:0};this.but={x:0,y:0,z:0};this.k=0;this.camK=0;this.par='';const m=M.mado;if(!m)return;
+    this.P=new Pose('mado');this.S=new T.Scene();this.lot=new LotActeur(this.S,{scene:new T.Scene()},'mado',0,1,'tour',{ombre:false});this.rt=new T.WebGLRenderTarget(420,440,{type:T.HalfFloatType,samples:4});this.cam=new T.PerspectiveCamera(23,420/440,.05,30);
+    // Une lampe chaude de bureau, la fenetre froide derriere, un reflet venu de l'ecran qu'elle regarde
+    const L=(c,i,x,y,z)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);this.S.add(l)};L(0xffd9ae,4.6,-2.2,1.6,2.6);L(0x8fb8ff,3.6,2.6,1.2,-2.4);L(0x9fe0d2,1.1,.3,-.6,3);
+    // Son fond : un mur sombre, une lampe floue, des etageres qu'on devine
+    const g=new T.PlaneGeometry(5,4);this.fd=new T.Mesh(g,new T.ShaderMaterial({vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;void main(){vec2 q=u-.5;float d=length((q-vec2(.16,.10))*vec2(1.2,1.6));vec3 c=vec3(.030,.026,.024)+vec3(.85,.42,.15)*exp(-d*d*70.)*.55+vec3(.30,.15,.06)*exp(-d*d*9.)*.22;float e=smoothstep(.012,.0,abs(fract(q.y*5.)-.5)-.47)*step(q.x,.02);c+=vec3(.05,.035,.022)*e;float l=step(.35,fract(q.x*26.))*step(fract(q.y*5.),.72)*step(q.x,.0)*step(-.34,q.x);c+=mix(vec3(.05,.02,.015),vec3(.02,.035,.04),fract(floor(q.x*26.)*.37))*l*.7;gl_FragColor=vec4(c,1.);}'}));this.fd.position.set(0,900.05,-1.9);this.S.add(this.fd);
+    this.u={tMado:{value:this.rt.texture},br:U.tBruit,temps:U.temps,al:{value:0},neige:{value:.2},muet:{value:0},cad:{value:new T.Vector2(1,.5)}};
+    // La vitre bombee de la tele du camp
+    const te=M.tele;if(te){const c=COMPTOIRS.find(q=>q.k==='mission'),h=.79,lx=.10,lz=.80,s=sin(c.a),k=cos(c.a);this.lt=[0,1,2].map(l=>new LotPiece(scene,ombres,'tele',l,2));this.x=c.x+k*lx+s*lz;this.z=c.z-s*lx+k*lz;this.y=sol(c.x,c.z)-.04+h;this.q=new T.Quaternion().setFromAxisAngle(HAUT,c.a);this.a=c.a;
+      const [hx,hy]=te.meta.demi,[kx,ky]=te.meta.creux,n=16,G=new T.PlaneGeometry(2,2,n,n),A=G.attributes.position;for(let i=0;i<A.count;i++){const X=A.getX(i),Y=A.getY(i);A.setXYZ(i,X*hx,Y*hy,kx*X*X+ky*Y*Y)}this.ue={...this.u,al:{value:0},neige:{value:.2},cad:{value:new T.Vector2(.955*hy/hx,.565)}};this.vi=new T.Mesh(G,new T.ShaderMaterial({glslVersion:T.GLSL3,uniforms:this.ue,vertexShader:'out vec2 u;void main(){u=uv;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',fragmentShader:'in vec2 u;out vec4 S;'+GLSL_TELE+'void main(){vec2 q=u*2.-1.;float r=length(max(abs(q)-vec2(.80,.76),0.)/vec2(.20,.24));if(r>1.)discard;vec3 c=tele(u,.74);S=vec4(pow(c,vec3(1.7))*2.4+vec3(.010,.014,.013),1.);}'}));const e=te.points.ecran;this.vi.position.copy(e).applyQuaternion(this.q).add(T1.set(this.x,this.y,this.z));this.vi.quaternion.copy(this.q);scene.add(this.vi);this.ec=this.vi.position;
+      this.lum=new T.PointLight(0xa8d8d0,0,9,1.7);this.lum.position.copy(e).setZ(e.z+.5).applyQuaternion(this.q).add(T1.set(this.x,this.y,this.z));scene.add(this.lum)}
+    // Le medaillon : un petit tube, dessine par-dessus l'image finie
+    this.So=new T.Scene();this.Co=new T.OrthographicCamera(-1,1,1,-1,0,1);this.um={...this.u,al:{value:0},neige:{value:.2},asp:{value:1.1}};this.me=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({glslVersion:T.GLSL3,transparent:true,depthTest:false,depthWrite:false,uniforms:this.um,vertexShader:'out vec2 u;void main(){u=uv;gl_Position=vec4((modelMatrix*vec4(position,1.)).xy,0.,1.);}',fragmentShader:'in vec2 u;out vec4 S;uniform float asp;'+GLSL_TELE+'void main(){vec2 q=(u*2.-1.)*vec2(1.,asp);float r=length(max(abs(q)-vec2(1.,asp)+.16,0.))/.16,a=smoothstep(1.03,.97,r);if(a<=0.)discard;vec3 c=muet>.5?vec3(0.):tele(u,asp);if(muet>.5){float n=hz(u*vec2(211.,133.)+floor(temps*24.)*.37),o=0.;for(int i=0;i<4;i++){float f=float(i);o+=sin(u.x*(9.+f*7.)+temps*(5.+f*3.1))*.25;}float w=exp(-abs((u.y-.5)-o*.20*(.25+neige))*70.);c=vec3(.03,.05,.05)+vec3(n*.10)+vec3(1.,.62,.28)*w;c*=.8+.2*sin(u.y*asp*760.);}S=vec4(pow(c,vec3(.78)),a*smoothstep(.0,.25,al)*.97);}'}));this.me.frustumCulled=false;this.So.add(this.me)}
+  // Qui parle, et depuis combien de temps : la bouche suit le volume de la voix
+  parle(id){this.par=id;this.tP=dureeVoix(id)+.25;this.qui=quiDit(id)==='Mado'?'mado':'autre';if(this.qui==='mado'){this.but.y=autour0(.10);this.but.x=/geant|sérieux|colere|camp_|nuit/.test(id)?.10:-.02;this.co=/geant|colere|camp_|nuit_bruit|saisi|vie_basse/.test(id)?.9:/intro_4|paye|appel_2/.test(id)?-.5:0;if(this.am<.05)this.ne=1}}
+  get dispo(){return !!this.P}
+  // Le volume de sa voix, maintenant
+  niveau(){if(!(this.tP>0))return 0;const n=G_SON?.niveau?.()||0;return n>.004?min(1,n*2.1):.12+.5*abs(sin(U.temps.value*9.4))*abs(sin(U.temps.value*3.7))}
+  maj(dt){
+    if(!this.P)return;const J=G_J?.p,camp=G_P&&(G_P.phase==='camp'||G_P.etat==='titre'),d=J&&this.ec?this.ec.distanceTo(J):99;this.tP=max(0,(this.tP||0)-dt);const actif=this.tP>0&&G_P.etat!=='titre',menu=G_P.etat==='titre'&&G_HUD?.vue==='base'&&G_HUD.o==='mission';
+    this.am+=((actif?1:0)-this.am)*vers(actif?7:9,dt);if(this.am<.01)this.am=0;this.al=camp&&(d<26||menu)?min(1,this.al+dt*1.1):max(0,this.al-dt*1.6);this.ne+=((standN('mission')?.35:1)*(G_P.phase==='vague'?.10+.25*lim(G_SISMIQUE,0,1):.05+.16*max(0,gn(U.temps.value*.31,3.7)-.45))-this.ne)*vers(this.ne>.5?3.2:1.6,dt);
+    if(this.lum)this.lum.intensity=this.al*mix(.5,3.4,U.nuit.value)*(.85+.15*sin(U.temps.value*31));
+    // La bouche s'ouvre vite et se ferme un peu moins vite
+    const n=this.qui==='mado'?this.niveau():0;this.v+=(n-this.v)*vers(n>this.v?34:18,dt);const H=this.hu,B=this.but;H.t-=dt;if(H.t<0){H.t=hasard(1.1,3.2);B.x=(this.tP>0?.02:0)+autour0(this.tP>0?.055:.03);B.y=autour0(this.tP>0?.12:.07);B.z=autour0(.045)}for(const k of 'xyz')H[k]+=(B[k]-H[k])*vers(3.2,dt);this.cs=(this.cs||0)+((this.tP>0?this.co||0:0)-(this.cs||0))*vers(3,dt);
+    this.vu=this.al>.02||this.am>.02;if(!this.vu)return;this.k+=dt;if(this.k<.04)return;this.k=0;
+    const t=U.temps.value,P=this.P.repos(),v=this.v,b=max(0,v-.05),so=max(0,gn(t*.23,9.1)-.35)*.6;P.tourne('buste',.012*sin(t*1.35),H.y*.18,H.z*.2);P.tourne('cou',H.x*.4-.02*v,H.y*.38,H.z*.4);P.tourne('tete',H.x*.75-.045*v+.012*sin(t*7.3)*v,H.y*.75,H.z);P.tourne('machoire',.135*b**.8);const o=P.o.i,r=sin(t*8.7+sin(t*3.1)*2)*b,s=(so*.8-this.cs*.9)*(1-b*.6);P.d[o.coin_g].set(-.010*max(0,r)*b*2+.007*s,.009*s-.004*b,-.002);P.d[o.coin_d].set(.010*max(0,r)*b*2-.007*s,.009*s-.004*b,-.002);P.d[o.levre].set(0,.0045*b,.002*b);P.d[o.sourcils].y=.007*gn(t*.7,2.2)+.008*v-.009*max(0,this.cs);P.calcul().ecrire();tActeurs.needsUpdate=true;
+    this.rendre()}
+  rendre(){const r=G_R.r,ec=U.ombF.value,ce=U.cerne.value,te=U.teinte.value.w,pr=r.getRenderTarget(),c=this.cam;this.S.environment=G_CIEL.env?.texture||null;this.S.environmentIntensity=.35;U.ombF.value=0;U.cerne.value=0;U.teinte.value.w=0;this.lot.debut();this.lot.ajoute(0,900,0,1,QI,this.P.ligne,1,0,0);this.lot.fin();c.position.set(.10,900.06,2.02);c.up.set(0,1,0);c.lookAt(-.01,900.045,0);c.updateMatrixWorld();r.setRenderTarget(this.rt);r.setClearColor(0,1);r.clear(true,true,false);r.render(this.S,c);r.setRenderTarget(pr);U.ombF.value=ec;U.cerne.value=ce;U.teinte.value.w=te}
+  dessiner(cam){if(!this.P||!this.lt)return;const c=cam.position;for(const l of this.lt)l.debut();relais(this.lt,hypot(this.x-c.x,this.z-c.z),[9,40],l=>l.ajoute(this.x,this.y,this.z,1,this.q.x,this.q.y,this.q.z,this.q.w,16777215,0,.4));for(const l of this.lt)l.fin();this.ue.al.value=this.al;this.ue.neige.value=this.ne}
+  // Apres l'image finie : le medaillon, a l'endroit que la page lui reserve
+  medaillon(){const e=$('visio');if(!this.P||!e)return;const vu=this.am>.02&&G_HUD?.vue==='jeu';if(e.vu!==vu){e.vu=vu;e.style.opacity=vu?1:0}if(!vu)return;const R=e.firstElementChild.getBoundingClientRect(),W=innerWidth,H=innerHeight;if(!R.width)return;this.um.al.value=this.am;this.um.neige.value=this.qui==='mado'?this.ne:this.v+.3*abs(sin(U.temps.value*9));this.um.muet.value=this.qui==='mado'?0:1;this.um.asp.value=R.height/R.width;this.me.scale.set(R.width/W,R.height/H,1);this.me.position.set((R.left+R.width/2)/W*2-1,1-(R.top+R.height/2)/H*2,0);const r=G_R.r,a=r.autoClear;r.autoClear=false;r.setRenderTarget(null);r.render(this.So,this.Co);r.autoClear=a}
+  // Au menu des contrats, la vue vient se planter devant la tele
+  camera(dr){const on=this.ec&&G_P.etat==='titre'&&G_HUD?.vue==='base'&&G_HUD.o==='mission'&&!G_P.atelier;this.camK=lim(this.camK+(on?dr*1.5:-dr*3),0,1);if(!this.camK||!on&&this.camK<.02)return;const k=doux(this.camK),c=G_R.cam,s=sin(this.a),q=cos(this.a),B=T1.copy(this.ec),A=T2.set(B.x+s*1.72+q*.10,B.y+.10,B.z+q*1.72-s*.10);
+    // L'ecran se place a gauche de l'image : les contrats s'ecrivent a droite
+    const V=T3.copy(B).add(T4.set(q*.52,.02,-s*.52));const d=T5.set(0,0,-1).applyQuaternion(c.quaternion).multiplyScalar(3).add(c.position);c.position.lerp(A,k);d.lerp(V,k);c.up.set(0,1,0);c.lookAt(d);const f=mix(c.fov,42,k);if(abs(c.fov-f)>.01){c.fov=f;c.updateProjectionMatrix()}c.updateMatrixWorld();G_J.camPos.copy(c.position)}
+}
+let G_MADO=null;
+// ---------- L'etabli de Calibre : ce qu'on a paye attend sur le comptoir, bien en vue
+class Etabli{
+  constructor(scene,ombres){this.s=scene;this.o=ombres;this.L=new Map()}
+  dessiner(cam){const p=G_P?.prof,vu=p&&!G_P.atelier&&G_P.phase==='camp'&&p.stand.length;for(const l of this.L.values())l.lot.debut();if(vu)p.stand.slice(0,3).forEach((id,i)=>{const f=PAR_ID[id].f,n=modA(f),m=M[n];if(!m)return;let e=this.L.get(n);if(!e){e={lot:new LotActeur(this.s,this.o,n,0,2,'arme'),P:new Pose(n)};this.L.set(n,e);e.lot.debut()}const o=etabliP(T4,i-(min(3,p.stand.length)-1)/2+.5),c=COMPTOIRS.find(q=>q.k==='armes');e.P.repos().calcul().ecrire();QA.setFromEuler(EUL.set(0,c.a+PI/2,PI/2*.92,'YXZ'));e.lot.ajoute(o.x,o.y+.05,o.z,1,QA,e.P.ligne,1,0,.6,.4,1.2,2.6);if(random()<.05)G_FX.p(ETINCELLE,o.x+autour0(.3),o.y+.1,o.z+autour0(.1),0,hasard(.2,.6),0,.7,.012,.004,2.4,1.5,.6,1,.4,0,.03)});for(const l of this.L.values())l.lot.fin()}
+}
+let G_ETABLI=null;
+
+// ===== 93-soins.js
+// Se soigner. Rien ne repousse tout seul au-dela du quart : le reste s'achete chez Suture, ou tient dans une trousse. En plein contrat, une trousse livree coute une fortune, et trois fois plus a chaque fois.
+const QUART=.25,KITS=3,KIT_T=1.15,au5=v=>max(5,round(v/5)*5);
+Object.defineProperties(Partie.prototype,Object.getOwnPropertyDescriptors({
+  // Ce que paie le contrat du moment donne l'echelle des soins et des munitions
+  get echS(){return PAIE[this.front()]*this.dif.mat},
+  prixSoin(m=G_J.vieM-G_J.vie){return m<.05?0:au5(ceil(m-1e-4)*(14+.012*this.echS)*(standN('soin')?.67:1))},
+  get prixKit(){return au5((45+.05*this.echS)*(standN('soin')?.67:1))},
+  get prixUrgence(){return au5(this.prixKit*4*3**(this.urg||0))},
+  // La vie suit le joueur : ouvrir un menu, changer d'armure ou quitter ne soigne pas
+  garderVie(){if(!this.atelier&&G_J&&!G_J.mort)this.prof.vie=lim(G_J.vie/G_J.vieM,.02,1)},
+  rendreVie(){const J=G_J;J.vie=J.vieM*(this.atelier?1:max(QUART,this.prof.vie??1))},
+  soigner(){const v=this.prixSoin();if(!v||this.mat<v||this.atelier)return false;this.mat-=v;G_J.vie=G_J.vieM;this.garderVie();this.sauver();return true},
+  acheterKit(){const v=this.prixKit,p=this.prof;if(p.kits>=KITS||this.mat<v||this.atelier)return false;this.mat-=v;p.kits++;this.sauver();return true},
+  // Une capsule tombe du ciel, tout pres. Le prix, lui, tombe tout de suite
+  urgence(){const v=this.prixUrgence,J=G_J;if(this.phase!=='vague'||G_CAPSULES.L.length||this.atelier)return false;if(this.mat<v){G_SON?.j('ui_refus');G_HUD.dire('Une livraison d’urgence coûte '+nb(v)+' crédits. Il t’en manque '+nb(ceil(v-this.mat)),3);return false}
+    this.mat-=v;this.urg=(this.urg||0)+1;G_HUD.materiaux(-v,1);G_HUD.radio('com_urgence');let x=J.p.x,z=J.p.z;for(let k=0;k<24;k++){const a=J.lacet+autour0(1.1)+(k>9?random()*TAU:0),r=hasard(4.5,8.5),X=J.p.x+sin(a)*r,Z=J.p.z+cos(a)*r;if(dedans(X,Z)&&!LISSE[icm(X,Z)]&&praticable(X,Z)<sol(X,Z)+.4&&abs(sol(X,Z)-J.p.y)<2.5&&!G_SOLIDES?.pris?.(X,Z,1)){x=X;z=Z;break}}G_CAPSULES.tomber(x,z);return true},
+}));
+Object.assign(Heros.prototype,{
+  // Une trousse : le couvercle saute, l'injecteur claque, l'armure se ressoude. Une grosse seconde sans tirer
+  ouvrirTrousse(){if(this.kitT>0||this.mort)return;this.kitT=KIT_T;for(const s of G_ARMES.slots){G_ARMES.couper(s);s.app=true}G_SON?.j(SONS.trousse?'trousse':'soin',1)},
+  majTrousse(dt,actif){
+    if(this.kitT>0){if(this.mort||this.saisi){this.kitT=0;return}this.kitT-=dt;const c=cos(this.lacet),s=sin(this.lacet);if(random()<dt*34)G_FX.p(HALO,this.p.x+s*.35+autour0(.35),this.p.y+hasard(.8,1.9),this.p.z+c*.35+autour0(.35),0,hasard(.6,1.6),0,.5,.12,.03,.4,1.7,1.0,.8);if(random()<dt*20)G_FX.p(FUMEE,this.p.x+s*.4,this.p.y+1.5,this.p.z+c*.4,s*1.5+autour0(1),.6,c*1.5+autour0(1),.6,.08,.7,.80,.86,.84,.30,2);if(this.kitT<=0){this.kitT=0;this.vie=this.vieM;this.acideT=0;this.deg=0;this.flashSeg=1;G_SON?.j('segment_perdu',.4,1.7);G_HUD?.dire('Armure refaite',1.6)}return}
+    if(!actif||this.mort||this.saisi||this.pilote||this.bot){this.kitH=0;return}const P=G_P,p=P.prof,plein=this.vie>=this.vieM-.05;
+    if(appuyeA('KeyH')){if(plein){G_SON?.j('ui_refus',.6);G_HUD.dire('Rien à réparer',1.2)}else if(p.kits>0&&!P.atelier){p.kits--;this.ouvrirTrousse()}else if(P.phase==='camp'){G_SON?.j('ui_refus',.6);G_HUD.dire('Plus de trousse. Suture en vend',2)}else this.kitH=.001}
+    if(this.kitH>0){if(!appuye('KeyH')||plein)this.kitH=0;else if((this.kitH+=dt/1.1)>1){this.kitH=0;P.urgence()}}},
+});
+// ---------- La capsule : un sifflement, un choc, une caisse fumante
+class Capsules{
+  constructor(scene,ombres){this.lot=M.caisse_corpo?[0,1].map(l=>new LotPiece(scene,ombres,'caisse_corpo',l,3)):null;this.L=[]}
+  vider(){this.L.length=0}
+  tomber(x,z){this.L.push({x,z,t:3.1,a:random()*TAU,u:0,s:0})}
+  maj(dt){const J=G_J;for(let i=this.L.length-1;i>=0;i--){const c=this.L[i],g=sol(c.x,c.z);if(c.t>0){c.t-=dt;if(!c.s&&c.t<=(SONS.capsule?.pic||1.4)){c.s=1;G_SON?.a(SONS.capsule?'capsule':'siffle',c.x,g+4,c.z,1.6,1,3)}const h=max(0,c.t)*70;if(c.t<2)for(let k=0;k<3;k++)G_FX.p(k?FUMEE:FEU,c.x+autour0(.2),g+h+1+k,c.z+autour0(.2),autour0(1),hasard(2,8),autour0(1),k?hasard(.8,1.8):.2,k?.3:.5,k?1.8:1.2,...(k?[.45,.42,.40]:[2.6,1.2,.4]),.7,.6);G_FX.p(HALO,c.x,g+.3,c.z,0,0,0,.05,1.2,.9,.4,1.8,1.1,.7);
+        if(c.t<=0){G_FX.poussiere(c.x,g,c.z,5,20,1.8);if(dedans(c.x,c.z))G_TERRAIN.creuser(c.x,c.z,1.5,.35);G_FX.sec=max(G_FX.sec,.6);G_ESSAIM.zone(c.x,g+.5,c.z,3.2,180*G_ESSAIM.force,{pousse:18,haut:7,brule:false});G_FX.p(ECLAT,c.x,g+.6,c.z,0,0,0,.08,.6,2,2.4,1.6,.8,.9)}continue}
+      c.u+=dt;if(random()<dt*14)G_FX.p(HALO,c.x+autour0(.7),g+hasard(.3,1.4),c.z+autour0(.7),0,.9,0,.7,.12,.04,.4,1.7,1,.8);if(!J.mort&&!J.saisi&&hypot(J.p.x-c.x,J.p.z-c.z)<2.3&&abs(J.p.y-g)<2.4){this.L.splice(i,1);if(J.vie<J.vieM-.05)J.ouvrirTrousse();else{G_P.prof.kits=min(KITS,G_P.prof.kits+1);G_HUD.dire('Une trousse en réserve',1.8)}}}}
+  dessiner(cam){if(!this.lot)return;const c=cam.position;for(const l of this.lot)l.debut();for(const k of this.L){QA.setFromEuler(EUL.set(k.t>0?.15*sin(k.t*9):.10,k.a,k.t>0?.12*cos(k.t*7):.08,'YXZ'));this.lot[hypot(k.x-c.x,k.z-c.z)<22?0:1].ajoute(k.x,sol(k.x,k.z)-.10+max(0,k.t)*70,k.z,1.05,QA.x,QA.y,QA.z,QA.w,16777215,0,.5)}for(const l of this.lot)l.fin()}
+}
+let G_CAPSULES=null;
+// Une balle des siens : elle troue comme les autres
+Heros.prototype.prendre=function(dg,x,z){if(this.pilote){this.pilote.blesser(dg);return}if(this.mort||this.saisi||this.dieu||this.intouchable>0||G_P?.gagne||G_P&&!G_P.expose)return;const av=ceil(this.vie-1e-4),a=atan2(x-this.p.x,z-this.p.z);this.vie-=dg/100*(this.cl==='f'?.6:1);this.depuis=0;this.deg=min(1,this.deg+.22);this.secouer(.10);G_HUD?.direction(a);G_SON?.j('impact_metal',.7,hasard(.9,1.2));for(let i=0;i<4;i++)G_FX.p(ETINCELLE,this.p.x+sin(a)*.35,this.p.y+hasard(.7,1.7),this.p.z+cos(a)*.35,sin(a)*hasard(1,5)+autour0(3),hasard(0,5),cos(a)*hasard(1,5)+autour0(3),.4,.035,.012,3,1.9,.7,1,1,16,.03);if(this.vie<=0)this.mourir('ami');else if(ceil(this.vie-1e-4)<av){G_SON?.j('segment_perdu',.8);this.flashSeg=1}};
+
+// ===== 94-munitions.js
+// Les munitions des tourelles. Chacune a sa reserve, le depot a ses caisses, et un ouvrier fait le trajet. C'est cela qui limite un camp, bien plus que la place.
+// n : coups dans une reserve pleine. bat : batterie, elle remonte seule, tant par seconde
+const MUNI={mitrailleuse:{n:1700},flammes:{n:1100},mortier:{n:96},bobine:{n:64,bat:.55}},MUN_MAX=40,CAISSE=.5, // une caisse rend la moitie d'une reserve
+  // Devant les rayonnages
+  depotP=()=>{const c=CONVOI.find(q=>q[0]==='depot_mun');return [c[1]+sin(c[3])*1.75,c[2]+cos(c[3])*1.75,c[3]+PI]};
+Object.defineProperties(Tourelles.prototype,Object.getOwnPropertyDescriptors({
+  // Un coup de moins ; vide, elle clique
+  coup(t){if(!t.munM||t.tmp||G_P.atelier)return true;if(t.mun<1){if(!t.sec){t.sec=1;t.cli=0}return false}t.mun--;if(t.ref)t.ref.mu=t.mun/t.munM;return true},
+  part(t){return !t.munM||t.tmp||G_P.atelier?1:t.mun/t.munM},
+  // A sec : le canon retombe, le percuteur claque dans le vide. Rend vrai si elle ne peut pas tirer
+  aSec(t,dt){if(!t.munM||t.tmp||G_P.atelier)return false;const B=MUNI[t.k].bat;if(t.mun<1)t.sec=1;if(B&&t.mun<t.munM){t.mun=min(t.munM,t.mun+B*dt);if(t.ref)t.ref.mu=t.mun/t.munM;if(t.sec&&t.mun>t.munM*.25)t.sec=0}if(!t.sec)return false;t.v=-1;t.til+=(-.30-t.til)*vers(3,dt);if((t.cli-=dt)<0&&enBataille()&&G_ESSAIM.plusProche(t.x,t.y,t.z,min(t.d.port,40))>=0){t.cli=hasard(.45,1.3);G_SON?.a(SONS.clic_vide&&!B?'clic_vide':'ui_refus',t.x,t.y+1.3,t.z,.8,hasard(.9,1.1))}return true},
+  recharger(t){t.mun=min(t.munM,t.mun+t.munM*CAISSE);t.sec=0;if(t.ref)t.ref.mu=t.mun/t.munM;G_SON?.a(SONS.bande_charge?'bande_charge':'rech_fusil'in SONS?'rech_fusil':'bac_pose',t.x,t.y+1.2,t.z,1);for(let i=0;i<8;i++)G_FX.p(ETINCELLE,t.x+autour0(.4),t.y+hasard(.8,1.4),t.z+autour0(.4),autour0(2),hasard(1,4),autour0(2),.4,.03,.01,2.6,2.0,.9,1,1,14,.03)},
+  // Celle qui en a le plus besoin, et que personne ne sert deja
+  affamee(seuil,moi){let m=null,b=seuil;for(const t of this.L){if(t.pv<=0||t.tmp||!t.munM||MUNI[t.k].bat)continue;const f=t.mun/t.munM;if(f<b&&!G_BAUDETS.L.some(q=>q!==moi&&q.a&&q.pv>0&&q.cib?.mun===t)){b=f;m=t}}return m},
+  // Celle que le joueur peut garnir lui-meme, a portee de main
+  aCharger(J){if(!(G_P.camp.mun>0)||G_P.atelier)return null;let m=null,b=2.5;for(const t of this.L)if(t.pv>0&&!t.tmp&&t.munM&&!MUNI[t.k].bat&&t.mun<t.munM*.9){const d=hypot(t.x-J.p.x,t.z-J.p.z);if(d<b&&abs(t.y-J.p.y)<2.2){b=d;m=t}}return m},
+  garnir(t){const c=G_P.camp;if(!t||!(c.mun>0))return false;c.mun--;this.recharger(t);G_P.sauver();return true},
+  // Ce qui reste, toutes tourelles confondues
+  get reserve(){let n=0,s=0,b=1;for(const t of this.L)if(t.pv>0&&!t.tmp&&t.munM&&!MUNI[t.k].bat){const f=t.mun/t.munM;n++;s+=f;b=min(b,f)}return n?{n,moy:s/n,bas:b}:null},
+  // Une fois par seconde, en bataille : Mado previent avant que ca clique
+  surveiller(dt){if((this.tS=(this.tS||0)-dt)>0)return;this.tS=1;if(G_P.atelier||G_P.phase!=='vague')return;const r=this.reserve;if(!r)return;if(this.L.some(t=>t.sec&&t.pv>0&&!MUNI[t.k].bat))G_HUD?.alerte('mun_vide',60);else if(!(G_P.camp.mun>0)&&r.bas<.3)G_HUD?.alerte('mun_basse',60)},
+}));
+// ---------- L'ouvrier : une caisse au depot, puis jusqu'a la tourelle qui a faim
+Object.assign(Baudet.prototype,{
+  servir(){
+    if(this.role==='foreur'||this.bac||G_P.atelier)return false;const camp=G_P.phase==='camp',t=G_TOURS.affamee(this.cai?.85:camp?.93:.42,this);if(!t||G_ESSAIM.plusProche(t.x,t.y,t.z,11)>=0&&!camp)return false;const p=this.p;
+    if(!this.cai){if(!(G_P.camp.mun>0))return false;const [x,z,a]=depotP();this.cib={mun:t};this.aller(x+autour0(.5),z+autour0(.3),2.7,()=>{this.et='prend';this.capV=a;this.t=.9});return true}
+    this.cib={mun:t};const d=hypot(p.x-t.x,p.z-t.z)||1;this.aller(t.x+(p.x-t.x)/d*1.35,t.z+(p.z-t.z)/d*1.35,2.2,()=>{this.et='arme';this.capV=atan2(t.x-this.p.x,t.z-this.p.z);this.t=1.5});return true},
+  majServir(dt){const p=this.p;this.tourner(dt);this.t-=dt;
+    if(this.et==='prend'){if(this.t<.4&&!this.cai){if(G_P.camp.mun>0){G_P.camp.mun--;this.cai=1;G_SON?.a(SONS.bac_pose?'bac_pose':'impact_metal',p.x,p.y+1,p.z,.6,1.1)}else this.cib=null}if(this.t<0){this.et='repos';this.t=.05}}
+    else if(this.t<0){const t=this.cib?.mun;this.cib=null;this.et='repos';this.t=.2;if(t&&t.pv>0&&this.cai&&hypot(t.x-p.x,t.z-p.z)<3.2){this.cai=0;G_TOURS.recharger(t)}}},
+});
+Object.defineProperties(Partie.prototype,Object.getOwnPropertyDescriptors({
+  // Sous le feu, la livraison double
+  get prixMun(){return au5((12+.013*this.echS)*(this.phase==='vague'?2:1))},
+  acheterMun(n=1){const c=this.camp,v=this.prixMun*n;if(this.atelier||this.mat<v||(c.mun||0)+n>MUN_MAX)return false;this.mat-=v;c.mun=(c.mun||0)+n;G_HUD?.materiaux?.(-v,1);this.sauver();return true},
+  // Avant de partir, les ouvriers finissent de garnir : ce qui manque sort du depot d'un coup
+  garnirTout(){if(this.atelier)return;for(const b of G_BAUDETS.L)if(b.cai){b.cai=0;this.camp.mun=min(MUN_MAX,(this.camp.mun||0)+1)}for(let k=0;k<80&&this.camp.mun>0;k++){let m=null,b=.55;for(const t of G_TOURS.L)if(t.pv>0&&!t.tmp&&t.munM&&!MUNI[t.k].bat&&t.mun/t.munM<b){b=t.mun/t.munM;m=t}if(!m)break;this.camp.mun--;m.mun=min(m.munM,m.mun+m.munM*CAISSE);m.sec=0;if(m.ref)m.ref.mu=m.mun/m.munM}},
+}));
+
+// ===== 95-stands.js
+// Agrandir un stand : on paie, on ressort, et le batiment se monte sous nos yeux dans la poussiere
+Object.defineProperties(Partie.prototype,Object.getOwnPropertyDescriptors({
+  // Ce qu'on peut faire d'un stand : fait, ferme (trop tot), cher, libre
+  offreStand(k){const S=STANDS[k];if(!S||this.atelier)return {etat:'rien'};return {S,prix:S.prix,etat:standN(k)?'fait':this.avancee()<S.des?'ferme':this.mat<S.prix?'cher':'libre'}},
+  grandir(k){
+    const o=this.offreStand(k);if(o.etat!=='libre'||this.occ)return false;this.mat-=o.prix;(this.camp.stands??={})[k]=1;this.sauver();this.revenir();const c=COMPTOIRS.find(c=>c.k===k),J=G_J;
+    // On recule de quelques pas pour le voir monter
+    let m=null;for(const da of [.18,-.18,.5,-.5,0,.85,-.85,1.15,-1.15])for(const R of [10,8.5,7]){const a=c.a+da,x=c.x+sin(a)*R,z=c.z+cos(a)*R,y=sol(x,z);if(praticable(x,z)>y+.4)continue;const l=min(4.6,G_FORT.rayon(T1.set(x,y+1.7,z),T2.set(sin(a),0,cos(a)),4.6))+(R-7)*.12-abs(da)*.5-(min(G_FORT.rayon(T1.set(x,y+.8,z),T2.set(-sin(a),0,-cos(a)),R-3.6),G_FORT.rayon(T1.set(x,y+1.7,z),T2,R-3.6))<R-3.7?6:0);if(!m||l>m[0]+.05)m=[l,x,z]}
+    if(m){J.p.set(m[1],sol(m[1],m[2]),m[2]);J.v.set(0,0,0);J.lacet=atan2(c.x-m[1],c.z-m[2]);J.tangage=.04}
+    G_BASE.monterStand(k);G_SON?.j(SONS.stand_monte?'stand_monte':'construire',1);const n=Object.keys(this.camp.stands).length;this.paroles([o.S.voix,...(n===1?['camp_1']:n===3?['camp_2']:[])],3.4);return true},
+  // Prix que les stands changent
+  coutEt(a,e){const v=coutEtoile(a,e);return standN('armes')?max(5,round(v*.8/5)*5):v},
+  prixRelever(o){return ceil(DEFENSES[o.k].prix*(standN('batir')?.25:.5))},
+  // Un marcheur de la corporation a la place du notre : meme poste, meme ronde
+  offreCorpo(o){if(!o||o.m||o.v||this.atelier||!ALLIE_C[o.k])return null;const v=ALLIE_C[o.k];return {prix:v,etat:!standN('batir')?'hangar':this.avancee()<9?'ferme':this.mat<v?'cher':'libre'}},
+  corporer(o){const q=this.offreCorpo(o);if(q?.etat!=='libre')return false;this.mat-=q.prix;o.v=1;G_BASE.oter(o);G_BASE.placer(o);this.sauver();return true},
+}));
+Object.assign(Base.prototype,{
+  poserStand(c,F=G_FORT){
+    const S=STANDS[c.k],n=standN(c.k),pose=(nom,x,y,z,a)=>{const q=F.el(nom,x,y,z,a,sol(x,z)-.04);if(q){q.coeur=false;q.poids=0;q.camp=1;q.stand=c.k}return q},L=[pose(n&&S?.m2&&M[S.m2]?S.m2:c.m,c.x,0,c.z,c.a)];
+    if(n&&S?.plus&&M[S.plus[0]])L.push(pose(...aCote(c,S.plus)));return L.filter(Boolean)},
+  // L'ancien s'enfonce, le nouveau sort de la poussiere
+  monterStand(k){
+    const c=COMPTOIRS.find(c=>c.k===k),F=G_FORT,av=F.E.filter(e=>e.stand===k),S=STANDS[k];let L;
+    if(S.m2){for(const e of av)F.retirer(e);L=this.poserStand(c)}else{L=[];const p=aCote(c,S.plus),q=M[p[0]]&&F.el(...p,sol(p[1],p[3])-.04);if(q){q.coeur=false;q.poids=0;q.camp=1;q.stand=k;L.push(q)}}
+    for(const e of L){e.y1=e.y;e.y=e.y1-e.h-.3}this.chant={L,t:0,k};G_NAV.sale=true},
+  majStands(dt){
+    const C=this.chant;if(!C)return;C.t+=dt;const k=doux(C.t/3.1);
+    for(const e of C.L){e.y=mix(e.y1-e.h-.3,e.y1,k)+(k<1?.03*sin(C.t*41):0);if(k<1){const m=max(e.l,e.p)*.55;for(let i=0;i<3;i++){const a=random()*TAU,r=m*hasard(.6,1);G_FX.p(FUMEE,e.x+sin(a)*r,e.y1+.2,e.z+cos(a)*r,sin(a)*hasard(1,3),hasard(.6,2.4),cos(a)*hasard(1,3),hasard(.9,2),.5,hasard(2,3.4),.50,.41,.29,.42,1.4)}if(random()<dt*9)G_FX.p(ETINCELLE,e.x+autour0(m),e.y+e.h*random(),e.z+autour0(m),autour0(5),hasard(1,6),autour0(5),.6,.04,.01,3,2,.8,1,1,14,.03)}}
+    const d=C.L[0]?hypot(C.L[0].x-G_J.p.x,C.L[0].z-G_J.p.z):99;if(k<1&&d<30)G_FX.sec=max(G_FX.sec,.10);
+    if(C.t>3.2){for(const e of C.L){e.y=e.y1;G_FORT.sale(e.x,e.z,e.R+1);G_FX.poussiere(e.x,e.y,e.z,6,18,1.4)}G_SON?.a('chute_corps',C.L[0]?.x||0,Y0,C.L[0]?.z||0,1.2,.8);this.chant=null;G_NAV.sale=true;for(const q of G_ESSAIM.champs){q.buts=G_FORT.butsFort();q.tout()}G_J.degager?.()}},
+  finirStands(){const C=this.chant;if(C)for(const e of C.L)e.y=e.y1;this.chant=null},
+});
+
 // ===== 100-son.js
 // Le melange sonore : chaque son vient d'un endroit, traverse l'air, rebondit sur la falaise. La peur s'entend avant de se voir.
 const VOIX_LIM=64;
 class Son{
   constructor(){this.t={};this.pret=0;this.voix=0;this.dern={};this.boucles={};this.vol=.85;this.mus=.75;this.et=0;this.mu={};this.danger=0;this.calmeT=0;this.pasT=0;this.strT=2;this.mandT=1;this.mort=0;this.menace=20}
   // Le decodage n'attend pas le premier clic : seul le depart du son en a besoin
-  async preparer(suivi){const o=new OfflineAudioContext(2,48000,48000),L=[];for(const [k,s] of Object.entries(SONS))s.octets.forEach((b,i)=>L.push([k,i,b]));let n=0;await Promise.all(L.map(async([k,i,b])=>{try{(this.t[k]??=[])[i]=await o.decodeAudioData(b)}catch(e){console.warn('son illisible',k,i)}suivi?.(++n/L.length)}));for(const k in this.t){this.t[k]=this.t[k].filter(Boolean);if(!this.t[k].length)delete this.t[k]}for(const k in SONS)SONS[k].octets=null;this.pret=1}
-  ouvrir(){
-    if(this.c){this.c.resume();return}const c=this.c=new AudioContext({latencyHint:'interactive',sampleRate:48000}),G=(v,...vers)=>{const g=c.createGain();g.gain.value=v;for(const d of vers)g.connect(d);return g};
-    const lim_=c.createDynamicsCompressor();Object.assign(lim_.threshold,{value:-9});lim_.knee.value=8;lim_.ratio.value=9;lim_.attack.value=.003;lim_.release.value=.16;this.maitre=G(this.vol,lim_);lim_.connect(G(.82,c.destination));
+  async preparer(suivi){const o=new OfflineAudioContext(2,48000,48000),L=[];for(const [k,s] of Object.entries(SONS))s.octets.forEach((b,i)=>L.push([k,i,b]));let n=0;await Promise.all(L.map(async([k,i,b])=>{try{(this.t[k]??=[])[i]=await o.decodeAudioData(b)}catch(e){console.warn('son illisible',k,i)}suivi?.(++n/L.length)}));for(const k in this.t){this.t[k]=this.t[k].filter(Boolean);if(!this.t[k].length)delete this.t[k];else if(/^(mus_(nappe|pouls|percu|cuivres|final|plaine)|nuee|armee|vent|tempete|pluie|camp_amb|generateur|souffle|feu|tremble)/.test(k))this.t[k].forEach(b=>this.raccorder(b))}for(const k in SONS)SONS[k].octets=null;this.pret=1}
+  // Une boucle dont les deux bouts ne se rejoignent pas claque a chaque tour : les huit derniers millisecondes glissent vers le debut
+  raccorder(b){for(let c=0;c<b.numberOfChannels;c++){const x=b.getChannelData(c),n=x.length,k=min(384,n>>3),d=x[0]-x[n-1];for(let i=0;i<k;i++){const u=1-i/k;x[n-1-i]+=d*u*u*(3-2*u)}}}
+  // Toute la chaine, des sons au casque. A part, pour pouvoir la mesurer hors ligne
+  chaine(c){
+    const G=(v,...vers)=>{const g=c.createGain();g.gain.value=v;for(const d of vers)g.connect(d);return g};
+    // La sortie. Trois bus s'y additionnent : le total depassait la pleine echelle, et le navigateur le coupait net. C'etait le gresillement. Desormais, il s'arrondit
+    {const w=c.createWaveShaper(),q=new Float32Array(8193);for(let i=0;i<8193;i++){const x=(i/4096-1)*3,a=abs(x);q[i]=sign(x)*(a<.70?a:.70+.28*tanh((a-.70)/.28))}w.curve=q;w.oversample='4x';w.connect(c.destination);this.sortie=G(1/3,w)}
+    const lim_=c.createDynamicsCompressor();lim_.threshold.value=-16;lim_.knee.value=18;lim_.ratio.value=3.5;lim_.attack.value=.010;lim_.release.value=.24;this.maitre=G(this.vol,lim_);lim_.connect(G(.80,this.sortie));
     // Etouffement apres une explosion proche : tout le monde exterieur passe par ce filtre
-    this.voile=c.createBiquadFilter();this.voile.type='lowpass';this.voile.frequency.value=20000;this.voile.Q.value=.3;this.voile.connect(this.maitre);this.monde=G(1,this.voile);this.duck=G(1,this.monde);this.casque=G(1,this.maitre);this.bmus=G(this.mus,this.maitre);
+    this.voile=c.createBiquadFilter();this.voile.type='lowpass';this.voile.frequency.value=20000;this.voile.Q.value=.3;this.voile.connect(this.maitre);this.monde=G(1,this.voile);this.duck=G(1,this.monde);this.casque=G(1,this.maitre);
+    // La musique a son propre chemin : les explosions ne l'ecrasent plus. Une copie sale, saturee et etroite, attend a cote, avec la friture de la radio
+    this.musV=G(this.vol*1.15,this.sortie);this.musP=G(1,this.musV);this.musD=G(0,this.musV);{const w=c.createWaveShaper(),q=new Float32Array(2049);for(let i=0;i<2049;i++){const x=i/1024-1;q[i]=Math.tanh(x*7+.35)*.30-.10}w.curve=q;const h=c.createBiquadFilter(),b=c.createBiquadFilter();h.type='highpass';h.frequency.value=520;b.type='lowpass';b.frequency.value=2900;w.connect(h);h.connect(b);b.connect(this.musD);this.bmus=G(this.mus,this.musP,w)}
+    {const n=c.sampleRate*7|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let y=0,z=0,e=0;for(let i=0;i<n;i++){if(random()<34/c.sampleRate)e+=(random()<.5?-1:1)*(.25+random()**3);const t=i/c.sampleRate,s=.5+.5*sin(t*5.3+2*sin(t*1.7));e*=.93;y+=((random()*2-1)*(.10+.16*s)-y)*.55;const v=e+y;d[i]=(v-z)*.9;z=v}this.raccorder(b);const s=c.createBufferSource(),p=c.createBiquadFilter();s.buffer=b;s.loop=true;p.type='bandpass';p.frequency.value=2400;p.Q.value=.45;this.fri=G(0,this.musV);s.connect(p);p.connect(this.fri);s.start()}
     // Le bus des armes evite le compresseur general, qui mangeait le debut des tirs : une saturation douce arrondit seulement les cretes
-    {const w=c.createWaveShaper(),q=new Float32Array(4097);for(let i=0;i<4097;i++){const x=(i/2048-1)*1.5,a=abs(x);q[i]=sign(x)*(a<.72?a:.72+.28*tanh((a-.72)/.28))}w.curve=q;w.oversample='2x';const e=G(1/1.5,w);this.armesB=G(1,e);this.armesV=G(this.vol*.92,c.destination);w.connect(this.armesV)}
+    {const w=c.createWaveShaper(),q=new Float32Array(4097);for(let i=0;i<4097;i++){const x=(i/2048-1)*1.5,a=abs(x);q[i]=sign(x)*(a<.72?a:.72+.28*tanh((a-.72)/.28))}w.curve=q;w.oversample='2x';const e=G(1/1.5,w);this.armesB=G(1,e);this.armesV=G(this.vol*.92,this.sortie);w.connect(this.armesV)}
     // Reverberation de la vallee : echos de la falaise, puis une longue queue sombre
     const n=c.sampleRate*3|0,ir=c.createBuffer(2,n,c.sampleRate);for(let q=0;q<2;q++){const d=ir.getChannelData(q);let a=0;for(let i=0;i<n;i++){const t=i/c.sampleRate,e=(exp(-t*2.6)*.55+exp(-t*9)*.5)*(t<.018?0:1),k=lim(.42-.36*min(1,t*.9),.05,1);a+=((random()*2-1)-a)*k;d[i]=a*e}for(const [t,v] of q?[[.112,.5],[.243,.34],[.41,.18]]:[[.108,.46],[.25,.38],[.43,.16]]){const o=t*c.sampleRate|0;for(let i=0;i<900;i++)d[o+i]+=(random()*2-1)*v*exp(-i/190)*.7}}
-    this.rev=c.createConvolver();this.rev.buffer=ir;this.revG=G(.42,this.voile);this.rev.connect(this.revG);this.musique();
+    this.rev=c.createConvolver();this.rev.buffer=ir;this.revG=G(.42,this.voile);this.rev.connect(this.revG);
   }
-  regler(v,m){this.vol=v;this.mus=m;if(this.c){this.maitre.gain.setTargetAtTime(v,this.c.currentTime,.05);this.armesV.gain.setTargetAtTime(v*.92,this.c.currentTime,.05);this.bmus.gain.setTargetAtTime(m,this.c.currentTime,.05)}}
+  ouvrir(){if(this.c){this.c.resume();return}/* Trente millisecondes d'avance : assez pour ne jamais manquer un morceau quand la machine peine, trop peu pour s'entendre */const c=this.c=new AudioContext({latencyHint:.03,sampleRate:48000});this.chaine(c);this.musique()}
+  regler(v,m){this.vol=v;this.mus=m;if(this.c){this.maitre.gain.setTargetAtTime(v,this.c.currentTime,.05);this.armesV.gain.setTargetAtTime(v*.92,this.c.currentTime,.05);this.musV.gain.setTargetAtTime(v*1.15,this.c.currentTime,.05);this.bmus.gain.setTargetAtTime(m,this.c.currentTime,.05)}}
   // ---------- Sons places dans l'espace
   a(nom,x,y,z,gain=1,haut=1,loin=1){
     if(!this.c||!this.pret)return;const s=SONS[nom],L=this.t[nom];if(!L)return;const p=G_R.cam.position,dx=x-p.x,dy=y-p.y,dz=z-p.z,d=hypot(dx,dy,dz),po=(s.portee||120)*loin;if(d>po*1.15)return;const m=.10*po,at=(m/(m+max(0,d-m*.5)))*(1-rampe(d,po*.6,po*1.15)),g=s.gain*gain*at;if(g<.012)return;
     const t=this.c.currentTime,k=nom,av=this.dern[k]||(this.dern[k]={t:0,n:0,g:0}),ec=g>av.g*1.4?.012:s.duree<.5?.028:.045;if(t-av.t<ec||av.n>(s.duree>1.5?5:9)||this.voix>VOIX_LIM&&g<.25)return;av.t=t;av.g=g;
-    const b=choix(L);if(!b)return;const n=this.c.createBufferSource();n.buffer=b;n.playbackRate.value=haut*hasard(.94,1.06)*(G_TEMPS.v<.9?mix(.62,1,G_TEMPS.v):1);const f=this.c.createBiquadFilter();f.type='lowpass';f.frequency.value=max(420,19000*exp(-d/(po*.30+20)));const v=this.c.createGain();v.gain.value=g;const an=this.c.createStereoPanner(),e=G_R.cam.matrixWorld.elements,ds=max(d,.01),l=(dx*e[0]+dy*e[1]+dz*e[2])/ds;an.pan.value=lim(l*.86*rampe(d,.4,4),-.92,.92);
-    n.connect(f);f.connect(v);v.connect(an);an.connect(this.duck);const r=this.c.createGain();r.gain.value=.12+.5*rampe(d,10,140);an.connect(r);r.connect(this.rev);n.start(t+min(.65,d/340));this.voix++;av.n++;n.onended=()=>{this.voix--;av.n--;an.disconnect();r.disconnect()};
+    const b=choix(L);if(!b)return;const n=this.c.createBufferSource();n.buffer=b;n.playbackRate.value=haut*(nom==='bip_recul'||nom==='dragon_charge'?1:hasard(.94,1.06))*(G_TEMPS.v<.9?mix(.62,1,G_TEMPS.v):1);const f=this.c.createBiquadFilter();f.type='lowpass';f.frequency.value=max(420,19000*exp(-d/(po*.30+20)));const v=this.c.createGain();v.gain.value=g;const an=this.c.createStereoPanner(),e=G_R.cam.matrixWorld.elements,ds=max(d,.01),l=(dx*e[0]+dy*e[1]+dz*e[2])/ds;an.pan.value=lim(l*.86*rampe(d,.4,4),-.92,.92);
+    n.connect(f);f.connect(v);v.connect(an);an.connect(this.duck);const r=this.c.createGain();r.gain.value=.12+.5*rampe(d,10,140);an.connect(r);r.connect(this.rev);n.start(t+min(.65,d/340));this.voix++;av.n++;n.onended=()=>{this.voix--;av.n--;an.disconnect();r.disconnect()};return n;
   }
   // ---------- Sons du joueur, au centre
   j(nom,gain=1,haut=1,num=-1){
@@ -4179,7 +6115,7 @@ class Son{
     if(B.sub){const o=c.createOscillator(),g=c.createGain(),d=.085+.06*B.sub;o.frequency.setValueAtTime(158*h,t);o.frequency.exponentialRampToValueAtTime(47,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.50*B.sub,t+.0025);g.gain.exponentialRampToValueAtTime(.0008,t+d+.07);o.connect(g);g.connect(this.armesB);o.start(t);o.stop(t+d+.09);o.onended=()=>g.disconnect()}
     if(B.q&&t-(D.q||0)>.07){D.q=t;this.j(B.q,B.qv);const a=G_J.camDir;if(SONS.queue_defile&&a.x>.55&&G_J.p.x>-40)this.j('queue_defile',B.qv*.8*rampe(a.x,.55,.9))}if(B.b<1)this.baisser(B.b,.06)}
   // La voix de Mado : bande etroite, un peu saturee, precedee d'un gresillement. Une phrase chasse la precedente
-  parler(id){if(!this.c||!this.pret)return;if(this.dit){try{this.dit.stop()}catch(e){}this.dit=null}const c=this.c,t=c.currentTime,di=/^(cal|equ|com)_/.test(id||''),o=k=>{const b=di?null:this.t[k]?.[0];if(!b)return null;const n=c.createBufferSource(),g=c.createGain();n.buffer=b;g.gain.value=(SONS[k].gain||1)*.8;n.connect(g);g.connect(this.casque);return n},a=o('radio_ouvre');if(a)a.start(t);else if(!di)this.j('etincelle',.12,2);const L=id&&this.t['voix_'+id];if(!L)return;
+  parler(id){if(!this.c||!this.pret)return;if(this.dit){try{this.dit.stop()}catch(e){}this.dit=null}const c=this.c,t=c.currentTime,di=/^(cal|equ|doc)$/.test(quiCode(id)||''),o=k=>{const b=di?null:this.t[k]?.[0];if(!b)return null;const n=c.createBufferSource(),g=c.createGain();n.buffer=b;g.gain.value=(SONS[k].gain||1)*.8;n.connect(g);g.connect(this.casque);return n},a=o('radio_ouvre');if(a)a.start(t);else if(!di)this.j('etincelle',.12,2);const L=id&&this.t['voix_'+id];if(!L)return;
     if(!this.radioF){const h=c.createBiquadFilter(),b=c.createBiquadFilter(),m=c.createBiquadFilter(),w=c.createWaveShaper(),g=c.createGain(),q=new Float32Array(1024);h.type='highpass';h.frequency.value=380;b.type='lowpass';b.frequency.value=3400;m.type='peaking';m.frequency.value=1700;m.gain.value=5;m.Q.value=.8;for(let i=0;i<1024;i++){const x=i/511.5-1;q[i]=Math.tanh(x*2.4)*.62}w.curve=q;g.gain.value=1.15;this.ana=c.createAnalyser();this.ana.fftSize=256;this.anD=new Uint8Array(256);g.connect(this.ana);h.connect(w);w.connect(m);m.connect(b);b.connect(g);g.connect(this.casque);this.radioF=h}
     const n=this.dit=c.createBufferSource(),v=c.createGain();n.buffer=L[0];v.gain.value=SONS['voix_'+id].gain||1;n.connect(v);v.connect(di?this.casque:this.radioF);n.start(t+.16);const d=n.buffer.duration;this.bmus.gain.setTargetAtTime(this.mus*.55,t,.12);this.bmus.gain.setTargetAtTime(this.mus,t+d+.2,.4);{const m=this.monde.gain;m.cancelScheduledValues(t);m.setTargetAtTime(.60,t+.08,.09);m.setTargetAtTime(1,t+d+.12,.35)}const f=o('radio_ferme');if(f)f.start(t+d+.18)}
   niveau(){if(!this.ana)return 0;this.ana.getByteTimeDomainData(this.anD);let m=0;for(const v of this.anD)m=max(m,abs(v-128));return m/128}
@@ -4199,6 +6135,8 @@ class Son{
     const P=G_P,D=this.danger,vague=P.phase==='vague',fin=P.etat==='fin'||this.aube,c={mus_nappe:P.etat==='titre'||P.phase==='camp'?.8+.2*sin(U.temps.value*.05):vague?mix(.95,.35,rampe(D,.3,.8)):.85,mus_pouls:vague?rampe(D,.12,.42):0,mus_percu:vague?rampe(D,.36,.62):0,mus_cuivres:vague?rampe(D,.66,.95):0,mus_final:vague&&GEANTS[1]?.vif?.95:0,mus_plaine:vague?mix(.75,.35,rampe(D,.5,.9)):0};
     for(const [k,m] of Object.entries(this.mu)){const v=(this.mort||fin?0:c[k]||0);m.v+=(v-m.v)*vers(v>m.v?.9:.35,dt);m.g.gain.setTargetAtTime(m.v*SONS[k].gain,this.c.currentTime,.06)}
   }
+  // Plus ca tourne mal, plus la musique se brouille dans le casque : le nombre autour, le danger, un geant, l'armure en miettes. Au calme, elle est propre
+  brouiller(dt){const J=G_J,vif=(G_P.phase==='vague'||G_VERS?.dehors)&&P_ACTIF()&&!this.mort,b=vif?lim(max(0,this.danger-.40)*1.05+min(.32,G_ESSAIM.pres*.014)+(G_COLERE.actif?.38:0)+(G_GEANTS?.PL?.ch||0)*.45+(G_VERS?.dehors?.20:0)+(J.vie<1.05?.14:0),0,1):0,t=this.c.currentTime;this.br=(this.br||0)+(b-(this.br||0))*vers(b>(this.br||0)?1.1:.45,dt);const r=this.br;this.cou=max(0,(this.cou||0)-dt);if(r>.45&&random()<dt*r*1.5)this.cou=hasard(.04,.05+.13*r);const k=this.cou>0?.18:1;this.musP.gain.setTargetAtTime((1-.62*r)*k,t,.02);this.musD.gain.setTargetAtTime(.85*r*k,t,.02);this.fri.gain.setTargetAtTime(this.mus*(.62*r*r+(this.cou>0?.22*r:0))*(.75+.25*sin(t*3.1)),t,.03)}
   // ---------- Une image : le grouillement, la respiration, le vent
   maj(dt){
     if(!this.c||!this.pret)return;const E=G_ESSAIM,J=G_J,c=G_R.cam.position,e=G_R.cam.matrixWorld.elements;let lo=0,pr=0,mu=0,lx=0,px=0,m=1e9,qi=-1;const pas=max(1,floor(E.n/500));for(let i=(this.tk=(this.tk||0)+1)%pas;i<E.n;i+=pas){if(fEt[i]!==1&&fEt[i]!==2)continue;const x=fX[i]-c.x,z=fZ[i]-c.z,y=fY[i]-c.y,d=hypot(x,y,z),w=pas*(fEsp[i]===1?3:1),l=(x*e[0]+z*e[2])/max(d,1);if(d<60){const k=w/(1+d*d*.012);pr+=k;px+=k*l}const k2=w/(1+max(0,d-30)*.012);lo+=k2;lx+=k2*l;if(LISSE[icm(fX[i],fZ[i])])mu+=w/(1+d*.12);if(d<m){m=d;qi=i}}
@@ -4210,9 +6148,9 @@ class Son{
     const pe=lim(this.pr*.022+(m<9?.35:0)+(J.saisi?1:0)+(5-J.vie)*.10+(J.vie<1.3?.4:0),0,1.3);this.peur=(this.peur||0)+(pe-(this.peur||0))*vers(pe>this.peur?2.4:.4,dt);if(jeu&&!J.mort){const p=this.peur;this.boucle('souffle_calme',.7*(1-rampe(p,.2,.5)));this.boucle('souffle_peur',rampe(p,.28,.7)*1.1,.92+.22*min(1,p));if(p>.55||J.vie<1.5)this.boucle('coeur',rampe(max(p,1.5-J.vie),.5,1.1)*.8,.85+.4*min(1,p));if(J.saisi)this.boucle('secoue',1.1);if(J.vie<1.05){this.al=(this.al||0)-dt;if(this.al<0){this.al=1.5;this.j('alerte',.8)}}}
     if(J.mort&&J.bourreau)this.boucle('secoue',.9);const C=G_CIEL.E;this.boucle(SONS.vent_desert?'vent_desert':'vent',.7*(1-.5*C.sab));if(C.sab>.05)this.boucle(SONS.tempete?'tempete':'vent_crete',1.15*C.sab);this.boucle('vent_crete',.18+.45*rampe(c.y,Y0+6,Y0+18));if(C.pluie>.05)this.boucle('pluie',1.1*C.pluie);const g=G_FORT.objets.find(o=>o.nom==='generateur');if(g){const d=hypot(g.x-c.x,g.z-c.z);if(d<40)this.boucle('generateur',.9/(1+d*.14))}
     if(this.flaq=E.flaques.length){let d=1e9;for(const f of E.flaques)d=min(d,hypot(f.x-c.x,f.z-c.z));if(d<40)this.boucle('acide_sol',1/(1+d*.15))}
-    const dg=G_P.phase==='vague'?lim(.10+this.pr*.016+min(.35,this.lo*.00055)+(E.mur>0?.12:0)+(GEANTS[1]?.vif?.25:0),0,1):0;this.danger+=(dg-this.danger)*vers(dg>this.danger?.8:.12,dt);this.menace-=dt;if(this.menace<0&&this.danger>.5){this.menace=hasard(26,44);this.jouerPonct('mus_menace')}
+    const dg=G_P.phase==='vague'?lim(.10+this.pr*.016+min(.35,this.lo*.00055)+(E.mur>0?.12:0)+(GEANTS[1]?.vif?.25:0)+(G_VERS?.dehors?.42:0)+(G_COLERE?.actif?.34:0),0,1):G_VERS?.dehors?.6:0;this.danger+=(dg-this.danger)*vers(dg>this.danger?.8:.12,dt);this.menace-=dt;if(this.menace<0&&this.danger>.5){this.menace=hasard(26,44);this.jouerPonct('mus_menace')}
     if(G_P.phase==='camp'||G_P.etat==='titre'||G_P.phase==='choix'){const d=hypot(c.x,c.z);if(SONS.camp_ambiance)this.boucle('camp_ambiance',(.55+.45*sin(U.temps.value*.11)*sin(U.temps.value*.037))*(1-rampe(d,30,80)))}if(SONS.oeuf_palpite)for(const n of PONTES)if(n.vif){const d=hypot(n.x-c.x,n.z-c.z);if(d<70)this.boucle('oeuf_palpite',(.35+.65*min(1,n.t/n.tE))/(1+d*.07),1+.35*min(1,n.t/n.tE))}
-    this.couches(dt);this.tenirBoucles(dt);
+    this.couches(dt);this.brouiller(dt);this.tenirBoucles(dt);
   }
 }
 const P_ACTIF=()=>G_P&&(G_P.etat==='jeu'||G_P.etat==='mort');
@@ -4227,29 +6165,34 @@ function terrasser(L){for(const o of L||[]){const x=o.x,z=G_BASE.z(o.s),R=o.R||4
 class Plan{
   constructor(){
     // k : l'outil pris. sel : l'ouvrage choisi. dep : l'ouvrage qu'on deplace. geste : ce que fait le bouton enfonce ('poser', 'tirer', 'glisser', 'tourner')
-    this.x=0;this.z=0;this.ya=.55;this.ta=.86;this.d=62;this.k=null;this.sel=null;this.dep=null;this.a=PI;this.h=new V3();this.ok=false;this.pq='';this.pile=[];this.sx=0;this.sy=0;this.rien=1;this.lib=0;this.geste=null;this.cb={};this.poses=[];this.frais=new Set();
+    this.x=0;this.z=0;this.ya=.55;this.ta=.86;this.d=62;this.k=null;this.sel=null;this.dep=null;this.a=PI;this.h=new V3();this.ok=false;this.pq='';this.pile=[];this.sx=0;this.sy=0;this.rien=1;this.lib=0;this.geste=null;this.cb={};this.poses=[];this.ordres=[];this.frais=new Set();
     const v=$('vue');v.addEventListener('pointermove',e=>{this.sx=e.clientX;this.sy=e.clientY;this.rien=0;if(this.actif)this.glisser(e)});v.addEventListener('pointerleave',()=>{if(!this.geste)this.rien=1});
     v.addEventListener('pointerdown',e=>{if(!this.actif)return;this.sx=e.clientX;this.sy=e.clientY;this.rien=0;e.preventDefault();try{v.setPointerCapture(e.pointerId)}catch(q){}this.enfoncer(e.button)});
     v.addEventListener('pointerup',e=>{if(!this.actif){this.geste=null;return}this.sx=e.clientX;this.sy=e.clientY;this.relacher()});v.addEventListener('pointercancel',()=>{this.geste=null});
     v.addEventListener('wheel',e=>{if(this.actif)this.d=lim(this.d*(1+sign(e.deltaY)*.12),16,150)},{passive:true});
     // Le clavier n'est jamais necessaire : Echap et R doublent des boutons
-    addEventListener('keydown',e=>{if(!this.actif||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||G_HUD.sur)return;if(this.geste){if(e.code==='Escape')e.stopImmediatePropagation();return}if(e.code==='Escape'){e.stopImmediatePropagation();if(!this.renoncer())G_P.revenir()}else if(e.code==='KeyT'){e.stopImmediatePropagation();G_P.revenir()}else if(e.code==='KeyR')this.tourner(e.shiftKey?-PAS_A*2:PAS_A*2);else if(e.code==='Delete'&&this.sel)this.vendre();else if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')){e.preventDefault();this.annuler()}});
+    addEventListener('keydown',e=>{if(!this.actif||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||G_HUD.sur)return;
+      if(this.dessin){if(e.code==='Escape'){e.stopImmediatePropagation();if(!e.repeat)this.finirRonde()}
+        else if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();this.annuler()}return}
+      if(this.geste){if(e.code==='Escape')e.stopImmediatePropagation();return}if(e.code==='Escape'){e.stopImmediatePropagation();if(!this.renoncer())G_P.revenir()}else if(e.code==='KeyT'){e.stopImmediatePropagation();G_P.revenir()}else if(e.code==='KeyR')this.tourner(e.shiftKey?-PAS_A*2:PAS_A*2);else if(e.code==='Delete'&&this.sel)this.vendre();else if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')){e.preventDefault();this.annuler()}});
     this.fils=[];const n=48;for(let i=0;i<n;i++){const f=new T.LineSegments(this.cube(1,1,1),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.95,depthTest:false}));f.visible=false;f.renderOrder=21;f.frustumCulled=false;G_R.fx.add(f);this.fils.push(f)}
     const ajout=(g,co,op=.8,L)=>{const m=new (L?T.LineSegments:T.Mesh)(g,new (L?T.LineBasicMaterial:T.MeshBasicMaterial)({color:co,transparent:true,opacity:op,depthTest:false,side:T.DoubleSide}));m.visible=false;m.renderOrder=20;m.frustumCulled=false;G_R.fx.add(m);return m},g=new T.RingGeometry(.995,1,128);g.rotateX(-PI/2);this.anneau=ajout(g,0xffffff,.7);
     // L'avant de l'ouvrage : une pointe au sol
     {const f=new T.BufferGeometry();f.setAttribute('position',new T.Float32BufferAttribute([-.9,0,0,.9,0,0,0,0,1.5],3));this.fleche=ajout(f,0xffffff,.95)}
     // Les limites : jusqu'ou l'on batit, et ce qui reste libre autour de la foreuse. Elles epousent le terrain
     const cercle=co=>{const b=new T.BufferGeometry();b.setAttribute('position',new T.BufferAttribute(new Float32Array(120*18),3));return ajout(b,co,.62)};this.bord=cercle(0xebe4d6);this.coeur=cercle(0xff6a48);
+    const ruban=new T.BufferGeometry();ruban.setAttribute('position',new T.BufferAttribute(new Float32Array(18000*3),3));
+    this.ruban=ajout(ruban,0x96eddf,.94);this.ruban.renderOrder=22;
   }
   cube(x,y,z){const b=new T.BoxGeometry(x,y,z);b.translate(0,y/2,0);return new T.EdgesGeometry(b)}
   get mission(){return G_P?.etat==='plan'}
   get actif(){return (G_P?.etat==='titre'||this.mission)&&!G_P.part&&G_HUD?.vue==='base'&&G_HUD.o==='batir'&&!this.anim}
   // En mission, on ne touche qu'a ce qu'on vient de poser : ce qui se bat deja reste en place
   get L(){return this.mission?this.poses:G_P.camp.base}
-  get mat(){return this.mission?G_P.mat:G_P.camp.mat}
+  get mat(){return G_P.mat}
   taille(k){return TAILLES[k]||[1.6,1.9,1.6]}
   portee(k){const D=DEFENSES[k];return D?.port||(D?.allie?ALLIES[k].port:0)}
-  ouvrir(x=3.6,z=6,d=72){this.frais.clear();this.poses=[];this.rien=1;this.geste=null;this.k=this.sel=this.dep=null;this.x=lim(x,-60,60);this.z=lim(z,-60,60);this.d=d;this.lib=max(this.lib,.35)}
+  ouvrir(x=3.6,z=6,d=72){this.fermerDessin();this.ordres=[];this.frais.clear();this.poses=[];this.rien=1;this.geste=null;this.k=this.sel=this.dep=null;this.x=lim(x,-60,60);this.z=lim(z,-60,60);this.d=d;this.lib=max(this.lib,.35)}
   // ---------- Camera
   camera(dr){
     const c=G_R.cam,b=this.actif;if(b){const q=dr*this.d*.9,k=(...L)=>L.some(x=>touches.has(x))?1:0,a=k('KeyW','ArrowUp')-k('KeyS','ArrowDown'),l=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft'),s=sin(this.ya),o=cos(this.ya);this.x=lim(this.x+(l*o-a*s)*q,-120,120);this.z=lim(this.z+(-l*s-a*o)*q,-120,120);if(this.cb.ya)this.ya=angle(this.ya+this.cb.ya*dr*1.5);if(this.cb.d)this.d=lim(this.d*(1+this.cb.d*dr*1.3),16,150);this.lib=min(1,this.lib+dr*2.2)}else{this.cb={};this.lib=max(0,this.lib-dr*1.6)}
@@ -4260,28 +6203,103 @@ class Plan{
     this.montrer(b);
   }
   recentrer(){this.x=3.6;this.z=6;this.d=72;this.ya=.55;this.ta=.86}
+  // La saisie est provisoire. Seule la validation d'un trajet entier crée une entrée dans Défaire.
+  get allie(){return this.sel&&!this.sel.m&&DEFENSES[this.sel.k].allie&&this.L.includes(this.sel)}
+  garde(){this.reglerRonde(null)}
+  tourCamp(){this.reglerRonde('tour')}
+  dessinerRonde(){
+    if(!this.allie||this.geste)return;
+    this.dessin=[];this.apercu=null;this.survol=null;
+    $('oBatir').classList.add('enTrace');G_HUD.pourquoi('');this.aideRonde()}
+  aideRonde(){
+    const q=this.apercu;
+    G_HUD.htm('aideP','Clique ou glisse au sol · Reviens au départ pour boucler<br><kbd>Clic droit</kbd> ou <kbd>Échap</kbd> terminer · <kbd>Ctrl Z</kbd> défaire<br>'+
+      this.dessin.length+' / 12 points · '+(q?.erreur?'À corriger':round(q?.d||0)+' / 160 m'+(q?.d?q.boucle?' · Boucle':' · Aller-retour':'')))}
+  fermerDessin(){
+    if(!this.dessin)return;this.dessin=null;this.apercu=null;this.geste=null;$('oBatir').classList.remove('enTrace')}
+  finirRonde(){
+    const L=this.dessin;this.fermerDessin();
+    if(L?.length)this.reglerRonde('tracee',L);else G_HUD.batir()}
+  reglerRonde(t,r){
+    if(!this.allie||this.geste)return;
+    const o=this.sel,q=this.prevoir({...o,t,r});
+    if(q.erreur){G_HUD.pourquoi(q.erreur);G_SON.j('ui_refus');G_HUD.batir();return}
+    if(t===(o.t||null)&&!r)return;
+    if(this.mission)this.ordres.push({o,n:this.poses.length,t:o.t,r:o.r});else this.garder();
+    this.tO=null;this.affecter(o,t,r);if(!this.mission)G_P.sauver();
+    G_SON.j('ui_clic');G_HUD.batir()}
+  affecter(o,t,r){if(t)o.t=t;else delete o.t;if(r)o.r=r;else delete o.r;this.apercu=null}
+  prevoir(o){
+    if(!o.t)return {L:[],d:0};
+    const R=G_ROBOTS.rondes;R.changer();return calculRonde(o,R.carte(o.k))}
+  pointRonde(glisse,fin=false){
+    const p=this.sousSouris(),L=this.dessin;if(!p||!L)return;
+    const b=[round(p.x*100)/100,round(G_BASE.s(p.z)*100)/100],a=L[L.length-1];
+    if(a&&distRonde(a,b)<(glisse&&!fin?1.6:.25))return;
+    if(max(abs(b[0]),abs(b[1]))>130){G_HUD.pourquoi('En dehors du chantier');return}
+    if(!glisse&&L.length>=12){this.geste=null;G_HUD.pourquoi('Douze points maximum');return}
+    // Un échantillon de glisser sur un mur n'est pas une destination : relier les deux rives.
+    if(glisse&&!fin&&!G_ROBOTS.rondes.carte(this.sel.k).libre(p.x,p.z))return;
+    L.push(b);
+    if(glisse&&L.length>2){
+      let j=1,d=Infinity;for(let i=1;i<L.length-1;i++){
+        const e=distancePas(...L[i],...L[i-1],...L[i+1]);if(e<d){d=e;j=i}}
+      if(d<.32||L.length>12)L.splice(j,1)}
+    this.apercu=null}
+  // Un seul ruban réutilisé. Les pointes indiquent le sens, y compris le retour d'un trajet ouvert.
+  rubanRonde(q){
+    const g=this.ruban.geometry,A=g.attributes.position;let n=0;
+    const v=(x,z)=>{if(n<A.count)A.setXYZ(n++,x,sol(x,z)+.32,z)};
+    for(let i=1;i<q.L.length;i++){
+      const [x,z]=q.L[i-1],[X,Z]=q.L[i],d=hypot(X-x,Z-z);if(!d)continue;
+      const u=(X-x)/d,w=(Z-z)/d,point=(t,l)=>v(x+u*t+w*l,z+w*t-u*l);
+      for(let t=0;t<d;t+=1.2){
+        const b=min(t+1.2,d);point(t,-.14);point(t,.14);point(b,.14);point(t,-.14);point(b,.14);point(b,-.14)}
+      const fl=(t,s)=>{point(t+s*.72,0);point(t-s*.55,.6);point(t-s*.55,-.6)};
+      if(d>1.5)for(let t=d/ceil(d/9)/2;t<d;t+=d/ceil(d/9)){
+        if(!q.boucle&&i>q.debut&&d>3.5){fl(t+.78,1);fl(t-.78,-1)}else fl(t,1)}
+      point(d-.36,0);point(d,.36);point(d+.36,0);point(d-.36,0);point(d,-.36);point(d+.36,0)}
+    g.setDrawRange(0,n-n%3);A.needsUpdate=true;this.ruban.material.color.setHex(q.erreur?0xff6542:0x96eddf)}
+  montrerRonde(b){
+    const o=this.sel,p=$('rondes'),vu=b&&this.allie;
+    this.ruban.visible=false;if(p.hidden===!!vu)p.hidden=!vu;
+    if(!vu)return null;
+    const t=this.dessin?'tracee':o.t||'garde',cle=[t,this.vt,o.x,o.s].join('|');
+    if(!this.apercu||this.cleR!==cle||this.elR!==o||this.pointsR!==o.r){
+      this.cleR=cle;this.elR=o;this.pointsR=o.r;
+      const q=this.apercu=this.prevoir(this.dessin?{...o,t,r:this.dessin}:o);
+      this.rubanRonde(q);
+      for(const [i,n] of ['garde','tour','tracee'].entries())p.children[i].setAttribute('aria-pressed',String(n===t));
+      p.children[2].textContent=t==='tracee'&&!this.dessin?'Retracer':'Tracer';
+      if(this.dessin)this.aideRonde()}
+    this.ruban.visible=this.apercu.L.length>1;
+    return this.apercu.erreur||null}
   // ---------- La main : un geste commence quand le bouton s'enfonce, et finit quand il se releve
   enfoncer(b){
-    this.gx=this.sx;this.gy=this.sy;this.lx=this.sx;this.ly=this.sy;this.lo=0;if(b!==0){this.geste='tourner';return}
+    this.gx=this.sx;this.gy=this.sy;this.lx=this.sx;this.ly=this.sy;this.lo=0;
+    if(this.dessin){if(b===2)this.finirRonde();else if(b===0){this.geste='trace';this.pointRonde(false)}return}
+    if(b!==0){this.geste='tourner';return}
     if(this.k||this.dep){const p=this.viser();if(!p){this.geste='glisser';return}this.montrer(true);this.geste='poser';this.ancre={x:p.x,z:p.z,y:p.y,h:p.h||0,a:p.a};return}
     const o=this.toucher();this.geste=o?'tirer':'glisser';this.pris=o;const q=o&&this.sousSouris();this.main=q&&hypot(q.x-o.x,q.z-G_BASE.z(o.s))<14?{x:q.x,z:q.z}:null}
   glisser(e){
     if(!this.geste)return;const dx=this.sx-this.lx,dy=this.sy-this.ly;this.lx=this.sx;this.ly=this.sy;this.lo=max(this.lo,hypot(this.sx-this.gx,this.sy-this.gy));
-    if(this.geste==='tourner'){if(this.lo>5){this.ya=angle(this.ya-dx*.005);this.ta=lim(this.ta+dy*.004,.22,1.45)}}
+    if(this.geste==='trace'){if(this.lo>4)this.pointRonde(true)}
+    else if(this.geste==='tourner'){if(this.lo>5){this.ya=angle(this.ya-dx*.005);this.ta=lim(this.ta+dy*.004,.22,1.45)}}
     else if(this.geste==='glisser'){if(this.lo>5){const q=this.d*.0013,c=cos(this.ya),s=sin(this.ya);this.x=lim(this.x-(dx*c+dy*s)*q,-120,120);this.z=lim(this.z-(-dx*s+dy*c)*q,-120,120)}}
     // L'ouvrage reste ou l'on a appuye, et son avant suit la souris
     else if(this.geste==='poser'){if(this.lo>22&&!TERRE[this.k]){const p=this.sousSouris();if(p){const d=hypot(p.x-this.ancre.x,p.z-this.ancre.z);if(d>1){this.a=round(atan2(p.x-this.ancre.x,p.z-this.ancre.z)/(PAS_A/2))*(PAS_A/2);this.ancre.a=this.a;this.oriente=1}}}}
     else if(this.geste==='tirer'&&this.lo>7&&!this.dep){if(this.pris.m){G_SON.j('ui_refus');this.geste='glisser';return}const o=this.pris,p=this.main;this.prise=p?[o.x-p.x,G_BASE.z(o.s)-p.z]:null;this.sel=o;this.deplacer();this.tire=1}}
   relacher(){
     const g=this.geste,court=this.lo<=7;this.geste=null;
-    if(g==='tourner'){if(court)this.renoncer()}
+    if(g==='trace'){if(this.lo>4)this.pointRonde(true,true)}
+    else if(g==='tourner'){if(court)this.renoncer()}
     else if(g==='poser'){this.geste='poser';this.poser();this.geste=null;this.ancre=null}
     else if(g==='tirer'){if(this.dep){this.montrer(true);if(this.ok){this.poser();this.tire=0}else{const q=this.pq;this.lacher();G_HUD.pourquoi(q);G_SON.j('ui_refus')}}else this.choisir(this.L.includes(this.pris)?this.pris:null)}
     else if(g==='glisser'&&court)this.choisir(null)}
   // Clic droit ou Echap : on repose l'outil, puis on lache l'ouvrage choisi. Rien a lacher : faux
-  renoncer(){if(this.dep){this.lacher();return true}if(this.k||this.sel){this.k=null;this.sel=null;G_SON.j('ui_survol');G_HUD.batir();return true}return false}
-  prendre(k){if(this.dep)this.lacher();this.k=this.k===k?null:k;this.sel=null;G_HUD.batir()}
-  choisir(o){if(this.sel!==o)G_SON.j(o?'ui_clic':'ui_survol');this.sel=o;if(o)this.a=o.a;G_HUD.batir()}
+  renoncer(){if(this.dessin){this.finirRonde();return true}if(this.dep){this.lacher();return true}if(this.k||this.sel){this.k=null;this.sel=null;G_SON.j('ui_survol');G_HUD.batir();return true}return false}
+  prendre(k){this.fermerDessin();if(this.dep)this.lacher();this.k=this.k===k?null:k;this.sel=null;G_HUD.batir()}
+  choisir(o){this.fermerDessin();if(this.sel!==o)G_SON.j(o?'ui_clic':'ui_survol');this.sel=o;if(o)this.a=o.a;G_HUD.batir();if(o&&!o.m&&DEFENSES[o.k].allie&&!G_P.atelier&&!this.mission){const p=G_P.prof;p.dits??={};const m=o.k==='robot'&&!p.dits.marcheur?'marcheur':!p.dits.ronde?'ronde':'';if(m){p.dits[m]=1;G_HUD.dirV(m+'_1')}}}
   rayon_(){const c=G_R.cam;return [c.position.clone(),new V3(this.sx/innerWidth*2-1,1-this.sy/innerHeight*2,.5).unproject(c).sub(c.position).normalize()]}
   sousSouris(){const [o,d]=this.rayon_(),a=rayonSol(o,d,500);return a>=500?null:o.addScaledVector(d,a)}
   // L'ouvrage sous la souris : ce que le rayon touche d'abord, puis l'emprise au sol la plus petite
@@ -4297,7 +6315,27 @@ class Plan{
     if(D.bat){const r=G_BASE.accroche(k,p,this.a,this.L);if(r.lie){p.x=r.x;p.z=r.z;p.a=r.a;p.h=r.h;p.y=sol(p.x,p.z);return p}}
     p.x=round(p.x*2)/2;p.z=round(p.z*2)/2;if(!G_P.atelier)G_TOURS.proche(p,k,D.terre?5:2.5);const h=D.bat||D.terre||D.allie?sol(p.x,p.z):praticable(p.x,p.z);p.y=h;return p}
   // Ce qui empeche de poser, en clair
-  refus(p,k){const q=G_TOURS.raison(p,k,G_P.atelier);if(q)return q;if(this.dep)return '';const o=this.offre(k);return o.etat==='libre'?'':o.etat==='cher'?'Il manque '+nb(ceil(o.prix-this.mat))+' matériaux':o.etat==='ferme'?'Pas encore disponible':'Tu en as posé le maximum'}
+  placeRonde(p,k){
+    const D=DEFENSES[k],R=G_ROBOTS.rondes;
+    if(D.allie){
+      R.changer();const c=R.carte(k);
+      if(!c.libre(p.x,p.z))return 'Pas assez de place pour cet allié';
+      if(R.obstacle({S:ALLIES[k]},p.x,p.z,p.x,p.z))return 'Passage occupé';
+      if(this.dep?.t==='tracee'){
+        const cle=[p.x,p.z,c.version].join('|');
+        if(this.trajetDep!==this.dep||this.cleDep!==cle){
+          this.trajetDep=this.dep;this.cleDep=cle;
+          this.erreurDep=calculRonde({...this.dep,x:p.x,s:G_BASE.s(p.z)},c).erreur}
+        if(this.erreurDep)return this.erreurDep}
+    }else if(D.bat||D.feu){
+      // Protéger aussi le poste, parfois vide quand on interrompt une ronde en mission.
+      const [X,,Z]=this.taille(k),c=cos(p.a||0),s=sin(p.a||0);
+      for(const r of G_ROBOTS.L)if(r.a&&r.pv>0&&(p.h||0)<7*r.S.h){
+        const pris=(x,z)=>abs((x-p.x)*c-(z-p.z)*s)<X/2+rayonRonde(r.S)+.2&&
+          abs((x-p.x)*s+(z-p.z)*c)<Z/2+rayonRonde(r.S)+.2;
+        if(pris(r.x,r.z)||pris(r.x0,r.z0))return 'Un allié occupe la place'}}
+    return ''}
+  refus(p,k){const q=G_TOURS.raison(p,k,G_P.atelier)||this.placeRonde(p,k);if(q)return q;if(this.dep)return '';const o=this.offre(k);return o.etat==='libre'?'':o.etat==='cher'?'Il manque '+nb(ceil(o.prix-this.mat))+' crédits':o.etat==='ferme'?'Pas encore disponible':'Tu en as posé le maximum'}
   tracer(l,R,vu){l.visible=vu;if(!vu)return;const s=R+'|'+(this.vt||0);if(l.s===s)return;l.s=s;const A=l.geometry.attributes.position,n=120,P=(i,a,e)=>{const x=sin(a)*(R+e),z=cos(a)*(R+e);A.setXYZ(i,x,sol(x,z)+.3,z)};for(let i=0;i<n;i++){const a=i/n*TAU,b=(i+.6)/n*TAU,e=.16;P(i*6,a,-e);P(i*6+1,a,e);P(i*6+2,b,e);P(i*6+3,a,-e);P(i*6+4,b,e);P(i*6+5,b,-e)}A.needsUpdate=true}
   montrer(b){this.vis=1;
     let n=0;const f=(k,x,y,z,a,co,op=.95)=>{if(n>=this.fils.length)return;const q=this.fils[n++],[X,Y,Z]=this.taille(k);q.visible=true;q.position.set(x,y+.05,z);q.scale.set(X,Y,Z);q.rotation.y=a;q.material.color.setHex(co);q.material.opacity=op};G_TOURS?.spectre?.cacher();this.anneau.visible=this.fleche.visible=false;const an=(p,R,co)=>{this.anneau.visible=true;this.anneau.position.set(p.x,sol(p.x,p.z)+.25,p.z);this.anneau.scale.setScalar(R);this.anneau.material.color.setHex(co)},fl=(k,x,z,a,co)=>{const [,,Z]=this.taille(k),r=Z/2+.8,X=x+sin(a)*r,W=z+cos(a)*r;this.fleche.visible=true;this.fleche.position.set(X,sol(X,W)+.25,W);this.fleche.rotation.y=a;this.fleche.material.color.setHex(co)};let bul=null,anc=null;
@@ -4307,39 +6345,49 @@ class Plan{
       else if(k){this.ok=false}
       else{const o=this.sel;if(o){const z=G_BASE.z(o.s);f(o.k,o.x,sol(o.x,z)+(o.h||0),z,o.a,0xffd9a0);if(!o.m)fl(o.k,o.x,z,o.a,0xffd9a0);const R=this.portee(o.k);if(R)an({x:o.x,z},R,0xffd9a0)}
         // Ce qui repond a un clic s'eclaire sous la souris
-        const s=!this.rien&&!this.geste?this.toucher():null;this.survol=s;if(s&&s!==o){const z=G_BASE.z(s.s);f(s.k,s.x,sol(s.x,z)+(s.h||0),z,s.a,0xebe4d6,.55)}}}
-    for(let i=n;i<this.fils.length;i++)this.fils[i].visible=false;const cu=!b?'':this.geste==='glisser'||this.geste==='tourner'||this.dep?'grabbing':k?'crosshair':this.survol?'pointer':'grab';if(this.cu!==cu)$('vue').style.cursor=this.cu=cu;G_HUD?.anse?.(b?this.ou():null,b?bul:null)}
+        const s=!this.dessin&&!this.rien&&!this.geste?this.toucher():null;this.survol=s;if(s&&s!==o){const z=G_BASE.z(s.s);f(s.k,s.x,sol(s.x,z)+(s.h||0),z,s.a,0xebe4d6,.55)}}}
+    for(let i=n;i<this.fils.length;i++)this.fils[i].visible=false;bul=this.montrerRonde(b)||bul;const cu=!b?'':this.geste==='glisser'||this.geste==='tourner'||this.dep?'grabbing':k||this.dessin?'crosshair':this.survol?'pointer':'grab';if(this.cu!==cu)$('vue').style.cursor=this.cu=cu;G_HUD?.anse?.(b?this.ou():null,b?bul:null)}
   // Ou accrocher les fleches de l'ouvrage choisi, a l'ecran
-  ou(){const o=this.sel;if(!o||this.dep)return null;const z=G_BASE.z(o.s),v=T5.set(o.x,sol(o.x,z)+(o.h||0),z).project(G_R.cam);return [(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight]}
-  cacher(){if(!this.vis)return;this.vis=0;if(this.cu)$('vue').style.cursor=this.cu='';G_TOURS?.spectre?.cacher();for(const f of this.fils)f.visible=false;for(const m of [this.anneau,this.fleche,this.bord,this.coeur])m.visible=false;G_HUD?.anse?.(null,null)}
-  offre(k){return this.mission?G_P.offre(k):G_P.offre(k,this.L,G_P.camp.mat)}
+  ou(){const o=this.sel;if(!o||this.dep||this.dessin)return null;const z=G_BASE.z(o.s),v=T5.set(o.x,sol(o.x,z)+(o.h||0),z).project(G_R.cam);return [(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight]}
+  cacher(){if(!this.vis)return;this.vis=0;if(this.cu)$('vue').style.cursor=this.cu='';G_TOURS?.spectre?.cacher();for(const f of this.fils)f.visible=false;for(const m of [this.anneau,this.fleche,this.bord,this.coeur,this.ruban])m.visible=false;G_HUD?.anse?.(null,null)}
+  offre(k){return this.mission?G_P.offre(k):G_P.offre(k,this.L)}
   // La surface suit tout de suite, meme quand le temps est arrete
   poseNette(){G_FORT.tRas=0;G_FORT.maj(0);this.vt=(this.vt||0)+1}
   // ---------- Gestes
   // Une copie ne vaut que pour la base ou elle a ete prise
-  garder(){if(this.mission)return;const c=G_P.camp;this.pile.push([c,JSON.stringify([this.L,c.mat,c.sol||[],c.etat,this.L.map((o,i)=>this.frais.has(o)?i:-1).filter(i=>i>=0)])]);if(this.pile.length>60)this.pile.shift()}
-  restaurer(c,t_){const [b,p,t,e,F]=JSON.parse(t_);c.base=b;c.mat=p;if(c.sol){c.sol=t;c.etat=e}this.frais=new Set((F||[]).map(i=>b[i]))}
-  annuler(){if(this.geste)return;if(this.dep){this.lacher();return}if(this.mission){const q=this.poses[this.poses.length-1];if(!q){G_SON.j('ui_refus');return}this.sel=q;this.vendre();return}
+  garder(){if(this.mission)return;const c=G_P.camp;this.pile.push([c,JSON.stringify([this.L,G_P.mat,c.sol||[],c.etat,this.L.map((o,i)=>this.frais.has(o)?i:-1).filter(i=>i>=0)])]);if(this.pile.length>60)this.pile.shift()}
+  restaurer(c,t_){const [b,p,t,e,F]=JSON.parse(t_);c.base=b;G_P.mat=p;if(c.sol){c.sol=t;c.etat=e}this.frais=new Set((F||[]).map(i=>b[i]))}
+  annuler(){
+    if(this.dessin){if(this.dessin.length){this.dessin.pop();this.apercu=null}else{this.fermerDessin();G_HUD.batir()}return}
+    if(this.geste)return;if(this.dep){this.lacher();return}if(this.mission){
+      const a=this.ordres[this.ordres.length-1];
+      if(a&&a.n>=this.poses.length){this.ordres.pop();this.affecter(a.o,a.t,a.r);this.sel=a.o;G_HUD.batir();G_SON.j('ui_clic');return}
+      const q=this.poses[this.poses.length-1];if(!q){G_SON.j('ui_refus');return}this.sel=q;this.vendre();return}
     const c=G_P.camp,s=this.pile.pop();if(!s||s[0]!==c){this.pile.length=0;G_SON.j('ui_refus');G_HUD.batir();return}this.restaurer(c,s[1]);this.k=null;this.sel=null;this.dep=null;G_P.sauver();this.refaire();G_SON.j('ui_clic');G_HUD.batir()}
   // Remet la base entiere a partir de sa liste. Le chasseur reste ou il etait
-  refaire(){const J=G_J,p=[J.p.x,J.p.z,J.lacet];G_P.rebatir();J.p.set(p[0],sol(p[0],p[1]),p[1]);J.lacet=p[2];if(G_P.etat==='titre'&&G_HUD.o==='batir')G_P.heure(.9,true);this.poseNette()}
+  refaire(){const J=G_J,p=[J.p.x,J.p.z,J.lacet];G_P.rebatir(1);J.p.set(p[0],sol(p[0],p[1]),p[1]);J.lacet=p[2];this.poseNette()}
   poser(){
     // La souris a pu bouger depuis la derniere image : la place est revue avant de poser
     this.montrer(true);const p=this.viser();if(!p)return;const c=G_P.camp,k=this.k||this.dep?.k;if(!k)return;
     if(TERRE[k]){if(!this.ok)return;this.garder();c.sol??=[];if(c.sol.length>=240){this.pile.pop();G_SON.j('ui_refus');return}const o={t:k,x:+p.x.toFixed(1),s:+G_BASE.s(p.z).toFixed(1),R:4.5};c.sol.push(o);terrasser([o]);G_FORT.sale(p.x,p.z,6);this.poseNette();G_SON.j('ui_pose');G_P.sauver();return}
     if(!this.ok){G_SON.j('ui_refus');G_HUD.pourquoi(this.pq);return}
     const D=DEFENSES[k],h=D.bat?p.h||0:p.y-sol(p.x,p.z),q={k,x:+p.x.toFixed(2),s:+G_BASE.s(p.z).toFixed(2),a:+angle(p.a??this.a).toFixed(3)};if(h>.4&&!D.allie)q.h=+h.toFixed(2);
+    if(this.dep?.t){
+      q.t=this.dep.t;if(this.dep.r)q.r=this.dep.r;
+      for(const a of this.ordres)if(a.o===this.dep)a.o=q}
     if(this.mission){const pr=this.dep?0:this.offre(k).prix;G_P.mat-=pr;this.poses.push(q);G_BASE.neufs.push(q)}
-    else{if(!this.dep)this.garder();if(this.dep){if(this.dep.g)q.g=this.dep.g;if(this.frais.delete(this.dep))this.frais.add(q)}else{c.mat-=this.offre(k).prix;this.frais.add(q)}this.L.push(q);/* La place manque : une epave s'en va */while(this.L.length>OUV_MAX){const e=this.L.find(o=>o.m);if(!e)break;G_BASE.oter(e);this.L.splice(this.L.indexOf(e),1)}}
+    else{if(!this.dep)this.garder();if(this.dep){if(this.dep.g)q.g=this.dep.g;if(this.frais.delete(this.dep))this.frais.add(q)}else{G_P.mat-=this.offre(k).prix;this.frais.add(q)}this.L.push(q);/* La place manque : une epave s'en va */while(this.L.length>OUV_MAX){const e=this.L.find(o=>o.m);if(!e)break;G_BASE.oter(e);this.L.splice(this.L.indexOf(e),1)}}
     this.dep=null;this.chu=0;if(q.h&&D.bat&&!this.mission)this.refaire();else{G_BASE.placer(q);this.poseNette()}
     G_SON.j(D.terre&&SONS.pose_terre?'pose_terre':SONS.ui_pose?'ui_pose':'tour_pose',.9);G_FX.poussiere(p.x,p.y,p.z,3,10);if(!this.mission)G_P.sauver();
     // L'ouvrage pose reste choisi, avec ses fleches autour
     this.k=null;this.sel=q;this.a=q.a;G_HUD.batir()}
   // Encore un, du meme genre et dans le meme sens
   doubler(){const o=this.sel;if(!o||this.geste)return;const f=this.offre(o.k);if(f.etat!=='libre'){G_SON.j('ui_refus');G_HUD.refusB(o.k,f);return}this.k=o.k;this.a=o.a;this.sel=null;G_SON.j('ui_clic');G_HUD.batir()}
-  tourner(a){const o=this.sel;if(o&&!this.k&&!this.dep){if(o.m){G_SON.j('ui_refus');return}const av=o.a,t=U.temps.value;if(this.tO!==o){this.garder();this.tO=o}o.a=this.a=+angle(o.a+a).toFixed(3);G_BASE.oter(o);this.poseNette();if(DEFENSES[o.k].terre||DEFENSES[o.k].bat){const q=G_TOURS.raison({x:o.x,z:G_BASE.z(o.s),y:sol(o.x,G_BASE.z(o.s)),a:o.a,h:o.h||0},o.k,G_P.atelier);if(q){o.a=this.a=av;G_HUD.pourquoi(q);G_SON.j('ui_refus');G_BASE.placer(o);this.poseNette();return}}G_BASE.placer(o);this.poseNette();if(!this.mission)G_P.sauver()}else this.a=angle(this.a+a);G_SON.j(SONS.ui_tourne?'ui_tourne':'ui_survol',.7)}
-  vendre(){const o=this.sel;if(!o||this.geste||!this.L.includes(o))return;if(this.mission){G_BASE.oter(o);this.poses.splice(this.poses.indexOf(o),1);const i=G_BASE.neufs.indexOf(o);if(i>=0)G_BASE.neufs.splice(i,1);if(!G_P.atelier)G_P.mat+=DEFENSES[o.k].prix;this.sel=null;this.poseNette();G_SON.j(SONS.ui_vend?'ui_vend':'ui_achat');G_HUD.batir();return}
-    this.garder();const plein=this.frais.delete(o)&&!G_P.atelier?DEFENSES[o.k].prix-G_P.valeur(o):0;G_BASE.oter(o);G_P.vendre(o);G_P.camp.mat+=plein;if(this.tomber())G_P.sauver();else if(DEFENSES[o.k].terre&&G_P.camp.sol?.length)this.refaire();else this.poseNette();if(plein)G_P.sauver();this.sel=null;G_SON.j(SONS.ui_vend?'ui_vend':'ui_achat');G_HUD.batir()}
+  tourner(a){const o=this.sel;if(o&&!this.k&&!this.dep){if(o.m){G_SON.j('ui_refus');return}const av=o.a,t=U.temps.value;if(this.tO!==o){this.garder();this.tO=o}o.a=this.a=+angle(o.a+a).toFixed(3);G_BASE.oter(o);this.poseNette();if(DEFENSES[o.k].terre||DEFENSES[o.k].bat){const p={x:o.x,z:G_BASE.z(o.s),y:sol(o.x,G_BASE.z(o.s)),a:o.a,h:o.h||0},q=G_TOURS.raison(p,o.k,G_P.atelier)||this.placeRonde(p,o.k);if(q){o.a=this.a=av;G_HUD.pourquoi(q);G_SON.j('ui_refus');G_BASE.placer(o);this.poseNette();return}}G_BASE.placer(o);this.poseNette();if(!this.mission)G_P.sauver()}else this.a=angle(this.a+a);G_SON.j(SONS.ui_tourne?'ui_tourne':'ui_survol',.7)}
+  vendre(){const o=this.sel;if(!o||this.geste||!this.L.includes(o))return;if(this.mission){
+      this.ordres=this.ordres.filter(a=>a.o!==o);for(const a of this.ordres)if(this.poses.indexOf(o)<a.n)a.n--;
+      G_BASE.oter(o);this.poses.splice(this.poses.indexOf(o),1);const i=G_BASE.neufs.indexOf(o);if(i>=0)G_BASE.neufs.splice(i,1);if(!G_P.atelier)G_P.mat+=DEFENSES[o.k].prix;this.sel=null;this.poseNette();G_SON.j(SONS.ui_vend?'ui_vend':'ui_achat');G_HUD.batir();return}
+    this.garder();const plein=this.frais.delete(o)&&!G_P.atelier?DEFENSES[o.k].prix-G_P.valeur(o):0;G_BASE.oter(o);G_P.vendre(o);G_P.mat+=plein;if(this.tomber())G_P.sauver();else if(DEFENSES[o.k].terre&&G_P.camp.sol?.length)this.refaire();else this.poseNette();if(plein)G_P.sauver();this.sel=null;G_SON.j(SONS.ui_vend?'ui_vend':'ui_achat');G_HUD.batir()}
   // Pose par erreur a l'instant : on rend tout. Sinon, sept dixiemes
   rend(o){return this.mission||this.frais.has(o)?DEFENSES[o.k].prix:G_P.valeur(o)}
   // Retirer un plancher : ce qu'il portait se pose au sol, sans rien perdre
@@ -4348,7 +6396,7 @@ class Plan{
   // Renoncer au deplacement remet aussi en place ce qui etait descendu
   lacher(){const o=this.dep;this.dep=null;this.tire=0;if(!o)return;if(this.chu){const s=this.pile.pop(),c=G_P.camp;this.chu=0;if(s&&s[0]===c){this.restaurer(c,s[1]);this.sel=null;this.refaire()}}else{this.L.splice(this.rang??this.L.length,0,o);if(this.mission)G_BASE.neufs.splice(this.rangN<0?G_BASE.neufs.length:this.rangN,0,o);else this.pile.pop();G_BASE.placer(o);this.poseNette();this.sel=o}G_HUD.batir()}
   relever(L){let n=0;this.garder();for(const o of L)if(G_P.relever(o)){G_BASE.placer(o);n++}if(!n)this.pile.pop();this.poseNette();G_SON.j(n?SONS.ui_pose?'ui_pose':'ui_achat':'ui_refus');G_HUD.batir();return n}
-  quitter(){if(this.dep)this.lacher();this.k=null;this.sel=null;this.geste=null;this.tO=null}
+  quitter(){this.fermerDessin();if(this.dep)this.lacher();this.k=null;this.sel=null;this.geste=null;this.tO=null}
 }
 let G_PLAN=null;
 
@@ -4366,7 +6414,7 @@ class Drapeau{
 
 // ===== 110-interface.js
 // L'affichage. En mission : un cap en haut, le camp vu de haut a gauche, le registre des prises a droite. Entre deux missions : le vrai camp, et un carnet pose dessus.
-const QUI={cal:'Calibre, armurier',equ:'Équerre, chantier',com:'Le Comptoir'},quiDit=id=>QUI[/^(cal|equ|com)_/.exec(id)?.[1]]||'Mado',
+const QUI={cal:'Calibre, armurier',equ:'Équerre, chantier',com:'Le Comptoir',doc:'Suture, médecin'},AUTRES={stand_cal:'cal',stand_equ:'equ',stand_doc:'doc',evac_2:'equ',ronde_1:'equ',marcheur_1:'equ',corpo_1:'equ',ram_1:'com',ram_2:'com',ram_tir:'com'},quiCode=id=>AUTRES[id]||/^(cal|equ|com|doc)_/.exec(id||'')?.[1],quiDit=id=>QUI[quiCode(id)]||'Mado',
 CLAV={KeyW:'Z',KeyA:'Q',KeyS:'S',KeyD:'D',KeyQ:'A'};navigator.keyboard?.getLayoutMap?.().then(m=>{for(const k of ['KeyW','KeyA','KeyS','KeyD','KeyE','KeyR','KeyF','KeyG','KeyX','KeyT','KeyB','KeyQ','KeyC'])CLAV[k]=(m.get(k)||k[3]).toUpperCase()}).catch(()=>{});
 const tch=k=>CLAV[k]||k.replace('Key',''),deplac=()=>tch('KeyW')+tch('KeyA')+tch('KeyS')+tch('KeyD'),virg=(v,n=1)=>v.toFixed(n).replace('.',',');
 // Le chasseur : huit peintures d'armure, huit marques. La premiere est la peinture d'origine
@@ -4390,7 +6438,7 @@ class Interface{
     this.mo=[];$('bau').innerHTML=Array.from({length:NBAU},()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${ICO.baudet}"/></svg>`).join('');
     addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.muet){G_SON.ouvrir();G_SON.j(b.classList.contains('fort')&&SONS.ui_valide?'ui_valide':'ui_clic')}},true);addEventListener('pointerover',e=>{const b=e.target.closest?.('button');if(b&&b!==this.surv&&!b.disabled)G_SON?.j('ui_survol',.5);this.surv=b});
     const b=(i,f)=>$(i).addEventListener('click',f);
-    b('bJouer',()=>G_P.entrerCamp());for(const q of document.querySelectorAll('[data-rap]'))q.addEventListener('click',()=>RAPPORT.ouvrir());b('bFini',()=>G_P.revenir());for(const q of document.querySelectorAll('#anse button,#tourB button'))this.repete(q,()=>q.dataset.r?G_PLAN.tourner(q.dataset.r*PAS_A):q.dataset.x?(G_PLAN.renoncer(),0):(G_PLAN[q.dataset.g](),0),!!q.dataset.r);for(const q of $('vueB').querySelectorAll('button')){const D_=q.dataset,fin=()=>{G_PLAN.cb={}};q.addEventListener('pointerdown',()=>{if(D_.c)G_PLAN.recentrer();else G_PLAN.cb=D_.ya?{ya:+D_.ya}:{d:+D_.d}});for(const e of ['pointerup','pointerleave','pointercancel'])q.addEventListener(e,fin)}b('bFerme',()=>G_P.revenir());for(const i of ['bRejouer','bReprendre'])b(i,()=>{G_PLAN?.quitter();G_P.commencer()});b('bPrendre',()=>G_P.revenir());b('bPartirV',()=>{G_P.revenir();G_P.lancerIci()});b('bCamp',()=>G_P.entrerCamp());b('bQuitter',()=>G_P.auCampP?G_P.titre():G_P.entrerCamp());b('bRetT',()=>{if(!G_P.occ){G_PLAN.quitter();G_P.titre()}});b('bSuite',()=>{if(!G_P.occ)G_P.campagne()});b('bRelancer',()=>G_P.relancer());for(const i of ['bCom','bCom2'])b(i,()=>this.commandes());for(const i of ['bReg','bReg2'])b(i,()=>this.reglages());for(const q of $('onglets').children)q.addEventListener('click',()=>this.onglet(q.dataset.o));
+    b('bJouer',()=>G_P.entrerCamp());for(const q of document.querySelectorAll('[data-rap]'))q.addEventListener('click',()=>RAPPORT.ouvrir());b('bFini',()=>G_P.revenir());for(const q of document.querySelectorAll('#anse button,#tourB button'))this.repete(q,()=>q.dataset.r?G_PLAN.tourner(q.dataset.r*PAS_A):q.dataset.x?(G_PLAN.renoncer(),0):(G_PLAN[q.dataset.g](),0),!!q.dataset.r);for(const q of $('vueB').querySelectorAll('button')){const D_=q.dataset,fin=()=>{G_PLAN.cb={}};q.addEventListener('pointerdown',()=>{if(D_.c)G_PLAN.recentrer();else G_PLAN.cb=D_.ya?{ya:+D_.ya}:{d:+D_.d}});for(const e of ['pointerup','pointerleave','pointercancel'])q.addEventListener(e,fin)}b('bFerme',()=>G_P.revenir());for(const i of ['bRejouer','bReprendre'])b(i,()=>{G_PLAN?.quitter();G_P.commencer()});b('bCamp',()=>G_P.atelier?G_P.entrerCamp():G_P.retourReveil());b('bQuitter',()=>G_P.auCampP?G_P.titre():G_P.entrerCamp());b('bRetT',()=>{if(!G_P.occ){G_PLAN.quitter();G_P.titre()}});b('bSuite',()=>{if(!G_P.occ)G_P.campagne()});b('bRelancer',()=>G_P.relancer());for(const i of ['bCom','bCom2'])b(i,()=>this.commandes());for(const i of ['bReg','bReg2'])b(i,()=>this.reglages());
     addEventListener('keydown',e=>{if(e.repeat)return;const s=G_P?.etat;if(this.sur){if(e.code==='Escape')this.fermerPan();return}if(this.vue==='base'&&e.code==='Escape'){G_P.revenir()}else if(this.vue==='base'&&this.o==='armes'&&/^Digit[1234]$/.test(e.code)){this.si=min(+e.code[5]-1,G_P.K.emp-1);this.equiper()}else if(this.vue==='butin'&&['Space','Enter'].includes(e.code)&&this.aOuvrir){e.preventDefault();this.toutOuvrir()}else if(s==='jeu'&&(e.code==='Escape'||e.code==='KeyP')){liberer_();G_P.pauser()}else if(s==='pause'&&e.code==='Escape')G_P.relancer()});
     $('vue').addEventListener('click',()=>{if(G_P?.etat==='jeu'&&!capture)capturer()});
     const no=$('iNom');no.addEventListener('input',()=>{const S=G_P.prof.soldat;S.nom=no.value.replace(/[^\p{L}\p{N} .'’-]/gu,'').slice(0,14);G_P.sauver();this.plaque()});this.habiller();
@@ -4405,44 +6453,35 @@ class Interface{
   soldat(){const S=G_P.prof.soldat;$('iNom').value=S.nom;$('iNom').placeholder='Chasseur';const f=(i,L,k,h)=>{$(i).innerHTML=L.map((c,j)=>`<button data-j="${j}" class="${j===S[k]?'on':''}" title="${c[0]}" aria-label="${c[0]}" ${h(c,j)}</button>`).join('');for(const b of $(i).children)b.addEventListener('click',()=>{S[k]=+b.dataset.j;G_P.sauver();this.habiller();this.soldat();this.vigA=1})};f('couls',COULS,'coul',c=>`style="background:${c[1]}">`);f('embs',EMBS,'emb',(c,j)=>`><i class="emb" style="--emb:${embUrl(j).replace(/"/g,'&quot;')}"></i>`)}
   // Un bouton qu'on garde enfonce repete son geste
   repete(q,f,rep){let t=0;const fin=()=>{clearInterval(t);clearTimeout(t);t=0};q.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();fin();f();if(rep)t=setTimeout(()=>{t=setInterval(f,90)},330)});for(const e of ['pointerup','pointerleave','pointercancel'])q.addEventListener(e,fin);q.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();f()}})}
-  ecran(n){appuis.length=0;this.vue=n;for(const i of ['titre','base','butin','pause','mort'])$(i).hidden=i!==n;$('hud').hidden=['titre','base'].includes(n);$('hud').classList.toggle('cache',n!=='jeu');this.alerter();if(this.sur)this.fermerPan();const P=G_P,p=P.prof;
-    if(n==='titre'){const a=Object.keys(p.armes).length,v=Object.keys(p.fait).length;$('bJouer').textContent=v?'Reprendre le contrat':'Prendre le contrat';$('record').textContent=p.parties?nb(v)+(v>1?' missions tenues':' mission tenue')+' sur 45. '+a+(a>1?' armes':' arme')+' sur '+ARMES.length+'. '+nb(p.prises[p.cl])+' prises en '+CLASSES[p.cl].nom+'.':'Au clavier et à la souris, avec du son.'}
+  ecran(n){appuis.length=0;if(n!=='jeu'&&n!=='pause'){this.reT=0;$('recap').classList.remove('vu');$('hud').classList.remove('recapi')}this.vue=n;for(const i of ['titre','base','butin','pause','mort'])$(i).hidden=i!==n;$('hud').hidden=['titre','base'].includes(n);$('hud').classList.toggle('cache',n!=='jeu');this.alerter();if(this.sur)this.fermerPan();const P=G_P,p=P.prof;
+    if(n==='titre'){const a=Object.keys(p.armes).length,v=Object.keys(p.fait).length;$('bJouer').textContent=p.intro?'Retourner au camp':'Signer et partir';$('record').textContent=p.intro?'Jour '+p.jour+', '+heureDite(p.hr)+'. '+nb(v)+(v>1?' contrats remplis':' contrat rempli')+' sur 45, '+a+(a>1?' armes':' arme')+', '+nb(p.cr)+' crédits.':'Au clavier et à la souris, avec du son.'}
     if(n==='base'){liberer_();this.plaque();$('base').classList.toggle('plan',P.etat==='plan');$('bFerme').lastChild.textContent=P.etat==='plan'?'Reprendre':'Retour au camp';$('bFini').textContent=P.etat==='plan'?'Reprendre le combat':'Terminé';this.onglet(this.o);if(P.atelier&&!this.dit){this.dit=1;G_SON?.parler('editeur')}}if(n==='butin'){liberer_();this.releve()}if(n==='jeu'){this.ft=0;this.mt=0;this.ven.length=0;this.mk.length=0;this.prA=P.total;this.maA=P.mat;$('promis').classList.remove('vu');this.classeHud();this.plaque();}
-    if(n==='pause'){G_P.auCampP=G_P.phase==='camp';$('bQuitter').textContent=G_P.auCampP?'Écran titre':'Abandonner la mission'}if(n==='mort'){liberer_();$('mortT').textContent=P.perdue?'Le camp est perdu':P.ecrase?'Écrasé':G_J.bourreau?'Dévoré':'Tombé';P.ecrase=0;const [m,q]=P.sauve||[0,0],d=P.debl||[];$('mortB').textContent=P.atelier?'Ta base est intacte : un défi ne coûte rien.':P.phase==='camp'?'Il ne t’avait rien fait. Tu n’as rien perdu, à part un peu de hauteur.':'Tu gardes la moitié de ce qui a été fait : '+nb(q)+(q>1?' prises':' prise')+' et '+nb(m)+' matériaux'+'. Le camp est resté comme avant la mission.'+(d.length?' Et une arme : '+PAR_ID[d[0].id].nom+'.':'')}
+    if(n==='pause'){G_P.auCampP=G_P.phase==='camp';$('bQuitter').textContent=G_P.auCampP?'Écran titre':G_P.atelier?'Quitter le défi':'Rompre le contrat'}if(n==='mort'){liberer_();$('mortT').textContent=P.annihile?'Annihilé':P.perdue?'Le camp est perdu':P.ecrase?'Écrasé':G_J.bourreau?'Dévoré':'Tombé';const ecr=P.ecrase,q=P.atelier?null:P.lireReveil();P.ecrase=0;$('bReprendre').hidden=!P.atelier;$('bReprendre').textContent='Relancer le défi';$('bCamp').textContent=P.atelier?'Retour au camp':'Revenir au dernier réveil';$('mortB').textContent=P.atelier?'Ta base est intacte : un défi ne coûte rien.':(P.annihile?'Il n’est rien resté de l’opération. On ne tire pas sur plus grand que soi, pas avec ça.':P.perdue?'Il n’y a plus de camp où rentrer.':ecr?'Il ne t’avait rien fait.':P.appel?'Le pot est tombé avec toi.':P.phase==='camp'?'Hors contrat, personne ne vient te chercher.':'Le contrat s’arrête avec toi.')+' Dernière sauvegarde : '+(q?'le matin du jour '+q.jour+', avec '+nb(q.cr)+' crédits.':'ton arrivée.')}
     const f=$(n)?.querySelector?.('button.fort');if(f&&n!=='jeu')setTimeout(()=>f.focus({preventScroll:true}),60)}
   // ---------- Le camp : quatre volets au-dessus du vrai
-  onglet(o){if(!['mission','batir','armes','soldat'].includes(o))o='mission';/* Ouvert avant la fin des premiers portraits : on les termine d'abord */if(!this.vig&&(o==='armes'||o==='batir')&&this.itP){this.vn=(this.vn||0)+1;try{this.vignettes()}catch(e){console.warn('portraits',e)}}if(o!=='batir')G_PLAN?.quitter();if(this.o==='armes'&&o!=='armes'&&G_P.etat==='titre')G_P.rhabiller();if(this.vigA&&o!=='soldat'){this.vigA=0;this.vignettes(1)}this.o=o;$('base').classList.toggle('bat',o==='batir');for(const [i,k] of [['oMission','mission'],['oBatir','batir'],['oArmes','armes'],['oSoldat','soldat']])$(i).hidden=k!==o;for(const q of $('onglets').children)q.classList.toggle('on',q.dataset.o===o);this.caisse();const P=G_P;$('partir').hidden=o!=='mission';$('bPrendre').children[0].textContent=P.atelier?'Garder ce défi':'Accepter';{const h=o==='batir'?.9:P.B.h[0];if(P.etat==='titre'&&abs(P.h-h)>.01)P.heure(h,true)}if(o==='mission')this.mission();if(o==='batir')this.batir();if(o==='armes'){this.si=this.si??0;this.equiper()}if(P.etat==='titre'&&!P.atelier&&P.part===0)this.parole(o);if(o==='soldat')this.soldat()}
-  caisse(){const P=G_P,c=$('caisse');c.style.visibility=P.atelier?'hidden':'';c.children[0].firstElementChild.textContent=nb(P.etat==='plan'?P.mat:P.camp.mat);c.children[1].firstElementChild.textContent=nb(P.prof.prises[P.cl]);const q=P.chantier||P.camp.base.some(o=>o.m)&&P.camp.mat>5||!P.atelier&&P.avancee()>0&&P.camp.mat>=30;$('onglets').children[2].classList.toggle('aff',!!q)}
   async changer(d,g,at){const P=G_P;if(P.occ)return;const avant=P.ch+'-'+P.d+P.atelier+P.g,J=G_J,pos=[J.p.x,J.p.z,J.lacet];P.d=d;P.g=g;P.atelier=!!at;P.prof.der=[d,g];P.sauver();if(avant!==P.ch+'-'+P.d+P.atelier+P.g){P.occ=P.part=1;await this.noir(1,170);P.occ=P.part=0;P.rebatir();J.p.set(pos[0],sol(pos[0],pos[1]),pos[1]);J.lacet=pos[2];this.onglet(this.o);if(at&&!this.dit){this.dit=1;G_SON?.parler('editeur')}this.noir(0,420)}else{P.heure(P.B.h[0],true);this.onglet(this.o)}}
-  // La campagne est une carotte de forage : on descend
-  mission(){
-    const P=G_P;$('difs').hidden=!P.ouverte(1,0)&&!P.atelierOuvert&&!P.atelier;$('difs').innerHTML=DIF.map((d,i)=>P.ouverte(i,0)?`<button data-i="${i}" class="${i===P.d&&!P.atelier?'on':''}" title="${d.t}">${d.n}</button>`:'').join('')+(P.atelierOuvert?`<button data-i="3" class="${P.atelier?'on':''}" title="Ta base, tes règles">Défi</button>`:'');for(const b of $('difs').children)b.addEventListener('click',()=>{const i=+b.dataset.i;if(i===3)this.changer(P.sommet,NG-1,1);else this.changer(i,P.front(i))});
-    $('carotte').hidden=P.atelier;$('defi').hidden=!P.atelier;
-    const ou=B=>{const K=[...capsB(B)],q=CAPS_N[B.ty==='assaut'?round(VOIES[B.fr[0]].cap/45)%8:K[0]]||'ouest';return (/^[aeiouéèo]/.test(q)?'à l’':'au ')+q};
-    if(!P.atelier){const fr=P.front(),fini=P.faite(P.d,NG-1),L=[];for(let g=fr;g>=0;g--)if(P.ouverte(P.d,g))L.push(g);$('carotte').innerHTML=L.map((g,i)=>{const B=BATAILLES[g],f=P.faite(P.d,g),a=B.ty==='assaut';return (i===0&&!fini?'<li class="ch_"><h3>À faire</h3></li>':i===(fini?0:1)?'<li class="ch_"><h3>Déjà faits. Les refaire rapporte un tiers des matériaux'+(sortie(P.g)?'':', et une sortie refaite affaiblit cet assaut')+'</h3></li>':'')+`<li class="${a?'as':''}"><button data-g="${g}" class="${g===P.g?'on ':''}${f?'faite':''}"><em>${g+1}</em><span>${B.nom}</span><small>${ou(B)}</small><small>${nb(effectifB(B,P.d))}</small></button></li>`}).join('');for(const b of $('carotte').querySelectorAll('button'))b.addEventListener('click',()=>this.changer(P.d,+b.dataset.g))}
-    else this.defi();
-    const B=P.B,D=(t,v)=>`<dt>${t}</dt><dd>${v}</dd>`,f=P.faite(P.d,P.g),N=P.camp.base.filter(o=>o.m).length;
-    $('dBat').innerHTML=P.atelier?`<h2>Défi</h2><p>Sur la base que tu as dessinée, avec les armes que tu veux. L’Essaim est réglé pour le niveau ${P.cap}. Rien à gagner, rien à perdre.</p><dl>${D('Insectes',nb(P.prof.atelier.defi.n))}${D('Colosses',P.prof.atelier.defi.col)}${D('Ouvrages',P.camp.base.length)}</dl>`:`<p class="ty ${B.ty}">${B.ty==='assaut'?'Assaut. Elles viennent '+ou(B).replace('à l’','de l’').replace('au ','du ')+', tu défends le camp':'Sortie. Tu vas au-devant, '+ou(B)}</p><h2>${B.nom}</h2><p>${B.txt}</p><dl>${D('Insectes',nb(effectifB(B,P.d))+(P.rejeux&&B.ty==='assaut'?', '+8*P.rejeux+' % de moins grâce à tes sorties':''))}${B.sc.some(s=>s[4]?.tuer)?D('Cible','La pondeuse'):B.oeufs?D('Pontes à détruire',B.sc.reduce((n,s)=>n+(s[1]==='pondeuse'?s[3]:s[4]?.pontes||0),0)):''}${D(f?'Paie, déjà fait':'Paie',nb(round(MAT[P.g]*P.dif.mat*(f?REJOUE:1)))+' matériaux')}${D('On nous entend',B.ouie>1?'à '+B.ouie+' kilomètres':'à un kilomètre')}</dl>${B.ty==='assaut'&&!f&&P.niveau+3<P.cap?`<p class="conseil">Tes armes sont légères. Refais une sortie d’abord : tu y gagnes des prises, et cet assaut perd huit pour cent.</p>`:''}${P.chantier?`<div class="ch"><p>${ETATS[P.camp.etat+1].nom} attend d’être monté. Ça ne coûte rien.</p><button id="dMon">Voir le chantier</button></div>`:N?`<div class="ch"><p>${N>1?N+' ouvrages sont':'Un ouvrage est'} à terre. Tu peux ${N>1?'les':'le'} relever à moitié prix.</p><button id="dMon">Voir le camp</button></div>`:''}`;$('dMon')?.addEventListener('click',()=>this.onglet('batir'));$('dCl')?.addEventListener('click',()=>{this.onglet('armes');this.equiper('cl')});
-  }
   defi(){const o=G_P.prof.atelier.defi,L=[['n','Insectes',50,6000,50,v=>nb(v)],['s','Soldates',0,40,1,v=>v+' %'],['a','Acideuses',0,20,1,v=>v+' %'],['col','Colosses',0,8,1,v=>v],['h','Heure',.4,14.4,.1,v=>v<2.2?'Après-midi':v<3.8?'Couchant':v<6.6?'Nuit':v<8.2?'Orage':v<9.3?'Avant l’aube':v<11.4?'Matin':v<13.3?'Midi':'Tempête de sable']];
     $('defi').innerHTML=`<p class="lab">Directions</p><div class="dirs">${NV.map(v=>`<button data-v="${v}" class="${o.V.includes(v)?'on':''}">${v}</button>`).join('')}</div>`+L.map(([k,n,a,b,p,f])=>`<label for="d_${k}">${n}<output id="do_${k}">${f(o[k])}</output></label><input type="range" id="d_${k}" min="${a}" max="${b}" step="${p}" value="${o[k]}">`).join('')+`<div class="dirs" style="margin-top:.8rem"><button data-x="sous" class="${o.sous?'on':''}">Sous la terre</button><button data-x="reine" class="${o.reine?'on':''}">La reine</button></div>`;
-    for(const b of $('defi').querySelectorAll('button'))b.addEventListener('click',()=>{const v=b.dataset.v,x=b.dataset.x;if(x)o[x]=o[x]?0:1;else if(o.V.includes(v)){if(o.V.length>1)o.V=o.V.filter(q=>q!==v)}else o.V=NV.filter(q=>q===v||o.V.includes(q));G_P.sauver();this.mission()});for(const [k,,,,,f] of L)$('d_'+k).addEventListener('input',e=>{o[k]=+e.target.value;$('do_'+k).textContent=f(o[k]);if(k==='h')G_P.heure(o.h,true);G_P.sauver();clearTimeout(this.tm.de);this.tm.de=setTimeout(()=>{const d=$('dBat').querySelectorAll('dd');if(d[0]){d[0].textContent=nb(o.n);d[1].textContent=o.col}},120)})}
+    for(const b of $('defi').querySelectorAll('button'))b.addEventListener('click',()=>{const v=b.dataset.v,x=b.dataset.x;if(x)o[x]=o[x]?0:1;else if(o.V.includes(v)){if(o.V.length>1)o.V=o.V.filter(q=>q!==v)}else o.V=NV.filter(q=>q===v||o.V.includes(q));G_P.sauver();this.mission()});for(const [k,,,,,f] of L)$('d_'+k).addEventListener('input',e=>{o[k]=+e.target.value;$('do_'+k).textContent=f(o[k]);if(k==='h')G_P.heure(o.h,true);G_P.sauver();clearTimeout(this.tm.de);this.tm.de=setTimeout(()=>{const d=$('contrats').querySelectorAll('dd');if(d[0]){d[0].textContent=nb(o.n);d[1].textContent=o.col}},120)})}
   // ---------- Batir : la palette en bas, la fiche de ce qu'on tient a gauche
   batir(){
     if(this.o!=='batir'||this.vue!=='base')return;const P=G_P,C=P.camp,p=G_PLAN;this.caisse();let ferm=0;
-    $('outils').innerHTML=Object.entries(DEFENSES).filter(([,D])=>!D.vieux).map(([k,D])=>{const o=p.offre(k),f=o.etat==='ferme';if(f&&ferm++>1)return '';return `<button data-k="${k}" class="${o.etat==='ferme'?'ferme':o.etat==='cher'?'cher':o.etat==='plein'?'plein':''} ${p.k===k?'on':''}" ${f?'disabled':''}><img src="${this.vig?.[k]||''}" alt="">${D.nom}<small>${f?'Après '+D.des+(D.des>1?' missions':' mission'):o.etat==='plein'?'Au maximum':P.atelier?'':nb(o.prix)}</small></button>`}).join('')+(P.atelier&&!p.mission?'<i class="sep"></i>'+Object.entries(TERRE).map(([k,D])=>`<button data-k="${k}" class="pt ${p.k===k?'on':''}">${D.nom} le sol</button>`).join(''):'');
+    $('outils').innerHTML=Object.entries(DEFENSES).filter(([,D])=>!D.vieux).map(([k,D])=>{const o=p.offre(k),f=o.etat==='ferme';if(f&&ferm++>1)return '';return `<button data-k="${k}" class="${o.etat==='ferme'?'ferme':o.etat==='cher'?'cher':o.etat==='plein'?'plein':''} ${p.k===k?'on':''}" ${f?'disabled':''}><img src="${this.vig?.[k]||''}" alt="">${D.nom}<small>${f?'Après '+D.des+(D.des>1?' contrats':' contrat'):o.etat==='plein'?'Au maximum':P.atelier?'':nb(o.prix)}</small></button>`}).join('')+(P.atelier&&!p.mission?'<i class="sep"></i>'+Object.entries(TERRE).map(([k,D])=>`<button data-k="${k}" class="pt ${p.k===k?'on':''}">${D.nom} le sol</button>`).join(''):'');
     for(const b of $('outils').querySelectorAll('button'))b.addEventListener('click',()=>{const k=b.dataset.k,o=TERRE[k]?null:p.offre(k);if(o&&o.etat!=='libre'){G_SON.j('ui_refus');p.renoncer();this.refusB(k,o);return}p.prendre(k)});
     $('tourB').hidden=!(p.k&&!TERRE[p.k])&&!p.dep;
-    const mi=p.mission,n=C.base.length,mo=C.base.filter(o=>o.m),pr=mo.reduce((s,o)=>s+ceil(DEFENSES[o.k].prix/2),0),s=p.sel||p.dep,k=p.k,F=$('fOuv'),bt=(i,t,x='')=>`<button id="${i}" ${x}>${t}</button>`;let h;
+    const mi=p.mission,n=C.base.length,mo=C.base.filter(o=>o.m),pr=mo.reduce((s,o)=>s+P.prixRelever(o),0),s=p.sel||p.dep,k=p.k,F=$('fOuv'),bt=(i,t,x='')=>`<button id="${i}" ${x}>${t}</button>`;let h;
     if(k&&TERRE[k])h=`<h2>${TERRE[k].nom}</h2><p>${TERRE[k].txt}</p>`;
     else if(k||p.dep){const D=DEFENSES[k||p.dep.k];h=`<h2>${D.nom}</h2><p>${D.txt}</p><p>${p.dep?'Clique à sa nouvelle place.':'Clique sur le sol pour poser. Garde le bouton enfoncé et tourne la souris pour orienter.'}</p>`}
-    else if(s){const D=DEFENSES[s.k];h=`<h2>${D.nom}</h2><p>${s.m?'À terre depuis la dernière mission.':D.txt}</p>${s.m?'<nav>'+bt('fRel','Relever, '+nb(ceil(D.prix/2)),C.mat<ceil(D.prix/2)||!P.atelier&&!P.place(s.k,C.base)?'disabled':'class="fort"')+bt('fVen',s.g?'Déblayer':'Déblayer, +'+nb(P.valeur(s)))+'</nav>':''}`;$('anse').querySelector('small').textContent=P.atelier?'':'+'+nb(p.rend(s))}
+    else if(s){const D=DEFENSES[s.k];h=`<h2>${D.nom}</h2><p>${s.m?'À terre depuis le dernier contrat.':D.txt}</p>${!s.m&&MUNI[s.k]&&!P.atelier?`<p>${MUNI[s.k].bat?'Batterie':'Munitions'} : ${round(100*(s.mu??1))} %.${MUNI[s.k].bat?' Elle remonte seule.':''}</p>`:''}${s.m?'<nav>'+bt('fRel','Relever, '+nb(P.prixRelever(s)),P.mat<P.prixRelever(s)||!P.atelier&&!P.place(s.k,C.base)?'disabled':'class="fort"')+bt('fVen',s.g?'Déblayer':'Déblayer, +'+nb(P.valeur(s)))+'</nav>':''}`;$('anse').querySelector('small').textContent=P.atelier?'':'+'+nb(p.rend(s))}
     else if(mi)h=`<h2>${p.poses.length?'Et ensuite ?':'Construire'}</h2><p>Rien ne bouge pendant que tu bâtis. Choisis un ouvrage en bas, puis clique sur le sol.</p><p>Tourelles : ${G_TOURS.feux} sur ${G_BASE.N.feu}.</p>`;
     else{const N=G_BASE.N,fe=C.base.filter(o=>DEFENSES[o.k].feu&&!o.m).length,al=C.base.filter(o=>DEFENSES[o.k].allie&&!o.m).length,ref=!P.atelier&&P.d>0&&!n&&P.ch>=2&&P.prof.camp[P.d-1].base.length;
       h=P.atelier?`<h2>Ta base</h2><p>${n} ${n>1?'ouvrages':'ouvrage'} sur ${OUV_MAX}. Tout est gratuit, partout où tu veux.</p><p class="lab">Le puits</p><nav id="fEt">${ETATS.map((c,i)=>`<button data-i="${i}" title="${c.nom}" class="${i===C.etat?'fort':''}">${i+1}</button>`).join('')}</nav><p class="lab">Plans enregistrés</p>${[0,1,2].map(i=>`<nav style="margin-top:.35rem"><button data-g="${i}">Garder en ${i+1}</button><button data-c="${i}" ${P.prof.plans[i]?'':'disabled'}>Ouvrir le ${i+1}${P.prof.plans[i]?', '+P.prof.plans[i].base.length+' ouvrages':''}</button></nav>`).join('')}<nav>${bt('fPar','Partager')+bt('fRep','Partir de ma campagne')+bt('fRas','Tout raser',n||C.sol.length?'':'disabled')}</nav>`
-        :`${P.chantier?`<div class="ch"><h2>${ETATS[C.etat+1].nom}</h2><p>${ETATS[C.etat+1].txt}</p>${bt('fMon','Monter','class="fort"')}</div>`:''}<h2>${P.chantier?'Le camp':ETATS[C.etat].nom}</h2><p>${n?n+(n>1?' ouvrages':' ouvrage')+(mo.length?', dont '+mo.length+' à terre':', tout tient')+'.':P.avancee()?'Rien de bâti pour l’instant. Choisis en bas, puis clique sur le sol.':'Il n’y a encore rien pour bâtir. Tiens la première mission : les Baudets remonteront de quoi commencer.'}</p>${P.avancee()?`<p>Tourelles : ${fe} sur ${N.feu}.${N.allies?' Alliés : '+al+' sur '+N.allies+'.':''} Baudets : ${N.baudets}.</p>`:''}<nav>${mo.length?bt('fTout','Tout relever, '+nb(pr),C.mat>=3?'class="fort"':'disabled'):''}${ref?bt('fRef','Reprendre mon plan précédent'):''}</nav>`}
+        :`${P.chantier?`<div class="ch"><h2>${ETATS[C.etat+1].nom}</h2><p>${ETATS[C.etat+1].txt}</p>${bt('fMon','Monter','class="fort"')}</div>`:''}<h2>${P.chantier?'Le camp':ETATS[C.etat].nom}</h2><p>${n?n+(n>1?' ouvrages':' ouvrage')+(mo.length?', dont '+mo.length+' à terre':', tout tient')+'.':P.avancee()?'Rien de bâti pour l’instant. Choisis en bas, puis clique sur le sol.':'Il n’y a encore rien pour bâtir. Remplis un premier contrat devant Mado : il paiera de quoi commencer.'}</p>${P.avancee()?`<p>Tourelles : ${fe} sur ${N.feu}.${N.allies?' Alliés : '+al+' sur '+N.allies+'.':''} Baudets\u00A0: ${N.baudets}.</p>`:''}<nav>${mo.length?bt('fTout','Tout relever, '+nb(pr),P.mat>=30?'class="fort"':'disabled'):''}${ref?bt('fRef','Reprendre mon plan précédent'):''}</nav>`}
+    if(s&&!p.dep&&!mi){const q=P.offreCorpo(s);if(q&&standN('batir'))h+=`<p class="lab">Modèle de la corporation</p><p>Blindé, plus rapide, un canon qui ne tousse pas. Même poste, même ronde.</p><nav>`+bt('fCorpo',q.etat==='ferme'?'Après 9 contrats':'Le commander, '+nb(q.prix),q.etat==='libre'?'':'disabled')+'</nav>';else if(s.v)h+='<p>Modèle de la corporation.</p>'}
+    if(!P.atelier&&!k&&!p.dep&&!s&&!mi)h+=this.blocStand('batir');
+    if(!P.atelier&&!k&&!p.dep&&!s&&C.base.some(o=>MUNI[o.k]&&!MUNI[o.k].bat&&!o.m)){const n=C.mun||0,v=P.prixMun;h+=`<p class="lab">Munitions</p><p>${n} ${n>1?'caisses':'caisse'} au dépôt. Une caisse regarnit la moitié d’une tourelle, et les ouvriers font le trajet.${mi?' Sous le feu, la livraison coûte double.':''}</p><nav>`+bt('fMu1','Une caisse, '+nb(v),P.mat<v||n>=MUN_MAX?'disabled':'')+bt('fMu5','Cinq, '+nb(v*5),P.mat<v*5||n+5>MUN_MAX?'disabled':'')+'</nav>'}
     if(mi?p.poses.length&&!k&&!p.dep:p.pile.length)h=h.replace(/<\/nav>$/,'')+(/<\/nav>$/.test(h)?'':'<nav>')+bt('fAnn','Défaire')+'</nav>';F.innerHTML=h;
-    const c=(i,f)=>$(i)?.addEventListener('click',f);c('fMon',()=>this.chantier());c('fRel',()=>p.relever([s]));c('fVen',()=>p.vendre());c('fTout',()=>p.relever([...mo].sort((a,b)=>(a.h||0)-(b.h||0))));c('fAnn',()=>p.annuler());c('fPar',()=>this.partager());c('fRas',()=>{p.garder();C.base.length=0;C.sol.length=0;G_P.sauver();p.refaire();this.batir()});c('fRep',()=>{p.garder();const K=P.prof.camp[P.d];C.base=K.base.map(({m,...o})=>({...o}));C.etat=K.etat;G_P.sauver();p.refaire();this.batir()});c('fRef',()=>{p.garder();C.base=P.prof.camp[P.d-1].base.map(({m,...o})=>({...o,m:1,g:1}));G_P.sauver();p.refaire();this.batir()});
+    const c=(i,f)=>$(i)?.addEventListener('click',f);for(const [i,q] of [['fMu1',1],['fMu5',5]])c(i,()=>{if(P.acheterMun(q)){G_SON.j('ui_achat',.8);this.batir()}else G_SON.j('ui_refus')});c('fMon',()=>this.chantier());c('fCorpo',()=>{if(P.corporer(s)){G_SON.j('ui_achat',.9);this.dirV('corpo_1');this.batir()}else G_SON.j('ui_refus')});this.lierStand(F);c('fRel',()=>p.relever([s]));c('fVen',()=>p.vendre());c('fTout',()=>p.relever([...mo].sort((a,b)=>(a.h||0)-(b.h||0))));c('fAnn',()=>p.annuler());c('fPar',()=>this.partager());c('fRas',()=>{p.garder();C.base.length=0;C.sol.length=0;G_P.sauver();p.refaire();this.batir()});c('fRep',()=>{p.garder();const K=P.prof.camp[P.d];C.base=K.base.map(({m,...o})=>({...o}));C.etat=K.etat;G_P.sauver();p.refaire();this.batir()});c('fRef',()=>{p.garder();C.base=P.prof.camp[P.d-1].base.map(({m,...o})=>({...o,m:1,g:1}));G_P.sauver();p.refaire();this.batir()});
     for(const b of F.querySelectorAll('#fEt button'))b.addEventListener('click',async()=>{C.etat=+b.dataset.i;G_P.sauver();await this.noir(1,150);p.refaire();this.batir();this.noir(0,350)});for(const b of F.querySelectorAll('[data-g]'))b.addEventListener('click',()=>{P.prof.plans[+b.dataset.g]={nom:'Plan '+(+b.dataset.g+1),base:C.base.map(o=>({...o})),sol:C.sol.map(o=>({...o})),etat:C.etat};G_P.sauver();this.batir()});for(const b of F.querySelectorAll('[data-c]'))b.addEventListener('click',()=>this.ouvrirPlan(P.prof.plans[+b.dataset.c]));
     this.htm('aideP',(s&&!p.dep&&!s.m?'Les flèches le tournent. Tire-le pour le déplacer.<br>':k||p.dep?'<kbd>Clic droit</kbd> reposer l’outil<br>':'Clique un ouvrage déjà posé pour le tourner, le déplacer ou le démonter.<br>')+`<kbd>${deplac()}</kbd> ou glisser : bouger la vue<br><kbd>Clic droit</kbd> maintenu : la tourner. Molette : approcher`);
   }
@@ -4452,34 +6491,22 @@ class Interface{
   // Les fleches suivent l'ouvrage choisi ; la bulle, sous la souris, dit pourquoi on ne peut pas poser
   anse(o,bul){const a=$('anse'),b=$('bulle'),W=innerWidth,Hh=innerHeight;if(a.hidden!==!o)a.hidden=!o;if(o){const w=a.offsetWidth,h=a.offsetHeight,x=lim(o[0]-w/2,12,W-w-12),y=lim(o[1]+Hh*.055,Hh*.10,Hh*.80-h);a.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`}
     const t=performance.now(),tx=bul||(this.buT_>t?this.buX:'');if(b.hidden!==!tx)b.hidden=!tx;if(tx){if(this.V.bu!==tx){this.V.bu=tx;b.textContent=tx}const w=b.offsetWidth;b.style.transform=`translate(${lim(G_PLAN.sx+18,8,W-w-8).toFixed(0)}px,${lim(G_PLAN.sy+20,8,Hh-50).toFixed(0)}px)`}}
+  // Le recap reste quelques secondes a l'ecran, sans rien arreter
+  recapVif(P,dt){const R=$('recap');if(this.reT>0&&P.etat!=='pause'){this.reT-=dt;if(this.reT<=0||P.phase!=='camp')this.reT=0}if(!(this.reT>0)&&R.classList.contains('vu')){R.classList.remove('vu');$('hud').classList.remove('recapi')}}
+  recap(R){const e=$('recap').children;R.slice(0,5).forEach((h,i)=>{e[i].innerHTML=h;this.V['re'+i]=undefined});e[5].style.visibility='hidden';$('recap').classList.add('vu');$('hud').classList.add('recapi');this.reT=11;G_SON?.j(R[5]&&SONS.ui_debloque?'ui_debloque':SONS.ui_valide?'ui_valide':'ui_clic',.8)}
   trouve(a,b){const e=$('trouve');e.children[0].textContent=a;e.children[1].textContent=b;e.style.opacity=1;clearTimeout(this.tm.tr);this.tm.tr=setTimeout(()=>e.style.opacity=0,2400+b.length*55)}
-  refusB(k,o){const D=DEFENSES[k];$('fOuv').innerHTML=`<h2>${D.nom}</h2><p>${D.txt}</p><p>${o.etat==='cher'?'Il te manque '+nb(o.prix-G_P.camp.mat)+' matériaux.':D.feu?'Le camp ne peut pas alimenter une tourelle de plus. Il faut un puits plus grand.':D.allie?'Le camp ne peut pas entretenir un allié de plus. Il faut un puits plus grand.':'Tu en as posé le maximum.'}</p>`}
+  refusB(k,o){const D=DEFENSES[k];$('fOuv').innerHTML=`<h2>${D.nom}</h2><p>${D.txt}</p><p>${o.etat==='cher'?'Il te manque '+nb(ceil(o.prix-G_P.mat))+' crédits.':D.feu?'Le camp ne peut pas alimenter une tourelle de plus. Il faut une foreuse plus grande.':D.allie?'Le camp ne peut pas entretenir un allié de plus. Il faut une foreuse plus grande.':'Tu en as posé le maximum.'}</p>`}
   pourquoi(t){if(t)noter('refus : '+t);this.buX=t||'';this.buT_=performance.now()+1800}
   async ouvrirPlan(q){if(!q)return;const C=G_P.camp;G_PLAN.garder();C.base=nettoyerBase(q.base).map(({m,...o})=>o);C.sol=nettoyerSol(q.sol);C.etat=q.etat??4;G_P.sauver();await this.noir(1,150);G_PLAN.refaire();this.batir();this.noir(0,350)}
   // Un plan tient dans une ligne de texte
-  partager(){if(G_PLAN.dep)G_PLAN.lacher();const C=G_P.camp,K=Object.keys(DEFENSES),W=Object.keys(TERRE),r=v=>round(v*100)/100,t='ESC8.'+btoa(JSON.stringify([C.etat,C.base.map(o=>[o.k,r(o.x),r(o.s),r(o.a),r(o.h||0)]),C.sol.map(o=>[W.indexOf(o.t),r(o.x),r(o.s)])]));
+  partager(){if(G_PLAN.dep)G_PLAN.lacher();const C=G_P.camp,K=Object.keys(DEFENSES),W=Object.keys(TERRE),r=v=>round(v*100)/100,t='ESC8.'+btoa(JSON.stringify([C.etat,C.base.map(o=>o.t?[o.k,r(o.x),r(o.s),r(o.a),0,o.t,o.r||0]:[o.k,r(o.x),r(o.s),r(o.a),r(o.h||0)]),C.sol.map(o=>[W.indexOf(o.t),r(o.x),r(o.s)])]));
     this.pan(`<h2>Partager un plan</h2><p style="margin:1rem 0">Copie ce texte pour donner ta base à quelqu’un. Colle le sien à la place pour l’ouvrir.</p><input type="text" id="p_t" value="${t}" aria-label="Texte du plan"><p id="p_m" style="margin:.8rem 0 1.2rem;min-height:1.5em;color:var(--os2)"></p><nav style="margin-bottom:.5rem"><button id="p_c">Copier</button><button id="p_o" hidden>Ouvrir ce plan</button></nav>`);
-    const i=$('p_t');let q=null;i.addEventListener('focus',()=>i.select());$('p_c').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(i.value);$('p_m').textContent='Copié.'}catch{i.select();$('p_m').textContent='Fais Ctrl + C pour copier.'}});i.addEventListener('input',()=>{q=null;try{const v=i.value.trim();const V6=['sacs','barricade','mitrailleuse','plancher','eclaireur','mur','mine','flammes','robot','mortier','bobine'];if(v!==t&&/^ESC[678]\./.test(v)){const [e,b,s]=JSON.parse(atob(v.slice(5)));q={etat:lim(+e|0,0,4),base:nettoyerBase(b.map(([k,x,s,a,h])=>({k:typeof k==='string'?k:V6[k],x,s,a,h}))),sol:nettoyerSol(s.map(([k,x,s])=>({t:W[k],x,s})))}}}catch{q=null}$('p_o').hidden=!q;$('p_m').textContent=q?'Un plan de '+q.base.length+' ouvrages.':i.value.trim()===t?'':'Ce texte n’est pas un plan du jeu.'});$('p_o').addEventListener('click',()=>{const w=q;this.fermerPan();this.ouvrirPlan(w)})}
+    const i=$('p_t');let q=null;i.addEventListener('focus',()=>i.select());$('p_c').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(i.value);$('p_m').textContent='Copié.'}catch{i.select();$('p_m').textContent='Fais Ctrl + C pour copier.'}});i.addEventListener('input',()=>{q=null;try{const v=i.value.trim();const V6=['sacs','barricade','mitrailleuse','plancher','eclaireur','mur','mine','flammes','robot','mortier','bobine'];if(v!==t&&/^ESC[678]\./.test(v)){const [e,b,s]=JSON.parse(atob(v.slice(5)));q={etat:lim(+e|0,0,4),base:nettoyerBase(b.map(([k,x,s,a,h,t,r])=>({k:typeof k==='string'?k:V6[k],x,s,a,h,t,r:r||undefined}))),sol:nettoyerSol(s.map(([k,x,s])=>({t:W[k],x,s})))}}}catch{q=null}$('p_o').hidden=!q;$('p_m').textContent=q?'Un plan de '+q.base.length+' ouvrages.':i.value.trim()===t?'':'Ce texte n’est pas un plan du jeu.'});$('p_o').addEventListener('click',()=>{const w=q;this.fermerPan();this.ouvrirPlan(w)})}
   pips(v,av=v,max=EMAX){let h='';for(let i=0;i<max;i++)h+=`<i class="${i<min(v,av)?'p':i<v?'g':''}"></i>`;return `<span class="et" role="img" aria-label="${v} sur ${max}">${h}</span>`}
-  // ---------- La classe, ses emplacements, puis le registre de ses armes, dans l'ordre des prises
-  equiper(sel){
-    const P=G_P,K=P.K,E=P.equipement(),pr=P.prof.prises[P.cl],su=P.suivante;this.si=lim(this.si??0,0,K.emp-1);
-    $('classes').innerHTML=CLE.map(k=>{const c=CLASSES[k],la=P.armureLa(k),g=P.rang(k),su_=la&&P.suite(k);return `<button data-k="${k}" class="${k===P.cl?'on':''}${la?'':' absente'}"><img src="${this.vig?.['cl_'+k]||''}" alt=""><b>${c.nom}</b><em>${la?`<i class="rg">${[0,1,2,3].map(i=>'<u class="'+(i<=g?'p':'')+'"></u>').join('')}</i>${su_?.etat==='libre'?'<span>Pièce prête</span>':''}`:'Après '+ARMURES[k].des+' missions'}</em></button>`}).join('');for(const b of $('classes').children){const k=b.dataset.k;b.addEventListener('click',()=>{if(!P.armureLa(k)){G_SON.j('ui_refus');this.ficheClasse(k);return}if(P.classe(k)){this.si=0;P.rhabiller();G_SON.j(SONS.armure_montee?'armure_montee':'change',.8);this.caisse();this.plaque()}this.equiper('cl')});b.addEventListener('mouseenter',()=>this.ficheClasse(k))}
-    $('slots').className='n'+K.emp;$('slots').innerHTML=K.noms.map((nomE,i)=>{const id=E[i],a=id&&PAR_ID[id];return a?`<button data-i="${i}" class="${i===this.si?'on':''}"><em>${nomE}</em><img src="${this.vig?.[a.f]||''}" alt=""><b>${a.nom}</b><span>Niveau ${a.n}, étoiles ${etoiles(P.prof.armes[id].e)} sur ${etMax(a)}</span></button>`:`<button data-i="${i}" class="vide ${i===this.si?'on':''}"><em>${nomE}</em>Libre</button>`}).join('');
-    for(const b of $('slots').children){b.addEventListener('click',()=>{this.si=+b.dataset.i;this.equiper(E[this.si])});b.addEventListener('contextmenu',()=>{if(P.retirer(+b.dataset.i)){G_SON.j('change',.7);this.equiper()}})}
-    const cats=CATS[P.cl];this.cat=this.catCl===P.cl?this.cat??-1:-1;this.catCl=P.cl;const va=a=>vaDans(a.id,P.cl,this.si)||P.cl==='f';if(this.cat>=0&&!PRISES_CL[P.cl].some(a=>va(a)&&cats[this.cat][1].includes(a.f)))this.cat=-1;
-    $('cats').innerHTML='<button data-c="-1" class="'+(this.cat<0?'on':'')+'">Toutes</button>'+cats.map(([n,F],i)=>{const L=PRISES_CL[P.cl].filter(a=>F.includes(a.f)),q=L.filter(a=>P.prof.armes[a.id]).length;return `<button data-c="${i}" class="${this.cat===i?'on':''}" ${L.some(va)?'':'disabled'}>${n}<small>${q} sur ${L.length}</small></button>`}).join('');for(const b of $('cats').children)b.addEventListener('click',()=>{this.cat=+b.dataset.c;this.equiper(sel)});
-    const T_=this.tri??={k:'n',s:-1},M_=new Map(),val=a=>{let v=M_.get(a.id);if(!v)M_.set(a.id,v=this.ligneArme(a));return v},L=PRISES_CL[P.cl].filter(a=>va(a)&&(this.cat<0||cats[this.cat][1].includes(a.f))).sort((a,b)=>{const x=P.prof.armes[a.id]?1:0,y=P.prof.armes[b.id]?1:0;if(x!==y)return y-x;if(!x)return a.pr-b.pr;if(T_.k==='nom')return a.nom.localeCompare(b.nom,'fr')*T_.s;return ((val(a)[T_.k]??-1)-(val(b)[T_.k]??-1))*T_.s||b.n-a.n}),av=PRISES_CL[P.cl].filter(a=>P.prof.armes[a.id]).reduce((m,a)=>max(m,a.pr),0);
-    const COL=[['nom','Arme'],['n','Niv.'],['deg','Dégâts'],['cad','Cadence'],['dps','Par seconde'],['charg','Chargeur'],['port','Portée'],['zone','Zone'],['et','Étoiles']],d1=(v,n=0)=>v===null||v===undefined?'–':v>=100?nb(v):v.toFixed(n||(v<10?1:0)).replace('.',',').replace(/,0$/,'');
-    $('lArm').innerHTML=`<h3>${su?nb(pr)+(pr>1?' prises':' prise')+'. '+su.nom+' à '+nb(su.pr):nb(pr)+' prises. Toutes les armes de cette classe sont débloquées'}</h3><div class="reg"><u style="transform:scaleX(${su?lim((pr-av)/(su.pr-av),0,1).toFixed(3):1})"></u></div><table><thead><tr>${COL.map(([k,n])=>`<th><button data-t="${k}" class="${T_.k===k?T_.s>0?'mo':'de':''}">${n}</button></th>`).join('')}</tr></thead><tbody>${L.map(a=>{const o=P.prof.armes[a.id],i=E.indexOf(a.id),v=val(a);return `<tr data-id="${a.id}" tabindex="0" class="${o?i>=0?'porte':'':'non'+(su===a?' proche':'')}"><td><img src="${this.vig?.[a.f]||''}" alt=""><b>${a.nom}</b><em>${i>=0?(K.noms[i]==='Arme'||K.noms[i]==='Appel'?'Équipée':K.noms[i]):o?FAM[a.f].nom:nb(a.pr)+' prises'}</em></td><td>${a.n}</td><td>${d1(v.deg)}${v.mul>1?'<i>×'+v.mul+'</i>':''}</td><td>${d1(v.cad,1)}</td><td>${d1(v.dps)}</td><td>${d1(v.charg)}</td><td>${v.port?d1(v.port)+' m':'–'}</td><td>${v.zone?d1(v.zone,1)+' m':'–'}</td><td>${o?`<span class="jet"><u style="width:${100*v.et/etMax(a)}%"></u></span>${v.et}`:''}</td></tr>`}).join('')}</tbody></table>`;for(const b of $('lArm').querySelectorAll('th button'))b.addEventListener('click',()=>{const k=b.dataset.t;T_.s=T_.k===k?-T_.s:k==='nom'?1:-1;T_.k=k;this.equiper(sel)});
-    for(const b of $('lArm').querySelectorAll('tbody tr')){const id=b.dataset.id;b.addEventListener('keydown',e=>{if(e.code==='Enter')b.click()});b.addEventListener('click',()=>{const r=P.porter(id,this.si);if(r!==false){G_SON.j('change');const n=P.equipement(),q=n.findIndex((x,i)=>!x&&vaDans(id,P.cl,i));if(q>=0)this.si=q;this.equiper(id)}else{G_SON.j('ui_refus');this.fiche(id)}});for(const e of ['mouseenter','focus'])b.addEventListener(e,()=>this.fiche(id))}
-    if(sel==='cl')this.ficheClasse(P.cl);else this.fiche(sel||E[this.si]||E.find(Boolean));
-  }
   // Les chiffres d'une arme, telle qu'on la possede. null : la colonne n'a pas de sens pour elle
   ligneArme(a){const e=G_P.prof.armes[a.id]?.e||{},S=valeurs(a,e),F=FAM[a.f],muet=F.passif||F.vehicule||a.f==='bouclier'||a.f==='soin',mul=(S.plomb||1)*(S.salve||1)*(F.appel?1:S.obus||1),ap=F.appel,con=!ap&&S.charg>1;return {n:a.n,et:etoiles(e),deg:muet?null:S.deg,mul,cad:muet||ap?null:S.cad,dps:muet||ap?null:S.deg*mul*(con?S.charg/(S.charg/S.cad+S.rech):S.charge?1/(1/S.cad+S.charge*.6):S.cad),charg:con?S.charg:null,port:muet||S.port<1?null:S.port,zone:S.zone||S.eclat||null}}
-  ficheClasse(k){const c=CLASSES[k],P=G_P,p=P.prof,n=PRISES_CL[k],o=n.filter(a=>p.armes[a.id]).length,A=ARMURES[k],la=P.armureLa(k),g=P.rang(k),r=A.r[g],q=la?P.suite(k):null;$('fArm').innerHTML=`<p class="ty">${la?'État '+(g+1)+' sur 4 : '+r.nom.toLowerCase():'Pas encore arrivée'}</p><h2>${c.nom}</h2><p>${la?r.txt:'Son portant est vide. Le Comptoir la livrera après '+A.des+' missions tenues.'} ${la&&r.plane?'':c.txt}</p><table><tr><td>Armure</td><td>${r.vie} segments</td></tr><tr><td>Pour aller vite</td><td>${{c:r.bonds?r.bonds+(r.bonds>1?' bonds':' bond'):'Tes jambes',v:r.plane?'Un grand saut, et planer':g<2?'Un vol bref':'Le vol et les élans',f:!r.cote?'Rien':r.haut?'Vérins de côté et vers le haut':'Vérins de côté',a:r.bonds?r.bonds+(r.bonds>1?' bonds':' bond'):'Tes jambes'}[k]}</td></tr>${k==='c'?`<tr><td>Grenades</td><td>${r.grenades||'Aucune'}</td></tr>`:''}<tr><td>Armes débloquées</td><td>${o} sur ${n.length}</td></tr></table>${q?`<div class="mo"><p><b>${q.r.nom}</b> ${q.r.txt}</p><button id="aMon" class="fort" ${q.etat==='libre'?'':'disabled'}>${q.etat==='ferme'?'Après '+q.r.des+' missions':'Monter, '+nb(q.r.prix)+' matériaux'}</button></div>`:la&&!P.atelier?'<p class="mo">Armure complète.</p>':''}`;$('aMon')?.addEventListener('click',()=>{const av=P.K.grenades;if(!P.monterArmure(k)){this.parole('armes','cal_refus');return}if(k===P.cl)P.rhabiller();G_SON.j(SONS.armure_montee?'armure_montee':'ui_achat',1);this.parole('armes',P.K.grenades&&!av?'cal_grenade':'cal_armure');this.caisse();this.equiper('cl')})}
+  ficheClasse(k){const c=CLASSES[k],P=G_P,p=P.prof,n=PRISES_CL[k],o=n.filter(a=>p.armes[a.id]).length,A=ARMURES[k],la=P.armureLa(k),g=P.rang(k),r=A.r[g],q=la?P.suite(k):null;$('fArm').innerHTML=`<p class="ty">${la?'État '+(g+1)+' sur 4 : '+r.nom.toLowerCase():'Pas encore arrivée'}</p><h2>${c.nom}</h2><p>${la?r.txt:'Son portant est vide. Le Comptoir la livrera après '+A.des+' contrats.'} ${la&&r.plane?'':c.txt}</p><table><tr><td>Armure</td><td>${r.vie} segments</td></tr><tr><td>Pour aller vite</td><td>${{c:r.bonds?r.bonds+(r.bonds>1?' bonds':' bond'):'Tes jambes',v:r.plane?'Un grand saut, et planer':g<2?'Un vol bref':'Le vol et les élans',f:!r.cote?'Rien':r.haut?'Vérins de côté et vers le haut':'Vérins de côté',a:r.bonds?r.bonds+(r.bonds>1?' bonds':' bond'):'Tes jambes'}[k]}</td></tr>${k==='c'?`<tr><td>Grenades</td><td>${r.grenades||'Aucune'}</td></tr>`:''}<tr><td>Armes achetées</td><td>${o} sur ${n.length}</td></tr></table>${q?`<div class="mo"><p><b>${q.r.nom}</b> ${q.r.txt}</p><button id="aMon" class="fort" ${q.etat==='libre'?'':'disabled'}>${q.etat==='ferme'?'Après '+q.r.des+' contrats':'Acheter, '+nb(q.r.prix)+' crédits'}</button></div>`:la&&!P.atelier?'<p class="mo">Armure complète.</p>':''}`;$('aMon')?.addEventListener('click',()=>{const av=P.K.grenades;if(!P.monterArmure(k)){this.parole('armes','cal_refus');return}if(k===P.cl)P.rhabiller();G_SON.j(SONS.armure_montee?'armure_montee':'ui_achat',1);this.parole('armes',P.K.grenades&&!av?'cal_grenade':'cal_armure');this.caisse();this.equiper('cl')})}
   valeur(k,S){const v=S[k],d=(x,n=1)=>x.toFixed(n).replace('.',',').replace(/,0+$/,'');return k==='cout'?d(v)+(S.acc?' par recharge':''):k==='verrou'?v+' cibles':k==='cap'?round(v)+' unités':k==='vol'?d(24*v)+' par s':k==='rec'?d(25*v)+' par s':k==='panne'?d(S.cap/(36*v*S.rec))+' s':k==='dur'?nb(v):k==='cr'?nb(v)+' prises':k==='tps'?d(v)+' s':k==='obus'?v:k==='vie'?nb(2600*v):k==='deg'?nb(v)+(S.plomb>1?' × '+S.plomb:''):k==='cad'?d(v)+' par s':k==='charg'?S.f0==='flamme'||S.f0==='bruleur'||S.f0==='rayon'?d(v/S.cad)+' s':v:k==='rech'?d(v)+' s':k==='disp'?d(v*1000)+' mrad':k==='zone'||k==='large'?d(v)+' m':k==='port'?round(v)+' m':k==='perce'?v+' corps':k==='sauts'?v+' corps':v}
-  fiche(id){const a=PAR_ID[id];if(!a)return;const o=G_P.prof.armes[id],e=o?.e||{},S=valeurs(a,e),X=valeurs(a,Object.fromEntries(a.car.map(k=>[k,EMAX])));S.f0=X.f0=a.f;$('fArm').innerHTML=`${this.vig?.[a.f]?`<img src="${this.vig[a.f]}" alt="" style="${o?'':'filter:brightness(0) opacity(.5)'}">`:''}<h2>${a.nom}</h2><p>${a.txt}${a.cl==='f'?' '+({cote:'Son propulseur pousse de côté.',haut:'Son propulseur pousse vers le haut.'}[FAM[a.f].pou]||'Cette arme n’a pas de propulseur.'):''}</p>${o?`<table>${a.car.map(k=>`<tr><td>${CAR[k].nom}</td><td>${this.valeur(k,S)}</td><td>${this.pips(e[k]||0)}</td><td>${(e[k]||0)>=EMAX?'au maximum':this.valeur(k,X)}</td></tr>`).join('')}</table>`:`<p>Débloquée à ${nb(a.pr)} prises. Il en manque ${nb(max(0,a.pr-G_P.prof.prises[a.cl]))}.</p>`}`}
   // ---------- Le releve : les comptes, ligne par ligne, puis l'armurier
   releve(){
     const P=G_P,L=P.recu||[],B=P.bilanB,ch=P.ch,chg=!P.atelier&&P.ch0!==undefined&&ch>P.ch0;$('buT').textContent=P.atelier?'Défi tenu':P.B.reine?'L’eau est à eux':chg?CHAPITRES[ch].nom:'Mission tenue';$('buB').textContent=P.atelier?nb(P.tues)+' insectes.':chg?CHAPITRES[ch].txt:P.B.nom+'. Le forage est à '+round(G_FORAGE.d1??PROF[P.g])+' mètres.';
@@ -4487,7 +6514,7 @@ class Interface{
     // Une arme revisee plusieurs fois ne tient que sur une ligne
     const G=[];for(const r of L){const g=G.find(q=>q.id===r.id&&!q.prem);if(g&&!r.prem){g.ap=r.ap;g.gain+=r.gain;g.fois++;g.plein&&=r.plein;g.reste=r.reste}else G.push({...r,av0:r.av,fois:1})}G.sort((a,b)=>(b.prem||0)-(a.prem||0));
     $('cartes').innerHTML=G.map(r=>{const a=PAR_ID[r.id],au=a.cl!==P.cl;return r.prem?`<div class="carte neuve"><img src="${this.vig?.[a.f]||''}" alt=""><div><b>${a.nom}</b><em>${a.txt}</em></div><p><span>${au?CLASSES[a.cl].nom+', niveau':'Niveau'} ${a.n}</span></p></div>`:`<div class="carte ${r.gain?'gagne':''}"><img src="${this.vig?.[a.f]||''}" alt=""><div><b>${a.nom}</b><em>${r.plein?'Déjà parfaite':r.gain?'Révisée. '+(r.gain>1?r.gain+' étoiles gagnées':'Une étoile gagnée'):'Révisée, rien de mieux. Étoile sûre dans '+r.reste+(r.reste>1?' révisions':' révision')}</em></div><p>${a.car.filter(k=>(r.ap[k]||0)>(r.av0[k]||0)).slice(0,3).map(k=>`<span>${CAR[k].nom}</span>${this.pips(r.ap[k]||0,r.av0[k]||0)}`).join('')}</p></div>`}).join('');
-    const C=[...$('cartes').children],DT=[...$('comptes').querySelectorAll('dt')],DD=[...$('comptes').querySelectorAll('dd')];let i=0;clearTimeout(this.bt);const h=$('butin').querySelector('nav');h.style.visibility='hidden';$('bSuite').textContent='Retour au camp';{const n=P.front(),K=BATAILLES[n],fini=P.faite(P.d,NG-1);$('suivT').innerHTML=P.atelier?'':fini?'La campagne est finie. Tu peux refaire n’importe quelle mission aux Contrats.':(P.chantier?ETATS[P.camp.etat+1].nom+' est prêt à monter, à la foreuse. ':'')+'Mission suivante : <b>'+(n+1)+'. '+K.nom+'</b>'}$('bRejouer').textContent=P.atelier?'Relancer le défi':'Rejouer cette mission';
+    const C=[...$('cartes').children],DT=[...$('comptes').querySelectorAll('dt')],DD=[...$('comptes').querySelectorAll('dd')];let i=0;clearTimeout(this.bt);const h=$('butin').querySelector('nav');h.style.visibility='hidden';$('bSuite').textContent='Retour au camp';{const n=P.front(),K=BATAILLES[n],fini=P.faite(P.d,NG-1);$('suivT').innerHTML=P.atelier?'':fini?'La campagne est finie. Tu peux refaire n’importe quel contrat devant Mado.':(P.chantier?ETATS[P.camp.etat+1].nom+' est prêt à monter, à la foreuse. ':'')+'Mission suivante : <b>'+(n+1)+'. '+K.nom+'</b>'}$('bRejouer').textContent=P.atelier?'Relancer le défi':'Rejouer cette mission';
     const compter=(e,net)=>{const v=+e.dataset.v,t0=performance.now(),D=min(900,240+v*3);if(net){e.textContent=nb(v);return}const pas=()=>{if(e.fini)return;const u=min(1,(performance.now()-t0)/D),q=1-(1-u)**3;e.textContent=nb(v*q);if(u<1)requestAnimationFrame(pas)};pas()};
     const ouvrir=()=>{if(i<DT.length){DT[i].classList.add('vu');DD[i].classList.add('vu');compter(DD[i]);G_SON.j(SONS.ui_prise?'ui_prise':'ui_clic',.6);i++;this.bt=setTimeout(ouvrir,330);return}const k=i-DT.length;if(k>=C.length){this.aOuvrir=0;h.style.visibility='';$('bSuite').focus();return}const c=C[k],r=G[k];i++;c.classList.add('vue');c.scrollIntoView({block:'nearest'});G_SON.j(r.prem?SONS.ui_debloque?'ui_debloque':'ui_achat':r.gain?'etoile':'ui_survol',r.prem?.9:.45);this.bt=setTimeout(ouvrir,r.prem?1300:r.gain?460:320)};this.aOuvrir=1;this.toutOuvrir=()=>{clearTimeout(this.bt);DD.forEach(e=>{e.fini=1;compter(e,1)});for(const e of [...DT,...DD])e.classList.add('vu');for(const c of C)c.classList.add('vue');i=DT.length+C.length;ouvrir()};$('butin').onclick=e=>{if(this.aOuvrir&&!e.target.closest('button'))this.toutOuvrir()};this.bt=setTimeout(ouvrir,420);
   }
@@ -4499,10 +6526,10 @@ class Interface{
     v:[['Espace','Maintenu : planer, puis voler quand le réacteur est monté. La jauge se vide'],['Maj','Élan, au sol ou en l’air, dans la direction demandée'],['Clic gauche','Tirer. Lance et bombe de plasma : maintiens pour charger, relâche'],['Clic droit','Viser'],['1  2, molette','Changer d’arme'],['Jauge à zéro','Panne : elle tombe, et plus rien ne se recharge avant que la jauge soit pleine. Un rayon ou un arc déjà chargé tire encore']],
     f:[['Clic gauche','Le bras gauche'],['Clic droit','Le bras droit'],['1  2, molette','Changer de paire'],['Maj','Propulseur de côté, s’il y a un pieu, une masse ou un brûleur dans la paire'],['Espace','Propulseur vers le haut, avec un bouclier, un rotatif ou des missiles. Sinon, un petit saut'],['Bouclier','Levé juste avant le coup, il le renvoie']],
     a:[['Clic gauche','Tirer, ou appeler. Bombardiers : maintiens pour tracer la ligne'],['Clic droit','Faire sauter les ventouses'],['1  2  3  4, molette','Changer d’appel'],['Maj, Espace','Courir, bondir'],[E,'Monter dans le marcheur, en descendre'],['Dans le marcheur','Clic gauche : canon. Clic droit : missiles. Espace : bond']]}[cl],
-    G=[[deplac(),'Se déplacer'],...C,[tch('KeyR'),'Recharger'],[tch('KeyF'),'Onde de choc. Et poignarder quand tu es saisi : maintiens'],[tch('KeyX'),'Foudre, quand elle est pleine. Guide-la du regard'],[tch('KeyT'),'Construire, au camp comme en mission. Tout se fait à la souris, et le combat attend'],[E+' au camp','Parler à un vendeur, enfiler une armure, vendre au vaisseau. Maintenu : démarrer la foreuse, fouiller une épave'],['Tab','Au camp : rouvrir le dernier comptoir sans marcher'],['F8','Signaler un bug, avec une image et l’état du jeu'],[E+' maintenu, ou Entrée','Mission tenue : rentrer, ou en reprendre une vague']];
+    G=[[deplac(),'Se déplacer'],...C,[tch('KeyR'),'Recharger'],[tch('KeyH'),'Une trousse : armure et santé refaites en une seconde. À court, maintiens : livraison d’urgence, hors de prix'],[tch('KeyF'),'Onde de choc. Et poignarder quand tu es saisi : maintiens'],[tch('KeyX'),'Foudre, quand elle est pleine. Guide-la du regard'],[tch('KeyT'),'Construire, au camp comme en plein contrat. Tout se fait à la souris, et le combat attend'],[E+' au camp','Parler, prendre une arme, vendre à la barge, enfiler une armure, acheter des munitions. Maintenu : dormir, frapper au marteau, inspecter, garnir une tourelle'],['Tab','Au camp : rouvrir le dernier comptoir sans marcher'],['F8','Signaler un bug, avec une image et l’état du jeu'],['Dormir','Dans la roulotte : c’est la seule sauvegarde. Si tu tombes, tu reviens à ton dernier réveil']];
     this.pan('<h2>Commandes</h2><nav class="clc">'+CLE.map(k=>`<button data-k="${k}" class="${k===cl?'on':''}">${CLASSES[k].nom}</button>`).join('')+'</nav><table>'+G.map(([a,b])=>`<tr><td><kbd>${a}</kbd></td><td>${b}</td></tr>`).join('')+'</table>');for(const b of $('panCorps').querySelectorAll('.clc button'))b.addEventListener('click',()=>this.commandes(b.dataset.k))}
   reglages(){if(G_PLAN?.dep)G_PLAN.lacher();const R=G_P.reg,fin_=()=>round(R.ech*100)+' %'+(G_R.ech<R.ech-.01?', baissée à '+round(G_R.ech*100)+' % pour rester fluide':''),c=(i,n,a,b,p,f)=>`<label for="r_${i}">${n}</label><input type="range" id="r_${i}" min="${a}" max="${b}" step="${p}" value="${R[i]}"><output id="o_${i}">${i==='ech'?fin_():f(R[i])}</output>`,pc=v=>round(v*100)+' %';this.pan('<h2>Réglages</h2><div class="regl">'+c('sens','Sensibilité de la souris',.2,3,.05,v=>(+v).toFixed(2).replace('.',','))+c('vol','Volume général',0,1,.05,pc)+c('mus','Musique',0,1,.05,pc)+c('secousse','Secousses de la vue',0,1.4,.1,pc)+c('ech','Finesse de l’image',.5,1,.05,pc)+`<label for="r_inv">Inverser haut et bas</label><input type="checkbox" id="r_inv" ${R.inv?'checked':''}><span></span>${G_P.etat==='titre'?`<label for="r_sv">Sauvegarde</label><input type="text" id="r_sv" value="${G_P.exporter()}" aria-label="Texte de sauvegarde, à copier ou à coller"><button id="b_sv">Copier</button><span></span><p id="m_sv">Garde ce texte pour retrouver tes armes ailleurs. Colle-en un autre pour le charger.</p><div class="svb"><button id="b_ch" hidden>Charger cette sauvegarde</button><button id="b_av" ${G_P.avant?'':'hidden'}>Reprendre la précédente</button></div>`:''}</div>`);if(G_P.etat==='titre'){const sv=$('r_sv'),ms=$('m_sv');sv.addEventListener('focus',()=>sv.select());$('b_sv').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sv.value);ms.textContent='Copié.'}catch{sv.select();ms.textContent='Fais Ctrl + C pour copier.'}});const ch=$('b_ch'),av=$('b_av'),fini=o=>{this.habiller();if(this.vue==='base')this.onglet(this.o);ms.textContent=o?'Sauvegarde chargée : '+G_P.bilan()+'.':'Le navigateur refuse d’enregistrer. Rien n’a changé.';sv.value=G_P.exporter();ch.hidden=true;av.hidden=!G_P.avant};sv.addEventListener('input',()=>{const p=sv.value.trim()===G_P.exporter()?null:G_P.examiner(sv.value);ch.hidden=!p;ms.textContent=p?'Dans ce texte : '+G_P.bilan(p)+'. Actuellement : '+G_P.bilan()+'.':sv.value.trim()===G_P.exporter()?'C’est ta sauvegarde actuelle.':'Ce texte n’est pas une sauvegarde complète du jeu.'});ch.addEventListener('click',()=>fini(G_P.importer(sv.value)));av.addEventListener('click',()=>fini(G_P.remplacer(G_P.avant)))}
-    for(const i of ['sens','vol','mus','secousse','ech'])$('r_'+i).addEventListener('input',e=>{R[i]=+e.target.value;$('o_'+i).textContent=i==='sens'?R[i].toFixed(2).replace('.',','):pc(R[i]);garder('tlc8-reglages',R);G_SON.regler(R.vol,R.mus);if(i==='ech'){G_R.ech=R.ech;G_R.taille()}});$('r_inv').addEventListener('change',e=>{R.inv=e.target.checked;garder('tlc8-reglages',R)})}
+    for(const i of ['sens','vol','mus','secousse','ech'])$('r_'+i).addEventListener('input',e=>{R[i]=+e.target.value;$('o_'+i).textContent=i==='sens'?R[i].toFixed(2).replace('.',','):pc(R[i]);garder('tlc9-reglages',R);G_SON.regler(R.vol,R.mus);if(i==='ech'){G_R.ech=R.ech;G_R.taille()}});$('r_inv').addEventListener('change',e=>{R.inv=e.target.checked;garder('tlc9-reglages',R)})}
   pan(h){if(G_PLAN?.dep)G_PLAN.lacher();this.sur=1;G_SON.j('ui_ouvre');document.body.classList.add('pn');$('panCorps').innerHTML=h+'<nav><button class="fort" id="bPan">Retour</button></nav>';$('panneau').hidden=false;$('bPan').addEventListener('click',()=>this.fermerPan());$('bPan').focus()}
   fermerPan(){this.sur=0;G_SON.j('ui_ferme');document.body.classList.remove('pn');$('panneau').hidden=true}
   // Portraits des armes et des ouvrages, pris avec les vrais modeles
@@ -4512,7 +6539,7 @@ class Interface{
     // Les lots servent a nouveau d'une seance de portraits a l'autre : ils partagent leurs tampons avec le jeu et ne peuvent pas etre rendus
     const V=this.vigN={},garde=(k,f)=>{const l=(this.pose_??={})[k]??=f();for(const m of l.ms)S.add(m);return l};const r=G_R.r,S=new T.Scene(),fa={scene:new T.Scene()},W=760,Hh=400,rt=new T.WebGLRenderTarget(W,Hh,{type:T.HalfFloatType,samples:4}),cam=new T.PerspectiveCamera(22,W/Hh,.05,100),y0=900;S.environment=G_CIEL.env.texture;S.environmentIntensity=1.1;const l1=new T.DirectionalLight(0xfff0dc,5.2),l2=new T.DirectionalLight(0x9fc4ff,3.2);l1.position.set(-3,5,4);l2.position.set(4,2,-5);S.add(l1,l2);const px=new Uint16Array(W*Hh*4),cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const cx=cv.getContext('2d');try{
     for(const cl of CLE){const n=M[CLASSES[cl].corps]?.os?CLASSES[cl].corps:'rempart';yield;this.vigN=V;const lot=garde('cl_'+cl,()=>new LotActeur(S,fa,n,0,1,'heros',{ombre:false})),P=(this.posC??={})[cl]??=new Pose(n),ec=U.ombF.value,ce=U.cerne.value;U.ombF.value=0;U.cerne.value=0;P.repos();P.tourne('tete',0,.12);for(const [h,q] of [['_g',1],['_d',-1]]){P.tourne('bras1'+h,-.12,0,q*.10);P.tourne('bras2'+h,-.35)}P.calcul().ecrire();tActeurs.needsUpdate=true;lot.debut();lot.ajoute(0,y0,0,1,QI,P.ligne,5,0,0,.2,0,1,0);lot.fin();this.cliche(r,S,cam,rt,px,cx,cv,'cl_'+cl,W,Hh,new V3(-.04,1.93,0),1.0,.52,.06,3.0,y0);if(cl==='v')this.cliche(r,S,cam,rt,px,cx,cv,'noyau',W,Hh,new V3(0,1.45,-.1),.98,PI-.55,.14,3.0,y0);for(const q of lot.ms)S.remove(q);U.ombF.value=ec;U.cerne.value=ce;r.setRenderTarget(null);r.setClearColor(0,1)}
-    for(const [k,n] of [...FAMS.filter(k=>k!=='noyau').map(k=>[k,M[VIGM[k]]?VIGM[k]:modA(k)]),...Object.entries(DEFENSES).map(([k,d])=>[k,d.n||{robot:'robot',eclaireur:M.eclaireur?'eclaireur':'robot',mur:'mur_meurtriere'}[k]||k])]){const m=M[n];if(!m)continue;yield;this.vigN=V;const ec=U.ombF.value;U.ombF.value=0;const tour=DEFENSES[k]?.bat?G_FORT.plan(k):null;if(tour){const L={};for(const [q] of tour)L[q]??=garde('b_'+q,()=>new LotPiece(S,fa,q,1,40,{ombre:false}));for(const q in L)L[q].debut();for(const [q,x,y,z,a] of tour){QA.setFromAxisAngle(HAUT,a);L[q].ajoute(x,y0+y,z,1,QA.x,QA.y,QA.z,QA.w)}for(const q in L)L[q].fin();this.cliche(r,S,cam,rt,px,cx,cv,k,W,Hh,new V3(0,TAILLES[k][1]*.5,0),hypot(...TAILLES[k])/2,-.62,k==='plancher'?.42:.22,3.15,y0);for(const q in L)for(const u of L[q].ms)S.remove(u);U.ombF.value=ec;r.setRenderTarget(null);r.setClearColor(0,1);continue}const lot=garde(k,()=>m.os&&n!=='mine'?new LotActeur(S,fa,n,0,1,n.startsWith('arme_')?'arme':'tour',{ombre:false}):new LotPiece(S,fa,n,0,1,{ombre:false})),b=new T.Box3();const po=m.lods[0].a.position;for(let i=0;i<po.count;i+=3)b.expandByPoint(T1.set(po.getX(i),po.getY(i),po.getZ(i)));const c=b.getCenter(new V3()),t=b.getSize(new V3()),R=t.length()/2;lot.debut();if(m.os&&n!=='mine'){const P=((this.posC??={})['m_'+k]??=new Pose(n));P.repos().calcul().ecrire();tActeurs.needsUpdate=true;lot.ajoute(0,y0,0,1,QI,P.ligne,1,.0,FAM[k]?.8:0,.6,1.4,2.2)}else lot.ajoute(0,y0,0,1,0,0,0,1);lot.fin();
+    for(const [k,n] of [...FAMS.filter(k=>k!=='noyau').map(k=>[k,M[VIGM[k]]?VIGM[k]:modA(k)]),...Object.entries(DEFENSES).map(([k,d])=>[k,d.n||{robot:'marcheur',eclaireur:'vedette',mur:'mur_meurtriere'}[k]||k])]){const m=M[n];if(!m)continue;yield;this.vigN=V;const ec=U.ombF.value;U.ombF.value=0;const tour=DEFENSES[k]?.bat?G_FORT.plan(k):null;if(tour){const L={};for(const [q] of tour)L[q]??=garde('b_'+q,()=>new LotPiece(S,fa,q,1,40,{ombre:false}));for(const q in L)L[q].debut();for(const [q,x,y,z,a] of tour){QA.setFromAxisAngle(HAUT,a);L[q].ajoute(x,y0+y,z,1,QA.x,QA.y,QA.z,QA.w)}for(const q in L)L[q].fin();this.cliche(r,S,cam,rt,px,cx,cv,k,W,Hh,new V3(0,TAILLES[k][1]*.5,0),hypot(...TAILLES[k])/2,-.62,k==='plancher'?.42:.22,3.15,y0);for(const q in L)for(const u of L[q].ms)S.remove(u);U.ombF.value=ec;r.setRenderTarget(null);r.setClearColor(0,1);continue}const lot=garde(k,()=>m.os&&n!=='mine'?new LotActeur(S,fa,n,0,1,n.startsWith('arme_')?'arme':'tour',{ombre:false}):new LotPiece(S,fa,n,0,1,{ombre:false})),b=new T.Box3();const po=m.lods[0].a.position;for(let i=0;i<po.count;i+=3)b.expandByPoint(T1.set(po.getX(i),po.getY(i),po.getZ(i)));const c=b.getCenter(new V3()),t=b.getSize(new V3()),R=t.length()/2;lot.debut();if(m.os&&n!=='mine'){const P=((this.posC??={})['m_'+k]??=new Pose(n));P.repos().calcul().ecrire();tActeurs.needsUpdate=true;lot.ajoute(0,y0,0,1,QI,P.ligne,1,.0,FAM[k]?.8:0,.6,1.4,2.2)}else lot.ajoute(0,y0,0,1,0,0,0,1);lot.fin();
       const ar=n.startsWith('arme_'),an=ar?-1.22:-.62;this.cliche(r,S,cam,rt,px,cx,cv,k,W,Hh,c,R,an,ar?.12:.22,ar?3.25:DEFENSES[k]?.allie?3.3:n==='mine'?3.4:3.1,y0);for(const q of lot.ms)S.remove(q);U.ombF.value=ec;r.setRenderTarget(null);r.setClearColor(0,1)}
     }finally{rt.dispose()}const de=p=>`data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 100'>${p}</svg>`)}`;V.butte=de("<path d='M14 78 62 34h66l48 44z' fill='#b98a5c'/><path d='M62 34h66l12 11H50z' fill='#dcb685'/><path d='M128 34l48 44h-40L112 45z' fill='#7d5839'/><path d='M4 78h182v5H4z' fill='#5d432d'/>");V.fosse=de("<path d='M4 40h52l20 34h42l20-34h48v44H4z' fill='#8a6442'/><path d='M4 40h52l5 8H4zM133 48l5-8h48v8z' fill='#dcb685'/><path d='M56 40l20 34h42l20-34-8 0-18 26H82L64 40z' fill='#4d3726'/>");this.vig=V;
   }
@@ -4522,12 +6549,12 @@ class Interface{
   murmure(t){const d=2.4+t.length*.055;this.fr=performance.now()/1000+d;this.htm2('qui',$('radioB').firstElementChild,'Un Baudet, tout bas');this.mot('radio',t,d,'radioB')}
   dire(t,d=2){noter(t);this.mot('dit',t,d)}
   // Un nom de voix.json : le texte s'affiche, la voix le dit
-  radio(t,d=4){if(!Object.hasOwn(VOIX,t)&&/^[a-z0-9_]+$/.test(t))return;const N=this.dits_??={};N[t]=(N[t]||0)+1;if(N[t]>3&&!/^(camp_|reine|mort|m\d)/.test(t))return;const v=Object.hasOwn(VOIX,t)?VOIX[t].replace(/'/g,'’'):null;if(v)d=1.8+v.length*.062;this.htm2('qui',$('radioB').firstElementChild,v?quiDit(t):'Mado');this.fr=performance.now()/1000+d;this.mot('radio',v||t,d,'radioB');G_SON?.parler(v?t:null)}
+  radio(t,d=4){if(!Object.hasOwn(VOIX,t)&&/^[a-z0-9_]+$/.test(t))return;const N=this.dits_??={};N[t]=(N[t]||0)+1;if(N[t]>3&&!/^(camp_|reine|mort|m\d|signe|paye|soir|nuit|matin|appel|refait|intro|com_|cal_|nouveau)/.test(t))return;const v=Object.hasOwn(VOIX,t)?VOIX[t].replace(/'/g,'’'):null;if(v)d=1.8+v.length*.062;this.htm2('qui',$('radioB').firstElementChild,v?quiDit(t):'Mado');this.fr=performance.now()/1000+d;this.frJ=U.temps.value+d;this.mot('radio',v||t,d,'radioB');G_SON?.parler(v?t:null);if(v){G_MADO?.parle(t);$('visio').lastElementChild.textContent=quiDit(t)}}
   // Un vendeur parle quand on l'aborde : ce qui vient d'arriver d'abord, puis une de ses phrases, jamais deux fois de suite la meme
   parole(o,force){const P=G_P,n=P.avancee(),V=this.par_??={},p={armes:'cal',batir:'equ'}[o];if(!p||P.atelier)return;const t=performance.now()/1000;let L;if(force)L=[force];else{const neuf=o==='armes'?CLE.some(k=>P.suite(k)?.etat==='libre'&&P.armureLa(k))||P.prof.neufA:Object.values(DEFENSES).some(D=>!D.vieux&&D.des===n&&n>0);if(neuf&&!V[p+n]){V[p+n]=1;L=[p+'_neuf']}else{if(t-(V.t||0)<25)return;L=o==='armes'?['cal_1','cal_2','cal_3','cal_4','cal_5','cal_nid','cal_6'].slice(n?1:0,n>7?7:n>2?6:n?5:1):['equ_1','equ_2','equ_3','equ_4','equ_5','equ_nid','equ_6'].slice(0,n>4?7:n>2?6:n?4:2);if(n&&P.camp.base.some(o=>o.m)&&o==='batir')L=['equ_tombe','equ_5']}}const id=L.filter(k=>k!==V.d)[floor(random()*L.filter(k=>k!==V.d).length)]||L[0];V.d=id;V.t=t;this.dirV(id)}
   comptoir(){const V=this.par_??={},L=['com_1','com_2','com_4','com_5','com_6',...(G_P.g>3?['com_3']:[])].filter(k=>k!==V.dc),id=G_P.prof.parties<3&&!V.dc?'com_1':choix(L);V.dc=id;this.dirV(id)}
   // Dans un menu, la phrase s'ecrit en bas ; dehors, comme a la radio
-  dirV(id){if(!Object.hasOwn(VOIX,id))return;if(this.vue==='base'){const e=$('parole');e.firstElementChild.textContent=quiDit(id);e.lastElementChild.textContent=VOIX[id].replace(/'/g,'’');e.style.opacity=1;clearTimeout(this.tm.pv);this.tm.pv=setTimeout(()=>e.style.opacity=0,2600+VOIX[id].length*62);G_SON?.parler(id)}else this.radio(id)}
+  dirV(id){if(!Object.hasOwn(VOIX,id))return;if(this.vue==='base'){const e=$('parole');e.firstElementChild.textContent=quiDit(id);e.lastElementChild.textContent=VOIX[id].replace(/'/g,'’');e.style.opacity=1;clearTimeout(this.tm.pv);this.tm.pv=setTimeout(()=>e.style.opacity=0,2600+VOIX[id].length*62);G_SON?.parler(id);G_MADO?.parle(id)}else this.radio(id)}
   // Une alerte ne coupe jamais une phrase en cours, et ne se repete pas avant un moment
   alerte(id){const t=performance.now()/1000,C=this.al??={};if(G_P?.etat!=='jeu'||G_P.phase==='camp'||t<(this.fr||0)+4||C[id]!==undefined||!Object.hasOwn(VOIX,id))return;C[id]=t;this.radio(id)}
   direction(a){this.L.push({a,t:1})}touche(k){this.tou=1;if(k){this.tue=1;G_SON?.j('marque_tue',.5)}else G_SON?.j('marque_touche',.35)}
@@ -4570,36 +6597,32 @@ class Interface{
     const [x,y]=this.xy(J.p.x,J.p.z);q.save();q.translate(x,y);q.rotate(atan2(sin(J.lacet),-cos(J.lacet)));const g=q.createLinearGradient(0,0,0,-46);g.addColorStop(0,'rgba(235,228,214,.30)');g.addColorStop(1,'rgba(235,228,214,0)');q.fillStyle=g;q.beginPath();q.moveTo(0,0);q.lineTo(-30,-46);q.lineTo(30,-46);q.fill();q.fillStyle=COULS[G_P.prof.soldat.coul][1];q.strokeStyle='#110f0c';q.lineWidth=2;q.beginPath();q.moveTo(0,-7.5);q.lineTo(5.200,5.500);q.lineTo(0,2.800);q.lineTo(-5.200,5.500);q.closePath();q.stroke();q.fill();q.restore();
     // Les Baudets : un oeil par robot
     const S=G_BAUDETS.L.map(b=>!b.a?'x':b.pv<=0?'t':b.peur>0?'p':'o').join('');if(this.bauV!==S){this.bauV=S;[...$('bau').children].forEach((e,i)=>{e.style.display=S[i]==='x'?'none':'';e.setAttribute('class',S[i]==='t'?'terre':S[i]==='p'?'peur':'')})}
+    const R=G_P.atelier?null:G_TOURS.reserve,n=G_P.camp.mun||0,mx=!R?'':`<b class="${R.bas<.05?'mal':R.bas<.3?'peu':''}" style="--v:${R.moy.toFixed(2)}">Munitions</b><span class="${n?'':'mal'}">${n} ${n>1?'caisses':'caisse'}</span>`;this.htm2('munB',$('munB'),mx);
   }
   moyen(i,v,cl,n){const e=this.mo[i],V=this.V,k='mo'+i;const t=v.toFixed(2);if(V[k]!==t){V[k]=t;e.style.setProperty('--v',t)}if(V[k+'c']!==cl){V[k+'c']=cl;const h=e.classList.contains('cachee');e.className=cl;if(h)e.classList.add('cachee')}if(V[k+'n']!==n){V[k+'n']=n;e.children[2].textContent=n}}
   // ---------- Chaque image
   maj(dt){
     const P=G_P,J=G_J,A=G_ARMES,a=A.a;if(P.etat==='titre'||!a||!this.br)return;if((P.etat==='mort'&&P.tm>.8))$('hud').classList.add('cache');const S=a.s,v=P.phase==='vague',C=G_CERVEAU,F=G_FORAGE;this.carte(dt);this.boussole();this.registre(dt);
     // Le forage : la profondeur descend sous les yeux
-    this.txt('prof','−'+virg(F.prof)+' m');$('forage').children[1].firstElementChild.style.transform=`scaleX(${(v?F.p:1).toFixed(4)})`;const lent=v&&P.B.ty!=='sortie'&&F.actif&&F.p<1&&!G_BAUDETS.auMoteur&&F.t>4;if(this.V.le!==lent){this.V.le=lent;$('forage').classList.toggle('lent',lent)}this.txt('forT',P.phase==='camp'?'Foreuse à l’arrêt':P.phase==='choix'?'Mission tenue':P.phase==='eau'?'L’eau':P.gagne?'La reine est morte':lent?'Au ralenti, personne au moteur':'sur '+round(F.d1||0)+' m, '+F.couche);
-    const w=G_ESSAIM.viv,ma=G_MAREE.viv-G_MAREE.res;this.txt('vagueT',P.phase==='camp'?'':v&&!P.gagne&&P.B.ty==='sortie'?(C.oeufs?C.oeufs+(C.oeufs>1?' pontes. ':' ponte. ')+'Éclosion dans '+max(0,ceil(min(...C.nids.filter(n=>!n.mort).map(n=>n.tE-n.t))))+' s.  ':'')+(w?'Objectif : '+(P.B.laisser?'nettoyer sans réveiller le colosse':'tout éliminer')+'. Il en reste '+nb(w):''):v&&!P.gagne?'Objectif : défendre la foreuse.  '+(C.nA>1?'Vague '+C.assautN+' sur '+C.nA+'.  ':'')+(w+ma?nb(w)+(w>1?' proches':' proche')+(ma?', '+nb(ma)+' en marche':''):''):'');
+    this.txt('prof',P.vagueB?'':'−'+virg(F.prof)+' m');$('forage').children[1].firstElementChild.style.transform=`scaleX(${(v?F.p:1).toFixed(4)})`;const lent=v&&P.B.ty!=='sortie'&&F.actif&&F.p<1&&!G_BAUDETS.auMoteur&&F.t>4;if(this.V.le!==lent){this.V.le=lent;$('forage').classList.toggle('lent',lent)}this.txt('forT',P.phase==='camp'?'':P.vagueB?'Le marteau':P.phase==='eau'?'L’eau':P.gagne?'La reine est morte':lent?'Au ralenti, personne au moteur':'sur '+round(F.d1||0)+' m, '+F.couche);
+    const w=max(0,G_ESSAIM.viv-(G_ESSAIM.hors||0)),ma=G_MAREE.viv-G_MAREE.res;this.txt('vagueT',P.phase==='camp'?'':v&&G_COLERE.actif?'Objectif : survivre':v&&P.vagueB?.peche?(G_VERS.dehors?'Tire dans la gueule':'Il est dessous. Moins tu fais de bruit, moins il te trouve'):v&&!P.gagne&&P.B.ty==='sortie'?(C.oeufs?C.oeufs+(C.oeufs>1?' pontes. ':' ponte. ')+'Éclosion dans '+max(0,ceil(min(...C.nids.filter(n=>!n.mort).map(n=>n.tE-n.t))))+' s.  ':'')+(w?'Objectif : '+(P.B.laisser?'nettoyer, et laisser passer le colosse':'tout éliminer')+'. Il en reste '+nb(w):''):v&&!P.gagne?'Objectif : défendre la foreuse.  '+(C.nA>1?'Vague '+C.assautN+' sur '+C.nA+'.  ':'')+(w+ma?nb(w)+(w>1?' proches':' proche')+(ma?', '+nb(ma)+' en marche':''):''):'');
     {const u=P.atelier?lim(((P.coeur??1)-SEUIL)/(1-SEUIL),0,1):lim(((P.coeur??1)-P.seuilB)/(1-P.seuilB),0,1),c=u.toFixed(2);if(this.V.ba!==c){this.V.ba=c;$('car').querySelector('u').style.transform=`scaleX(${c})`;$('carP').textContent=round(u*100)+' %';$('car').classList.toggle('mal',u<.5)}}
     // Le contrat : la prochaine arme, et ce qu'il manque
-    {const s=P.suivante,pm=P.promises;this.sty('conL','visibility',P.atelier?'hidden':'');this.sty('prL','visibility',P.atelier?'hidden':'');this.sty('matL','visibility',P.atelier?'hidden':'');if(s){const PC=PRISES_CL[P.cl],p0=PC[PC.indexOf(s)-1]?.pr||0;this.htm('conT',`<b>${s.nom}</b> à ${nb(s.pr)}${pm.length?'. '+(pm.length>1?pm.length+' armes promises':PAR_ID[pm[pm.length-1].id].nom+' promise'):''}`);$('conL').lastElementChild.firstElementChild.style.transform=`scaleX(${lim((P.total-p0)/(s.pr-p0),0,1).toFixed(3)})`}else this.txt('conT','')}
+    {const s=P.suivante,pm=P.promises;this.sty('conL','visibility',P.atelier?'hidden':'');this.sty('prL','visibility',P.atelier?'hidden':'');this.sty('matL','visibility',P.atelier?'hidden':'');if(s){const PC=PRISES_CL[P.cl],p0=PC[PC.indexOf(s)-1]?.pr||0;this.htm('conT',`<b>${s.nom}</b> à ${nb(s.pr)+' prises'}${pm.length?'. '+(pm.length>1?pm.length+' plans de plus':'Un plan de plus')+' chez Calibre':''}`);$('conL').lastElementChild.firstElementChild.style.transform=`scaleX(${lim((P.total-p0)/(s.pr-p0),0,1).toFixed(3)})`}else this.txt('conT','')}
     const co=J.vie<1.05?'var(--rouge)':J.vie<2.05?'#e6b36a':'var(--os)';this.sty('vie','cssText','--c:'+co);const I=$('vie').children;for(let i=0;i<J.vieM;i++){const w=lim(J.vie-i,0,1).toFixed(2);if(this.V['v'+i]!==w){this.V['v'+i]=w;I[i].style.setProperty('--v',w)}}
     const on=J.ondeT<=0,fo=A.foudre?1:A.charge,cl=J.cl,mo=(i,k)=>{if(k==='onde')this.moyen(i,on?1:1-J.ondeT/J.K.onde,on?'ok':'','');else if(k==='foudre')this.moyen(i,fo,fo>=1?'plein':'','');else if(k==='bond')this.moyen(i,J.bonds/max(1,J.K.bonds),J.bonds?'ok':'','');else if(k==='grenade')this.moyen(i,A.grenades>=J.K.grenades?1:(A.grT||0)/GRENADE_T,A.grenades?'ok':'',A.grenades||'');else if(k==='marcheur'){const r=J.pilote||G_ROBOTS.L.find(r=>r.a&&r.sien&&r.pv>0);this.moyen(i,r?r.pv/r.pvM:0,r?J.pilote?'plein':'ok':'','')}else if(cl==='v')this.moyen(i,k==='elan'?1-J.elanC/.34:J.en/J.enM,J.panne?'':'ok','');else{const n=k==='elan'?J.pouC:J.pouH,N=J.pou(k==='elan'?'cote':'haut');this.moyen(i,N?n/N:0,n?'ok':'',N?n:'')}};this.mo.forEach((e,i)=>mo(i,e.dataset.k));
     this.jauge(J,A);this.armes(J,A,P);
-    if(A.serie>=200)this.alerte('carnage',240);if(J.vie<1.05&&!J.mort&&!J.saisi)this.alerte('vie_basse',40);if(J.saisi)this.alerte('saisi',30);
+    if(A.serie>=200)this.alerte('carnage',240);if(J.vie<1.05&&!J.mort&&!J.saisi)this.alerte(Object.hasOwn(VOIX,'vie_quart')&&this.al?.vie_basse!==undefined?'vie_quart':'vie_basse',40);if(J.saisi)this.alerte('saisi',30);
     this.gt-=dt;const g=GEANTS[1].vif?GEANTS[1]:this.gt>0&&this.g?.vif?this.g:GEANTS[0].vif&&GEANTS[0].et==='ouvert'?GEANTS[0]:null;if(g?.colosse&&!g.vif)this.gt=0;this.sty('geant','opacity',g?'1':'0');if(g){$('geant').firstElementChild.textContent=g.nom;$('geant').querySelector('u').style.transform=`scaleX(${max(0,g.pv/g.pvm).toFixed(3)})`}
-    this.objectif(P,J);
-    // Remonter ou forer encore
-    const cx=P.phase==='choix'&&P.etat==='jeu'&&!P.gagne,re_=cx&&P.choixT>9;this.sty('choix','opacity',cx?'1':'0');if(this.V.re_!==re_){this.V.re_=re_;$('hud').classList.toggle('reste',re_)}if(this.V.cx!==cx){this.V.cx=cx;$('hud').classList.toggle('choisit',cx);if(cx)$('choix').querySelector('.kE').textContent=tch('KeyE')}if(cx){const c=$('choix'),re=P.encore<ENCORE_MAX;this.htm2('cxT',c.children[0],'Mission tenue');this.htm2('cxP',c.children[1],'Maintiens '+tch('KeyE')+' pour rentrer au camp. Rien ne presse.');c.children[2].children[1].style.visibility=re&&(!sortie(P.g)||P.atelier)?'':'hidden';this.htm2('cx1',c.children[2].children[0].lastElementChild,nb(P.pr)+' prises et '+nb(P.matG)+' matériaux, et '+nb((P.enSoute||0)+(P.ravit?0:P.solde()))+' à vendre au vaisseau.');this.htm2('cx2',c.children[2].children[1].lastElementChild,'Une armée de plus. Ton arme principale gagne au moins une étoile. Si tu tombes, tu perds la moitié de tout.')}
+    this.objectif(P,J);this.recapVif(P,dt);
     // Aide selon la situation : d'abord celle de la classe, tant qu'on la decouvre
-    let h='';const du=P.duree,pr_=P.phase==='camp'?P.pres:null,ep_=P.phase!=='camp'?G_EPAVES.pres:null;$('hud').classList.toggle('auCamp',P.phase==='camp');if(P.phase==='camp')h=pr_?pr_.k==='foreuse'?`Maintiens <kbd>${tch('KeyE')}</kbd> : démarrer la foreuse et lancer la mission ${P.atelier?'':P.g+1}`:pr_.k==='monter'?`Maintiens <kbd>${tch('KeyE')}</kbd> : monter ${ETATS[P.camp.etat+1].nom.replace(/^L/,'l')}. Gratuit`:pr_.k==='epave'?`Maintiens <kbd>${tch('KeyE')}</kbd> : fouiller l’épave`:pr_.k==='armure'?`<kbd>${tch('KeyE')}</kbd> enfiler l’armure du ${pr_.nom}`.replace('du Crécerelle','de la Crécerelle'):pr_.k==='vente'?`<kbd>${tch('KeyE')}</kbd> vendre la cargaison, +${nb(P.camp.soute)} matériaux`:`<kbd>${tch('KeyE')}</kbd> parler. ${pr_.nom}`:C.dMin<34?'<b>Elles t’observent.</b> Un coup de feu, ou un pas de trop, et la mission commence':'';if(ep_)h=`Maintiens <kbd>${tch('KeyE')}</kbd> : fouiller l’épave`;else if(re_)h=`Mission tenue. Maintiens <kbd>${tch('KeyE')}</kbd> : rentrer au camp`+(P.encore<ENCORE_MAX&&(!sortie(P.g)||P.atelier)?'. <kbd>Entrée</kbd> : encore une vague':'');this.sty('tenir','opacity',P.tE>.02&&P.etat==='jeu'?'1':'0');$('tenir').firstElementChild.style.transform=`scaleX(${lim(P.tE||0,0,1).toFixed(3)})`;if(v&&!P.encore&&cl!=='c'&&P.prof.prises[cl]<900&&P.duree<42){const K=J.K,vo=K.plane?'<kbd>Espace</kbd> : un grand saut. Garde-le appuyé pour planer':K.rg<2?'<kbd>Espace</kbd> maintenu : voler, un court instant':'<kbd>Espace</kbd> maintenu : voler. <kbd>Maj</kbd> : élan',pr=K.cote?'<kbd>Maj</kbd> : les propulseurs du pieu te lancent où tu vas':'Aucun propulseur pour l’instant : laisse-les venir à toi';const c={v:[[4,10,vo],[12,19,'Maintiens le <kbd>Clic gauche</kbd> pour charger la lance, relâche pour frapper'],[22,29,'Voler et tirer vident la même jauge. À zéro, c’est la panne'],[33,39,'<kbd>2</kbd> le rayon, pour ce qui est loin']],f:[[4,11,'<kbd>Clic gauche</kbd> bras gauche, <kbd>Clic droit</kbd> bras droit'],[13,20,pr],[23,29,'<kbd>2</kbd> ou molette : l’autre paire, et le bouclier'],[32,39,'Bouclier levé au dernier moment : il renvoie le coup']],a:[[4,11,'<kbd>Clic gauche</kbd> colle une bombe, <kbd>Clic droit</kbd> les fait sauter'],[13,20,A.slots.slice(1,3).map((s,i)=>`<kbd>${i+2}</kbd> ${s.s.nom}`).join(', ')],[23,30,'Chaque mort, d’où qu’elle vienne, paie tes prochains appels']]}[cl].find(q=>du>q[0]&&du<q[1]);if(c)h=c[2]}if(cl==='a'&&!h&&!J.pilote&&v&&G_ROBOTS.L.some(r=>r.a&&r.sien&&r.pv>0&&!(r.ciel>0)&&hypot(r.p.x-J.p.x,r.p.z-J.p.z)<7))h=`<kbd>${tch('KeyE')}</kbd> monter dans le marcheur`;if(!h&&v&&!P.encore&&P.g<5&&!P.deja){const T=tch('KeyT'),c=[[[cl==='c'?5:99,11,'<kbd>Clic droit</kbd> viser, <kbd>Clic gauche</kbd> tirer. Insiste : la carapace cède'],[14,20,'<kbd>Maj</kbd> courir. Garde tes distances : elle mord, toi tu tires']],[[3,10,'Elles t’observent tant que tu restes loin. Un groupe à la fois'],[16,23,'Recule en tirant. À trois contre un, tu perds']],[[5,12,`Elles arrivent par le nord. <kbd>${T}</kbd> construire, le combat t’attend. Une butte, un fossé`],[38,44,'Les soldates sont blindées de face. Vise l’arrière, ou les pattes']],[[4,10,'Les soldates sont blindées de face. Passe derrière']],[[4,12,'Le colosse dort. Ne le touche pas, ne t’approche pas : tu n’es pas de taille'],[18,25,'Attire-les loin de lui avant de tirer']]][P.g]?.find(q=>du>q[0]&&du<q[1]);if(c)h=c[2]}if(J.pied_&&!h&&(cl==='c'||cl==='a')&&!J.pilote)h='<kbd>Espace</kbd> monter là-haut';if(sansPrise>.5)h=refus>4?'<b>Le navigateur ne donne pas la souris au jeu.</b> Clique encore dans l’image, ou <kbd>Échap</kbd> pour le menu':'<b>Clique dans l’image pour prendre les commandes</b>';this.htm('aide',h);this.sty('aide','opacity',h&&P.etat==='jeu'?'1':'0');
+    let h='';const du=P.duree,pr_=P.phase==='camp'?P.pres:null,ep_=P.phase!=='camp'?G_EPAVES.pres:null;$('hud').classList.toggle('auCamp',P.phase==='camp');const kE='<kbd>'+tch('KeyE')+'</kbd>';if(P.phase==='camp'&&pr_)h={foreuse:`${kE} voir la foreuse`,mission:P.appel?.pot?`${kE} encaisser le pot, ${nb(P.appel.pot)}`:`${kE} parler à Mado`,armes:`${kE} voir Calibre, l’armurier`,batir:`${kE} voir Équerre, le chantier`,soin:P.prixSoin()?`${kE} voir Suture : te soigner coûte ${nb(P.prixSoin())} crédits`:`${kE} voir Suture, le médecin`,prise:pr_.id?`${kE} prendre ${PAR_ID[pr_.id].nom}`:'',colis:`${kE} ouvrir ta commande`,vente:`${kE} vendre la cargaison, +${nb(P.camp.soute)}`,lit:pr_.non?`La roulotte. ${pr_.non}`:`Maintiens ${kE} : dormir jusqu’au matin, et enregistrer`,marteau:`Maintiens ${kE} : un coup de marteau`,armure:`${kE} enfiler l’armure ${pr_.cl==='v'?'de la':'du'} ${pr_.nom}`,epave:`Maintiens ${kE} : ${pr_.ep?.n==='caisse_mun'?'ramasser':'inspecter'}`,mun:`${kE} une caisse de munitions, ${nb(P.prixMun)} crédits. ${P.camp.mun||0} au dépôt`,garnir:`Maintiens ${kE} : garnir la tourelle, ${round(100*G_TOURS.part(pr_.t||{}))} %`}[pr_.k]||'';else if(ep_)h=`Maintiens ${kE} : ${ep_.n==='caisse_mun'?'ramasser':'inspecter'}`;else if(P.phase==='vague'&&P.tuP)h=`Maintiens ${kE} : garnir la tourelle, ${round(100*G_TOURS.part(P.tuP))} %`;{const t=max(P.tE||0,J.kitH||0);this.sty('tenir','opacity',t>.02&&P.etat==='jeu'?'1':'0');$('tenir').firstElementChild.style.transform=`scaleX(${lim(t,0,1).toFixed(3)})`}if(v&&!P.encore&&cl!=='c'&&P.prof.prises[cl]<900&&P.duree<42){const K=J.K,vo=K.plane?'<kbd>Espace</kbd> : un grand saut. Garde-le appuyé pour planer':K.rg<2?'<kbd>Espace</kbd> maintenu : voler, un court instant':'<kbd>Espace</kbd> maintenu : voler. <kbd>Maj</kbd> : élan',pr=K.cote?'<kbd>Maj</kbd> : les propulseurs du pieu te lancent où tu vas':'Aucun propulseur pour l’instant : laisse-les venir à toi';const c={v:[[4,10,vo],[12,19,'Maintiens le <kbd>Clic gauche</kbd> pour charger la lance, relâche pour frapper'],[22,29,'Voler et tirer vident la même jauge. À zéro, c’est la panne'],[33,39,'<kbd>2</kbd> le rayon, pour ce qui est loin']],f:[[4,11,'<kbd>Clic gauche</kbd> bras gauche, <kbd>Clic droit</kbd> bras droit'],[13,20,pr],[23,29,'<kbd>2</kbd> ou molette : l’autre paire, et le bouclier'],[32,39,'Bouclier levé au dernier moment : il renvoie le coup']],a:[[4,11,'<kbd>Clic gauche</kbd> colle une bombe, <kbd>Clic droit</kbd> les fait sauter'],[13,20,A.slots.slice(1,3).map((s,i)=>`<kbd>${i+2}</kbd> ${s.s.nom}`).join(', ')],[23,30,'Chaque mort, d’où qu’elle vienne, paie tes prochains appels']]}[cl].find(q=>du>q[0]&&du<q[1]);if(c)h=c[2]}if(cl==='a'&&!h&&!J.pilote&&v&&G_ROBOTS.L.some(r=>r.a&&r.sien&&r.pv>0&&!(r.ciel>0)&&hypot(r.p.x-J.p.x,r.p.z-J.p.z)<7))h=`<kbd>${tch('KeyE')}</kbd> monter dans le marcheur`;if(!h&&v&&!P.encore&&P.g<5&&!P.deja&&!G_COLERE.actif){const T=tch('KeyT'),c=[[[cl==='c'?5:99,11,'<kbd>Clic droit</kbd> viser, <kbd>Clic gauche</kbd> tirer. Insiste : la carapace cède'],[14,20,'<kbd>Maj</kbd> courir. Garde tes distances : elle mord, toi tu tires']],[[3,10,'Elles t’observent tant que tu restes loin. Un groupe à la fois'],[16,23,'Recule en tirant. À trois contre un, tu perds']],[[5,12,`Elles arrivent par le nord. <kbd>${T}</kbd> construire, le combat t’attend. Une butte, un fossé`],[38,44,'Les soldates sont blindées de face. Vise l’arrière, ou les pattes']],[[4,10,'Les soldates sont blindées de face. Passe derrière']],[[4,12,'Le colosse passe au loin. Ne tire jamais dans sa direction : tu n’es pas de taille'],[18,25,'Regarde derrière elles avant de tirer. Une balle perdue suffit']]][P.g]?.find(q=>du>q[0]&&du<q[1]);if(c)h=c[2]}if(J.pied_&&!h&&(cl==='c'||cl==='a')&&!J.pilote)h='<kbd>Espace</kbd> monter là-haut';if(sansPrise>.5)h=refus>4?'<b>Le navigateur ne donne pas la souris au jeu.</b> Clique encore dans l’image, ou <kbd>Échap</kbd> pour le menu':'<b>Clique dans l’image pour prendre les commandes</b>';h=this.aideSoin(P,J)??h;this.htm('aide',h);this.sty('aide','opacity',h&&P.etat==='jeu'?'1':'0');
+    this.trousses(P,J);
     // Saisie
     const s=J.saisi;this.sty('pris','opacity',s?'1':'0');if(s)$('prisC').style.strokeDasharray=lim(max(s.po,1-s.pv/100)*100,0,100)+' 100';
     this.reperes(P,J);const lu=J.lunette||0;this.sty('lunette','opacity',lu>.05?lu.toFixed(2):'0');if(lu>.3)this.htm2('lun',$('lunette').lastElementChild,J.portee>1490?'':round(J.portee)+' m');
     this.viser(dt,a,S,J);
   }
-  // Au camp : quelle mission, et quoi faire maintenant. Une seule chose obligatoire, le reste si l'on veut
-  objectif(P,J){if(P.phase!=='camp')return;const B=P.B,e=$('but').children,ou=B=>{const q=CAPS_N[B.ty==='assaut'?round(VOIES[B.fr[0]].cap/45)%8:[...capsB(B)][0]]||'ouest';return (/^[aeo]/.test(q)?'à l’':'au ')+q},re=G_EPAVES.reste,d=hypot(J.p.x,J.p.z),L=[];
-    this.htm2('but0',e[0],P.atelier?'Défi':'Mission '+(P.g+1)+' sur '+NG+(P.faite(P.d,P.g)?', déjà faite':''));this.htm2('but1',e[1],B.nom);this.htm2('but2',e[2],P.atelier?'Sur ta base, avec tes règles.':(B.ty==='assaut'?'Assaut : elles viennent, tu défends la foreuse. Regarde ':'Sortie : tu vas les chercher ')+ou(B)+'.');
-    L.push('<li>'+(P.chantier?'Monte '+ETATS[P.camp.etat+1].nom.replace(/^L/,'l')+' à la foreuse':'Démarre la foreuse')+(d>13?', à '+round(d/5)*5+' m':'')+'</li>');if(P.camp.soute>0&&!P.atelier)L.push('<li class="opt">Vends la cargaison au vaisseau, +'+nb(P.camp.soute)+'</li>');const T_=P.camp.base.filter(o=>o.m).length;if(T_)L.push('<li class="opt">'+(T_>1?T_+' ouvrages à relever':'Un ouvrage à relever')+' au chantier</li>');else if(P.avancee()&&P.mat>=16)L.push('<li class="opt"><kbd>'+tch('KeyT')+'</kbd> construire</li>');if(re)L.push('<li class="opt">'+(re>1?re+' épaves à fouiller':'Une épave à fouiller')+' dans les environs</li>');this.htm2('but3',e[3],L.join(''))}
   // La jauge sous l'armure : energie de la Crecerelle, bouclier du Foreur, blindage du marcheur
   jauge(J,A){const e=$('jauge');let v=null,t='',mal=false;if(J.pilote){v=J.pilote.pv/J.pilote.pvM;t='Marcheur';mal=v<.3}else if(J.cl==='v'){v=J.en/J.enM;t=J.panne?'Panne':'Énergie';mal=!!J.panne}else if(J.cl==='f'){const b=A.slots.find(s=>s.f==='bouclier'&&A.deux.includes(s));if(b){v=b.fond>0?1-b.fond/b.s.rech:b.du/b.s.dur;t=b.fond>0?'Bouclier en surchauffe':'Bouclier';mal=b.fond>0||v<.25}}const vu=v!==null;if(this.V.jaV!==vu){this.V.jaV=vu;e.hidden=!vu}if(!vu)return;const w=lim(v,0,1).toFixed(3);if(this.V.jaW!==w){this.V.jaW=w;e.querySelector('u').style.transform=`scaleX(${w})`}if(this.V.jaT!==t){this.V.jaT=t;e.firstElementChild.textContent=t}if(this.V.jaM!==mal){this.V.jaM=mal;e.classList.toggle('mal',mal)}}
   // Ce que porte chaque main : ce qu'il reste, et ou en est la recharge
@@ -4612,16 +6635,17 @@ class Interface{
     const c=e.lastElementChild.children;if(V[k+'m']!==m){V[k+'m']=m;c[0].innerHTML=m}const w=lim(b,0,1).toFixed(3);if(V[k+'b']!==w){V[k+'b']=w;c[1].firstElementChild.style.transform=`scaleX(${w})`}if(V[k+'n']!==n){V[k+'n']=n;c[2].textContent=n}const z=(bas?'bas ':'')+(fl?'fl':'');if(V[k+'z']!==z){V[k+'z']=z;e.className='bras '+z}if(V[k+'i']!==f){V[k+'i']=f;e.firstElementChild.src=this.vig?.[f]||''}}
   armes(J,A,P){let s2='';const dx=A.paires||J.pilote?'deux':'';if(this.V.arC!==dx){this.V.arC=dx;$('arme').className=dx}if(J.pilote){const r=J.pilote;this.bras(0,{f:'rotatif',txt:'',b:r.sp,nom:'Canon'},J);this.bras(1,{f:'missiles',txt:r.cm>0?ceil(r.cm)+'<small>s</small>':'<small>Prêts</small>',b:1-r.cm/4.2,nom:'Missiles'},J);s2=`<b>${tch('KeyE')}</b> descendre`}else if(A.paires){this.bras(0,A.deux[0],J);this.bras(1,A.deux[1],J);const o=A.paires[1-A.ip].filter(Boolean);s2=o.length?`<b>${2-A.ip}</b> ${o.map(s=>s.s.nom+(s.r>0?' (recharge)':'')).join(', ')}`:''}else{this.bras(0,A.a,J);if(this.br[1])this.bras(1,null,J);s2=A.slots.map((q,i)=>i===A.i?'':`<b>${i+1}</b> ${q.s.nom}${q.s.appel?q.m>0?'':q.s.cr?', '+round(100*q.cr/q.s.cr)+' %':', '+ceil(max(0,q.ct))+' s':q.r>0?' (recharge)':''}`).filter(Boolean).join('')}this.htm('sacs',s2)}
   // Colosses au loin, Baudets a terre : un trait et une distance
-  reperes(P,J){const B=$('marq'),L=[];if(P.etat==='jeu'&&!J.saisi)for(const o of G_EPAVES.L)if(G_EPAVES.pleine(o)&&hypot(o.x-J.p.x,o.z-J.p.z)<42)L.push(['epa',o.x,sol(o.x,o.z)+3.6,o.z]);if(P.phase==='camp'&&P.etat==='jeu'){for(const c of COMPTOIRS)L.push(['com',c.x,sol(c.x,c.z)+3.5,c.z,c.nom]);L.push(['com for',0,Y0+6.6,0,P.chantier?'Foreuse à agrandir':'Démarrer la mission']);if(P.camp.soute>0&&G_NAVETTE.la)L.push(['com for',QUAI[0]+9,sol(QUAI[0],QUAI[1])+9,QUAI[1]-6,'Vendre au Comptoir, +'+nb(P.camp.soute)]);for(const k of CLE)if(k!==P.cl&&P.armureLa(k)&&hypot(PORTANTS[k][0]-J.p.x,PORTANTS[k][1]-J.p.z)<16)L.push(['com',PORTANTS[k][0],sol(...PORTANTS[k])+2.9,PORTANTS[k][1],ARMURES[k].nom]);const S=G_CERVEAU.sites[0];if(S)L.push(['obj',S.x,sol(S.x,S.z)+11,S.z,'']);else if(P.B.fr){const V=VOIES[P.B.fr[0]].p[95];L.push(['obj',V[0],sol(V[0],V[1])+14,V[1],'Elles viendront par là'])}}else if(P.etat==='jeu'&&!J.saisi){if(P.phase==='vague'){for(const S of G_CERVEAU.sites)if(!S.nids.length&&!S.eveil)L.push(['obj',S.x,sol(S.x,S.z)+7,S.z,'']);for(const n of G_CERVEAU.nids)if(!n.mort)L.push(['obj',n.x,n.y+4.5,n.z,'Œufs, '+max(0,ceil(n.tE-n.t))+' s'])}for(const b of G_BAUDETS.L)if(b.a&&b.pv<=0)L.push(['bau',b.p.x,b.p.y+2.1,b.p.z]);for(const c of G_COLOSSES.L)if(c.vif&&!c.fige)L.push(['col',c.p.x,c.p.y+28.5,c.p.z]);
+  reperes(P,J){const B=$('marq'),L=[];if(P.phase==='camp'&&P.etat==='jeu'){const p=P.prof,N=G_NAVETTE,A=P.appel,att=!A&&!P.depart&&!P.nuit;if(!N.passager){for(const c of COMPTOIRS)L.push([c.k==='mission'&&(att||A?.pot)||c.k==='armes'&&p.nouv.some(id=>PAR_ID[id].cl===P.cl)?'com for':'com',c.x,sol(c.x,c.z)+3.5,c.z,c.nom]);L.push(['com'+(P.nuit?' for':''),LIT[0],sol(...LIT)+3.2,LIT[1],'Dormir']);if(!P.atelier&&hypot(J.p.x,J.p.z)<26&&P.suiteForeuse?.etat==='libre')L.push(['com',0,Y0+6.6,0,'Foreuse à agrandir']);if(A)L.push(['com for',MARTEAU[0],sol(...MARTEAU)+4.4,MARTEAU[1],'Le marteau']);if(p.stand.length){const o=etabliP(T5);L.push(['com for',o.x,o.y+1,o.z,'Ton arme'])}if((P.camp.soute>0||p.cmd.length)&&N.la&&!N.part&&N.mode==='pose'){const r=N.posee?N.rampe:N.p;L.push(['com for',r.x,r.y+(N.posee?3.2:7),r.z,N.posee?p.cmd.length?'Ta commande':'Vendre, +'+nb(P.camp.soute):'Le Comptoir arrive'])}}for(const k of CLE)if(k!==P.cl&&P.armureLa(k)&&hypot(PORTANTS[k][0]-J.p.x,PORTANTS[k][1]-J.p.z)<16)L.push(['com',PORTANTS[k][0],sol(...PORTANTS[k])+2.9,PORTANTS[k][1],ARMURES[k].nom]);const S=G_CERVEAU.sites[0];if(S)L.push(['obj',S.x,sol(S.x,S.z)+11,S.z,'']);else if(P.depart&&P.B.fr){const V=VOIES[P.B.fr[0]].p[95];L.push(['obj',V[0],sol(V[0],V[1])+14,V[1],'Elles viendront par là'])}}else if(P.etat==='jeu'&&!J.saisi){if(P.phase==='vague'){for(const S of G_CERVEAU.sites)if(!S.nids.length&&!S.eveil)L.push(['obj',S.x,sol(S.x,S.z)+7,S.z,'']);for(const n of G_CERVEAU.nids)if(!n.mort)L.push(['obj',n.x,n.y+4.5,n.z,'Œufs, '+max(0,ceil(n.tE-n.t))+' s'])}for(const b of G_BAUDETS.L)if(b.a&&b.pv<=0)L.push(['bau',b.p.x,b.p.y+2.1,b.p.z]);for(const c of G_COLOSSES.L)if(c.vif&&!c.fige)L.push(['col',c.p.x,c.p.y+28.5,c.p.z]);
     // Les cibles que l'arme en main va suivre
     const A=G_ARMES,q=A.paires?A.deux.find(s=>s?.s.verrou):A.a?.s.verrou?A.a:null;if(q&&!J.pilote&&!J.mort&&!J.panne){this.vt=(this.vt||0)-dtG;if(this.vt<=0){this.vt=.12;this.vc=A.viser_(J,min(10,q.s.verrou),q.s.port,q.f==='missiles'?.6:.46).map(c=>[c[1],c[2]])}for(const [i,g] of this.vc||[])if(G_ESSAIM.vivante(i,g)){const c=G_ESSAIM.centre(i,T2);L.push(['ver',c.x,c.y+.9,c.z])}}
     for(const r of G_ROBOTS.L)if(r.a&&r.sien&&r.pv>0&&!J.pilote)L.push(['mar',r.p.x,r.p.y+8,r.p.z])}while(B.children.length<L.length){const d=document.createElement('div');d.innerHTML='<i></i><span></span>';B.appendChild(d)}
-    for(let i=0;i<B.children.length;i++){const d=B.children[i],o=L[i];if(!o){d.style.display='none';continue}const p=T1.set(o[1],o[2],o[3]),D=p.distanceTo(J.p),q=p.project(G_R.cam);if(q.z>1||abs(q.x)>1.05||abs(q.y)>1.05){d.style.display='none';continue}d.style.display='';if(d.className!==o[0])d.className=o[0];d.style.opacity=o[0].startsWith('com')?lim(1.25-D/60,.35,1):o[0]==='obj'?(D<14?0:.95):o[0]==='col'?(D<70?0:.8):o[0]==='mar'?(D<9?0:.8):.9;d.style.transform=`translate(${((q.x*.5+.5)*innerWidth).toFixed(1)}px,${((-q.y*.5+.5)*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;const t=o[0].startsWith('com')?D<4?'':o[4]:o[0]==='obj'?(o[4]?o[4]+', ':'')+round(D/5)*5+' m':o[0]==='ver'?'':o[0]==='epa'?'Épave':o[0]==='bau'?'À terre':round(D/5)*5+' m';if(d.t!==t){d.t=t;d.lastElementChild.textContent=t}}}
+    for(let i=0;i<B.children.length;i++){const d=B.children[i],o=L[i];if(!o){d.style.display='none';continue}const p=T1.set(o[1],o[2],o[3]),D=p.distanceTo(J.p),q=p.project(G_R.cam);if(q.z>1||abs(q.x)>1.05||abs(q.y)>1.05){d.style.display='none';continue}d.style.display='';if(d.className!==o[0])d.className=o[0];d.style.opacity=o[0].startsWith('com')?lim(1.25-D/60,.35,1):o[0]==='obj'?(D<14?0:.95):o[0]==='col'?(D<70?0:.8):o[0]==='mar'?(D<9?0:.8):.9;d.style.transform=`translate(${((q.x*.5+.5)*innerWidth).toFixed(1)}px,${((-q.y*.5+.5)*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;const t=o[0].startsWith('com')?D<4?'':o[4]:o[0]==='obj'?(o[4]?o[4]+', ':'')+round(D/5)*5+' m':o[0]==='ver'?'':o[0]==='bau'?'À terre':round(D/5)*5+' m';if(d.t!==t){d.t=t;d.lastElementChild.textContent=t}}}
   viser(dt,a,S,J){
-    const c=this.m,W=320,o=W/2;c.clearRect(0,0,W,W);this.tou=max(0,this.tou-dt*5.5);this.tue=max(0,this.tue-dt*3.2);if(J.saisi||J.mort)return;const os='#f2ecdf',kc=COULS[G_P.prof.soldat.coul][1];c.save();c.translate(o,o);if(J.lunette>.5){if(this.tou>0){const k=this.tue>0;c.globalAlpha=min(1,this.tou*1.6);c.lineWidth=2;c.strokeStyle=k?'#ee6f55':os;for(const [x,y] of [[1,1],[-1,1],[1,-1],[-1,-1]]){c.beginPath();c.moveTo(x*14,y*14);c.lineTo(x*24,y*24);c.stroke()}}c.fillStyle='#ee6f55';c.beginPath();c.arc(0,0,1.6,0,TAU);c.fill();c.restore();if(a.r>0){c.lineWidth=2;c.strokeStyle=os;c.beginPath();c.arc(o,o,46,-PI/2,-PI/2+TAU*(1-a.r/a.rT));c.stroke()}this.arcs(dt,J);return}c.lineCap='butt';const e=mix(S.disp??(J.cl==='c'?.02:.012),S.dispV??.01,J.zoom),f=innerHeight/(2*tan(G_R.cam.fov*PI/360))*(320/($('mire').clientWidth||320)),r=lim(e*f+J.kick*7+(J.vit>.3?3:0),4,120),li=(x,y,X,Y,w,col)=>{c.lineWidth=w+1.8;c.strokeStyle='rgba(0,0,0,.42)';c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()},co=J.vif?'#f29a86':os,al=J.sprint?.3:1;c.globalAlpha=al;
+    const c=this.m,W=320,o=W/2;c.clearRect(0,0,W,W);this.tou=max(0,this.tou-dt*5.5);this.tue=max(0,this.tue-dt*3.2);if(J.saisi||J.mort)return;const os='#f2ecdf',kc=COULS[G_P.prof.soldat.coul][1];c.save();c.translate(o,o);if(J.lunette>.5){if(this.tou>0){const k=this.tue>0;c.globalAlpha=min(1,this.tou*1.6);c.lineWidth=2;c.strokeStyle=k?'#ee6f55':os;for(const [x,y] of [[1,1],[-1,1],[1,-1],[-1,-1]]){c.beginPath();c.moveTo(x*14,y*14);c.lineTo(x*24,y*24);c.stroke()}}c.fillStyle='#ee6f55';c.beginPath();c.arc(0,0,1.6,0,TAU);c.fill();c.restore();if(a.r>0){c.lineWidth=2;c.strokeStyle=os;c.beginPath();c.arc(o,o,46,-PI/2,-PI/2+TAU*(1-a.r/a.rT));c.stroke()}this.arcs(dt,J);return}c.lineCap='butt';const e=mix(S.disp??(J.cl==='c'?.02:.012),S.dispV??.01,J.zoom),f=innerHeight/(2*tan(G_R.cam.fov*PI/360))*(320/($('mire').clientWidth||320)),r=lim(e*f+J.kick*7+(J.vit>.3?3:0),4,120),li=(x,y,X,Y,w,col)=>{c.lineWidth=w+1.8;c.strokeStyle='rgba(0,0,0,.42)';c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()},co=J.ami?'#7cc4ee':J.vif?'#f29a86':os,al=J.sprint?.3:1;c.globalAlpha=al;
     // Les dernieres : un trait par survivante autour du viseur, pour ne jamais chercher
-    if(G_P.phase==='vague'&&G_CERVEAU.tH>1.5&&G_ESSAIM.viv<=14)for(let i=0,k=0;i<G_ESSAIM.n&&k<14;i++){if(fEt[i]!==1&&fEt[i]!==2)continue;k++;const q=atan2(fX[i]-J.p.x,fZ[i]-J.p.z)-J.lacet,d=hypot(fX[i]-J.p.x,fZ[i]-J.p.z);c.save();c.rotate(-q);c.globalAlpha=al*lim(1.15-d/220,.4,.9);li(0,-122,0,-134,2.2,'#ee6f55');c.restore()}
+    if(G_P.phase==='vague'&&G_CERVEAU.tH>1.5&&G_ESSAIM.viv-G_ESSAIM.hors<=14)for(let i=0,k=0;i<G_ESSAIM.n&&k<14;i++){if(fEt[i]!==1&&fEt[i]!==2||COHORTES[fCoh[i]]?.hors)continue;k++;const q=atan2(fX[i]-J.p.x,fZ[i]-J.p.z)-J.lacet,d=hypot(fX[i]-J.p.x,fZ[i]-J.p.z);c.save();c.rotate(-q);c.globalAlpha=al*lim(1.15-d/220,.4,.9);li(0,-122,0,-134,2.2,'#ee6f55');c.restore()}
     if(a.f==='dispersion'||a.f==='chasse'||a.f==='flamme'){for(let k=0;k<4;k++){const t=k*PI/2+PI/4;c.lineWidth=3.4;c.strokeStyle='rgba(0,0,0,.38)';c.beginPath();c.arc(0,0,r,t-.30,t+.30);c.stroke();c.lineWidth=1.5;c.strokeStyle=co;c.beginPath();c.arc(0,0,r,t-.30,t+.30);c.stroke()}}else for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]])if(!(y<0&&J.zoom>.5))li(x*(r+3),y*(r+3),x*(r+10),y*(r+10),1.5,co);
+    if(J.ami){c.lineWidth=3.6;c.strokeStyle='rgba(0,0,0,.4)';c.beginPath();c.arc(0,0,21,0,TAU);c.moveTo(-14.8,14.8);c.lineTo(14.8,-14.8);c.stroke();c.lineWidth=1.8;c.strokeStyle=co;c.stroke()}
     c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.arc(0,0,2.3,0,TAU);c.fill();c.fillStyle=co;c.beginPath();c.arc(0,0,1.3,0,TAU);c.fill();// Les deux bras du Foreur : un arc de chaque cote. L'energie de la Crecerelle : un arc a gauche
     const arc=(r,a0,a1,u,col)=>{c.lineWidth=3.8;c.strokeStyle='rgba(0,0,0,.35)';c.beginPath();c.arc(0,0,r,min(a0,a1),max(a0,a1));c.stroke();if(u<=.005)return;const x=a0+(a1-a0)*lim(u,0,1);c.lineWidth=2;c.strokeStyle=col;c.beginPath();c.arc(0,0,r,min(a0,x),max(a0,x));c.stroke()};
     if(J.cl==='v'){const u=J.en/J.enM;arc(44,PI*.72,PI*1.28,u,J.panne?'#ee6f55':u<.25?'#e6b36a':os)}else if(G_ARMES.paires&&!J.pilote)for(let k=0;k<2;k++){const s=G_ARMES.deux[k];if(!s)continue;const Z=s.s,u=s.f==='bouclier'?s.fond>0?1-s.fond/Z.rech:s.du/Z.dur:s.r>0?1-s.r/s.rT:s.ap>0&&Z.charge?s.ap/Z.charge:s.c>.08?1-s.c*Z.cad:-1;if(u>=0&&u<1)k?arc(36,PI*.28,-PI*.28,u,s.f==='bouclier'&&(s.fond>0||u<.25)?'#ee6f55':os):arc(36,PI*.72,PI*1.28,u,s.f==='bouclier'&&(s.fond>0||u<.25)?'#ee6f55':os)}
@@ -4634,10 +6658,115 @@ class Interface{
   }
 }
 
+// ===== 111-comptoirs.js
+// Les comptoirs : ce qu'on y lit et ce qu'on y fait. Mado et ses contrats, Calibre et son grand tableau, la foreuse, et la piste a suivre quand on ne sait plus quoi faire.
+// Les armes par usage. Chaque rayon dit en clair a quoi il sert
+const RAYONS={
+  c:[['Armes de poing','Toujours dans la main',['pistolet']],['Automatiques','Une foule qui approche',['pm','fusil','riveteuse']],['À bout portant','Ce qui est déjà sur toi',['chasse','dispersion']],['Longue portée','Une bête à la fois, de loin',['carabine','precision','rail']],['Feu et explosifs','Des trous dans la masse',['flamme','roquette','trou']]],
+  v:[['Au contact','Tu passes, elles tombent',['lance','arc']],['À distance','Sans jamais te poser',['rayon','essaim']],['Bombes','Des trous dans la masse',['plasma']],['Réacteurs','Voler plus longtemps',['noyau']]],
+  f:[['Mêlée','Droit devant, sans discuter',['pieu','masse','bruleur']],['Tir direct','Une foule qui approche',['rotatif','canon']],['Tir en cloche','Par-dessus les murs',['mortier','missiles']],['Boucliers','Tenir la porte',['bouclier']]],
+  a:[['Bombes collantes','La seule arme en main',['ventouse']],['Le ciel','Un geste, et ça tombe',['appui','fumigene','bombardier','guide','satellite']],['Postes','Ça reste quand tu pars',['poste','soin']],['Véhicules','Monte dedans',['marcheur']]]},
+famN=f=>FAM[f].nom,crd=v=>nb(v)+' '+(v>1?'crédits':'crédit');
+// Ce qu'on peut dire d'une arme en quelques mots, tire de ses chiffres
+function atouts(a,e={}){const S=valeurs(a,e),F=FAM[a.f],L=[];if(F.passif||F.vehicule)return [F.ef];const m=(S.plomb||1)*(S.salve||1);if(S.deg*m>=S.pw*600)L.push('Un tir énorme');if(S.zone||S.eclat)L.push('Explose sur '+virg(S.zone||S.eclat,0)+' m');if((S.perce||0)>=3)L.push('Traverse '+S.perce+' corps');if(S.sauts)L.push('Saute sur '+S.sauts+' corps');if(S.brise)L.push('Ouvre les armures');if(S.feuB||S.cone||S.nap)L.push('Met le feu');if(S.cloue)L.push('Cloue sur place');if(S.rico)L.push('Ricoche');if(S.port>=400)L.push('Porte à '+nb(S.port)+' m');else if(S.port&&S.port<=65&&!F.appel)L.push('Courte portée, '+round(S.port)+' m');if(S.charg>1&&S.rech>=2.8)L.push('Longue à recharger');if(S.lent)L.push('Tu marches lentement');if(S.recul>=2.6)L.push('Gros recul');if(F.appel)L.push(S.tps?'Revient toutes les '+round(S.tps)+' s':'Se paie en prises');return L.slice(0,4)}
+Object.assign(Interface.prototype,{
+  // ---------- Les volets d'un comptoir
+  onglet(o){
+    if(!['mission','batir','armes','soldat','foreuse','soin'].includes(o))o='mission';if(!this.vig&&(o==='armes'||o==='batir')&&this.itP){this.vn=(this.vn||0)+1;try{this.vignettes()}catch(e){console.warn('portraits',e)}}if(o!=='batir')G_PLAN?.quitter();if((this.o==='armes'||this.o==='soldat')&&o!=='armes'&&G_P.etat==='titre')G_P.rhabiller();if(this.vigA&&o!=='soldat'){this.vigA=0;this.vignettes(1)}
+    if(this.o_!==(o==='soldat'?'armes':o)){this.o_=o==='soldat'?'armes':o;$('parole').style.opacity=0}this.o=o;const P=G_P,B=$('base').classList;B.toggle('bat',o==='batir');B.toggle('arm',o==='armes'||o==='soldat');B.toggle('tv',o==='mission'&&!P.atelier);for(const [i,k] of [['oMission','mission'],['oBatir','batir'],['oArmes','armes'],['oSoldat','soldat'],['oForeuse','foreuse'],['oSoin','soin']])$(i).hidden=k!==o;
+    $('lieu').textContent={mission:P.atelier?'Défi':'Mado, les contrats',batir:'Équerre, le chantier',armes:'Calibre, l’armurier',soldat:'Calibre, l’armurier',foreuse:'La foreuse',soin:'Suture, médecin'}[o];const T_=o==='armes'||o==='soldat'?[['armes','Armes et armures'],['soldat','Peinture']]:o==='mission'&&P.atelier||o==='batir'&&P.atelier?[['mission','Le défi'],['batir','La base'],['armes','Les armes']]:[];$('onglets').innerHTML=T_.map(([k,n])=>`<button data-o="${k}" class="${k===o?'on':''}">${n}</button>`).join('');for(const q of $('onglets').children)q.addEventListener('click',()=>this.onglet(q.dataset.o));this.caisse();
+    if(P.etat==='titre'){const h=P.atelier?P.B.h[0]:o==='batir'&&P.nuit?.9:cielA(P.prof.hr);if(abs(P.h-h)>.05)P.heure(h,true)}if(o==='mission')this.mission();if(o==='batir')this.batir();if(o==='armes'){this.si=this.si??0;this.equiper()}if(o==='foreuse')this.foreuse();if(o==='soin')this.soin();if(o==='soldat')this.soldat();
+    if(P.etat==='titre'&&!P.atelier&&P.part===0){if(o==='mission')this.motMado();else if(o==='soin')this.motSuture();else if(o==='armes'&&this.montrer())return;else this.parole(o)}},
+  caisse(){const P=G_P,c=$('caisse');c.style.visibility=P.atelier?'hidden':'';c.children[0].firstElementChild.textContent=nb(P.mat);c.children[1].firstElementChild.textContent=nb(P.prof.prises[P.cl])},
+  // ---------- Mado : un contrat a signer, le marteau, et les vieux contrats a refaire
+  mission(){
+    const P=G_P,p=P.prof,E=$('contrats');$('difs').hidden=!P.ouverte(1,0)&&!P.atelierOuvert&&!P.atelier;$('difs').innerHTML=DIF.map((d,i)=>P.ouverte(i,0)?`<button data-i="${i}" class="${i===P.d&&!P.atelier?'on':''}" title="${d.t}">${d.n}</button>`:'').join('')+(P.atelierOuvert?`<button data-i="3" class="${P.atelier?'on':''}" title="Ta base, tes règles">Défi</button>`:'');for(const b of $('difs').children)b.addEventListener('click',()=>{const i=+b.dataset.i;if(i===3)this.changer(P.sommet,NG-1,1);else this.changer(i,P.front(i))});
+    $('defi').hidden=!P.atelier;const ou=B=>{const K=[...capsB(B)],q=CAPS_N[B.ty==='assaut'?round(VOIES[B.fr[0]].cap/45)%8:K[0]]||'ouest';return (/^[aeiouéèo]/.test(q)?'à l’':'au ')+q},D=(t,v,c='')=>`<dt>${t}</dt><dd class="${c}">${v}</dd>`;
+    if(P.atelier){this.defi();E.innerHTML=`<article><h3>Défi</h3><p>Sur la base que tu as dessinée, avec les armes que tu veux. L’Essaim est réglé pour le niveau ${P.cap}. Rien à gagner, rien à perdre.</p><dl>${D('Insectes',nb(p.atelier.defi.n))}${D('Colosses',p.atelier.defi.col)}${D('Ouvrages',P.camp.base.length)}</dl><nav><button id="cS" class="fort">Lancer</button></nav></article>`;$('cS').addEventListener('click',()=>P.signer('mission',P.g));return}
+    // Le pot d'abord : tant qu'il n'est pas encaisse, rien d'autre ne se signe
+    if(P.appel){const A=P.appel;E.innerHTML=`<article class="pot"><em>${A.peche?'La pêche':'Le marteau'}</em><h3>${A.pot?nb(A.pot)+' dans le pot':'Le pot est vide'}</h3><p>${A.n?(A.peche?A.n+(A.n>1?' coups payés. Le prochain vaut ':' coup payé. Le prochain vaut '):A.n+(A.n>1?' vagues tenues. La prochaine vaut ':' vague tenue. La prochaine vaut '))+nb(P.prixCoup(A,A.n+1))+'.':'Va frapper : le premier coup vaut '+nb(P.prixCoup(A,1))+'.'} Si tu tombes, le pot tombe avec toi.</p><nav><button id="cE" class="fort">${A.pot?'Encaisser '+nb(A.pot):'Laisser tomber'}</button><button id="cR">Retourner au marteau</button></nav></article>`;$('cE').addEventListener('click',()=>{const v=P.encaisserPot();if(v)this.dirV('appel_paye');this.caisse();this.mission()});$('cR').addEventListener('click',()=>P.revenir());return}
+    const g=P.front(),fini=P.faite(P.d,NG-1),B=BATAILLES[g],T_=PAIE[g]*P.dif.mat*(fini?REPRISE:1),at=P.attente(g),N=P.camp.base.filter(o=>o.m).length,v1=paieVague(chapitre(g),1)*P.dif.mat,L=[];for(let i=fini?NG-1:g-1;i>=0;i--)if(P.faite(P.d,i)&&i!==(fini?g:-1))L.push(i);
+    E.innerHTML=`<article class="${B.ty}"><em>${fini?'Le dernier, encore':'Contrat '+(g+1)+' sur '+NG}. ${B.ty==='assaut'?'Assaut : elles viennent '+ou(B).replace('à l’','de l’').replace('au ','du ')+', tu gardes la foreuse':'Sortie : tu vas les chercher '+ou(B)}</em><h3>${B.nom}</h3><p>${B.txt}</p><dl>${D('Insectes',nb(effectifB(B,P.d))+(P.rejeux&&B.ty==='assaut'?', '+8*P.rejeux+' % de moins grâce à tes sorties':''))}${D('Paie',crd(round(T_)),'cr')}${D('dont minerai, pendant que ça creuse',nb(round(T_*PART_MINERAI)))}${D('dont cargaison, à vendre à la barge','jusqu’à '+nb(round(T_*PART_SOUTE)))}${D('dont prime, si le camp tient','jusqu’à '+nb(round(T_*(1-PART_MINERAI-PART_SOUTE))))}${RENTE[P.camp.etat]?D('Rente de la foreuse','+'+nb(RENTE[P.camp.etat])):''}</dl>
+      ${at?`<p class="quand">${at.mot==='soir_1'?'Il fait nuit. On ne lance pas une foreuse la nuit.':'Ce contrat se fait '+at.txt+'.'}</p>`:B.ty==='assaut'&&P.niveau+3<P.cap?'<p class="quand">Tes armes sont légères pour celui-là. Le marteau et les vieux contrats paient les suivantes.</p>':''}<nav><button id="cS" class="fort" ${at?'disabled':''}>Signer</button>${at&&!at.lit?`<button id="cA">Attendre ${at.txt}</button>`:''}</nav></article>
+      ${P.nuit&&P.peche?`<article class="petit nuit"><em>Contrat de nuit</em><h3>La pêche</h3><p>La nuit, le même marteau réveille ce qui dort dessous. Un coup, une bête de soixante mètres. La première vaut ${nb(paiePeche(chapitre(g),1)*P.dif.mat)}, chaque suivante ${nb(paiePeche(chapitre(g),1)*.45*P.dif.mat)} de plus. Vise la gueule, quand elle s’ouvre.</p><nav><button id="cM">Signer</button></nav></article>`:`<article class="petit"><em>À volonté</em><h3>Le marteau</h3><p>Un coup de marteau, une vague. Le premier vaut ${nb(v1)}, chaque suivant ${nb(v1*.3)} de plus. L’argent n’est à toi qu’une fois encaissé ici, devant moi.</p><nav><button id="cM" ${P.nuit?'disabled':''}>${P.nuit?'Pas la nuit':'Signer'}</button></nav></article>`}
+      ${this.blocStand('mission')}${L.length?`<details ${this.vieux?'open':''}><summary>Refaire un ancien contrat, au tiers du prix</summary><ol>${L.map(i=>{const b=BATAILLES[i],w=P.attente(i);return `<li><button data-g="${i}" ${w?'disabled':''}><span>${i+1}. ${b.nom}</span><small>${w?w.lit?'le jour':w.txt:nb(effectifB(b,P.d))+' insectes'}</small><b>${nb(round(PAIE[i]*P.dif.mat*REPRISE))}</b></button></li>`}).join('')}</ol></details>`:''}`;
+    const c=(i,f)=>$(i)?.addEventListener('click',f),signe=(k,q)=>{if(!P.signer(k,q))G_SON.j('ui_refus')};this.lierStand(E);c('cS',()=>signe('mission',g));c('cA',()=>P.attendre(at.h));c('cM',()=>signe('appel'));for(const b of E.querySelectorAll('details button'))b.addEventListener('click',()=>signe('mission',+b.dataset.g));E.querySelector('details')?.addEventListener('toggle',e=>this.vieux=e.target.open)},
+  // Un mot en arrivant : ce qui compte d'abord, puis n'importe quoi
+  motMado(){const P=G_P,p=P.prof,V=this.par_??={},t=performance.now()/1000,g=P.front(),at=P.attente(g);let id;if(P.appel)return;if(!V.t1&&p.parties<1){V.t1=1;id='tele_1'}else if(at){id=at.mot;if(V.mA===id&&t-(V.mT||0)<60)return;V.mA=id}else{if(t-(V.mT||0)<45)return;id=choix(['tele_2','tele_3'])}V.mT=t;this.dirV(id)},
+  // ---------- La foreuse : un investissement
+  foreuse(){const P=G_P,n=P.camp.etat,s=P.suiteForeuse;$('foreuseP').innerHTML=`<h2>${ETATS[n].nom}</h2><p>${ETATS[n].txt}</p><ol>${ETATS.map((e,i)=>`<li class="${i===n?'la':i<n?'fait':''}"><em>${i+1}</em><b>${e.nom}</b><span>${RENTE[i]?'+'+nb(RENTE[i])+' par contrat et par nuit':'Rien de plus que la paie'}</span><small>${e.baudets} Baudets, ${e.feu} ${e.feu>1?'tourelles':'tourelle'}${e.allies?', '+e.allies+(e.allies>1?' alliés':' allié'):''}</small></li>`).join('')}</ol>${s?`<p class="quand">${s.etat==='ferme'?'La suite attend que tu avances dans les contrats.':ETATS[s.n].txt}</p><nav><button id="foM" class="fort" ${s.etat==='libre'?'':'disabled'}>${s.etat==='ferme'?'Pas encore':'Agrandir, '+crd(s.prix)}</button></nav>${s.etat==='cher'?`<p class="manque">Il manque ${nb(ceil(s.prix-P.mat))} crédits.</p>`:s.etat==='libre'?`<p class="manque">Remboursée en ${ceil(s.prix/max(1,s.rente-RENTE[n]))} contrats ou nuits.</p>`:''}`:'<p class="quand">Il n’y a rien au-dessus. À part le ciel.</p>'}`;$('foM')?.addEventListener('click',()=>P.monterIci())},
+  // ---------- L'armurier : le grand tableau. Un rayon par usage, une ligne par famille, toutes ses versions sur la ligne
+  equiper(sel){
+    const P=G_P,p=P.prof,K=P.K,E=P.equipement(),cl=P.cl;this.si=lim(this.si??0,0,K.emp-1);
+    $('classes').innerHTML=CLE.map(k=>{const c=CLASSES[k],la=P.armureLa(k),g=P.rang(k),s=la&&P.suite(k),n=p.nouv.filter(id=>PAR_ID[id].cl===k).length;return `<button data-k="${k}" class="${k===cl?'on':''}${la?'':' absente'}"><img src="${this.vig?.['cl_'+k]||''}" alt=""><b>${c.nom}</b><em>${la?`<i class="rg">${[0,1,2,3].map(i=>'<u class="'+(i<=g?'p':'')+'"></u>').join('')}</i>${n?'<span>'+n+(n>1?' nouvelles':' nouvelle')+'</span>':s?.etat==='libre'?'<span>Pièce à acheter</span>':''}`:'Après '+ARMURES[k].des+' contrats'}</em></button>`}).join('');
+    for(const b of $('classes').children){const k=b.dataset.k;b.addEventListener('click',()=>{if(!P.armureLa(k)){G_SON.j('ui_refus');this.ficheClasse(k);return}if(P.classe(k)){this.si=0;P.rhabiller();G_SON.j(SONS.armure_montee?'armure_montee':'change',.8);this.caisse();this.plaque()}this.equiper('cl');this.montrer()})}
+    $('slots').className='n'+K.emp;$('slots').innerHTML=K.noms.map((nomE,i)=>{const id=E[i],a=id&&PAR_ID[id];return a?`<button data-i="${i}" class="${i===this.si?'on':''}"><em>${nomE}</em><img src="${this.vig?.[a.f]||''}" alt=""><b>${a.nom}</b><span>Puissance ${puissance(a,p.armes[id]?.e)}</span></button>`:`<button data-i="${i}" class="vide ${i===this.si?'on':''}"><em>${nomE}</em>Libre</button>`}).join('');
+    for(const b of $('slots').children){b.addEventListener('click',()=>{this.si=+b.dataset.i;this.equiper(E[this.si])});b.addEventListener('contextmenu',()=>{if(P.retirer(+b.dataset.i)){G_SON.j('change',.7);this.equiper()}})}
+    const PW=this.pwM??=max(...ARMES.map(a=>puissance(a,Object.fromEntries(a.car.map(k=>[k,EMAX]))))),pr=p.prises[cl],A=id=>{const o=P.offreArme(id),a=o.a,e=p.armes[id]?.e||{},i=E.indexOf(id),w=puissance(a,e),ap=o.etat==='a_toi',t=o.etat==='ferme'?'encore '+nb(a.pr-pr)+' prises':o.etat==='etabli'?'sur l’établi':o.etat==='commandee'?'dans la barge':ap?i>=0?'en main':etoiles(e)+' '+(etoiles(e)>1?'étoiles':'étoile'):nb(o.prix);
+      return `<button data-id="${id}" class="${o.etat}${i>=0?' main':''}${id===sel?' vu':''}${p.nouv.includes(id)?' neuf':''}"><small>${a.n}</small><b>${a.nom}</b><i class="pw" title="Puissance ${w}"><u style="width:${(100*w/PW).toFixed(1)}%"></u></i><span>${t}</span></button>`};
+    const h=$('lArm').scrollTop;$('lArm').innerHTML=RAYONS[cl].map(([n,q,Fa])=>`<section><div class="ray"><h3>${n}</h3><p>${q}</p></div>${Fa.map(f=>{const L=PRISES_CL[cl].filter(a=>a.f===f).sort((a,b)=>a.n-b.n);return `<div class="fam"><div class="tt"><img src="${this.vig?.[f]||''}" alt=""><b>${famN(f)}</b><span>${FAM[f].ef}</span></div><div class="cs">${L.map(a=>A(a.id)).join('')}</div></div>`}).join('')}</section>`).join('')+this.blocStand('armes');this.lierStand($('lArm'));$('lArm').scrollTop=h;
+    for(const b of $('lArm').querySelectorAll('.cs button')){const id=b.dataset.id;b.addEventListener('click',()=>{for(const q of $('lArm').querySelectorAll('.vu'))q.classList.remove('vu');b.classList.add('vu');this.fiche(id)});b.addEventListener('dblclick',()=>this.mainArme(id))}
+    if(sel==='cl')this.ficheClasse(cl);else this.fiche(sel||E[this.si]||E.find(Boolean))},
+  // Prendre en main, dans l'emplacement choisi
+  mainArme(id){const P=G_P;if(P.offreArme(id).etat!=='a_toi'){G_SON.j('ui_refus');return}const r=P.porter(id,this.si);if(r===false){G_SON.j('ui_refus');this.pourquoi2('Il te faut au moins une vraie arme');return}G_SON.j('change');if(typeof r==='number')this.si=r;P.rhabiller();this.equiper(id)},
+  pourquoi2(t){const e=$('fMot');if(e){e.textContent=t;e.animate([{opacity:0},{opacity:1}],{duration:200})}},
+  fiche(id){
+    const a=PAR_ID[id];if(!a)return;const P=G_P,p=P.prof,o=P.offreArme(id),own=p.armes[id],ap=o.etat==='a_toi',e=own?.e||{},S=valeurs(a,e),X=valeurs(a,Object.fromEntries(a.car.map(k=>[k,EMAX]))),E=P.equipement(),cur=E[this.si],w=puissance(a,e),wc=cur&&cur!==id?puissance(PAR_ID[cur],p.armes[cur]?.e):0,cout=ap&&!P.atelier?P.coutEt(a,e):0,corp=deLaCorpo(a),PW=this.pwM||120;S.f0=X.f0=a.f;this.fId=id;
+    $('fArm').innerHTML=`${this.vig?.[a.f]?`<img src="${this.vig[a.f]}" alt="">`:''}<p class="ty">${famN(a.f)}, niveau ${a.n}. ${corp?'Fabriquée par la corporation':'Fabriquée ici, à la main'}</p><h2>${a.nom}</h2><p>${a.txt}${a.cl==='f'?' '+({cote:'Son propulseur pousse de côté.',haut:'Son propulseur pousse vers le haut.'}[FAM[a.f].pou]||''):''}</p>
+      <div class="pws"><span>Puissance</span><i class="pw"><u style="width:${(100*w/PW).toFixed(1)}%"></u></i><b>${w}</b>${wc?`<span>${PAR_ID[cur].nom}</span><i class="pw autre"><u style="width:${(100*wc/PW).toFixed(1)}%"></u></i><b class="${wc>w?'':'moins'}">${wc}</b>`:''}</div><ul class="at">${atouts(a,e).map(t=>`<li>${t}</li>`).join('')}</ul>
+      <table>${a.car.map(k=>`<tr><td>${CAR[k].nom}</td><td>${this.valeur(k,S)}</td><td>${own?this.pips(e[k]||0):`<small>jusqu’à ${this.valeur(k,X)}</small>`}</td><td>${ap&&cout?(e[k]||0)>=EMAX?'au mieux':`<button data-e="${k}" ${P.mat<cout?'disabled':''} title="Une étoile de plus : ${this.valeur(k,valeurs(a,{...e,[k]:(e[k]||0)+1}))}">+</button>`:''}</td></tr>`).join('')}</table>
+      ${ap?`${cout&&etoiles(e)<etMax(a)?`<p class="atl">Atelier : la prochaine étoile coûte <b>${nb(cout)}</b></p>`:''}<nav>${E[this.si]===id||E.includes(id)&&!vaDans(id,P.cl,this.si)?'<span class="deja">En main</span>':`<button id="fP" class="fort">${E.includes(id)?'Mettre à cet emplacement':'Prendre en main'}</button>`}</nav>`:o.etat==='ferme'?`<p class="mo">Il manque ${nb(a.pr-p.prises[a.cl])} prises pour que Calibre s’y mette.</p>`:o.etat==='etabli'?'<p class="mo">Payée. Elle t’attend sur l’établi, devant toi.</p>':o.etat==='commandee'?'<p class="mo">Payée. Elle arrive par la barge.</p>':`<nav class="mo"><button id="fA" class="fort" ${o.etat==='cher'?'disabled':''}>${corp?'Commander':'Acheter'}, ${crd(o.prix)}</button></nav>${o.etat==='cher'?`<p class="manque">Il manque ${nb(ceil(o.prix-P.mat))} crédits.</p>`:corp?'<p class="manque">Personne ici ne sait la fabriquer. Elle viendra par la barge.</p>':'<p class="manque">Ses étoiles se tirent au sort à la fabrication. L’atelier fait le reste.</p>'}`}<p id="fMot"></p>`;
+    $('fP')?.addEventListener('click',()=>this.mainArme(id));$('fA')?.addEventListener('click',()=>this.achat(id));for(const b of $('fArm').querySelectorAll('[data-e]'))b.addEventListener('click',()=>{if(!P.etoiler(id,b.dataset.e)){G_SON.j('ui_refus');return}G_SON.j(SONS.etoile?'etoile':'ui_achat',.9);const n=etoiles(p.armes[id].e);if(n>=etMax(a))this.dirV('cal_parfaite');else if((this.nEt=(this.nEt||0)+1)%7===1)this.dirV('cal_atelier');this.caisse();this.equiper(id)})},
+  achat(id){const P=G_P;if(!P.acheter(id)){G_SON.j('ui_refus');this.dirV('cal_cher');return false}G_SON.j(SONS.ui_achat?'ui_achat':'ui_valide',1);const c=deLaCorpo(PAR_ID[id]);this.dirV(c?P.prof.cCorp?'cal_corpo':(P.prof.cCorp=1,'com_corpo'):'cal_achat');this.caisse();$('montre').hidden=true;this.equiper(id);return true},
+  // ---------- Calibre presente ce qu'il vient de finir : une arme a la fois, la plus recente d'abord
+  montrer(){
+    const P=G_P,p=P.prof,L=p.nouv.filter(id=>PAR_ID[id].cl===P.cl),e=$('montre');if(!L.length||P.atelier||P.etat!=='titre'){e.hidden=true;return false}const id=L[L.length-1],a=PAR_ID[id],o=P.offreArme(id),w=puissance(a),E=P.equipement().filter(offensive),cur=E.sort((x,y)=>puissance(PAR_ID[y],p.armes[y]?.e)-puissance(PAR_ID[x],p.armes[x]?.e))[0],wc=cur?puissance(PAR_ID[cur],p.armes[cur]?.e):0,corp=deLaCorpo(a),q=Math.round(100*(2**((w-wc)/12)-1));
+    e.innerHTML=`<img src="${this.vig?.[a.f]||''}" alt=""><div><em>${corp?'La corporation propose':'Calibre vient de finir ça'}</em><h2>${a.nom}</h2><p>${a.txt}</p><h4>Pour quoi faire</h4><p>${FAM[a.f].ef}.</p><ul class="at">${atouts(a).map(t=>`<li>${t}</li>`).join('')}</ul>${cur?`<p class="cmp">${q>=100?'Environ '+virg(1+q/100,q<400?1:0)+' fois plus puissante que ce que tu portes':q>8?'Environ '+q+' % plus puissante que ce que tu portes':q<-8?'Moins puissante sur le papier que ce que tu portes':'Aussi puissante que ce que tu portes'} (${PAR_ID[cur].nom}), et sans aucune étoile.</p>`:''}<nav><button id="mA" class="fort" ${o.etat==='libre'?'':'disabled'}>${corp?'La commander':'L’acheter'}, ${crd(o.prix)}</button><button id="mN">Plus tard</button></nav>${o.etat==='cher'?`<p class="manque">Il te manque ${nb(ceil(o.prix-P.mat))} crédits. Elle reste au tableau.</p>`:''}</div>`;
+    e.hidden=false;const fini=()=>{p.nouv=p.nouv.filter(x=>x!==id);P.sauver();e.hidden=true;this.equiper(id)};$('mN').addEventListener('click',()=>{fini();this.montrer()});$('mA').addEventListener('click',()=>{if(this.achat(id))fini()});this.dirV(corp?'cal_corpo':choix(['cal_montre_1','cal_montre_2','cal_montre_3'].filter(k=>k!==this.mD_)));this.mD_=null;return true},
+  // ---------- La piste : une seule chose a faire, le reste si l'on veut
+  objectif(P,J){
+    if(P.phase!=='camp')return;const p=P.prof,e=$('but').children,A=P.appel,D=P.depart,B=P.B,L=[],de=(x,z)=>{const d=hypot(J.p.x-x,J.p.z-z);return d>9?', à '+round(d/5)*5+' m':''},M_=COMPTOIRS[0],N=G_NAVETTE;
+    this.htm2('but0',e[0],P.atelier?'Défi':'Jour '+p.jour+', '+heureDite(p.hr));this.htm2('but1',e[1],N.passager||N.la&&N.mode==='amener'&&N.t<T_OUV?'Le puits numéro 9':A?A.peche?'La pêche':'Le marteau':D?B.nom:P.nuit?'La nuit':'Au camp');
+    this.htm2('but2',e[2],P.atelier?'Sur ta base, avec tes règles.':N.passager?'La concession t’a engagé pour garder ce trou.':A?A.coup?(A.peche?'La terre a tremblé. Tais-toi.':'La terre a tremblé. Elles arrivent.'):A.pot?'Dans le pot : '+nb(A.pot)+'. Il tombe avec toi.':A.peche?'Un coup, une bête.':'Un coup, une vague.':D?'Les gars lancent la foreuse. '+(B.ty==='assaut'?'Prends position.':'Va au-devant.'):P.nuit?'On parle bas, et on ne tire pas.':'Rien ne presse. C’est rare.');
+    if(!N.passager){if(P.atelier)L.push('<li>Lance le défi devant la télé'+de(M_.x,M_.z)+'</li>');else if(A){if(!A.coup)L.push('<li>Frappe un coup de marteau'+de(...MARTEAU)+'</li>');if(A.pot)L.push('<li class="opt">Encaisse le pot devant Mado'+de(M_.x,M_.z)+'</li>')}else if(!D){const at=P.attente(P.front());L.push(P.nuit&&at?'<li>Va dormir dans la roulotte'+de(...LIT)+'</li>'+(P.peche?'<li class="opt">Mado a un contrat de nuit'+de(M_.x,M_.z)+'</li>':''):'<li>Va voir Mado, elle a du travail'+de(M_.x,M_.z)+'</li>')}
+      if(!P.atelier&&!D&&!A&&!P.nuit&&p.parties-(p.dp||0)>=2)L.push('<li class="opt">Dors dans la roulotte pour enregistrer</li>');if(!P.atelier&&!D){if(p.stand.length)L.push('<li class="opt">Prends ton arme sur l’établi de Calibre</li>');const n=p.nouv.filter(id=>PAR_ID[id].cl===P.cl).length;if(n)L.push('<li class="opt">Calibre a '+(n>1?n+' armes':'une arme')+' à te montrer</li>');if(p.cmd.length)L.push('<li class="opt">'+(N.posee?'Ta commande est au pied de la barge':'Ta commande arrive par la barge')+'</li>');if(P.camp.soute>0)L.push('<li class="opt">Vends la cargaison à la barge, +'+nb(P.camp.soute)+'</li>')}
+      if(!P.atelier&&!D&&!A){const R=G_TOURS.reserve,S_=COMPTOIRS.find(c=>c.k==='soin');if(J.vie<J.vieM*.6)L.push('<li class="opt">Fais-toi soigner chez Suture'+de(S_.x,S_.z)+'</li>');if(R&&!(P.camp.mun>0)&&R.bas<.6)L.push('<li class="opt">Rachète des munitions au dépôt'+de(...depotP())+'</li>')}
+      const T_=P.camp.base.filter(o=>o.m).length;if(T_)L.push('<li class="opt">'+(T_>1?T_+' ouvrages à relever':'Un ouvrage à relever')+' au chantier</li>');else if(P.avancee()&&P.mat>=160&&!D)L.push('<li class="opt"><kbd>'+tch('KeyT')+'</kbd> construire</li>')}
+    this.htm2('but3',e[3],L.join(''))},
+  // Ce qu'un contrat a rapporte, ligne par ligne
+  recapContrat(R){const l=(t,v,c='')=>v?`<dt>${t}</dt><dd class="${c}">${nb(v)}</dd>`:'';return [R.chap?'Nouveau chapitre':R.deja?'Contrat refait':'Contrat rempli',R.nom,l('Insectes abattus',R.tues)+l('Prises de ta main',R.pr)+l(R.colo>1?'Colosses':'Colosse',R.colo)+l('Minerai',R.mi,'m')+l('Prime de Mado',R.prime,'m')+l('Rente de la foreuse',R.rente,'m')+l('À vendre à la barge',R.so)+l(R.tombe>1?'Ouvrages à terre':'Ouvrage à terre',R.tombe),R.armes.slice(-3).map((id,i)=>{const a=PAR_ID[id];return `<div class="n" style="animation-delay:${.25+i*.16}s"><img src="${this.vig?.[a.f]||''}" alt=""><p style="margin:0"><b>${a.nom}</b><span>Nouveau chez Calibre, ${nb(prixArme(a))}</span></p></div>`}).join(''),R.fini?'Le dernier contrat est rempli. La planète est à nous, ou l’inverse.':'',R.armes.length>0]},
+  // Le seul ecran noir : la nuit passe
+  reveil(t,h,L){const e=$('reveil');if(!t){e.classList.remove('vu');return}this.reT=0;$('recap').classList.remove('vu');$('hud').classList.remove('recapi');e.innerHTML=`<b>${t}</b><span>${h}</span>${L.length?'<ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>':''}`;void e.offsetWidth;e.classList.add('vu')},
+  // L'arme qu'on vient de prendre : son nom, sa force, ses etoiles
+  enMain(id){const a=PAR_ID[id],e=G_P.prof.armes[id]?.e||{};this.trouve(a.nom,'Puissance '+puissance(a,e)+'. '+(etoiles(e)?etoiles(e)+(etoiles(e)>1?' étoiles':' étoile')+' à la fabrication':'Aucune étoile, l’atelier est là pour ça')+(a.cl!==G_P.cl?'. Pour l’armure '+(a.cl==='v'?'de la ':'du ')+CLASSES[a.cl].nom:''))},
+});
+
+// ===== 112-suture.js
+// ---------- Suture : ce qu'elle dit, ce qu'elle vend
+Object.assign(Interface.prototype,{
+  soin(){const P=G_P,J=G_J,p=P.prof,v=P.prixSoin(),k=P.prixKit,n=p.kits,seg=[];for(let i=0;i<J.vieM;i++)seg.push(`<i style="--w:${(lim(J.vie-i,0,1)*100).toFixed(0)}%"></i>`);
+    $('soinP').innerHTML=`<h2>Suture, médecin</h2><p>Elle répare les gens et les armures, parfois dans cet ordre. Tout seul, tu ne remontes que jusqu’au quart.</p><div class="segs">${seg.join('')}</div>${v?`<nav><button id="soS" class="fort" ${P.mat<v?'disabled':''}>Se faire soigner, ${crd(v)}</button></nav>${P.mat<v?`<p class="manque">Il manque ${nb(ceil(v-P.mat))} crédits. La nuit dans la roulotte soigne aussi, et elle est gratuite.</p>`:''}`:'<p class="quand">Tu n’as rien. Elle a l’air déçue.</p>'}
+      <h3>Trousses <b>${n} sur ${KITS}</b></h3><p>Touche ${tch('KeyH')}, n’importe quand : armure et santé refaites en une seconde. Trois au plus.</p><nav><button id="soK" ${n>=KITS||P.mat<k?'disabled':''}>${n>=KITS?'Tes poches sont pleines':'Acheter une trousse, '+crd(k)}</button></nav><p class="manque">À court en plein contrat ? Maintiens ${tch('KeyH')} et le Comptoir en fait tomber une du ciel. La première coûte ${nb(au5(k*4))} crédits, la suivante ${nb(au5(k*12))}, puis ${nb(au5(k*36))}.</p>${this.blocStand('soin')}`;this.lierStand($('soinP'));
+    const c=(i,f)=>$(i)?.addEventListener('click',f);c('soS',()=>{if(P.soigner()){G_SON.j(SONS.soin_doc?'soin_doc':'soin',1);this.dirV('doc_soin');this.caisse();this.soin()}else{G_SON.j('ui_refus');this.dirV('doc_cher')}});c('soK',()=>{if(P.acheterKit()){G_SON.j('ui_achat',.9);if((this.nKi=(this.nKi||0)+1)%3===1)this.dirV('doc_kit');this.caisse();this.soin()}else G_SON.j('ui_refus')})},
+  // Blesse : la trousse qu'on a, ou ce que coute une livraison
+  aideSoin(P,J){if(J.mort||J.saisi||J.pilote||P.phase!=='vague'||P.atelier)return undefined;const kH='<kbd>'+tch('KeyH')+'</kbd>',n=P.prof.kits;if(J.kitT>0)return '';if(G_CAPSULES.L.length)return 'La capsule tombe tout près : va la chercher';if(n&&J.vie<J.vieM*.45)return `${kH} trousse de soin, il t’en reste ${n}`;if(!n&&J.vie<J.vieM*.30)return `Maintiens ${kH} : livraison d’urgence, ${nb(P.prixUrgence)} crédits`;return undefined},
+  trousses(P,J){const n=P.atelier?-1:P.prof.kits;if(this.V.kN!==n){this.V.kN=n;$('kits').innerHTML=n<0?'':'<kbd>'+tch('KeyH')+'</kbd>'+Array.from({length:KITS},(_,i)=>`<i class="${i<n?'p':''}"></i>`).join('')}},
+  motSuture(){const V=this.par_??={},t=performance.now()/1000;if(t-(V.sT||-99)<25)return;V.sT=t;this.dirV(G_P.prixSoin()?choix(['doc_1','doc_2','doc_3']):'doc_plein')},
+});
+// La vue vient se planter devant le conteneur, le soldat sort du champ
+const VueSuture={k:0,camera(dr){const on=G_P.etat==='titre'&&G_HUD?.vue==='base'&&G_HUD.o==='soin';this.k=lim(this.k+(on?dr*1.7:-dr*3),0,1);if(this.k<.02)return;const k=doux(this.k),C=COMPTOIRS.find(c=>c.k==='soin'),s=sin(C.a),q=cos(C.a),y=sol(C.x,C.z),c=G_R.cam,b=.05*sin(U.temps.value*.4),A=T1.set(C.x+s*6.1-q*(.5+b),y+1.95,C.z+q*6.1+s*(.5+b)),V=T2.set(C.x+s*.6-q*1.75,y+1.42,C.z+q*.6+s*1.75),d=T3.set(0,0,-1).applyQuaternion(c.quaternion).multiplyScalar(5).add(c.position);c.position.lerp(A,k);d.lerp(V,k);c.up.set(0,1,0);c.lookAt(d);c.updateMatrixWorld();G_J.camPos.copy(c.position)}};
+
+// ===== 113-stands.js
+// Le coin de chaque comptoir ou l'on agrandit le stand
+Object.assign(Interface.prototype,{
+  blocStand(k){const o=G_P.offreStand(k);if(o.etat==='rien')return '';const S=o.S;if(o.etat==='fait')return `<div class="stand fait"><h3>${S.nom}</h3><p>${S.txt}</p></div>`;return `<div class="stand"><h3>${S.nom}</h3><p>${S.txt}</p><nav><button class="grandir" data-k="${k}" ${o.etat==='libre'?'':'disabled'}>${o.etat==='ferme'?'Après '+S.des+' contrats':'Agrandir, '+crd(S.prix)}</button></nav>${o.etat==='cher'?`<p class="manque">Il manque ${nb(ceil(S.prix-G_P.mat))} crédits.</p>`:''}</div>`},
+  lierStand(E){for(const b of E.querySelectorAll('.grandir'))b.addEventListener('click',()=>{if(!G_P.grandir(b.dataset.k))G_SON.j('ui_refus')})},
+});
+
 // ===== 115-rapport.js
 // Le rapport de bug : une image du jeu, son etat, ce qui vient de se passer, et la phrase du joueur. Rien ne part tout seul :
 // il enregistre un fichier a envoyer, copie le texte, ou ouvre un ticket GitHub deja rempli. F8 marche partout, meme en plein combat.
-const VERSION='8.1',DEPOT='https://github.com/victor-hub-g/derniere-escorte/issues/new',ERREURS=[],JOURNAL=[],T0_=performance.now();
+const VERSION='9.3',DEPOT='https://github.com/victor-hub-g/derniere-escorte/issues/new',ERREURS=[],JOURNAL=[],T0_=performance.now();
 const noter=t=>{const s=floor((performance.now()-T0_)/1000);JOURNAL.push(String(floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'  '+String(t).replace(/\s+/g,' ').slice(0,200));if(JOURNAL.length>60)JOURNAL.shift()};
 // Un chemin de fichier local peut contenir le nom de la personne : il n'a rien a faire dans un rapport
 const anonyme=t=>String(t).replace(/file:\/\/\/[^\s)]*\//g,'').replace(/[A-Za-z]:[\\/](?:[^\s\\/:]+[\\/])*/g,'');
@@ -4645,13 +6774,13 @@ const anonyme=t=>String(t).replace(/file:\/\/\/[^\s)]*\//g,'').replace(/[A-Za-z]
 const RAPPORT={img:null,png:null,mot:'',sig:'',
   // Chaque image : on ne note que ce qui change
   suivre(){const P=G_P;if(!P)return;const s=[P.etat,P.etat==='titre'?G_HUD?.vue+'/'+G_HUD?.o:P.phase,P.d,P.g,P.cl].join();if(s===this.sig)return;this.sig=s;noter(this.ou())},
-  ou(){const P=G_P,E={titre:G_HUD?.vue==='base'?'menu du camp, '+({mission:'contrats',batir:'chantier',armes:'armurier',soldat:'peinture'}[G_HUD.o]||''):'écran titre',jeu:{camp:'au camp',vague:'en mission',choix:'mission tenue',eau:'l’eau jaillit'}[P.phase]||P.phase,plan:'construction en mission',pause:'pause',butin:'relevé',mort:'mort'}[P.etat]||P.etat;return E+', mission '+(P.g+1)+(P.atelier?' (défi)':'')+', '+CLASSES[P.cl].nom},
+  ou(){const P=G_P,E={titre:G_HUD?.vue==='base'?'menu du camp, '+({mission:'contrats',batir:'chantier',armes:'armurier',soldat:'peinture',foreuse:'foreuse'}[G_HUD.o]||''):'écran titre',jeu:{camp:P.appel?'au marteau':P.depart?'foreuse au démarrage':P.nuit?'au camp, la nuit':'au camp',vague:P.vagueB?'vague du marteau':'en contrat',eau:'l’eau jaillit'}[P.phase]||P.phase,plan:'construction en contrat',pause:'pause',butin:'relevé',mort:'mort'}[P.etat]||P.etat;return E+', contrat '+(P.g+1)+(P.atelier?' (défi)':'')+', '+CLASSES[P.cl].nom},
   carte(){try{const g=G_R.r.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');return x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)}catch{return 'inconnue'}},
   contexte(){
     const L=[],l=(n,f)=>{let v;try{v=f()}catch(e){v='illisible'}if(v!==undefined&&v!==null&&v!=='')L.push(n+' : '+v)},P=G_P,J=G_J,t=i=>$(i)?.innerText?.replace(/\s*\n+\s*/g,' / ').trim();
     l('Version',()=>VERSION+(location.protocol==='file:'?', fichier':', en ligne'));l('Date',()=>new Date().toLocaleString('fr-FR'));if(P){
       l('Où',()=>this.ou());l('Mission',()=>P.B.nom+', '+DIF[P.d].n+(P.phase==='vague'?', depuis '+round(P.duree)+' s':''));l('Missions gagnées',()=>Object.keys(P.prof.fait).join(' ')||'aucune');
-      l('Joueur',()=>'x '+J.p.x.toFixed(1)+', z '+J.p.z.toFixed(1)+', hauteur '+(J.p.y-sol(J.p.x,J.p.z)).toFixed(1)+' m, regard '+round(J.lacet*180/PI)+'°, vie '+J.vie.toFixed(1)+' sur '+J.vieM+(J.saisi?', saisi':'')+(J.mort?', mort':''));l('Armes',()=>G_ARMES.slots.filter(Boolean).map(s=>s.s?.nom||s.f).join(', '));l('Matériaux',()=>round(P.mat)+', au camp '+round(P.camp.mat)+', en soute '+(P.camp.soute||0));
+      l('Joueur',()=>'x '+J.p.x.toFixed(1)+', z '+J.p.z.toFixed(1)+', hauteur '+(J.p.y-sol(J.p.x,J.p.z)).toFixed(1)+' m, regard '+round(J.lacet*180/PI)+'°, vie '+J.vie.toFixed(1)+' sur '+J.vieM+(J.saisi?', saisi':'')+(J.mort?', mort':''));l('Armes',()=>G_ARMES.slots.filter(Boolean).map(s=>s.s?.nom||s.f).join(', '));l('Matériaux',()=>round(P.mat)+', au camp '+round(P.mat)+', en soute '+(P.camp.soute||0));
       l('Ennemis',()=>G_ESSAIM.viv+' proches, '+(G_MAREE.viv-G_MAREE.res)+' en marche');l('Foreuse',()=>round(G_FORAGE.p*100)+' %, camp '+round(G_FORT.coeur*100)+' %, puits état '+P.camp.etat+(P.chantier?', à agrandir':''));l('Ouvrages',()=>{const N={};for(const o of [...P.camp.base,...G_BASE.neufs])N[o.k+(o.m?' à terre':'')]=(N[o.k+(o.m?' à terre':'')]||0)+1;return Object.entries(N).map(([k,n])=>n+' '+k).join(', ')||'aucun'});
       l('Construction',()=>{const p=G_PLAN;return p?.k||p?.sel||p?.dep?'outil '+(p.k||'aucun')+', choisi '+(p.sel?.k||'aucun')+(p.dep?', déplace '+p.dep.k:'')+(p.pq?', refus « '+p.pq+' »':''):''});l('À l’écran',()=>[t('aide'),t('dit'),t('vagueT')].filter(Boolean).join(' | '))}
     l('Fluidité',()=>round(1000/cM)+' images par seconde, finesse '+round(G_R.ech*100)+' %');l('Souris',()=>capture?'prise':'libre'+(refus?', refusée '+refus+' fois':''));l('Fenêtre',()=>innerWidth+' × '+innerHeight+', échelle '+devicePixelRatio);l('Carte graphique',()=>this.carte());l('Navigateur',()=>navigator.userAgent);return L},
@@ -4682,9 +6811,9 @@ const TPS=[];const avance=(v,t)=>{if(t&&TPS[TPS.length-1]?.[0]!==t)TPS.push([t,r
 async function demarrer(){
   try{
     G_R=new Rendu($('vue'));await lirePaquet(G_R.r,(v,t)=>avance(v*.7,t));await pause(0);avance(.72,'Terrain');
-    G_OMBRES=new Ombres(G_R.r);G_TERRAIN=new Terrain(G_R.scene,G_OMBRES,G_R.r);G_CIEL=new Ciel(G_R.scene,G_R.r);G_CIEL.regler(0);G_FX=new Effets(G_R);G_ESSAIM=new Essaim(G_R.scene,G_OMBRES);G_MAREE=new Maree(G_R.scene);G_CADAVRES=new Cadavres();G_MORCEAUX=new Morceaux();G_DEBRIS=new Debris();passages();avance(.78,'Fort');await pause(0);
-    M.arme_precision??=M.arme_rail;M.arme_pistolet??=M.arme_fusil;M.arme_carabine??=M.arme_precision;M.arme_chasse??=M.arme_dispersion;M.arme_riveteuse??=M.arme_fusil;M.arme_pm??=M.arme_fusil;for(const [f,r] of [['lance','rail'],['rayon','rail'],['essaim','roquette'],['plasma','trou'],['pieu','rail'],['masse','roquette'],['bouclier','dispersion'],['canon','roquette'],['mortier','roquette'],['ventouse','roquette'],['balise','pistolet']])if(!M['arme_'+f]){console.warn('modele absent, doublure : arme_'+f);M['arme_'+f]=M['arme_'+r]}for(const [n,r] of [['camion_9','conteneur'],['roulotte','conteneur'],['citerne_eau','conteneur'],['barricade','sacs'],['plancher','dalle'],['tour_guet','puits_trepied'],['tour_haute','puits_derrick'],['comptoir_armes','caisses_camp'],['comptoir_chantier','caisses_camp'],['comptoir_radio','caisses_camp']])if(!M[n]&&M[r])console.warn('modele absent, doublure :',n),M[n]=M[r];G_BASE=new Base();G_BASE.regler(0,0);G_FORT=new Fort(G_R.scene,G_OMBRES);G_ESSAIM.butsFort=()=>G_FORT.butsFort();G_P=new Partie();G_J=new Heros(G_R.scene,G_OMBRES);G_VEST=new Vestiaire(G_R.scene,G_OMBRES);G_ARMES=new Arsenal(G_R.scene,G_OMBRES);G_TOURS=new Tourelles(G_R.scene,G_OMBRES);G_COLOSSES=new Colosses(G_R.scene,G_OMBRES);G_ROBOTS=new Robots(G_R.scene,G_OMBRES);G_BAUDETS=new Baudets(G_R.scene,G_OMBRES);G_FORAGE=new Forage(G_R.scene,G_OMBRES);G_NAVETTE=new Navette(G_R.scene,G_OMBRES);G_GEANTS=new Lointains(G_R.scene,G_OMBRES);GEANTS.push(new Fourmilion(G_R.scene,G_OMBRES),new Reine(G_R.scene,G_OMBRES),...G_COLOSSES.L,G_PONDEUSE=new Pondeuse(G_R.scene,G_OMBRES),...PONTES);G_CERVEAU=new Cerveau();if(typeof Decor!=='undefined')G_DECOR=new Decor(G_R.scene,G_OMBRES);
-    G_SOLIDES=new Solides();G_EPAVES=new Epaves();G_ESSAIM.surMort=(i,E,o)=>{if(G_P.etat==='titre'||G_P.gagne)return;if(o?.reserve){G_P.tueReserve();return}if(!o?.par||o.par==='poste'){G_P.moi++;G_HUD?.prise(ESP.indexOf(E))}G_P.gain(ESP.indexOf(E),o?.par);if(!G_P.gagne)G_ARMES.unMort(1,o?.par==='tour'||o?.par==='colosse')};G_CIEL.foudre=()=>{const d=hasard(.4,2.4);setTimeout(()=>G_SON?.j('tonnerre',hasard(.5,1)),d*1000)};G_R.ech=G_P.reg.ech;G_R.taille();avance(.84,'Sons et effets');await pause(0);const chauffe=prechauffer();
+    G_OMBRES=new Ombres(G_R.r);G_TERRAIN=new Terrain(G_R.scene,G_OMBRES,G_R.r);G_CIEL=new Ciel(G_R.scene,G_R.r);G_CIEL.regler(0);G_FX=new Effets(G_R);G_IMPACTS=new Impacts();G_SANG=new Sang(G_R.r);G_ESSAIM=new Essaim(G_R.scene,G_OMBRES);G_MAREE=new Maree(G_R.scene);G_CADAVRES=new Cadavres();G_MORCEAUX=new Morceaux();G_DEBRIS=new Debris();passages();avance(.78,'Fort');await pause(0);
+    M.vedette??=M.marcheur;M.arme_precision??=M.arme_rail;M.arme_pistolet??=M.arme_fusil;M.arme_carabine??=M.arme_precision;M.arme_chasse??=M.arme_dispersion;M.arme_riveteuse??=M.arme_fusil;M.arme_pm??=M.arme_fusil;for(const [f,r] of [['lance','rail'],['rayon','rail'],['essaim','roquette'],['plasma','trou'],['pieu','rail'],['masse','roquette'],['bouclier','dispersion'],['canon','roquette'],['mortier','roquette'],['ventouse','roquette'],['balise','pistolet']])if(!M['arme_'+f]){console.warn('modele absent, doublure : arme_'+f);M['arme_'+f]=M['arme_'+r]}for(const [n,r] of [['camion_9','conteneur'],['roulotte','conteneur'],['citerne_eau','conteneur'],['barricade','sacs'],['plancher','dalle'],['tour_guet','puits_trepied'],['tour_haute','puits_derrick'],['comptoir_armes','caisses_camp'],['comptoir_chantier','caisses_camp'],['comptoir_radio','caisses_camp'],['comptoir_soin','comptoir_chantier'],['depot_mun','caisses_camp']])if(!M[n]&&M[r])console.warn('modele absent, doublure :',n),M[n]=M[r];G_BASE=new Base();G_BASE.regler(0,0);G_FORT=new Fort(G_R.scene,G_OMBRES);G_ESSAIM.butsFort=()=>G_FORT.butsFort();G_P=new Partie();G_J=new Heros(G_R.scene,G_OMBRES);G_VEST=new Vestiaire(G_R.scene,G_OMBRES);G_ARMES=new Arsenal(G_R.scene,G_OMBRES);G_TOURS=new Tourelles(G_R.scene,G_OMBRES);G_COLOSSES=new Colosses(G_R.scene,G_OMBRES);G_ROBOTS=new Robots(G_R.scene,G_OMBRES);G_BAUDETS=new Baudets(G_R.scene,G_OMBRES);G_FORAGE=new Forage(G_R.scene,G_OMBRES);G_NAVETTE=new Navette(G_R.scene,G_OMBRES);G_PROJ=new Projecteurs(G_R.scene,G_OMBRES);G_PROJ.poser();G_CAPSULES=new Capsules(G_R.scene,G_OMBRES);G_MARTEAU=new Marteau(G_R.scene,G_OMBRES);G_MARTEAU.poser();G_MADO=new Mado(G_R.scene,G_OMBRES);G_ETABLI=new Etabli(G_R.scene,G_OMBRES);G_GEANTS=new Lointains(G_R.scene,G_OMBRES);GEANTS.push(new Fourmilion(G_R.scene,G_OMBRES),new Reine(G_R.scene,G_OMBRES),...G_COLOSSES.L,G_PONDEUSE=new Pondeuse(G_R.scene,G_OMBRES),...PONTES);G_CERVEAU=new Cerveau();G_PATROUILLES=new Patrouilles();if(typeof Decor!=='undefined')G_DECOR=new Decor(G_R.scene,G_OMBRES);
+    G_RAMASSAGE=new Ramassage(G_R.scene,G_OMBRES);G_EVACUATION=new Evacuation();G_COLERE=new Colere();G_SILLON=G_VERS=new Vers(G_R.scene,G_OMBRES);G_SOLIDES=new Solides();G_EPAVES=new Epaves();G_ESSAIM.surMort=(i,E,o)=>{if(G_P.etat==='titre'||G_P.gagne)return;if(o?.reserve){G_P.tueReserve();return}if(!o?.par||o.par==='poste'){G_P.moi++;G_HUD?.prise(ESP.indexOf(E))}G_P.gain(ESP.indexOf(E),o?.par);if(!G_P.gagne)G_ARMES.unMort(1,o?.par==='tour'||o?.par==='colosse')};G_CIEL.foudre=()=>{const d=hasard(.4,2.4);setTimeout(()=>G_SON?.j('tonnerre',hasard(.5,1)),d*1000)};G_R.ech=G_P.reg.ech;G_R.taille();avance(.84,'Sons et effets');await pause(0);const chauffe=prechauffer();
     G_SON=new Son();G_SON.vol=G_P.reg.vol;G_SON.mus=G_P.reg.mus;await G_SON.preparer(v=>avance(.84+.10*v));avance(.95,'Dernières vérifications');TPS.push(['chauffe',round(performance.now())]);await chauffe;TPS.push(['objets',round(performance.now())]);G_DRAPEAU=new Drapeau(G_R.scene);G_PLAN=new Plan();G_HUD=new Interface();
     
     G_P.titre();for(let k=0;k<3;k++)boucle1(.016);TPS.push(['tour',round(performance.now())]);tourDeChauffe();TPS.push(['portraits',round(performance.now())]);try{G_HUD.vignettes(1)}catch(e){console.warn('portraits',e)}
@@ -4715,7 +6844,7 @@ function pasJeu(dt,dr=dt){
   dtG=dt;U.temps.value+=dt;G_FX.vieillir(dt);const jeu=G_P.etat==='jeu'||G_P.etat==='mort',ac=G_P.etat==='jeu'&&(capture||!!DEV.ROBOT);if(DEV.ROBOT&&jeu)DEV.ROBOT(dt);
   if(jeu){rappeler(dt);G_P.maj(dt,dr);if(G_P.etat==='butin'||G_P.etat==='pause'){appuis.length=0;return}G_CERVEAU.maj(dt)}else if(G_P.etat==='fin')rappeler(dt);if(jeu||G_P.etat==='fin'){G_TOURS.maj(dt,G_J,ac);G_J.maj(dt,dr,ac);G_ARMES.maj(dt,G_J,ac)}appuis.length=0;
   if(U.nuit.value>.2)for(const l of U.lampes.value)if(l.w)G_FX.p(HALO,l.x,l.y,l.z,0,0,0,.05,.42,.40,.60*U.nuit.value,.34*U.nuit.value,.14*U.nuit.value,.5);
-  G_ESSAIM.maj(dt,G_J);G_MAREE.maj(dt);for(const g of GEANTS)g.maj(dt,G_J);G_COLOSSES.maj(dt);G_ROBOTS.maj(dt);G_BAUDETS.maj(dt);G_FORAGE.maj(dt,jeu&&G_CERVEAU.fini);G_NAVETTE.maj(dt);G_EPAVES.maj(dt);G_GEANTS.maj(dt);if(jeu&&!G_J.saisi)G_CADAVRES.pietiner(dt,G_J);G_FORT.maj(dt);G_DEBRIS.maj(dt);G_MORCEAUX.maj(dt);G_DECOR?.maj(dt);masse(dt,jeu);G_SISMIQUE*=exp(-dt*2.5);
+  G_ESSAIM.maj(dt,G_J);G_MAREE.maj(dt);for(const g of GEANTS)g.maj(dt,G_J);G_COLOSSES.maj(dt);G_ROBOTS.maj(dt);if(!G_EVACUATION.maj(dt))marcheCamp(dt);G_RAMASSAGE.maj(dt);G_FORAGE.maj(dt,jeu&&G_CERVEAU.fini);G_NAVETTE.maj(dt);G_PROJ.maj(dt);if(G_P.etat==='jeu')G_MARTEAU.maj(dt);G_CAPSULES.maj(dt);G_BASE.majStands(dt);if(jeu)G_SILLON.maj(dt);G_MADO.maj(dt);G_EPAVES.maj(dt);G_PATROUILLES.maj(dt);G_GEANTS.maj(dt);if(jeu)G_COLERE.maj(dt);if(jeu&&!G_J.saisi)G_CADAVRES.pietiner(dt,G_J);G_FORT.maj(dt);G_DEBRIS.maj(dt);G_MORCEAUX.maj(dt);G_DECOR?.maj(dt);masse(dt,jeu);G_SISMIQUE*=exp(-dt*2.5);
 }
 // La masse souleve la poussiere et fait vibrer le sol : on la sent avant de la distinguer
 function masse(dt,jeu){const E=G_ESSAIM,n=E.n;if(!n||E.viv<12)return;if(jeu)G_SISMIQUE=max(G_SISMIQUE,min(.42,E.viv*.00016+E.pres*.022));const sec=1-.85*U.pluie.value;let k=min(9,E.viv*.05*dt*60/16)*sec*G_FX.qual;while(random()<k){k--;const i=floor(random()*n);if(fEt[i]!==1||fAm[i]<.45||LISSE[icm(fX[i],fZ[i])])continue;const x=fX[i],z=fZ[i],g=fEsp[i]===1?1.7:1;G_FX.p(FUMEE,x-sin(fCap[i])*2,fY[i]+.3,z-cos(fCap[i])*2,fVX[i]*.25+autour0(1),hasard(.4,1.5),fVZ[i]*.25+autour0(1),hasard(1.8,4),.7*g,hasard(2.6,5.4)*g,.37,.31,.24,.20,.7,-.12,0,1)}}
@@ -4725,16 +6854,16 @@ function boucle1(dr){
   RAPPORT.suivre();
   const c=G_R.cam,e=G_P.etat,libre=e==='jeu'&&!capture&&!DEV.ROBOT;sansPrise=libre?sansPrise+dr:0;const arr=e==='pause'||e==='butin'||e==='plan'||libre;let dt=dr;
   if(!arr&&!DEV.STOP){const v=G_TEMPS.maj(dr);dt=dr*v;pasJeu(dt,dr);if(G_P.veutPlan)G_P.ouvrirPlan()}else{appuis.length=0;souris.dx=souris.dy=0;dt=0}
-  if(e==='titre'){G_J.camera(.016);G_PLAN?.camera(dr);G_J.cache=false;G_J.point.set(26,Y0+3,-60);G_J.animer(dr)}else if(e==='plan'){G_PLAN.camera(dr);G_J.cache=false}else{G_PLAN?.cacher()}G_DRAPEAU?.maj();
+  if(e==='titre'){G_J.camera(.016);G_PLAN?.camera(dr);G_MADO?.camera(dr);VueSuture.camera(dr);G_J.cache=VueSuture.k>.4||(G_MADO?.camK||0)>.30;G_J.point.set(26,Y0+3,-60);G_J.animer(dr)}else if(e==='plan'){G_PLAN.camera(dr);G_J.cache=false}else{G_PLAN?.cacher()}G_DRAPEAU?.maj();
   
   // La lunette perce la brume
   {const l=e==='jeu'?G_J.lunette||0:0,b=G_CIEL.br0;if(b){U.brume.value.x=b.x*(1-.62*l);U.brume.value.w=b.w*(1-.62*l)}}
-  U.heros.value.copy(G_J.p).setY(G_J.p.y+1.75);if(G_J.saisi||G_J.mort)U.heros.value.copy(G_J.p).setY(G_J.p.y+1.2).lerp(c.position,.62);if(e==='titre'||e==='plan')U.heros.value.y=-999;G_J.dessiner();G_ARMES.dessiner();G_TOURS.dessiner(c,G_ESSAIM.fr);GEANTS[0].dessiner(c);GEANTS[1].dessiner(c);G_PONDEUSE.dessiner(c);G_COLOSSES.dessiner(c);G_ROBOTS.dessiner(c);G_BAUDETS.dessiner(c);G_FORAGE.dessiner(c);G_NAVETTE.dessiner(c);G_GEANTS.dessiner(c);G_MAREE.envoyer();G_DECOR?.dessiner(c,G_ESSAIM.fr);G_ESSAIM.dessiner(c);G_FORT.dessiner(c,G_ESSAIM.fr);tActeurs.needsUpdate=true;
-  G_FX.maj(dt);G_CIEL.maj(dt,c);G_TERRAIN.suivre(c);G_TERRAIN.envoyer();G_TERRAIN.marques.maj(dt);
+  U.heros.value.copy(G_J.p).setY(G_J.p.y+1.75);if(G_J.saisi||G_J.mort)U.heros.value.copy(G_J.p).setY(G_J.p.y+1.2).lerp(c.position,.62);if(e==='titre'||e==='plan')U.heros.value.y=-999;G_J.dessiner();G_ARMES.dessiner();G_TOURS.dessiner(c,G_ESSAIM.fr);GEANTS[0].dessiner(c);GEANTS[1].dessiner(c);G_PONDEUSE.dessiner(c);G_COLOSSES.dessiner(c);G_ROBOTS.dessiner(c);G_BAUDETS.dessiner(c);G_FORAGE.dessiner(c);G_NAVETTE.dessiner(c);G_PROJ.dessiner(c);G_MARTEAU.dessiner(c);G_CAPSULES.dessiner(c);G_MADO.dessiner(c);G_ETABLI.dessiner(c);G_GEANTS.dessiner(c);G_VERS.dessiner(c);G_MAREE.envoyer();G_DECOR?.dessiner(c,G_ESSAIM.fr);G_RAMASSAGE.dessiner();G_RAMASSAGE.dessinerEssaim(c);G_FORT.dessiner(c,G_ESSAIM.fr);tActeurs.needsUpdate=true;
+  G_FX.maj(dt);G_CIEL.maj(dt,c);G_TERRAIN.suivre(c);G_TERRAIN.envoyer();G_TERRAIN.marques.maj(dt);G_SANG.maj(dt);G_IMPACTS.maj();
   const u=G_R.fin.u,J=G_J,E=G_CIEL.E,m=J.mort;u.e.value.x=E.ex;u.degat.value+=((e==='jeu'||e==='mort'?lim(J.deg*.62+(J.vie<1.05&&!m?.16+.10*sin(U.temps.value*6):0)+(m?.25:0),0,.9):0)-u.degat.value)*vers(14,dr);u.flash.value=lim(G_FX.flash*.5+(G_CIEL.eclat||0)*.05,0,.6);u.gris.value+=((m?.55:J.vie<1.05?.30:0)-u.gris.value)*vers(2.5,dr);u.pluieE.value=E.pluie*(e==='titre'?.4:.8);u.suc.value=J.visiere;u.voile.value+=((J.saisi?.7:.15+.35*lim(G_SON?.peur||0,0,1))-u.voile.value)*vers(3,dr);u.noir.value=m?rampe(m,4.2,5.6)*.55:0;{const w=e==='jeu'&&!m?lim((G_ESSAIM.pres-2)/7,0,1):0;U.cerne.value+=(w-U.cerne.value)*vers(3,dr)}u.mv.value=G_R.fait?.42*(1-.65*U.cerne.value):0;G_R.vo.u.dens.value=E.vo;
   // Lumieres vives reprises dans l'air : tirs, explosions, feux
   const L=G_FX.lum,vl=G_R.vo.u;for(let i=0;i<4;i++){const l=L[i];vl.lP.value[i].set(l.l.position.x,l.l.position.y,l.l.position.z,l.f>1?l.l.distance:0);vl.lC.value[i].copy(l.l.color).multiplyScalar(l.f*.0022)}
-  if(e==='jeu'||e==='mort'||e==='pause')G_HUD?.maj(dr);G_SON?.maj(dr);G_R.image(dr);
+  if(e==='jeu'||e==='mort'||e==='pause')G_HUD?.maj(dr);G_SON?.maj(dr);G_R.image(dr);G_MADO?.medaillon();
 }
 addEventListener('resize',()=>G_R?.taille());
 demarrer();
