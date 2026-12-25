@@ -14,7 +14,7 @@ Jeu d’action solo, en français : quinze contrats, quatre armures, un camp qui
 - Chrome ou Edge à jour.
 - Le premier lancement télécharge environ 285 Mo. Ils restent ensuite dans le navigateur.
 - Dormir dans la roulotte enregistre la partie dans ce navigateur. Mourir ramène au dernier réveil. Les réglages permettent de copier la partie ailleurs.
-- La 9.5 reprend la partie commencée en 9.3. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
+- La 9.6 reprend la partie commencée en 9.3 ou en 9.5. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
 
 ## Commandes utiles
 
@@ -25,8 +25,9 @@ Jeu d’action solo, en français : quinze contrats, quatre armures, un camp qui
 | H | Une trousse : armure et santé refaites. Maintenu, sans trousse : une livraison d’urgence, hors de prix |
 | T | Construire, tout à la souris. En contrat, le combat attend |
 | Tab | Rouvrir le dernier comptoir, au camp |
+| Espace ou Échap, dans un menu | Revenir au jeu |
 | F8 | Signaler un bug |
-| Échap | Pause |
+| Échap, en jeu | Pause |
 
 La liste complète est dans le jeu, sous Commandes.
 
