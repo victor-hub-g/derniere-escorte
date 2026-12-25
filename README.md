@@ -12,9 +12,9 @@ Jeu d’action solo, en français : quinze contrats, quatre armures, un camp qui
 
 - Un ordinateur avec souris, clavier et vraie carte graphique. Le jeu n’est pas prévu pour un téléphone.
 - Chrome ou Edge à jour.
-- Le premier lancement télécharge environ 265 Mo. Ils restent ensuite dans le navigateur.
+- Le premier lancement télécharge environ 285 Mo. Ils restent ensuite dans le navigateur.
 - Dormir dans la roulotte enregistre la partie dans ce navigateur. Mourir ramène au dernier réveil. Les réglages permettent de copier la partie ailleurs.
-- La 9.3 commence une nouvelle partie. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
+- La 9.5 reprend la partie commencée en 9.3. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
 
 ## Commandes utiles
 

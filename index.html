@@ -179,6 +179,12 @@ input[type=range]{appearance:none;width:100%;height:1.5rem;background:none;curso
 /* Agrandir un stand */
 .stand{margin-top:1.4rem;padding:1.1rem 1.2rem 1.2rem;background:rgba(18,15,11,.55);border-left:3px solid var(--camp)}.stand h3{font:600 1.3rem/1.1 Barlow,sans-serif;margin:0 0 .4rem;padding:0;border:0;display:block}.stand p{margin:.2rem 0 .8rem;font-size:1.06rem;text-wrap:pretty}.stand.fait{border-color:var(--os3)}.stand.fait p{color:var(--os2);margin-bottom:0}.stand nav{margin:0}
 #soinP .stand{margin-top:1.6rem}#soinP .stand h3{border:0;padding:0;margin:0 0 .4rem}
+
+/* Le portrait de celui qui parle */
+#parole.po{padding-left:10.4rem;min-height:7.2rem;display:flex;flex-direction:column;justify-content:center}
+#parole.po::before{content:'';position:absolute;left:0;top:0;bottom:0;width:9.2rem;background:var(--po) 50% 42%/auto 118% no-repeat,linear-gradient(#4a3a28,#1d1711);border-right:1px solid rgba(241,232,214,.18)}
+/* Chez Suture, ses mots passent a cote de son panneau : dessous, ils cachaient le bouton Agrandir */
+#base.doc #parole{left:40.8rem;bottom:2.2rem;max-width:26rem}
 </style>
 </head>
 <body>
@@ -230,6 +236,6 @@ input[type=range]{appearance:none;width:100%;height:1.5rem;background:none;curso
 <div id="reveil"><b></b><span></span></div>
 <div id="alerte" role="alert" hidden><p><b>Ta progression ne s’enregistre pas.</b> Le navigateur le refuse. Garde le texte de sauvegarde avant de fermer.</p><button>Copier ma sauvegarde</button></div>
 <script src="jeu/three-170c6789f432.js"></script>
-<script src="jeu/jeu-74101d235b45.js"></script>
+<script src="jeu/jeu-c176d33ff126.js"></script>
 </body>
 </html>
