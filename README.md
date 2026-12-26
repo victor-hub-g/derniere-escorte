@@ -12,16 +12,17 @@ Jeu d’action solo, en français : quinze contrats, quatre armures, un camp qui
 
 - Un ordinateur avec souris, clavier et vraie carte graphique. Le jeu n’est pas prévu pour un téléphone.
 - Chrome ou Edge à jour.
-- Le premier lancement télécharge environ 285 Mo. Ils restent ensuite dans le navigateur.
+- Le premier lancement télécharge environ 330 Mo. Ils restent ensuite dans le navigateur.
 - Dormir dans la roulotte enregistre la partie dans ce navigateur. Mourir ramène au dernier réveil. Les réglages permettent de copier la partie ailleurs.
-- La 9.7 reprend la partie commencée en 9.3, en 9.5 ou en 9.6. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
+- La 9.8 reprend la partie commencée en 9.3, 9.5, 9.6 ou 9.7. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
 
 ## Commandes utiles
 
 | Touche | Effet |
 | --- | --- |
-| E, près d’un stand, d’une arme ou d’une armure | Parler, acheter, prendre, enfiler |
-| E maintenu | Dormir, frapper au marteau, fouiller une épave, garnir une tourelle |
+| E, près d’un stand ou d’une armure | Parler, acheter, enfiler |
+| Espace maintenu, avec une armure achetée | Le propulseur pousse, tant qu’il reste du carburant |
+| E maintenu | Dormir, frapper au marteau, fouiller une épave |
 | H | Une trousse : armure et santé refaites. Maintenu, sans trousse : une livraison d’urgence, hors de prix |
 | T | Construire, tout à la souris. En contrat, le combat attend |
 | Tab | Rouvrir le dernier comptoir, au camp |
