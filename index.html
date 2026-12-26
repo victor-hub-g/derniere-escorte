@@ -161,7 +161,7 @@ input[type=range]{appearance:none;width:100%;height:1.5rem;background:none;curso
 @media (max-aspect-ratio:3/2){#classes,#slots{width:52rem!important}#lArm{width:53rem!important}.fam{grid-template-columns:9rem 1fr}#contrats{width:34rem}}
 #fArm nav{position:sticky;bottom:-1.5rem;margin:1rem -1.6rem -1.5rem;padding:1.1rem 1.6rem 1.3rem;background:linear-gradient(0deg,rgba(22,19,16,1) 78%,rgba(22,19,16,0))}#fArm>img{height:9.4rem!important;object-fit:contain}
 #hud.recapi #annonce{opacity:0!important;transition:none}
-.pan{max-height:calc(100vh - 2.6rem);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--os3) transparent}@media (max-height:760px){.pan td{padding-top:.28rem;padding-bottom:.28rem;font-size:1.02rem}.pan h2{font-size:2rem}}
+.pan.long>nav:last-child{position:sticky;bottom:0;margin-top:0;padding:1.6rem 0 .15rem;background:linear-gradient(rgba(17,15,12,0),#110f0c 42%)}/* La marge du haut laisse passer l accent d un titre en É : le panneau coupe tout ce qui depasse */.pan{padding-top:.75rem;margin-top:-.75rem;max-height:calc(100vh - 5.2rem);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--os3) transparent}@media (max-height:760px){.pan td{padding-top:.28rem;padding-bottom:.28rem;font-size:1.02rem}.pan h2{font-size:2rem}}
 
 /* ---------- 9.1 : les soins */
 #kits{display:flex;align-items:center;gap:.4rem;margin-top:.75rem;font-size:1rem}#kits i{width:1.15rem;height:1.15rem;position:relative;opacity:.30}#kits i::before,#kits i::after{content:'';position:absolute;background:var(--os);inset:.44rem .1rem}#kits i::after{inset:.1rem .44rem}#kits i.p{opacity:1}#kits i.p::before,#kits i.p::after{background:#7fe0b0}#kits kbd{margin-right:.2rem}
@@ -270,6 +270,10 @@ input[type=range]{appearance:none;width:100%;height:1.5rem;background:none;curso
 #caV{position:absolute;left:50.6rem;right:2.2rem;top:6.2rem;bottom:8.6rem;cursor:grab;touch-action:none}#caV.pris{cursor:grabbing}#caV span{position:absolute;right:.4rem;top:.3rem;font:500 1.02rem/1.2 Barlow,sans-serif;color:var(--os3)}
 #caN{position:absolute;left:50.6rem;right:2.2rem;bottom:2.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}#caN button{display:block;text-align:left;padding:.75rem .9rem .8rem;background:rgba(17,15,12,.88);border:1px solid var(--filet);color:var(--os2);white-space:normal}#caN button b{display:block;font:700 1.16rem/1.15 Barlow,sans-serif;color:var(--os)}#caN button small{display:block;margin-top:.25rem;font:500 1.04rem/1.2 Barlow,sans-serif;color:var(--os2)}#caN button.on{border-color:var(--arm);box-shadow:inset 0 -2px 0 var(--arm)}
 @media (max-aspect-ratio:3/2){#camionP{width:40rem!important}#caV,#caN{left:43.6rem}}
+/* ---------- 9.9 : le réticule */
+#mVue{width:min(62rem,88vw);height:auto;display:block;margin:1.1rem 0 .9rem;border:1px solid var(--filet)}.mFo{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;width:min(62rem,88vw)}.mFo button{display:grid;justify-items:center;gap:.25rem;padding:.45rem .3rem .55rem;font-size:1.04rem;text-align:center;line-height:1.1;background:rgba(235,228,214,.05)}.mFo canvas{width:2.7rem;height:2.7rem}.mFo button.on{border-color:var(--os);background:rgba(235,228,214,.15);box-shadow:inset 0 -3px 0 var(--arm)}
+.mCo{display:flex;align-items:center;gap:.45rem;margin:1rem 0 0}.mCo .lab{margin-right:.7rem}.mCo button{width:2.4rem;height:2.1rem;padding:0}.mCo button.on{box-shadow:0 0 0 2px var(--encre),0 0 0 3px var(--os)}.mCo input[type=color]{appearance:none;width:3.2rem;height:2.1rem;padding:0;background:none;border:1px solid var(--os2);cursor:pointer}.mCo input[type=color]::-webkit-color-swatch-wrapper{padding:.18rem}.mCo input[type=color]::-webkit-color-swatch{border:0}
+.pan:has(#mVue){max-width:none}.pan:has(#mVue) .regl{gap:.45rem 1.4rem;margin:1rem 0 1.3rem}.regl button#r_mire{justify-self:start;padding:.36rem .9rem .42rem;font-size:1.06rem}
 </style>
 </head>
 <body>
@@ -325,6 +329,6 @@ input[type=range]{appearance:none;width:100%;height:1.5rem;background:none;curso
 <div id="reveil"><b></b><span></span></div>
 <div id="alerte" role="alert" hidden><p><b>Ta progression ne s’enregistre pas.</b> Le navigateur le refuse. Garde le texte de sauvegarde avant de fermer.</p><button>Copier ma sauvegarde</button></div>
 <script src="jeu/three-170c6789f432.js"></script>
-<script src="jeu/jeu-5aa7d1dcd949.js"></script>
+<script src="jeu/jeu-e6501813341a.js"></script>
 </body>
 </html>

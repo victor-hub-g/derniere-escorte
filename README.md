@@ -14,7 +14,7 @@ Jeu d’action solo, en français : quinze contrats, quatre armures, un camp qui
 - Chrome ou Edge à jour.
 - Le premier lancement télécharge environ 330 Mo. Ils restent ensuite dans le navigateur.
 - Dormir dans la roulotte enregistre la partie dans ce navigateur. Mourir ramène au dernier réveil. Les réglages permettent de copier la partie ailleurs.
-- La 9.8 reprend la partie commencée en 9.3, 9.5, 9.6 ou 9.7. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
+- La 9.9 reprend la partie commencée en 9.3, 9.5, 9.6, 9.7 ou 9.8. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
 
 ## Commandes utiles
 
