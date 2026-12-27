@@ -274,6 +274,10 @@ input[type=range]{appearance:none;width:100%;height:1.5rem;background:none;curso
 #mVue{width:min(62rem,88vw);height:auto;display:block;margin:1.1rem 0 .9rem;border:1px solid var(--filet)}.mFo{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;width:min(62rem,88vw)}.mFo button{display:grid;justify-items:center;gap:.25rem;padding:.45rem .3rem .55rem;font-size:1.04rem;text-align:center;line-height:1.1;background:rgba(235,228,214,.05)}.mFo canvas{width:2.7rem;height:2.7rem}.mFo button.on{border-color:var(--os);background:rgba(235,228,214,.15);box-shadow:inset 0 -3px 0 var(--arm)}
 .mCo{display:flex;align-items:center;gap:.45rem;margin:1rem 0 0}.mCo .lab{margin-right:.7rem}.mCo button{width:2.4rem;height:2.1rem;padding:0}.mCo button.on{box-shadow:0 0 0 2px var(--encre),0 0 0 3px var(--os)}.mCo input[type=color]{appearance:none;width:3.2rem;height:2.1rem;padding:0;background:none;border:1px solid var(--os2);cursor:pointer}.mCo input[type=color]::-webkit-color-swatch-wrapper{padding:.18rem}.mCo input[type=color]::-webkit-color-swatch{border:0}
 .pan:has(#mVue){max-width:none}.pan:has(#mVue) .regl{gap:.45rem 1.4rem;margin:1rem 0 1.3rem}.regl button#r_mire{justify-self:start;padding:.36rem .9rem .42rem;font-size:1.06rem}
+/* ---------- 9.10. Les noms du camp, en grand ; le mot de la sauvegarde ; le detail d'un reglage */
+#marq .com span{display:block;color:var(--os)}#marq .nom span{font:400 1.62rem/1 Anton,Impact,sans-serif;letter-spacing:.012em;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 16px rgba(0,0,0,.55)}#marq small{display:block;font:600 1.06rem/1.15 Barlow,sans-serif;margin-top:.2rem;color:var(--os);opacity:.86;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.85)}#marq small:empty{display:none}
+#sauve{position:fixed;right:2.2rem;bottom:10.6rem;z-index:11;margin:0;padding:.42rem .85rem .48rem;background:var(--plaque);border-right:2px solid var(--camp);font:600 1.14rem/1.1 Barlow,sans-serif;color:var(--os);opacity:0;pointer-events:none}#sauve.vu{animation:sauve 2.6s ease both}@keyframes sauve{0%{opacity:0;transform:translateX(.6rem)}10%,72%{opacity:1;transform:none}100%{opacity:0}}@media (prefers-reduced-motion:reduce){@keyframes sauve{0%,100%{opacity:0}10%,72%{opacity:1}}}
+.regl .dt{color:var(--os2);font-size:1.02rem;white-space:nowrap}.regl #b_sv{justify-self:start}
 </style>
 </head>
 <body>
@@ -327,8 +331,9 @@ input[type=range]{appearance:none;width:100%;height:1.5rem;background:none;curso
 <div id="charge"><div><h1>Dernière<br>escorte</h1><p id="chargeT">Chargement</p><div class="bn"><i id="avance"></i></div></div></div>
 <div id="noir"></div>
 <div id="reveil"><b></b><span></span></div>
+<p id="sauve" aria-live="polite">Partie enregistrée</p>
 <div id="alerte" role="alert" hidden><p><b>Ta progression ne s’enregistre pas.</b> Le navigateur le refuse. Garde le texte de sauvegarde avant de fermer.</p><button>Copier ma sauvegarde</button></div>
 <script src="jeu/three-170c6789f432.js"></script>
-<script src="jeu/jeu-e6501813341a.js"></script>
+<script src="jeu/jeu-56f6cc453fb0.js"></script>
 </body>
 </html>

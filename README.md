@@ -13,14 +13,15 @@ Jeu d’action solo, en français : quinze contrats, quatre armures, un camp qui
 - Un ordinateur avec souris, clavier et vraie carte graphique. Le jeu n’est pas prévu pour un téléphone.
 - Chrome ou Edge à jour.
 - Le premier lancement télécharge environ 330 Mo. Ils restent ensuite dans le navigateur.
-- Dormir dans la roulotte enregistre la partie dans ce navigateur. Mourir ramène au dernier réveil. Les réglages permettent de copier la partie ailleurs.
-- La 9.9 reprend la partie commencée en 9.3, 9.5, 9.6, 9.7 ou 9.8. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
+- La partie s’enregistre toute seule dans ce navigateur : au camp, après chaque contrat et chaque achat. Tomber, rompre un contrat ou fermer la page ramène juste avant ce contrat. Dans les réglages, on peut couper la sauvegarde automatique : tomber ramène alors au dernier réveil, comme avant. On peut aussi y copier la partie pour l’emporter ailleurs.
+- La 9.10 reprend la partie commencée depuis la 9.3. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
 
 ## Commandes utiles
 
 | Touche | Effet |
 | --- | --- |
 | E, près d’un stand ou d’une armure | Parler, acheter, enfiler |
+| Maj | Courir. Avec la course automatique, dans les réglages, c’est l’inverse : on court dès qu’on avance, et Maj fait marcher |
 | Espace maintenu, avec une armure achetée | Le propulseur pousse, tant qu’il reste du carburant |
 | E maintenu | Dormir, frapper au marteau, fouiller une épave |
 | H | Une trousse : armure et santé refaites. Maintenu, sans trousse : une livraison d’urgence, hors de prix |
