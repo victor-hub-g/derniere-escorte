@@ -2,21 +2,35 @@
 
 **[Jouer dans le navigateur](https://victor-hub-g.github.io/derniere-escorte/)**
 
-On t’a engagé pour garder un trou. La planète n’est pas d’accord. Le jour, la foreuse tourne, et son bruit attire des fourmis de plus en plus nombreuses. La nuit, autre chose dort dessous.
+Une vieille base à pattes dort depuis sept ans dans le désert. Tu la réveilles, tu la répares, puis elle marche, et tu vis de ce qu’elle porte : de l’eau, des vivres, des pièces, de la dynamite et parfois un piano, de village en village. L’Essaim est sur la route. Les pillards aussi.
 
-![Un dragon crache son rayon sur le camp, au crépuscule](apercu.jpg)
+![Une base sur quatre pattes avance dans le désert au milieu de l’Essaim, entre deux comptoirs de fret](apercu.jpg)
 
-Jeu d’action solo, en français : quinze contrats, quatre armures, un camp qui grandit, et jusqu’à 14 000 insectes dans la dernière bataille.
+Jeu d’action solo, en français. Deux façons de jouer, chacune avec sa partie :
+
+- **Prendre la route** : relever la base, livrer du fret, la rendre plus rapide et mieux armée. Mode tout neuf, sorti avec la 11.0.
+- **Jouer les contrats du camp** : garder un forage. Quinze contrats, quatre armures, un camp qui grandit, et jusqu’à 14 000 insectes dans la dernière bataille.
 
 ## Avant de jouer
 
 - Un ordinateur avec souris, clavier et vraie carte graphique. Le jeu n’est pas prévu pour un téléphone.
 - Chrome ou Edge à jour.
-- Le premier lancement télécharge environ 330 Mo. Ils restent ensuite dans le navigateur.
-- La partie s’enregistre toute seule dans ce navigateur : au camp, après chaque contrat et chaque achat. Tomber, rompre un contrat ou fermer la page ramène juste avant ce contrat. Dans les réglages, on peut couper la sauvegarde automatique : tomber ramène alors au dernier réveil, comme avant. On peut aussi y copier la partie pour l’emporter ailleurs.
-- La 9.10 reprend la partie commencée depuis la 9.3. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
+- Le premier lancement télécharge environ 380 Mo. Ils restent ensuite dans le navigateur.
+- Les deux parties s’enregistrent toutes seules dans ce navigateur, séparément. Sur la route : dès que la base tient debout, puis à chaque contrat, livraison ou achat. Au camp : après chaque contrat et chaque achat, ou seulement en dormant, au choix dans les réglages. On peut aussi y copier sa partie pour l’emporter ailleurs.
+- La 11.0 reprend la partie du camp commencée depuis la 9.3. Celle de la 8.1 n’est pas effacée, mais cette version ne la lit pas.
 
-## Commandes utiles
+## Commandes de la route
+
+| Touche | Effet |
+| --- | --- |
+| E, quand l’aide l’affiche | Ramasser, réparer, ouvrir l’établi ou le comptoir, prendre la barre |
+| M | La carte. Un clic donne le cap, et la base y va seule |
+| Z Q S D, à la barre | Conduire soi-même |
+| Espace à la barre, ou V partout | Ranger la base au quai quand il y a du fret, sinon la mettre à genoux ou debout |
+| V, à pied | Appeler la base |
+| T | Les buses à vapeur, une fois achetées |
+
+## Commandes du camp
 
 | Touche | Effet |
 | --- | --- |
@@ -39,4 +53,4 @@ F8, ou « Signaler un bug » dans le menu de pause. Le jeu fabrique un fichier a
 
 ## Crédits
 
-Moteur d’affichage : [Three.js](https://threejs.org) (licence MIT). Polices : Anton, Archivo, Barlow Condensed (SIL Open Font License). Textes des licences dans `licences/`. Voix et bruitages fabriqués avec ElevenLabs. Modèles 3D faits dans Blender, une partie à partir de maillages générés avec Higgsfield.
+Moteur d’affichage : [Three.js](https://threejs.org) (licence MIT). Polices : Anton, Archivo, Barlow Condensed (SIL Open Font License). Textes des licences dans `licences/`. Voix et bruitages fabriqués avec ElevenLabs ; ceux de la route et les deux airs de la radio sont calculés par programme. Modèles 3D faits dans Blender, une partie à partir de maillages générés avec Higgsfield.
